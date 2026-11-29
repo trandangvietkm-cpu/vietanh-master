@@ -79,25 +79,33 @@
     }
 
     // Tìm chính xác các khối thuộc phần "Ôn mẫu câu" (kể cả khối Top lỗi hay gặp do error_tracker.js tạo ra)
+    // Lấy toàn bộ khối thuộc phần "Ôn mẫu câu" trong #view-review (trừ Hero Banner, thanh chuyển tab và bảng SRS)
     function getSentenceReviewElements() {
         const viewReview = document.getElementById('view-review');
-        const els = [
-            document.getElementById('review-sentence-guide'),
-            document.getElementById('review-filter-bar'),
-            document.getElementById('review-page-list'),
-            document.getElementById('review-page-empty'),
-            document.getElementById('review-page-audio-btn')
-        ].filter(Boolean);
+        const els = [];
+        const audioBtn = document.getElementById('review-page-audio-btn');
+        if (audioBtn) els.push(audioBtn);
 
         if (viewReview) {
-            const errorBox = Array.from(viewReview.children).find(el =>
-                el.id !== 'va-review-mode-switcher' &&
-                el.id !== 'va-srs-vocab-panel' &&
-                (el.textContent || '').includes('Top lỗi hay gặp')
-            );
-            if (errorBox) els.push(errorBox);
+            const heroBanner = viewReview.firstElementChild;
+            Array.from(viewReview.children).forEach(el => {
+                if (
+                    el === heroBanner ||
+                    el.id === 'va-review-mode-switcher' ||
+                    el.id === 'va-srs-vocab-panel'
+                ) return;
+                els.push(el);
+            });
         }
         return els;
+    }
+
+    function enforceActiveReviewSubTab() {
+        if (uiState.activeSubTab === 'vocab_srs') {
+            getSentenceReviewElements().forEach(el => el.classList.add('hidden'));
+            const srsPanel = document.getElementById('va-srs-vocab-panel');
+            if (srsPanel) srsPanel.classList.remove('hidden');
+        }
     }
 
     window.vaSwitchReviewSubTab = function (tab) {
@@ -112,17 +120,14 @@
         if (uiState.activeSubTab === 'vocab_srs') {
             if (btnVocab) btnVocab.className = activeCls;
             if (btnSent) btnSent.className = inactiveCls;
-            getSentenceReviewElements().forEach(el => el.classList.add('hidden'));
-            if (srsPanel) {
-                srsPanel.classList.remove('hidden');
-                renderSrsPanel();
-            }
+            enforceActiveReviewSubTab();
+            if (srsPanel) renderSrsPanel();
         } else {
             if (btnSent) btnSent.className = activeCls;
             if (btnVocab) btnVocab.className = inactiveCls;
             if (srsPanel) srsPanel.classList.add('hidden');
             getSentenceReviewElements().forEach(el => el.classList.remove('hidden'));
-            if (typeof renderReviewPage === 'function') renderReviewPage();
+            if (typeof window.renderReviewPage === 'function') window.renderReviewPage();
         }
         updateDuePill();
     };
@@ -131,14 +136,25 @@
         ensureSrsContainerInReview();
         updateDuePill();
         if (uiState.activeSubTab === 'vocab_srs') {
-            getSentenceReviewElements().forEach(el => el.classList.add('hidden'));
-            const srsPanel = document.getElementById('va-srs-vocab-panel');
-            if (srsPanel) {
-                srsPanel.classList.remove('hidden');
-                renderSrsPanel();
-            }
+            enforceActiveReviewSubTab();
+            renderSrsPanel();
+            // Khóa lại lần nữa sau khi các module khác (renderReviewPage / error_tracker) chạy xong
+            setTimeout(enforceActiveReviewSubTab, 50);
         }
     };
+
+    // Bọc hàm renderReviewPage để nếu đang ở tab SRS thì không bao giờ bị hiện lẫn phần Ôn mẫu câu
+    if (typeof window.renderReviewPage === 'function' && !window.renderReviewPage._vaSrsWrapped) {
+        const origRenderReviewPage = window.renderReviewPage;
+        window.renderReviewPage = function () {
+            const res = origRenderReviewPage.apply(this, arguments);
+            if (uiState.activeSubTab === 'vocab_srs') {
+                enforceActiveReviewSubTab();
+            }
+            return res;
+        };
+        window.renderReviewPage._vaSrsWrapped = true;
+    }
     window.vaOpenSrsVocabReview = function () {
         if (typeof window.switchTab === 'function') {
             window.switchTab('review');

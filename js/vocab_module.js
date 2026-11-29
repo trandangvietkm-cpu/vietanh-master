@@ -1045,8 +1045,8 @@
         }).join('');
 
         const alphaBarHTML = `
-            <div class="flex flex-wrap items-center gap-1 pt-2 border-t border-slate-100">
-                <button type="button" onclick="setVocabLetterFilter('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all ${vocabLetterFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">A–Z</button>
+            <div class="flex flex-nowrap sm:flex-wrap items-center gap-1 pt-2 pb-1 border-t border-slate-100 overflow-x-auto sm:overflow-visible [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                <button type="button" onclick="setVocabLetterFilter('all')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all ${vocabLetterFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">A–Z</button>
                 ${alphabet.map(ch => {
                     const hasWords = availableLetters.has(ch);
                     const active = vocabLetterFilter === ch;
@@ -1055,7 +1055,7 @@
                         : hasWords
                             ? 'bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200/70'
                             : 'text-slate-300 cursor-default';
-                    return `<button type="button" ${hasWords ? `onclick="setVocabLetterFilter('${ch}')"` : 'disabled'} class="w-7 h-7 rounded-lg text-[11px] font-bold flex items-center justify-center transition-all ${cls}">${ch}</button>`;
+                    return `<button type="button" ${hasWords ? `onclick="setVocabLetterFilter('${ch}')"` : 'disabled'} class="shrink-0 w-7 h-7 rounded-lg text-[11px] font-bold flex items-center justify-center transition-all ${cls}">${ch}</button>`;
                 }).join('')}
             </div>
         `;
