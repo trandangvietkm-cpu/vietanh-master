@@ -1338,12 +1338,16 @@
         }
 
         function deleteFromNotebook(id) {
+            const target = state.notebook.find(item => item.id === id);
+            const label = target && target.vi ? `"${target.vi}"` : 'mẫu câu này';
+            if (!confirm(`Bạn có chắc muốn xóa ${label} khỏi Sổ tay không?`)) return;
+
             state.notebook = state.notebook.filter(item => item.id !== id);
             localStorage.setItem('va_notebook', JSON.stringify(state.notebook));
             updateNotebookBadge();
             renderNotebook();
             showToast("Đã xóa mẫu câu khỏi Sổ tay.", "info");
-        }
+}
 
         function updateNotebookBadge() {
             document.getElementById('notebook-badge').innerText = state.notebook.length;

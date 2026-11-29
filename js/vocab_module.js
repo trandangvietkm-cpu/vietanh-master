@@ -900,7 +900,12 @@
     };
 
     window.deleteVocabItem = function (id) {
-        const list = getVocabBank().filter(item => item.id !== id);
+        const currentList = getVocabBank();
+        const target = currentList.find(item => item.id === id);
+        const label = target && target.en ? `"${target.en}"` : 'từ vựng này';
+        if (!confirm(`Bạn có chắc muốn xóa ${label} khỏi Sổ tay không?`)) return;
+
+        const list = currentList.filter(item => item.id !== id);
         saveVocabBank(list);
         if (flashcardIndex >= list.length) flashcardIndex = Math.max(0, list.length - 1);
         renderVocabSection();

@@ -70,6 +70,12 @@
                 <button type="button" class="va-ds-item" data-ds-key="backup" onclick="vaDesktopNav('backup')">
                     <i class="fa-solid fa-download"></i><span>Sao lưu & Khôi phục</span>
                 </button>
+                <button type="button" class="va-ds-item" onclick="typeof openOnboardingGuide === 'function' && openOnboardingGuide()">
+                     <i class="fa-solid fa-compass"></i><span>Hướng dẫn học</span>
+                </button>
+                <button type="button" class="va-ds-item" onclick="typeof openFeedbackModal === 'function' && openFeedbackModal()">
+                     <i class="fa-solid fa-comment-dots"></i><span>Góp ý & Đóng góp</span>
+                </button>
             </nav>
 
             <!-- Chân Sidebar ghim cố định sát đáy -->
@@ -131,16 +137,33 @@
 
             const entries = Object.entries(window.VA_DICTIONARY_CORE);
             const matches = [];
-            for (let i = 0; i < entries.length; i++) {
-                const [word, info] = entries[i];
-                const vi = (info.vi || '').toLowerCase();
-                if (word.startsWith(q) || word.includes(q) || vi.includes(q)) {
-                    matches.push({ word, ...info, exact: word === q ? 2 : (word.startsWith(q) ? 1 : 0) });
-                }
-            }
+            const seen = new Set();
 
-            matches.sort((a, b) => b.exact - a.exact || a.word.length - b.word.length);
-            const top = matches.slice(0, 8);
+        for (let i = 0; i < entries.length; i++) {
+            const [word, info] = entries[i];
+            const wLower = word.toLowerCase();
+            const vi = (info.vi || '').toLowerCase();
+            if (wLower.startsWith(q) || wLower.includes(q) || vi.includes(q)) {
+                matches.push({ word, ...info, exact: wLower === q ? 2 : (wLower.startsWith(q) ? 1 : 0) });
+                seen.add(wLower);
+            }
+        }
+
+            const pvList = Array.isArray(window.VA_PHRASAL_VERBS) ? window.VA_PHRASAL_VERBS : [];
+        for (let i = 0; i < pvList.length; i++) {
+            const pv = pvList[i];
+            if (!pv || !pv.term) continue;
+            const wLower = pv.term.toLowerCase();
+            if (seen.has(wLower)) continue;
+            const vi = (pv.vi || '').toLowerCase();
+            if (wLower.startsWith(q) || wLower.includes(q) || vi.includes(q)) {
+                matches.push({ word: pv.term, ...pv, exact: wLower === q ? 2 : (wLower.startsWith(q) ? 1 : 0) });
+                seen.add(wLower);
+            }
+        }
+
+        matches.sort((a, b) => b.exact - a.exact || a.word.length - b.word.length);
+        const top = matches.slice(0, 20);
 
             if (top.length === 0) {
                 const rawQ = (query || '').trim();

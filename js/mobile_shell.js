@@ -230,6 +230,14 @@
                         <i class="fa-solid fa-envelope-open-text text-rose-500"></i>
                         <span>Tâm sự tác giả</span>
                     </button>
+                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof openOnboardingGuide==='function') openOnboardingGuide();" class="va-sheet-tile">
+                        <i class="fa-solid fa-compass text-blue-600"></i>
+                    <span>Hướng dẫn học</span>
+                    </button>
+                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof openFeedbackModal==='function') openFeedbackModal();" class="va-sheet-tile">
+                        <i class="fa-solid fa-comment-dots text-sky-600"></i>
+                    <span>Góp ý & Đóng góp</span>
+                    </button>
                     <button type="button" onclick="closeSystemMenuSheet(); switchTab('profile');" class="va-sheet-tile">
                         <i class="fa-regular fa-circle-user text-amber-500"></i>
                         <span>Hồ sơ học viên</span>

@@ -205,8 +205,23 @@
     window.setDictPvLevel = function (lv) { pvState.level = lv; pvState.page = 1; renderDictionaryPage(); };
     window.setDictPvTopic = function (tp) { pvState.topic = tp; pvState.page = 1; renderDictionaryPage(); };
     window.setDictPvSearch = function (val) {
-        pvState.search = String(val || '').trim();
+        pvState.search = String(val || '');
         pvState.page = 1;
+        const resultsWrap = document.getElementById('dict-pv-results-wrap');
+        if (resultsWrap) {
+            const savedSet = new Set();
+            try {
+                const bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
+                bank.forEach(v => { if (v && v.en) savedSet.add(String(v.en).trim().toLowerCase()); });
+            } catch (e) {}
+            const temp = document.createElement('div');
+            temp.innerHTML = buildPhrasalVerbsTabHTML(savedSet);
+            const freshWrap = temp.querySelector('#dict-pv-results-wrap');
+            if (freshWrap) {
+                resultsWrap.innerHTML = freshWrap.innerHTML;
+                return;
+            }
+        }
         renderDictionaryPage(false, true);
     };
     window.toggleDictPvHideSaved = function () { pvState.hideSaved = !pvState.hideSaved; pvState.page = 1; renderDictionaryPage(); };
@@ -644,8 +659,10 @@
                 </div>
             </div>
 
+           <div id="dict-pv-results-wrap" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${cardsHTML}</div>
             ${paginationHTML}
+        </div>
         `;
     }
 

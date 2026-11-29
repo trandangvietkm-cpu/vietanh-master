@@ -53,6 +53,9 @@
         for (const c of candidates) {
             if (dict[c]) return { word: c, ...dict[c] };
         }
+        const pvList = Array.isArray(window.VA_PHRASAL_VERBS) ? window.VA_PHRASAL_VERBS : [];
+        const pvMatch = pvList.find(pv => pv && pv.term && pv.term.toLowerCase() === clean);
+        if (pvMatch) return { word: pvMatch.term, ...pvMatch };
         return null;
     }
 
@@ -63,7 +66,9 @@
         const exact = [];
         const starts = [];
         const includes = [];
+        const seen = new Set();
 
+        // 1. Tìm trong kho 3.293 từ đơn
         for (const [word, info] of Object.entries(dict)) {
             if (!info || typeof info !== 'object') continue;
             const wLower = word.toLowerCase();
@@ -71,12 +76,37 @@
 
             if (wLower === q || viLower === q) {
                 exact.push({ word, ...info });
+                seen.add(wLower);
             } else if (wLower.startsWith(q) || viLower.startsWith(q)) {
                 starts.push({ word, ...info });
+                seen.add(wLower);
             } else if (wLower.includes(q) || viLower.includes(q)) {
                 includes.push({ word, ...info });
+                seen.add(wLower);
             }
         }
+
+        // 2. Gộp thêm kho 153 Phrasal Verbs (window.VA_PHRASAL_VERBS)
+        const pvList = Array.isArray(window.VA_PHRASAL_VERBS) ? window.VA_PHRASAL_VERBS : [];
+        for (const pv of pvList) {
+            if (!pv || !pv.term) continue;
+            const wLower = pv.term.toLowerCase();
+            if (seen.has(wLower)) continue;
+            const viLower = String(pv.vi || '').toLowerCase();
+            const mapped = { word: pv.term, ...pv };
+
+            if (wLower === q || viLower === q) {
+                exact.push(mapped);
+                seen.add(wLower);
+            } else if (wLower.startsWith(q) || viLower.startsWith(q)) {
+                starts.push(mapped);
+                seen.add(wLower);
+            } else if (wLower.includes(q) || viLower.includes(q)) {
+                includes.push(mapped);
+                seen.add(wLower);
+            }
+        }
+
         return [...exact, ...starts, ...includes].slice(0, limit);
     }
 
@@ -212,7 +242,7 @@
             box.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Tra nhanh 2 chiều offline (3.293 từ) — bấm <b>Chèn</b> để điền thẳng vào ô dịch.</p>`;
             return;
         }
-        const results = searchDictTwoWay(q, 8);
+        const results = searchDictTwoWay(q, 25);
         if (results.length === 0) {
             const encodedQ = encodeURIComponent(q);
             box.innerHTML = `
