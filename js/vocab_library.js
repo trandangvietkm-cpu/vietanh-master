@@ -551,7 +551,7 @@
         const startIdx = (pvState.page - 1) * PAGE_SIZE;
         const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
 
-        const levels = ['ALL', 'A1', 'A2'];
+        const levels = ['ALL', 'A1', 'A2', 'B1'];
         const topics = ['ALL', 'daily', 'office', 'travel', 'food_shop'];
 
         const levelBtnsHTML = levels.map(lv => `
