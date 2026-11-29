@@ -1020,26 +1020,31 @@
 
             <!-- TAB 2: SỔ TAY CỦA TÔI (NOTEBOOK) -->
             <div id="view-notebook" class="hidden space-y-6">
-                <!-- Hero Banner Sổ tay cá nhân (Xanh lam -> Xanh trời, đồng bộ Desktop & Mobile) -->
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 p-5 sm:p-7 text-white shadow-md">
-                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="space-y-1.5">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-extrabold uppercase tracking-wider">
+            <div class="space-y-3">
+                <!-- Hero Banner Sổ tay cá nhân (Mỏng gọn, đồng bộ Desktop & Mobile) -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 p-4 sm:p-6 text-white shadow-md">
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                        <div class="space-y-1">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/15 backdrop-blur-xs text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
                                 <i class="fa-solid fa-bookmark text-sky-200"></i>
                                 <span>Thư viện cá nhân • <span id="nb-hero-vocab-count">0</span> từ vựng • <span id="nb-hero-sent-count">0</span> mẫu câu</span>
                             </div>
-                            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Sổ Tay Của Tôi</h2>
-                            <p class="text-xs sm:text-sm text-blue-100 max-w-2xl leading-relaxed">
-                                Lưu giữ các mẫu câu giao tiếp tâm đắc khi luyện dịch và nối liền với <strong>Hộp ôn từ vựng (SRS)</strong> để ghi nhớ lâu dài.
-                            </p>
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">Sổ Tay Của Tôi</h2>
+                                <button type="button" onclick="document.getElementById('notebook-add-guide')?.classList.toggle('hidden')"
+                                    class="w-6 h-6 rounded-full bg-white/20 hover:bg-white/30 text-white inline-flex items-center justify-center transition-all"
+                                    title="Hướng dẫn & Giới thiệu Sổ tay">
+                                    <i class="fa-solid fa-info text-[11px]"></i>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <button type="button" onclick="window.vaOpenSrsVocabReview && window.vaOpenSrsVocabReview()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-900 text-xs sm:text-sm font-extrabold shadow-xs transition-all">
+                            <button type="button" onclick="window.vaOpenSrsVocabReview && window.vaOpenSrsVocabReview()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs sm:text-sm shadow-sm transition-all">
                                 <i class="fa-solid fa-layer-group text-xs"></i>
                                 <span>Ôn từ SRS</span><span id="nb-hero-srs-due-pill" class="hidden ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white">0</span>
                             </button>
-                            <button type="button" onclick="switchTab('practice')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold transition-all">
+                            <button type="button" onclick="switchTab('practice')" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm transition-all">
                                 <i class="fa-solid fa-arrow-left text-xs"></i>
                                 <span>Luyện dịch</span>
                             </button>
@@ -1047,6 +1052,25 @@
                     </div>
                 </div>
 
+                <!-- Hộp giới thiệu & hướng dẫn Sổ tay (Đồng bộ Desktop & Mobile) -->
+                <div id="notebook-add-guide" class="hidden bg-white rounded-2xl border border-blue-200/80 p-4 text-xs sm:text-sm text-slate-600 shadow-xs space-y-2 leading-relaxed">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <span class="font-extrabold text-slate-800 inline-flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-blue-600"></i>
+                            <span>Về Sổ tay & Cách thêm từ vựng</span>
+                        </span>
+                        <button type="button" onclick="document.getElementById('notebook-add-guide')?.classList.add('hidden')" class="w-6 h-6 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="text-slate-700">
+                        Lưu giữ các từ vựng và mẫu câu giao tiếp tâm đắc khi luyện dịch, tự động nối liền với <strong>Flashcard</strong> và <strong>Hộp ôn từ vựng (SRS)</strong> để ghi nhớ lâu dài.
+                    </p>
+                    <p><strong class="text-slate-800">1. Thêm từ có sẵn (Kho 3.293 từ offline):</strong> Tra từ tại mục <strong>Từ điển 3K</strong> hoặc ô <strong>Tra nhanh</strong> ở thanh trên cùng rồi bấm <strong>+ Lưu</strong>. Hệ thống tự nạp đủ IPA, từ loại, nghĩa và ví dụ song ngữ.</p>
+                    <p><strong class="text-slate-800">2. Tự thêm từ ngoài từ điển:</strong> Bấm nút <strong>+ Tự thêm</strong> ngay bên dưới, hoặc khi tra từ không có trong kho hãy bấm <strong>+ Thêm nhanh vào Sổ tay</strong> để hệ thống tự gợi ý IPA và nghĩa.</p>
+                    <p><strong class="text-slate-800">3. Chỉnh sửa câu ví dụ cá nhân hóa:</strong> Bấm biểu tượng cây bút <strong>(Sửa)</strong> trên từng thẻ từ để tự viết lại câu ví dụ gần gũi với ngữ cảnh thực tế của riêng bạn, giúp ghi nhớ từ vựng tự nhiên và lâu hơn.</p>
+                </div>
+            </div>
             <!-- Danh sách câu trong sổ tay -->
             <div id="notebook-list" class="grid grid-cols-1 gap-4">
                 <!-- Các thẻ mẫu câu sẽ được render bằng JS -->

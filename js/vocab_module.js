@@ -680,25 +680,31 @@
             </div>
         `;
 
-        const cardsHTML = filtered.length === 0
+       const cardsHTML = filtered.length === 0
             ? `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs sm:text-sm text-slate-500">Không tìm thấy mẫu câu nào khớp với "${sentenceSearchQuery}".</div>`
             : filtered.map(item => {
                 const casualText = item.casual || item.sampleCasual || "";
-                const formalText = item.formal || item.sampleFormal || casualText;
+                const formalText = (item.formal || item.sampleFormal || "").trim();
+                const hasFormal = Boolean(formalText && formalText !== casualText);
                 return `
                     <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all space-y-4">
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 mb-1.5">
-                                    ${item.topic || 'Mẫu câu giao tiếp'}
+                                    ${item.topic || 'Tự ghi chép'}
                                 </span>
                                 <h3 class="text-base sm:text-lg font-bold text-slate-900">"${item.vi || ''}"</h3>
                             </div>
-                            <button type="button" onclick="deleteFromNotebook('${item.id}')" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all" title="Xóa mẫu câu">
-                                <i class="fa-regular fa-trash-can"></i>
-                            </button>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="openQuickAddSentenceModal('${item.id}')" class="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all" title="Chỉnh sửa mẫu câu">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button type="button" onclick="deleteFromNotebook('${item.id}')" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all" title="Xóa mẫu câu">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                        <div class="grid grid-cols-1 ${hasFormal ? 'md:grid-cols-2' : ''} gap-3 pt-1">
                             <div class="p-3.5 rounded-xl bg-blue-50/50 border border-blue-100 flex items-center justify-between gap-3">
                                 <div>
                                     <span class="text-[11px] font-bold text-blue-600 uppercase">Tự nhiên (Casual)</span>
@@ -713,20 +719,22 @@
                                     </button>
                                 </div>
                             </div>
-                            <div class="p-3.5 rounded-xl bg-purple-50/50 border border-purple-100 flex items-center justify-between gap-3">
-                                <div>
-                                    <span class="text-[11px] font-bold text-purple-600 uppercase">Trang trọng (Formal)</span>
-                                    <p class="text-sm font-semibold text-slate-800 mt-0.5">${formalText}</p>
+                            ${hasFormal ? `
+                                <div class="p-3.5 rounded-xl bg-purple-50/50 border border-purple-100 flex items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-[11px] font-bold text-purple-600 uppercase">Trang trọng (Formal)</span>
+                                        <p class="text-sm font-semibold text-slate-800 mt-0.5">${formalText}</p>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button type="button" onclick="copyNotebookSentenceById('${item.id}', 'formal')" class="w-8 h-8 rounded-full bg-white text-slate-400 hover:text-purple-600 border border-purple-100 flex items-center justify-center transition-all" title="Sao chép">
+                                            <i class="fa-regular fa-copy text-xs"></i>
+                                        </button>
+                                        <button type="button" onclick="speakNotebookSentenceById('${item.id}', 'formal', this)" class="w-8 h-8 rounded-full bg-white text-purple-600 border border-purple-200 flex items-center justify-center hover:bg-purple-600 hover:text-white transition-all" title="Nghe phát âm">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <button type="button" onclick="copyNotebookSentenceById('${item.id}', 'formal')" class="w-8 h-8 rounded-full bg-white text-slate-400 hover:text-purple-600 border border-purple-100 flex items-center justify-center transition-all" title="Sao chép">
-                                        <i class="fa-regular fa-copy text-xs"></i>
-                                    </button>
-                                    <button type="button" onclick="speakNotebookSentenceById('${item.id}', 'formal', this)" class="w-8 h-8 rounded-full bg-white text-purple-600 border border-purple-200 flex items-center justify-center hover:bg-purple-600 hover:text-white transition-all" title="Nghe phát âm">
-                                        <i class="fa-solid fa-volume-high text-xs"></i>
-                                    </button>
-                                </div>
-                            </div>
+                            ` : ''}
                         </div>
                     </div>
                 `;
@@ -785,6 +793,12 @@
                     <span>Tự thêm</span>
                 </button>
             </div>
+            <div id="sentence-toolbar-actions" class="hidden flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openQuickAddSentenceModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition-all">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tự thêm câu</span>
+                </button>
+            </div>
         `;
 
         const vocabSection = document.createElement('div');
@@ -806,6 +820,7 @@
         const sentEmpty = document.getElementById('notebook-empty');
         const vocabSection = document.getElementById('notebook-vocab-section');
         const vocabToolbar = document.getElementById('vocab-toolbar-actions');
+        const sentToolbar = document.getElementById('sentence-toolbar-actions');
 
         if (subTab === 'vocab') {
             if (vocabBtn) vocabBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-white text-indigo-600 shadow-2xs transition-all flex items-center justify-center gap-1.5";
@@ -815,7 +830,7 @@
             if (sentEmpty) sentEmpty.classList.add('hidden');
             if (vocabSection) vocabSection.classList.remove('hidden');
             if (vocabToolbar) vocabToolbar.classList.remove('hidden');
-
+            if (sentToolbar) sentToolbar.classList.add('hidden');
             renderVocabSection();
         } else {
             if (sentBtn) sentBtn.className = "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-white text-indigo-600 shadow-2xs transition-all flex items-center justify-center gap-1.5";
@@ -823,6 +838,7 @@
 
             if (vocabSection) vocabSection.classList.add('hidden');
             if (vocabToolbar) vocabToolbar.classList.add('hidden');
+            if (sentToolbar) sentToolbar.classList.remove('hidden');
             if (sentList) sentList.classList.remove('hidden');
 
             safeRenderSentenceNotebook();
@@ -941,14 +957,23 @@
     let vocabSearchQuery = '';
     let vocabLevelFilter = 'all';
     let vocabLetterFilter = 'all';
-
+    let isVocabFilterOpen = false;
+    window.toggleVocabFilterPanel = function () {
+        isVocabFilterOpen = !isVocabFilterOpen;
+        renderVocabSection();
+    };
     window.setVocabSavedSearch = function (val) {
-        vocabSearchQuery = String(val || '').trim();
+        vocabSearchQuery = String(val || '');
         renderVocabSection(true);
     };
 
     window.clearVocabSavedSearch = function () {
         vocabSearchQuery = '';
+        const inp = document.getElementById('vocab-saved-search-input');
+        if (inp) {
+            inp.value = '';
+            inp.focus();
+        }
         renderVocabSection(true);
     };
     window.openAddFromNotebookSearch = function () {
@@ -1004,8 +1029,9 @@
         const learningCount = allVocab.filter(v => !v.mastered || isVocabDueForReview(v)).length;
         const masteredCount = allVocab.filter(v => v.mastered && !isVocabDueForReview(v)).length;
 
-        const qNorm = vocabSearchQuery
-            ? (typeof removeVietnameseTones === 'function' ? removeVietnameseTones(vocabSearchQuery) : vocabSearchQuery.toLowerCase())
+        const qTrimmed = String(vocabSearchQuery || '').trim();
+        const qNorm = qTrimmed
+            ? (typeof removeVietnameseTones === 'function' ? removeVietnameseTones(qTrimmed) : qTrimmed.toLowerCase())
             : '';
 
         const filtered = allVocab.filter(v => {
@@ -1059,7 +1085,10 @@
                 }).join('')}
             </div>
         `;
-
+            const activeFilterCount =
+            (vocabFilterMode !== 'all' ? 1 : 0) +
+            (vocabLevelFilter !== 'all' ? 1 : 0) +
+            (vocabLetterFilter !== 'all' ? 1 : 0);    
         const filterBarHTML = isFlashcardMode ? `
             <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-slate-200/80">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -1073,52 +1102,69 @@
                     <span>Xáo trộn thẻ</span>
                 </button>
             </div>
-        ` : `
-            <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
-                <!-- TẦNG 1: THANH TÌM KIẾM RỘNG 100% -->
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input id="vocab-saved-search-input" type="text" value="${vocabSearchQuery.replace(/"/g, '&quot;')}" oninput="setVocabSavedSearch(this.value)" placeholder="Tìm nhanh trong ${allVocab.length} từ đã lưu (Anh – Việt)..." class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all">
-                    ${vocabSearchQuery ? `<button type="button" onclick="clearVocabSavedSearch()" class="w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2" title="Xóa từ khóa"><i class="fa-solid fa-xmark text-xs"></i></button>` : ''}
-                </div>
-
-                <!-- TẦNG 2: THANH TIẾN ĐỘ + NÚT TỰ THÊM NHANH -->
-                <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-semibold text-slate-500">
-                    <div class="flex items-center gap-3 flex-1 min-w-[210px]">
-                        <span class="whitespace-nowrap">Tiến độ ghi nhớ: <strong class="text-slate-800">${masteredCount} / ${allVocab.length} từ</strong> đã thuộc (${masteredPercent}%)</span>
-                        <div class="flex-1 max-w-[160px] h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                            <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: ${masteredPercent}%"></div>
-                        </div>
+       ` : `
+            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-2xs space-y-2.5">
+                <!-- TẦNG 1: THANH TÌM KIẾM + NÚT BỘ LỌC -->
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1 min-w-0">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="vocab-saved-search-input" type="text" value="${vocabSearchQuery.replace(/"/g, '&quot;')}" oninput="setVocabSavedSearch(this.value)" placeholder="Tìm trong ${allVocab.length} từ đã lưu..." class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 outline-none focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all" />
+                        <button id="vocab-saved-search-clear-btn" type="button" onclick="clearVocabSavedSearch()" class="${vocabSearchQuery ? '' : 'hidden'} w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2" title="Xóa từ khóa"><i class="fa-solid fa-xmark text-xs"></i></button>
                     </div>
-                    <button type="button" onclick="openAddFromNotebookSearch()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-[11px] font-extrabold transition-all shrink-0">
-                        <i class="fa-solid fa-plus text-[10px]"></i>
-                        <span>Tự thêm từ</span>
+                    <button type="button" onclick="toggleVocabFilterPanel()" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition-all ${isVocabFilterOpen || activeFilterCount > 0 ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}" title="Mở / Đóng bộ lọc nâng cao">
+                        <i class="fa-solid fa-sliders text-[11px]"></i>
+                        <span>Lọc</span>
+                        ${activeFilterCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-black ${isVocabFilterOpen || activeFilterCount > 0 ? 'bg-white text-indigo-700' : 'bg-indigo-600 text-white'}">${activeFilterCount}</span>` : ''}
                     </button>
                 </div>
 
-                <!-- TẦNG 3: BỘ LỌC TRẠNG THÁI + TRÌNH ĐỘ + DẢI CHỮ CÁI A-Z -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="setVocabFilterMode('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${vocabFilterMode === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Tất cả (${allVocab.length})</button>
-                        <button type="button" onclick="setVocabFilterMode('learning')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${vocabFilterMode === 'learning' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Đang học (${learningCount})</button>
-                        ${dueBtnHTML}
-                        <button type="button" onclick="setVocabFilterMode('mastered')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${vocabFilterMode === 'mastered' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Đã thuộc (${masteredCount})</button>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1">
-                        ${levelPillsHTML}
+                <!-- TẦNG 2: THANH TIẾN ĐỘ GHI NHỚ (GỌN 1 DÒNG, ĐÃ BỎ NÚT THÊM TRÙNG LẶP) -->
+                <div class="flex items-center gap-2.5 text-[11px] font-semibold text-slate-500">
+                    <span class="whitespace-nowrap">Tiến độ: <strong class="text-slate-800">${masteredCount}/${allVocab.length}</strong> đã thuộc (${masteredPercent}%)</span>
+                    <div class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                        <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: ${masteredPercent}%"></div>
                     </div>
                 </div>
 
-                ${alphaBarHTML}
+                <!-- TẦNG 3: BỘ LỌC NÂNG CAO (MẶC ĐỊNH THU GỌN, BẤM NÚT LỌC ĐỂ MỞ) -->
+                <div class="${isVocabFilterOpen ? 'space-y-2.5 pt-2.5 border-t border-slate-100' : 'hidden'}">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="setVocabFilterMode('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${vocabFilterMode === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Tất cả (${allVocab.length})</button>
+                            <button type="button" onclick="setVocabFilterMode('learning')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${vocabFilterMode === 'learning' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Đang học (${learningCount})</button>
+                            ${dueBtnHTML}
+                            <button type="button" onclick="setVocabFilterMode('mastered')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${vocabFilterMode === 'mastered' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Đã thuộc (${masteredCount})</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1">
+                            ${levelPillsHTML}
+                        </div>
+                    </div>
+                    ${alphaBarHTML}
+                </div>
             </div>
         `;
 
+        const mountVocabList = (resultsHTML) => {
+            const existingInput = document.getElementById('vocab-saved-search-input');
+            const existingResultsSlot = document.getElementById('vocab-cards-results-slot');
+            if (keepFocus && !isFlashcardMode && existingInput && existingResultsSlot) {
+                existingResultsSlot.innerHTML = resultsHTML;
+                const clearBtn = document.getElementById('vocab-saved-search-clear-btn');
+                if (clearBtn) clearBtn.classList.toggle('hidden', !vocabSearchQuery);
+                return;
+            }
+            container.innerHTML = `
+                <div id="vocab-filter-bar-slot">${filterBarHTML}</div>
+                <div id="vocab-cards-results-slot">${resultsHTML}</div>
+            `;
+        };
+
         if (filtered.length === 0) {
-            container.innerHTML = filterBarHTML + `
+            mountVocabList(`
                 <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs sm:text-sm text-slate-500">
                     Không có từ vựng nào ở mục này.
                 </div>
-            `;
+            `);
             return;
         }
 
@@ -1329,14 +1375,7 @@
             `;
         }).join('');
 
-container.innerHTML = filterBarHTML + `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">${cardsGridHTML}</div>`;
-        if (keepFocus) {
-          const inp = document.getElementById('vocab-saved-search-input');
-          if (inp) {
-              inp.focus();
-              inp.setSelectionRange(inp.value.length, inp.value.length);
-          }
-      }
+        mountVocabList(`<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">${cardsGridHTML}</div>`);
         // Tự động dịch ngầm nghĩa tiếng Việt cho các câu ví dụ còn trống (cả từ cũ lẫn từ lưu từ Khám phá 3K / Tìm bài)
         autoTranslateMissingExamples(filtered);
     }
@@ -1677,7 +1716,108 @@ window.openQuickAddVocabModal = function (editId = null) {
         }
     };
     
+    window.openQuickAddSentenceModal = function (editId = null) {
+        const nbList = (typeof state !== 'undefined' && Array.isArray(state.notebook)) ? state.notebook : [];
+        const editingItem = editId ? nbList.find(s => String(s.id) === String(editId)) : null;
 
+        let modal = document.getElementById('quick-add-sentence-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'quick-add-sentence-modal';
+            modal.className = 'fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4';
+            document.body.appendChild(modal);
+        }
+
+        const viVal = editingItem ? (editingItem.vi || '').replace(/"/g, '&quot;') : '';
+        const casualVal = editingItem ? (editingItem.casual || editingItem.sampleCasual || '').replace(/"/g, '&quot;') : '';
+        const rawFormal = editingItem ? (editingItem.formal || editingItem.sampleFormal || '') : '';
+        const formalVal = (rawFormal && rawFormal !== (editingItem?.casual || editingItem?.sampleCasual)) ? rawFormal.replace(/"/g, '&quot;') : '';
+        const topicVal = editingItem ? (editingItem.topic || '').replace(/"/g, '&quot;') : '';
+
+        modal.innerHTML = `
+            <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden">
+                <div class="bg-indigo-600 px-6 py-4 text-white flex items-center justify-between">
+                    <h3 class="font-extrabold text-base flex items-center gap-2">
+                        <i class="fa-solid ${editingItem ? 'fa-pen-to-square' : 'fa-quote-left'}"></i>
+                        <span>${editingItem ? 'Chỉnh sửa mẫu câu' : 'Thêm Mẫu câu mới'}</span>
+                    </h3>
+                    <button type="button" onclick="document.getElementById('quick-add-sentence-modal').remove()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <form onsubmit="handleQuickAddSentenceSubmit(event)" class="p-6 space-y-3.5">
+                    <input type="hidden" id="custom-sent-edit-id" value="${editingItem ? editingItem.id : ''}">
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Câu tiếng Việt *</label>
+                        <input id="custom-sent-vi" type="text" required value="${viVal}" placeholder="VD: Cảm ơn bạn đã dành thời gian nhé." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-blue-700 mb-1">Tiếng Anh tự nhiên (Casual) *</label>
+                        <textarea id="custom-sent-casual" rows="2" required placeholder="VD: Thanks for making time for me." class="w-full px-3.5 py-2 rounded-xl border border-blue-200 bg-blue-50/30 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">${casualVal}</textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-purple-700 mb-1">Tiếng Anh trang trọng (Formal — Tùy chọn)</label>
+                        <textarea id="custom-sent-formal" rows="2" placeholder="VD: Thank you very much for taking the time to meet with me." class="w-full px-3.5 py-2 rounded-xl border border-purple-200 bg-purple-50/20 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">${formalVal}</textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Chủ đề / Cấu trúc (Tùy chọn)</label>
+                        <input id="custom-sent-topic" type="text" value="${topicVal}" placeholder="VD: Giao tiếp hàng ngày, Tự ghi chép" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('quick-add-sentence-modal').remove()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100">Hủy</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm">
+                            ${editingItem ? 'Lưu thay đổi' : 'Lưu mẫu câu'}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+    };
+
+    window.handleQuickAddSentenceSubmit = function (e) {
+        e.preventDefault();
+        if (typeof state === 'undefined') return;
+        if (!Array.isArray(state.notebook)) state.notebook = [];
+
+        const editId = document.getElementById('custom-sent-edit-id')?.value || '';
+        const vi = document.getElementById('custom-sent-vi').value.trim();
+        const casual = document.getElementById('custom-sent-casual').value.trim();
+        const formal = document.getElementById('custom-sent-formal')?.value.trim() || '';
+        const topic = document.getElementById('custom-sent-topic')?.value.trim() || 'Tự ghi chép';
+        if (!vi || !casual) return;
+
+        if (editId) {
+            const idx = state.notebook.findIndex(s => String(s.id) === String(editId));
+            if (idx !== -1) {
+                state.notebook[idx] = { ...state.notebook[idx], vi, casual, formal, topic };
+            }
+            localStorage.setItem('va_notebook', JSON.stringify(state.notebook));
+            document.getElementById('quick-add-sentence-modal')?.remove();
+            safeRenderSentenceNotebook();
+            if (typeof showToast === 'function') showToast('Đã cập nhật mẫu câu!', 'success');
+            return;
+        }
+
+        state.notebook.unshift({
+            id: 'sent_' + Date.now(),
+            vi,
+            casual,
+            formal,
+            topic,
+            addedAt: new Date().toISOString()
+        });
+        localStorage.setItem('va_notebook', JSON.stringify(state.notebook));
+        updateCombinedNotebookBadge();
+        document.getElementById('quick-add-sentence-modal')?.remove();
+        safeRenderSentenceNotebook();
+        if (typeof addXP === 'function') addXP(2);
+        if (typeof showToast === 'function') showToast('✨ Đã lưu mẫu câu mới vào Sổ tay (+2 XP)!', 'success');
+    };
     window.renderNotebook = safeRenderSentenceNotebook;
 
     // Kiến trúc Single Router: Không ghi đè logic định tuyến của app_controller.js, chỉ bọc (wrap) để gắn thêm sub-tab Từ vựng khi mở 'notebook'

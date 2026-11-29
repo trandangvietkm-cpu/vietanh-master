@@ -214,7 +214,17 @@
         }
         const results = searchDictTwoWay(q, 8);
         if (results.length === 0) {
-            box.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Không tìm thấy "<b>${escHtml(q)}</b>" trong kho 3.293 từ.</p>`;
+            const encodedQ = encodeURIComponent(q);
+            box.innerHTML = `
+                <div class="text-center py-5 px-3 space-y-2.5">
+                    <p class="text-xs text-slate-500">Không tìm thấy "<b>${escHtml(q)}</b>" trong kho 3.293 từ.</p>
+                    <button type="button" onclick="window.__vaQuickAddOutsideDict('${encodedQ}')"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition-all">
+                        <i class="fa-solid fa-plus text-[10px]"></i>
+                        <span>Thêm nhanh "${escHtml(q)}" vào Sổ tay</span>
+                    </button>
+                </div>
+            `;
             return;
         }
 
@@ -427,6 +437,29 @@
     window.__vaQuickInsert = (enc) => insertWordIntoInput(decodeURIComponent(enc));
     window.__vaQuickSave = (enc, el) => quickSaveWord(decodeURIComponent(enc), el);
     window.__vaClosePopover = closeWordPopover;
+    window.__vaQuickAddOutsideDict = (enc) => {
+        const word = decodeURIComponent(enc || '').trim();
+        window.closeMiniLookup();
+        const dsDropdown = document.getElementById('va-desktop-dict-dropdown');
+        if (dsDropdown) dsDropdown.classList.add('hidden');
+        if (typeof window.openQuickAddVocabModal !== 'function') return;
+
+        window.openQuickAddVocabModal(null);
+        if (!word) return;
+        setTimeout(() => {
+            const isEnglish = /^[a-zA-Z\s'-]+$/.test(word);
+            if (isEnglish) {
+                const enInput = document.getElementById('custom-vocab-en');
+                if (enInput) {
+                    enInput.value = word;
+                    if (typeof window.autoPreviewModalIPA === 'function') window.autoPreviewModalIPA(word);
+                }
+            } else {
+                const viInput = document.getElementById('custom-vocab-vi');
+                if (viInput) viInput.value = word;
+            }
+        }, 40);
+    };
     window.__vaQuickDetail = (enc) => {
         if (typeof window.openWordDetailModal === 'function') {
             window.closeMiniLookup();

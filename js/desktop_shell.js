@@ -143,7 +143,18 @@
             const top = matches.slice(0, 8);
 
             if (top.length === 0) {
-                dropdown.innerHTML = `<div class="va-ds-dict-empty">Không tìm thấy từ "<strong>${q}</strong>" trong kho 3.293 từ.</div>`;
+                const rawQ = (query || '').trim();
+                const safeQ = rawQ.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                dropdown.innerHTML = `
+                    <div class="va-ds-dict-empty" style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 12px;">
+                        <span>Không tìm thấy từ "<strong>${safeQ}</strong>" trong kho 3.293 từ.</span>
+                        <button type="button" onclick="window.__vaQuickAddOutsideDict && window.__vaQuickAddOutsideDict('${encodeURIComponent(rawQ)}')"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition-all">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                            <span>Thêm nhanh "${safeQ}" vào Sổ tay</span>
+                        </button>
+                    </div>
+                `;
                 dropdown.classList.remove('hidden');
                 return;
             }
