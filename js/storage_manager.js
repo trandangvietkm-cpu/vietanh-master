@@ -123,8 +123,7 @@
             .trim()
             .toLowerCase();
     }
-
-    // 1. Kiểm tra và tự động đưa câu trả lời dưới 7.0 điểm vào Hộp ôn tập (hoặc xóa đi nếu đã đạt >= 7.0)
+// 1. Hệ thống SRS 2 nấc cho Ôn mẫu câu: Sai -> Nấc 1 (+2 ngày); Đúng Nấc 1 -> Nấc 2 (+5 ngày); Đúng Nấc 2 -> Tốt nghiệp (gỡ khỏi hộp)
     function checkAndAddToReviewBox(structId, situationId, score, userTranslation, viSentence = "") {
         let reviewBox = JSON.parse(localStorage.getItem('va_review_box')) || [];
         const normVi = normalizeReviewMatchVi(viSentence);
@@ -145,7 +144,7 @@
 
         if (score < 7.0) {
             const nextReviewDate = new Date();
-            nextReviewDate.setDate(nextReviewDate.getDate() + 3); // Hẹn 3 ngày sau
+            nextReviewDate.setDate(nextReviewDate.getDate() + 2); // Nấc 1: Hẹn ôn sau 2 ngày
 
             const reviewItem = {
                 structId,
@@ -153,13 +152,13 @@
                 vi: viSentence,
                 score,
                 userTranslation,
+                srsStage: 1,
                 addedAt: new Date().toISOString(),
                 nextReviewDue: nextReviewDate.toISOString()
             };
 
             if (matchedIndices.length > 0) {
                 reviewBox[matchedIndices[0]] = reviewItem;
-                // Xóa các bản ghi trùng lặp phía sau (nếu có)
                 for (let i = matchedIndices.length - 1; i >= 1; i--) {
                     reviewBox.splice(matchedIndices[i], 1);
                 }
@@ -168,16 +167,48 @@
             }
             localStorage.setItem('va_review_box', JSON.stringify(reviewBox));
         } else if (matchedIndices.length > 0) {
-            // Đạt chuẩn (>= 7.0) -> Gỡ toàn bộ bản ghi khớp của câu này khỏi Hộp ôn tập
-            for (let i = matchedIndices.length - 1; i >= 0; i--) {
+            const primaryIdx = matchedIndices[0];
+            const currentItem = reviewBox[primaryIdx];
+            const currentStage = Number(currentItem.srsStage) || 1;
+            const dueTs = currentItem.nextReviewDue ? new Date(currentItem.nextReviewDue).getTime() : 0;
+            const isDueNow = !dueTs || Date.now() >= dueTs;
+
+            // Xóa các bản ghi trùng lặp phía sau (nếu có)
+            for (let i = matchedIndices.length - 1; i >= 1; i--) {
                 reviewBox.splice(matchedIndices[i], 1);
             }
-            localStorage.setItem('va_review_box', JSON.stringify(reviewBox));
+
+            if (!isDueNow) {
+                // Ôn sớm trước ngày hẹn -> Giữ nguyên nấc & lịch hẹn để đảm bảo đúng nguyên lý ngắt quãng
+                const dueStr = new Date(dueTs).toLocaleDateString('vi-VN');
+                localStorage.setItem('va_review_box', JSON.stringify(reviewBox));
+                showToast(`✨ Ôn sớm rất tốt! Câu vẫn giữ Nấc ${currentStage}/2 đến hẹn ${dueStr} để nhớ lâu.`, "info");
+            } else if (currentStage < 2) {
+                // Đã đến hạn & Đạt Nấc 1 -> Nâng lên Nấc 2 (hẹn ôn sau 5 ngày)
+                const nextReviewDate = new Date();
+                nextReviewDate.setDate(nextReviewDate.getDate() + 5);
+
+                reviewBox[primaryIdx] = {
+                    ...currentItem,
+                    score,
+                    userTranslation,
+                    srsStage: 2,
+                    lastReviewedAt: new Date().toISOString(),
+                    nextReviewDue: nextReviewDate.toISOString()
+                };
+                localStorage.setItem('va_review_box', JSON.stringify(reviewBox));
+                showToast("👏 Đạt Nấc 1/2! Câu này đã lên Nấc 2 (Củng cố) và hẹn ôn lại sau 5 ngày.", "success");
+            } else {
+                // Đã đến hạn & Đạt Nấc 2 -> Chính thức tốt nghiệp & gỡ khỏi Hộp ôn tập
+                reviewBox.splice(primaryIdx, 1);
+                localStorage.setItem('va_review_box', JSON.stringify(reviewBox));
+                showToast("🎉 Tốt nghiệp Nấc 2/2! Câu này đã được gỡ khỏi Hộp ôn tập.", "success");
+            }
+
             if (typeof renderReviewPage === 'function') {
                 const viewReview = document.getElementById('view-review');
                 if (viewReview && !viewReview.classList.contains('hidden')) renderReviewPage();
             }
-            showToast("Tuyệt vời! Câu này đã đạt chuẩn và được đưa ra khỏi Hộp ôn tập.", "success");
         }
         updateReviewBadgeCount();
     }

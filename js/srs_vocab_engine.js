@@ -144,7 +144,7 @@
     }
 
     /**
-     * 6. Chấm đáp án & tính trạng thái Hộp mới sau khi trả lời
+     * 6. Chấm đáp án & tính trạng thái Hộp mới sau khi trả lời (Chuẩn SRS: Ôn sớm không nhảy Hộp)
      */
     function evaluateAnswer(question, userInput) {
         const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -159,6 +159,25 @@
 
         const curStage = Number(question.reviewStage) || 0;
         const now = new Date();
+        const isDue = isDueForReview(question, now.getTime());
+
+        // Trường hợp ÔN SỚM (từ chưa đến hạn) và trả lời ĐÚNG -> Giữ nguyên Hộp & lịch hẹn, không cày XP ảo
+        if (isCorrect && !isDue) {
+            return {
+                isCorrect: true,
+                isEarlyReview: true,
+                xpGain: 0,
+                waitDays: 0,
+                newBox: getVocabBox(question),
+                patch: {
+                    reviewStage: curStage,
+                    mastered: Boolean(question.mastered),
+                    foreverMastered: Boolean(question.foreverMastered),
+                    nextReviewDue: question.nextReviewDue || null
+                }
+            };
+        }
+
         let nextStage = curStage;
         let nextMastered = false;
         let nextForever = false;
@@ -179,7 +198,7 @@
                 waitDays = daysMap[nextStage] || 7;
             }
         } else {
-            // Trả lời sai -> Đưa về Hộp 1 để củng cố lại
+            // Trả lời sai (kể cả khi ôn sớm mà quên) -> Đưa về Hộp 1 để củng cố lại
             nextStage = 0;
             nextMastered = false;
             nextForever = false;
@@ -195,6 +214,7 @@
 
         return {
             isCorrect,
+            isEarlyReview: false,
             xpGain,
             waitDays,
             newBox: nextForever ? 4 : Math.min(4, nextStage + 1),

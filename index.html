@@ -1018,21 +1018,34 @@
 
         </div>
 
-        <!-- ==================== TAB 2: SỔ TAY CỦA TÔI (NOTEBOOK) ==================== -->
-        <div id="view-notebook" class="hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <div>
-                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-book-bookmark text-indigo-600"></i>
-                        Sổ tay mẫu câu đã lưu
-                    </h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Ôn tập lại các cấu trúc giao tiếp thực tế bạn đã đánh dấu.</p>
+            <!-- TAB 2: SỔ TAY CỦA TÔI (NOTEBOOK) -->
+            <div id="view-notebook" class="hidden space-y-6">
+                <!-- Hero Banner Sổ tay cá nhân (Xanh lam -> Xanh trời, đồng bộ Desktop & Mobile) -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 p-5 sm:p-7 text-white shadow-md">
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-extrabold uppercase tracking-wider">
+                                <i class="fa-solid fa-bookmark text-sky-200"></i>
+                                <span>Thư viện cá nhân • <span id="nb-hero-vocab-count">0</span> từ vựng • <span id="nb-hero-sent-count">0</span> mẫu câu</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Sổ Tay Của Tôi</h2>
+                            <p class="text-xs sm:text-sm text-blue-100 max-w-2xl leading-relaxed">
+                                Lưu giữ các mẫu câu giao tiếp tâm đắc khi luyện dịch và nối liền với <strong>Hộp ôn từ vựng (SRS)</strong> để ghi nhớ lâu dài.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="window.vaOpenSrsVocabReview && window.vaOpenSrsVocabReview()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-900 text-xs sm:text-sm font-extrabold shadow-xs transition-all">
+                                <i class="fa-solid fa-layer-group text-xs"></i>
+                                <span>Ôn từ SRS</span><span id="nb-hero-srs-due-pill" class="hidden ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white">0</span>
+                            </button>
+                            <button type="button" onclick="switchTab('practice')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold transition-all">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                                <span>Luyện dịch</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <button onclick="switchTab('practice')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all shadow-sm">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    <span>Quay lại luyện dịch</span>
-                </button>
-            </div>
 
             <!-- Danh sách câu trong sổ tay -->
             <div id="notebook-list" class="grid grid-cols-1 gap-4">
@@ -1055,29 +1068,66 @@
 
         <!-- ==================== TAB 3: HỘP ÔN TẬP THÔNG MINH (TRANG RIÊNG) ==================== -->
         <div id="view-review" class="hidden space-y-5">
-            <!-- Header trang Hộp ôn tập -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <div class="flex items-start gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-brain"></i>
+            <!-- Hero Banner trang Hộp ôn tập (Rose -> Orange đồng bộ hệ thống) -->
+            <div class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-md"
+                 style="background: linear-gradient(120deg, #be123c 0%, #e11d48 52%, #ea580c 100%);">
+                <div class="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-300/20 blur-2xl"></div>
+                <div class="pointer-events-none absolute right-24 -bottom-12 w-36 h-36 rounded-full bg-rose-300/20 blur-2xl"></div>
+
+                <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/30 text-rose-50 text-[11px] font-extrabold uppercase tracking-wider">
+                                <i class="fa-solid fa-brain text-amber-200"></i>
+                                <span>Lặp lại ngắt quãng • SRS</span>
+                            </span>
+                            <span class="text-xs text-rose-100/90 font-medium">Nhắc ôn mẫu câu sai & từ vựng đến hạn</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+                            Hộp Ôn Tập Thông Minh
+                        </h2>
                     </div>
-                    <div>
-                        <h2 class="text-xl font-extrabold text-slate-900">Hộp Ôn Tập Thông Minh</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tự động nhắc lại các câu bạn từng làm chưa tốt theo chu kỳ lặp lại ngắt quãng 3 ngày.</p>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button id="review-page-audio-btn" type="button" onclick="openAudioDrillForReviewBox()"
+                            class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white text-rose-700 hover:bg-rose-50 text-xs font-extrabold shadow-xs transition-all cursor-pointer shrink-0">
+                            <i class="fa-solid fa-headphones"></i>
+                            <span>Nghe–Nói tất cả</span>
+                        </button>
+                        <button type="button" onclick="switchTab('practice')"
+                            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition-all cursor-pointer shrink-0">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Luyện dịch</span>
+                        </button>
                     </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <button id="review-page-audio-btn" type="button" onclick="openAudioDrillForReviewBox()" class="hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-all">
-                        <i class="fa-solid fa-headphones"></i>
-                        <span>Nghe–Nói tất cả</span>
-                    </button>
-                    <button type="button" onclick="switchTab('practice')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all shadow-sm">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <span>Quay lại luyện dịch</span>
-                    </button>
                 </div>
             </div>
-
+            <!-- Cơ chế gom câu sai & Cách "xóa sổ" nhờ ôn ngắt quãng -->
+            <details id="review-sentence-guide" class="bg-slate-50/90 rounded-2xl border border-slate-200/80 px-4 py-3 text-xs sm:text-sm text-slate-600 mb-4">
+    <summary class="cursor-pointer font-extrabold text-slate-800 flex items-center justify-between select-none">
+        <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-rose-500"></i>
+            <span>Cơ chế gom câu sai & Cách "xóa sổ" nhờ ôn ngắt quãng (2 nấc)</span>
+        </span>
+        <span class="text-[11px] font-bold text-rose-600">Xem hướng dẫn</span>
+    </summary>
+    <div class="mt-3 pt-3 border-t border-slate-200/80 space-y-2 leading-relaxed">
+        <p>
+            <strong class="text-slate-800">1. Câu sai vào đây bằng cách nào?</strong> Khi bạn luyện dịch và câu trả lời chưa đạt chuẩn, hệ thống sẽ tự động gom câu đó vào đây ở trạng thái <strong>Nấc 1/2 • Cần sửa</strong> kèm lịch hẹn ôn lại.
+        </p>
+        <p>
+            <strong class="text-slate-800">2. Học ngắt quãng 2 nấc để nhớ lâu:</strong> Thay vì sửa đi sửa lại ngay lập tức rồi hôm sau quên, hệ thống buộc bạn vượt qua 2 lần kiểm tra đúng hạn:
+        </p>
+        <ul class="list-disc pl-4 space-y-1">
+            <li><strong>Nấc 1/2 • Cần sửa:</strong> Đến ngày hẹn, bạn bấm <strong>Ôn ngay</strong> và dịch đạt → Câu tự động nâng lên <strong>Nấc 2/2 • Củng cố</strong> và giãn lịch hẹn xa hơn.</li>
+            <li><strong>Nấc 2/2 • Củng cố:</strong> Đến ngày hẹn lần 2, bạn tiếp tục dịch đạt → Hệ thống tự động <strong>xóa sổ</strong> câu này khỏi Hộp ôn tập (xác nhận bạn đã khắc phục triệt để lỗi).</li>
+            <li><strong>Ôn sớm (Chưa tới hạn):</strong> Bạn vẫn có thể bấm ôn thêm lúc rảnh, nhưng hệ thống sẽ <em>giữ nguyên Nấc & lịch hẹn cũ</em> để tránh học vẹt.</li>
+        </ul>
+        <p>
+            <strong class="text-slate-800">3. Cách xóa sổ thủ công:</strong> Nếu có câu nào bạn thấy đã quá quen hoặc không muốn ôn nữa, chỉ cần bấm vào biểu tượng <strong>thùng rác (<i class="fa-regular fa-trash-can"></i>)</strong> trên thẻ câu đó để gỡ bỏ ngay.
+        </p>
+    </div>
+</details>
             <!-- Thanh lọc trạng thái Hộp ôn tập -->
             <div id="review-filter-bar" class="flex flex-wrap items-center gap-2 bg-white px-4 py-3 rounded-2xl border border-slate-200/80 shadow-2xs">
                 <button id="review-filter-all" type="button" onclick="setReviewPageFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-900 text-white transition-all">Tất cả (0)</button>
@@ -1549,15 +1599,15 @@
     <script src="./data/phrasal_verbs.js"></script>
     <script src="./data/warmup_packs.js?v=1"></script>
     <script src="./js/vocab_module.js?v=5"></script>
-    <script src="./js/vocab_library.js?v=5"></script>
-    <script src="./js/vocab_quiz.js?v=5"></script>
+    <script src="./js/vocab_library.js?v=7"></script>
+    <script src="./js/vocab_quiz.js?v=7"></script>
     <script src="./js/vocab_quick_tools.js?v=5"></script>
     <script src="./js/mobile_shell.js?v=5"></script>
     <script src="./js/desktop_shell.js?v=5"></script>
     <script src="./js/word_detail_modal.js?v=5"></script>
     <script src="./js/error_tracker.js?v=5"></script>
     <script src="./js/cloze_engine.js?v=5"></script>
-    <script src="./js/cloze_ui.js?v=5"></script>
+    <script src="./js/cloze_ui.js?v=6"></script>
     <script src="./js/srs_vocab_engine.js?v=5"></script>
     <script src="./js/srs_vocab_ui.js?v=5"></script>
     <script src="./js/audio_drill.js?v=6"></script>

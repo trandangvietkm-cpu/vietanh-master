@@ -176,9 +176,22 @@ window.startReviewBoxSession = function (startOrigIdx = null) {
     if (topicFilterCard) topicFilterCard.classList.add('hidden');
     if (emptyStateEl) emptyStateEl.classList.add('hidden');
     if (cpTitle) cpTitle.innerText = `🔄 Phiên ôn tập câu sai (${queue.length} câu)`;
-    if (cpSub) cpSub.innerText = `Trả lời đạt chuẩn câu sẽ tự động được gỡ khỏi Hộp ôn tập. Bấm Tiếp tục để chuyển sang câu kế tiếp.`;
+    if (cpSub) cpSub.innerText = `Đúng Nấc 1 → lên Nấc 2 (ôn sau 5 ngày). Đúng Nấc 2 → gỡ khỏi Hộp ôn tập.`;
     const cpBackBtn = cpBanner ? cpBanner.querySelector('button[onclick*="exitStageCheckpointToRoadmap"]') : null;
-    if (cpBackBtn) cpBackBtn.innerHTML = `<i class="fa-solid fa-arrow-left mr-1"></i> Hộp ôn tập`;
+    if (cpBackBtn) {
+        cpBackBtn.innerHTML = `<i class="fa-solid fa-arrow-left mr-1"></i> Hộp ôn tập`;
+        cpBackBtn.title = 'Quay lại Hộp ôn tập';
+        cpBackBtn.onclick = function () {
+            if (state.activeCheckpointStageId === 'review_box') {
+                state.activeCheckpointStageId = null;
+                if (cpBanner) cpBanner.classList.add('hidden');
+                if (topicFilterCard) topicFilterCard.classList.remove('hidden');
+                switchTab('review');
+            } else if (typeof exitStageCheckpointToRoadmap === 'function') {
+                exitStageCheckpointToRoadmap();
+            }
+        };
+    }
 
     renderCurrentQuestion();
     showToast(`🔄 Đã mở Phiên ôn tập câu sai (${queue.length} câu)!`, "success");
@@ -324,15 +337,22 @@ function renderReviewPage() {
     listEl.innerHTML = filtered.map(({ item, origIdx, dueTs, isDue }) => {
         const dateStr = dueTs ? new Date(dueTs).toLocaleDateString('vi-VN') : 'Hôm nay';
         const viText = getReviewItemViText(item) || 'Tình huống ôn tập';
+        const srsStage = Number(item.srsStage) || 1;
+        const stageBadge = srsStage >= 2
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-sky-100 text-sky-700 border border-sky-200/80">Nấc 2/2 • Củng cố</span>`
+            : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200/80">Nấc 1/2 • Cần sửa</span>`;
+
         return `
             <div class="bg-white rounded-2xl border ${isDue ? 'border-rose-200' : 'border-slate-200/90'} p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-3.5">
                 <div class="space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${isDue ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">
-                            <i class="fa-solid ${isDue ? 'fa-clock' : 'fa-rotate-left'} text-[10px]"></i>
-                            ${isDue ? 'Đến hạn ôn tập' : 'Chưa đạt • Cần ôn lại'}
-                        </span>
-                        <span class="text-[11px] text-slate-400 font-medium">Hẹn ôn: ${dateStr}</span>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${stageBadge}
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${isDue ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}">
+                                <i class="fa-solid ${isDue ? 'fa-clock' : 'fa-calendar-day'} text-[9px]"></i>
+                                ${isDue ? 'Đến hạn hôm nay' : `Hẹn: ${dateStr}`}
+                            </span>
+                        </div>
                     </div>
                     <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">"${esc(viText)}"</p>
         ${(() => {

@@ -202,6 +202,10 @@
                         <i class="fa-solid fa-fire text-orange-500"></i>
                         <span>1000 từ cốt lõi</span>
                     </button>
+                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof openVocabQuizModal==='function') openVocabQuizModal();" class="va-sheet-tile">
+                        <i class="fa-solid fa-bolt text-amber-500"></i>
+                        <span>Phản xạ 60s</span>
+                        </button>
                     <button type="button" onclick="closeSystemMenuSheet(); switchTab('cloze');" class="va-sheet-tile">
                         <i class="fa-solid fa-puzzle-piece text-indigo-600"></i>
                         <span>Điền từ ngữ cảnh</span>

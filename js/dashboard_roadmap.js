@@ -277,27 +277,46 @@
             </div>
         `;
 
-        // --- KHỐI 4: THẺ "ÔN CÂU ĐÃ SAI" (TÔNG HỒNG NHẠT - CHỈ HIỆN KHI CÓ CÂU CẦN ÔN) ---
-        const retryCardHTML = (firstFailedItem || reviewBox.length > 0) ? `
+        // Đếm số từ vựng đến hạn ôn SRS hôm nay (từ Sổ tay va_vocab_bank)
+        let srsDueCount = 0;
+        try {
+            const vocabBank = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
+            if (window.SrsVocabEngine && typeof window.SrsVocabEngine.getBoxStats === 'function') {
+                srsDueCount = window.SrsVocabEngine.getBoxStats(vocabBank, nowTs).dueTotal || 0;
+            }
+        } catch (e) {}
+
+        // --- KHỐI 4: THẺ "ÔN CÂU ĐÃ SAI & TỪ VỰNG SRS" (TÔNG HỒNG NHẠT) ---
+        const hasSentenceReview = Boolean(firstFailedItem || reviewBox.length > 0);
+        const retryCardHTML = (hasSentenceReview || srsDueCount > 0) ? `
             <div class="bg-rose-50/80 border border-rose-200 rounded-3xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-rose-900 flex items-center gap-2">
                         <i class="fa-solid fa-rotate-left text-rose-600"></i>
-                        <span>Ôn câu đã sai (${totalReviewNeed} câu chờ ôn)</span>
+                        <span>${hasSentenceReview ? `Ôn câu đã sai (${totalReviewNeed} câu chờ ôn)` : `Ôn từ vựng SRS (${srsDueCount} từ đến hạn)`}</span>
                     </h3>
                 </div>
                 ${firstFailedItem ? `
                     <div class="bg-white/90 rounded-2xl p-3.5 border border-rose-200/70">
-                    <div class="text-[11px] font-bold text-rose-600 mb-1">${firstFailedItem.structName}</div>
+                        <div class="text-[11px] font-bold text-rose-600 mb-1">${firstFailedItem.structName}</div>
                         <p class="text-sm font-bold text-slate-800">"${firstFailedItem.vi}"</p>
                     </div>
-                ` : `
+                ` : (hasSentenceReview ? `
                     <p class="text-xs sm:text-sm text-rose-800">Bạn có <strong>${reviewBox.length} câu</strong> trong Hộp ôn tập định kỳ cần xem lại.</p>
-                `}
-                <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
-                     <button type="button" onclick="${firstFailedItem ? `window.startReviewBoxSession(${firstFailedItem.reviewIdx})` : "switchTab('review')"}"
-                        class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all">
-                        Ôn ngay
+                ` : `
+                    <p class="text-xs sm:text-sm text-rose-800">Bạn có <strong>${srsDueCount} từ vựng</strong> trong Sổ tay đã đến hạn ôn ngắt quãng hôm nay.</p>
+                `)}
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                    ${hasSentenceReview ? `
+                        <button type="button" onclick="${firstFailedItem ? `window.startReviewBoxSession(${firstFailedItem.reviewIdx})` : "switchTab('review')"}"
+                            class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all">
+                            Ôn ngay
+                        </button>
+                    ` : ''}
+                    <button type="button" onclick="window.vaOpenSrsVocabReview ? window.vaOpenSrsVocabReview() : switchTab('review')"
+                        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all">
+                        <i class="fa-solid fa-layer-group text-xs"></i>
+                        <span>${srsDueCount > 0 ? `Ôn từ SRS (${srsDueCount})` : 'Ôn từ SRS'}</span>
                     </button>
                     <button type="button" onclick="switchTab('review')"
                         class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition-all">

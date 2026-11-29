@@ -51,7 +51,7 @@
                     <span id="va-srs-due-pill" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white hidden">0</span>
                 </button>
             `;
-            const anchor = document.getElementById('review-filter-bar') || document.getElementById('review-page-list');
+            const anchor = document.getElementById('review-sentence-guide') || document.getElementById('review-filter-bar') || document.getElementById('review-page-list');
             if (anchor && anchor.parentElement) {
                 anchor.parentElement.insertBefore(switcher, anchor);
             } else {
@@ -82,6 +82,7 @@
     function getSentenceReviewElements() {
         const viewReview = document.getElementById('view-review');
         const els = [
+            document.getElementById('review-sentence-guide'),
             document.getElementById('review-filter-bar'),
             document.getElementById('review-page-list'),
             document.getElementById('review-page-empty'),
@@ -137,6 +138,16 @@
                 renderSrsPanel();
             }
         }
+    };
+    window.vaOpenSrsVocabReview = function () {
+        if (typeof window.switchTab === 'function') {
+            window.switchTab('review');
+        }
+        setTimeout(() => {
+            if (typeof window.vaSwitchReviewSubTab === 'function') {
+                window.vaSwitchReviewSubTab('vocab_srs');
+            }
+        }, 30);
     };
 
     function startSrsSession(filter = 'due') {
@@ -265,7 +276,7 @@
                         <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
                             ${stats.dueTotal > 0 ? `Có ${stats.dueTotal} từ đến hạn ôn hôm nay` : 'Bạn đã hoàn thành hết từ đến hạn!'}
                         </h3>
-                        <p class="text-xs text-slate-500">Trả lời đúng sẽ tự động nâng cấp Hộp & giãn lịch ôn; sai sẽ đưa về Hộp 1 để củng cố.</p>
+                        <p class="text-xs text-slate-500">Ôn tập các từ vựng bạn đã lưu trong Sổ tay. Trả lời đúng sẽ tự động nâng cấp Hộp & giãn lịch ôn; sai sẽ đưa về Hộp 1 để củng cố.</p>
                     </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
                         ${stats.dueTotal > 0 ? `
@@ -276,7 +287,30 @@
                             Ôn tự do tất cả
                         </button>
                     </div>
-                </div>`;
+                </div>
+                <details class="bg-slate-50/90 rounded-2xl border border-slate-200/80 px-4 py-3 text-xs sm:text-sm text-slate-600">
+                    <summary class="cursor-pointer font-extrabold text-slate-800 flex items-center justify-between select-none">
+                        <span class="inline-flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-indigo-500"></i>
+                            <span>SRS là gì & Cách luyện 4 Hộp hiệu quả?</span>
+                        </span>
+                        <span class="text-[11px] font-bold text-indigo-600">Xem hướng dẫn</span>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200/80 space-y-2 leading-relaxed">
+                        <p>
+                            <strong class="text-slate-800">Nguồn từ vựng:</strong> Đây là nơi tự động đồng bộ và luyện tập toàn bộ <strong>từ vựng bạn đã lưu trong Sổ tay</strong> (từ Từ điển 3K, Phrasal Verbs, hoặc các bài học).
+                        </p>
+                        <p>
+
+                            <strong class="text-slate-800">Tác dụng:</strong> Hệ thống lặp lại ngắt quãng (SRS) tự động nhắc bạn ôn lại từ vựng <strong>đúng vào thời điểm sắp quên</strong> (sau 1 → 3 → 7 → 14 → 30 ngày), giúp nhớ sâu vào trí nhớ dài hạn mà không cần học nhồi nhét.
+                        </p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong>Mỗi ngày:</strong> Chỉ cần bấm <strong>Ôn ngay</strong> để xử lý các từ đến hạn. Trả lời đúng sẽ tự động nâng Hộp & giãn ngày ôn; sai sẽ quay về <strong>Hộp 1</strong> để học lại.</li>
+                            <li><strong>Độ khó tăng dần:</strong> Hộp 1 (chọn nghĩa) → Hộp 2 (điền từ trắc nghiệm) → Hộp 3 & Đã thuộc (tự gõ theo ngữ cảnh).</li>
+                            <li><strong>Ôn tự do tất cả:</strong> Dùng khi bạn rảnh muốn luyện thêm. Các từ <em>chưa đến hạn</em> nếu làm đúng vẫn giữ nguyên lịch hẹn (tránh học vẹt), nhưng nếu quên sẽ được đưa về Hộp 1 để củng cố.</li>
+                        </ul>
+                    </div>
+                </details>`;
             return;
         }
 
@@ -382,7 +416,9 @@
                     <div class="p-4 rounded-2xl border ${uiState.lastEval?.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} space-y-2.5">
                         <div class="text-sm font-extrabold ${uiState.lastEval?.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
                             ${uiState.lastEval?.isCorrect
-                                ? `✅ Chính xác! Lên Hộp ${uiState.lastEval.newBox} (+${uiState.lastEval.xpGain} XP • Hẹn ôn sau ${uiState.lastEval.waitDays || 1} ngày)`
+                                ? (uiState.lastEval.isEarlyReview
+                                    ? `✨ Chính xác! (Ôn sớm — Giữ nguyên Hộp ${uiState.lastEval.newBox} & lịch hẹn cũ, +0 XP)`
+                                    : `✅ Chính xác! Lên Hộp ${uiState.lastEval.newBox} (+${uiState.lastEval.xpGain} XP • Hẹn ôn sau ${uiState.lastEval.waitDays || 1} ngày)`)
                                 : `❌ Chưa đúng — Đáp án: "${escapeHtml(q.mode === 'meaning_quiz' ? q.vi : q.exactAnswer)}" (Về Hộp 1)`}
                         </div>
                         <div class="text-xs text-slate-700">

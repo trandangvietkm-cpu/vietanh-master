@@ -276,7 +276,16 @@
             ["big", "large", "huge"],
             ["small", "little", "tiny"],
             ["nice", "good", "beautiful", "pretty", "lovely", "kind", "friendly", "great"],
+            ["happy", "glad", "joyful"],
+            ["tired", "exhausted", "sleepy"],
+            ["smart", "intelligent", "clever"],
+            ["fast", "quick", "rapid"],
+            ["mom", "mum", "mother"],
+            ["dad", "father"],
             ["kids", "children"],
+            ["kid", "child"],
+            ["movie", "film"],
+            ["movies", "films"],
             ["fridge", "refrigerator"],
             ["restroom", "bathroom", "toilet", "washroom"],
             ["shop", "store"],
@@ -289,17 +298,30 @@
             ["trip", "holiday", "vacation"],
             ["near", "nearby", "close"],
             ["very", "really", "quite", "so"],
+            ["often", "frequently"],
             ["job", "occupation", "work"],
             ["chef", "cook"],
             ["tv", "television"],
             ["phone", "cellphone", "mobile"],
             ["wifi", "wi-fi"],
             ["email", "e-mail"],
+            // Động từ kèm đủ dạng chia phổ biến
+            ["learn", "study"],
+            ["learns", "studies"],
+            ["learned", "learnt", "studied"],
+            ["learning", "studying"],
             ["start", "begin"],
+            ["starts", "begins"],
+            ["started", "began"],
+            ["starting", "beginning"],
             ["finish", "complete"],
+            ["finishes", "completes"],
+            ["finished", "completed"],
+            ["finishing", "completing"],
             ["buy", "purchase"],
-            ["fast", "quick"],
-            ["smart", "intelligent", "clever"]
+            ["buys", "purchases"],
+            ["bought", "purchased"],
+            ["buying", "purchasing"]
         ];
 
         const OFFLINE_SYNONYM_MAP = {};
@@ -340,18 +362,60 @@
                 .replace(/[’‘`]/g, "'")
                 .replace(/^(wi)-(fi)$/i, "wifi")
                 .replace(/^(e)-(mail)$/i, "email")
-                .replace(/^[^a-z0-9'-]+|[^a-z0-9'-]+$/g, "");
+                .replace(/^[^a-z0-9':.-]+|[^a-z0-9'-]+$/g, "");
             if (!clean) return [];
-            const noHyphen = clean.replace(/-/g, "");
+
+            // 1. Chuẩn hóa AM / PM (a.m., a.m, am, p.m., p.m, pm)
+            if (/^a\.?m\.?$/i.test(clean)) return ["am"];
+            if (/^p\.?m\.?$/i.test(clean)) return ["pm"];
+
+            // 2. Chuẩn hóa o'clock / oclock (châm chước thiếu dấu nháy đơn; c'clock vẫn báo sai)
+            if (clean === "oclock" || clean === "o'clock") return ["o'clock"];
+
+            // 3. Chuẩn hóa giờ viết liền (6am, 6:00am, 6a.m., 6:00p.m.)
+            const gluedTime = clean.match(/^0?(\d{1,2})(?::00)?(a\.?m\.?|p\.?m\.?)$/i);
+            if (gluedTime) {
+                const hourNum = gluedTime[1];
+                const period = gluedTime[2].toLowerCase().startsWith("a") ? "am" : "pm";
+                return [NUMBER_WORD_EQUIV[hourNum] || hourNum, period];
+            }
+
+            // 4. Chuẩn hóa giờ chẵn có :00 (6:00, 06:00 -> 6 -> six)
+            const exactHour = clean.match(/^0?(\d{1,2}):00$/);
+            if (exactHour) {
+                const hourNum = exactHour[1];
+                return [NUMBER_WORD_EQUIV[hourNum] || hourNum];
+            }
+
+            const stripped = clean.replace(/^[^a-z0-9'-]+|[^a-z0-9'-]+$/g, "");
+            if (!stripped) return [];
+            const noHyphen = stripped.replace(/-/g, "");
             if (noHyphen === "wifi" || noHyphen === "email") return [noHyphen];
-            if (CONTRACTION_EXPANSION_MAP[clean]) {
-                return CONTRACTION_EXPANSION_MAP[clean];
+            if (CONTRACTION_EXPANSION_MAP[stripped]) {
+                return CONTRACTION_EXPANSION_MAP[stripped];
             }
-            if (NUMBER_WORD_EQUIV[clean]) {
-                return [NUMBER_WORD_EQUIV[clean]];
+            if (NUMBER_WORD_EQUIV[stripped]) {
+                return [NUMBER_WORD_EQUIV[stripped]];
             }
-            return [clean];
+            return [stripped];
         }
+
+        const PHRASE_EQUIV_2WORDS = [
+            [["get", "up"], ["wake", "up"]],
+            [["gets", "up"], ["wakes", "up"]],
+            [["got", "up"], ["woke", "up"]],
+            [["getting", "up"], ["waking", "up"]],
+            [["each", "day"], ["every", "day"]],
+            [["each", "morning"], ["every", "morning"]],
+            [["each", "evening"], ["every", "evening"]],
+            [["each", "night"], ["every", "night"]],
+            [["each", "week"], ["every", "week"]],
+            [["each", "year"], ["every", "year"]],
+            [["a", "bit"], ["a", "little"]],
+            [["sort", "of"], ["kind", "of"]],
+            [["for", "sure"], ["of", "course"]],
+            [["right", "away"], ["at", "once"]]
+        ];
 
         function tokenizeToExpandedAtoms(text) {
             const rawTokens = (text || "").trim().split(/\s+/).filter(Boolean);
@@ -363,6 +427,21 @@
                     atoms.push({ norm: p, raw, origIdx });
                 });
             });
+
+            // Chuẩn hóa cụm 2 từ tương đương (giữ nguyên origIdx để hiển thị Diff chính xác)
+            for (let i = 0; i < atoms.length - 1; i++) {
+                const w1 = atoms[i].norm;
+                const w2 = atoms[i + 1].norm;
+                for (let k = 0; k < PHRASE_EQUIV_2WORDS.length; k++) {
+                    const [src, dst] = PHRASE_EQUIV_2WORDS[k];
+                    if (w1 === src[0] && w2 === src[1]) {
+                        atoms[i].norm = dst[0];
+                        atoms[i + 1].norm = dst[1];
+                        break;
+                    }
+                }
+            }
+
             return { rawTokens, atoms };
         }
 
@@ -654,6 +733,13 @@
             } else {
                 issues.push("thiếu dấu câu kết thúc (., ?, !)");
             }
+            // Nhắc nhẹ cách viết giờ chuẩn nhất (vẫn chấm Đạt, chỉ góp ý hình thức)
+            if (/\b[ap]\.m(?!\.)\b/i.test(trimmed)) {
+                issues.push('cách viết giờ chuẩn nhất nên dùng "AM/PM" (vd: 6 AM, 6:00 AM) hoặc đủ 2 dấu chấm "a.m./p.m."');
+            }
+            if (/\boclock\b/i.test(trimmed)) {
+                issues.push('từ chỉ giờ chuẩn nhất cần có dấu nháy đơn: "o\'clock"');
+            }
 
             return { formatScore, issues };
         }
@@ -745,6 +831,10 @@
                     if (bestDiff.missingWords.length > 0) detailParts.push(`còn thiếu: ${bestDiff.missingWords.slice(0, 5).join(', ')}`);
                     const detailStr = detailParts.length > 0 ? ` (${detailParts.join('; ')})` : '';
                     feedback = `Câu viết của bạn chưa khớp với đáp án chuẩn${detailStr}. Nếu câu của bạn vẫn đúng ngữ pháp theo cách nói khác, hãy bấm "Chấm bằng Gemini AI" ở trên để kiểm tra nhé!`;
+                const usedOclockForAmPm = /\bo'?clock\b/i.test(trimmedUser) && bestDiff.missingWords.some(w => /^(am|pm)$/i.test(w));
+                    if (usedOclockForAmPm) {
+                        feedback += ' Lưu ý: "o\'clock" chỉ dùng cho giờ chẵn và không phân biệt sáng/tối — để nói rõ buổi, bạn nên dùng "AM/PM" (vd: 6 AM) hoặc thêm "in the morning / in the evening".';
+                    }   
                 }
             }
 
@@ -805,37 +895,41 @@
                 }
                 return;
             }
-
             const wordDiff = result.wordDiff;
-            const tokensHtml = (wordDiff && Array.isArray(wordDiff.userTokens) && wordDiff.userTokens.length > 0)
-                ? wordDiff.userTokens.map(tok => {
-                    const safeRaw = escapeHtmlSafe(tok.raw);
-                    if (tok.status === 'match') {
-                        return `<span class="inline-block px-1.5 py-0.5 rounded-lg font-bold text-emerald-700 bg-emerald-50/90 border border-emerald-200/70">${safeRaw}</span>`;
-                    }
-                    if (tok.status === 'typo') {
-                        return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg font-bold text-amber-800 bg-amber-50 border border-amber-300" title="Gõ nhầm chính tả nhẹ — gợi ý: ${escapeHtmlSafe(tok.suggestion)}"><span class="underline decoration-wavy decoration-amber-500">${safeRaw}</span><span class="text-[11px] font-extrabold text-emerald-700 bg-white px-1 rounded">→ ${escapeHtmlSafe(tok.suggestion)}</span></span>`;
-                    }
-                    if (tok.status === 'misplaced') {
-                        return `<span class="inline-block px-1.5 py-0.5 rounded-lg font-bold text-amber-800 bg-amber-100/80 border border-amber-300 underline decoration-wavy decoration-amber-600" title="Từ đúng nhưng xếp sai vị trí trong câu">${safeRaw}</span>`;
-                    }
-                    return `<span class="inline-block px-1.5 py-0.5 rounded-lg font-bold text-rose-700 bg-rose-100/90 border border-rose-200 line-through decoration-rose-500 decoration-2" title="Từ sai hoặc thừa so với đáp án chuẩn">${safeRaw}</span>`;
-                }).join(' ')
-                : `<span class="text-slate-700 font-semibold">${escapeHtmlSafe(userText)}</span>`;
+            const isGeminiApproved = result.source === 'gemini' && (result.verdict === 'excellent' || result.verdict === 'passed');
 
-            const misplacedHtml = (wordDiff && Array.isArray(wordDiff.misplacedWords) && wordDiff.misplacedWords.length > 0)
+            const tokensHtml = isGeminiApproved
+                ? `<span class="inline-block px-2.5 py-1 rounded-xl font-bold text-emerald-700 bg-emerald-50/90 border border-emerald-200/70">${escapeHtmlSafe(userText)}</span>`
+                : ((wordDiff && Array.isArray(wordDiff.userTokens) && wordDiff.userTokens.length > 0)
+                    ? wordDiff.userTokens.map(tok => {
+                        const safeRaw = escapeHtmlSafe(tok.raw);
+                        if (tok.status === 'match') {
+                            return `<span class="inline-block px-1.5 py-0.5 rounded-lg font-bold text-emerald-700 bg-emerald-50/90 border border-emerald-200/70">${safeRaw}</span>`;
+                        }
+                        if (tok.status === 'typo') {
+                            return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg font-bold text-amber-800 bg-amber-50 border border-amber-300" title="Gõ nhầm chính tả nhẹ — gợi ý: ${escapeHtmlSafe(tok.suggestion)}"><span class="underline decoration-wavy decoration-amber-500">${safeRaw}</span><span class="text-[11px] font-extrabold text-emerald-700 bg-white px-1 rounded">→ ${escapeHtmlSafe(tok.suggestion)}</span></span>`;
+                        }
+                        if (tok.status === 'misplaced') {
+                            return `<span class="inline-block px-1.5 py-0.5 rounded-lg font-bold text-amber-800 bg-amber-100/80 border border-amber-300 underline decoration-wavy decoration-amber-600" title="Từ đúng nhưng xếp sai vị trí trong câu">${safeRaw}</span>`;
+                        }
+                        return `<span class="inline-block px-1.5 py-0.5 rounded-lg font-bold text-rose-700 bg-rose-100/90 border border-rose-200 line-through decoration-rose-500 decoration-2" title="Từ sai hoặc thừa so với đáp án chuẩn">${safeRaw}</span>`;
+                    }).join(' ')
+                    : `<span class="text-slate-700 font-semibold">${escapeHtmlSafe(userText)}</span>`);
+
+            const misplacedHtml = (!isGeminiApproved && wordDiff && Array.isArray(wordDiff.misplacedWords) && wordDiff.misplacedWords.length > 0)
                 ? `<div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-xs">
                         <span class="font-bold text-amber-700"><i class="fa-solid fa-arrows-left-right text-amber-500 mr-1"></i>Sai vị trí từ:</span>
                         ${wordDiff.misplacedWords.slice(0, 6).map(w => `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-bold">${escapeHtmlSafe(w)}</span>`).join('')}
                    </div>`
                 : '';
 
-            const missingHtml = (wordDiff && Array.isArray(wordDiff.missingWords) && wordDiff.missingWords.length > 0)
+            const missingHtml = (!isGeminiApproved && wordDiff && Array.isArray(wordDiff.missingWords) && wordDiff.missingWords.length > 0)
                 ? `<div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-xs">
                         <span class="font-bold text-slate-500"><i class="fa-solid fa-circle-plus text-indigo-500 mr-1"></i>Từ còn thiếu:</span>
                         ${wordDiff.missingWords.slice(0, 8).map(w => `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70 font-bold">${escapeHtmlSafe(w)}</span>`).join('')}
                    </div>`
                 : '';
+            
 
             const isGeminiVerified = result.source === 'gemini';
             const verifiedBadge = isGeminiVerified
