@@ -301,8 +301,8 @@
                             <strong class="text-slate-800">Nguồn từ vựng:</strong> Đây là nơi tự động đồng bộ và luyện tập toàn bộ <strong>từ vựng bạn đã lưu trong Sổ tay</strong> (từ Từ điển 3K, Phrasal Verbs, hoặc các bài học).
                         </p>
                         <p>
-
-                            <strong class="text-slate-800">Tác dụng:</strong> Hệ thống lặp lại ngắt quãng (SRS) tự động nhắc bạn ôn lại từ vựng <strong>đúng vào thời điểm sắp quên</strong> (sau 1 → 3 → 7 → 14 → 30 ngày), giúp nhớ sâu vào trí nhớ dài hạn mà không cần học nhồi nhét.
+                            <strong class="text-slate-800">Tác dụng:</strong> <strong>SRS (Spaced Repetition System — Hệ thống lặp lại ngắt quãng)</strong> tự động nhắc bạn ôn lại từ vựng <strong>đúng vào thời điểm sắp quên</strong> (sau 1 → 3 → 7 → 14 → 30 ngày), giúp nhớ sâu vào trí nhớ dài hạn mà không cần học nhồi nhét.       
+                          
                         </p>
                         <ul class="list-disc pl-4 space-y-1">
                             <li><strong>Mỗi ngày:</strong> Chỉ cần bấm <strong>Ôn ngay</strong> để xử lý các từ đến hạn. Trả lời đúng sẽ tự động nâng Hộp & giãn ngày ôn; sai sẽ quay về <strong>Hộp 1</strong> để học lại.</li>
