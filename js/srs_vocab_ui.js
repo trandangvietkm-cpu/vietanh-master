@@ -166,7 +166,19 @@
         }, 30);
     };
 
-    function startSrsSession(filter = 'due') {
+    window.vaOpenSrsForWord = function (vocabId) {
+        if (typeof window.switchTab === 'function') {
+            window.switchTab('review');
+        }
+        setTimeout(() => {
+            if (typeof window.vaSwitchReviewSubTab === 'function') {
+                window.vaSwitchReviewSubTab('vocab_srs');
+            }
+            startSrsSession('due', vocabId);
+        }, 40);
+    };
+
+    function startSrsSession(filter = 'due', priorityId = null) {
         const bank = readVocabBank();
         const filtered = bank.filter(item => {
             if (filter === 'due') return window.SrsVocabEngine.isDueForReview(item);
@@ -177,6 +189,14 @@
         if (filtered.length === 0) {
             if (typeof showToast === 'function') showToast('Không có từ nào trong nhóm này để ôn!', 'info');
             return;
+        }
+
+        if (priorityId) {
+            const pIdx = filtered.findIndex(item => item.id === priorityId);
+            if (pIdx > 0) {
+                const [picked] = filtered.splice(pIdx, 1);
+                filtered.unshift(picked);
+            }
         }
 
         uiState.inSession = true;
@@ -308,22 +328,23 @@
                     <summary class="cursor-pointer font-extrabold text-slate-800 flex items-center justify-between select-none">
                         <span class="inline-flex items-center gap-2">
                             <i class="fa-solid fa-circle-info text-indigo-500"></i>
-                            <span>SRS là gì & Cách luyện 4 Hộp hiệu quả?</span>
+                            <span>SRS là gì & Cơ sở khoa học của lộ trình 4 Hộp (1 → 90 ngày)</span>
                         </span>
                         <span class="text-[11px] font-bold text-indigo-600">Xem hướng dẫn</span>
                     </summary>
-                    <div class="mt-3 pt-3 border-t border-slate-200/80 space-y-2 leading-relaxed">
+                    <div class="mt-3 pt-3 border-t border-slate-200/80 space-y-2.5 leading-relaxed">
                         <p>
-                            <strong class="text-slate-800">Nguồn từ vựng:</strong> Đây là nơi tự động đồng bộ và luyện tập toàn bộ <strong>từ vựng bạn đã lưu trong Sổ tay</strong> (từ Từ điển 3K, Phrasal Verbs, hoặc các bài học).
+                            <strong class="text-slate-800">Nền tảng khoa học:</strong> Hệ thống được xây dựng dựa trên <strong>Đường cong quên lãng của Hermann Ebbinghaus</strong> (nhà tâm lý học thực nghiệm người Đức) kết hợp <strong>Hệ thống Hộp Leitner</strong> và kỹ thuật <strong>Truy xuất chủ động (Active Recall)</strong> — bộ 3 phương pháp được chứng minh hiệu quả nhất trong khoa học nhận thức để đưa từ vựng vào trí nhớ dài hạn.
                         </p>
                         <p>
-                            <strong class="text-slate-800">Tác dụng:</strong> <strong>SRS (Spaced Repetition System — Hệ thống lặp lại ngắt quãng)</strong> tự động nhắc bạn ôn lại từ vựng <strong>đúng vào thời điểm sắp quên</strong> (sau 1 → 3 → 7 → 14 → 30 ngày), giúp nhớ sâu vào trí nhớ dài hạn mà không cần học nhồi nhét.       
-                          
+                            <strong class="text-slate-800">Lộ trình 6 mốc giãn ngày (1 → 3 → 7 → 14 → 30 → 90 ngày):</strong> Thay vì học nhồi rồi quên sạch sau 48 giờ, hệ thống nhắc bạn ôn đúng "điểm rơi sắp quên" với độ khó tăng dần theo từng Hộp:
                         </p>
                         <ul class="list-disc pl-4 space-y-1">
-                            <li><strong>Mỗi ngày:</strong> Chỉ cần bấm <strong>Ôn ngay</strong> để xử lý các từ đến hạn. Trả lời đúng sẽ tự động nâng Hộp & giãn ngày ôn; sai sẽ quay về <strong>Hộp 1</strong> để học lại.</li>
-                            <li><strong>Độ khó tăng dần:</strong> Hộp 1 (chọn nghĩa) → Hộp 2 (điền từ trắc nghiệm) → Hộp 3 & Đã thuộc (tự gõ theo ngữ cảnh).</li>
-                            <li><strong>Ôn tự do tất cả:</strong> Dùng khi bạn rảnh muốn luyện thêm. Các từ <em>chưa đến hạn</em> nếu làm đúng vẫn giữ nguyên lịch hẹn (tránh học vẹt), nhưng nếu quên sẽ được đưa về Hộp 1 để củng cố.</li>
+                            <li><strong>Hộp 1 • Mới (Chọn nghĩa Việt):</strong> Làm quen và nhận diện từ trong câu mẫu → Đúng sẽ lên Hộp 2 (hẹn sau <strong>1 ngày</strong>).</li>
+                            <li><strong>Hộp 2 • Quen (Điền từ trắc nghiệm):</strong> Gợi nhớ từ tiếng Anh theo ngữ cảnh câu → Đúng sẽ lên Hộp 3 (hẹn sau <strong>3 ngày</strong>).</li>
+                            <li><strong>Hộp 3 • Vững (Tự gõ theo ngữ cảnh):</strong> Tự viết chuẩn chính tả không gợi ý → Đúng sẽ chính thức đạt trạng thái <strong>Đã thuộc (Hộp 4)</strong>.</li>
+                            <li><strong>Hộp 4 • Đã thuộc (Củng cố 7 → 14 → 30 → 90 ngày):</strong> Kiểm tra định kỳ giãn cách để khóa chặt trí nhớ. Vượt qua mốc <strong>90 ngày</strong> (3 tháng), từ sẽ <strong>tốt nghiệp vĩnh viễn</strong>.</li>
+                            <li><strong>Nguyên tắc chống học vẹt:</strong> Trả lời sai ở bất kỳ Hộp nào sẽ quay về <strong>Hộp 1</strong> để củng cố lại từ gốc. Khi dùng <em>Ôn tự do tất cả</em>, các từ chưa đến hạn nếu làm đúng vẫn giữ nguyên lịch hẹn cũ.</li>
                         </ul>
                     </div>
                 </details>`;
@@ -337,10 +358,18 @@
 
         const boxBadge = q.box === 1
             ? 'bg-rose-50 text-rose-700 border-rose-200'
-            : (q.box === 2 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200');
+            : (q.box === 2
+                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                : (q.box === 3
+                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'));
         const modeTitle = q.mode === 'meaning_quiz'
             ? 'Hộp 1 • Chọn nghĩa đúng của từ được tô sáng'
-            : (q.mode === 'cloze_quiz' ? 'Hộp 2 • Chọn từ phù hợp điền vào chỗ trống' : 'Hộp 3 • Tự gõ từ còn thiếu theo ngữ cảnh');
+            : (q.mode === 'cloze_quiz'
+                ? 'Hộp 2 • Chọn từ phù hợp điền vào chỗ trống'
+                : (q.box === 4
+                    ? 'Hộp 4 (Đã thuộc) • Tự gõ củng cố trí nhớ dài hạn'
+                    : 'Hộp 3 • Tự gõ từ còn thiếu theo ngữ cảnh'));
 
         // Dựng câu hiển thị
         let promptHtml = '';
@@ -434,12 +463,23 @@
                             ${uiState.lastEval?.isCorrect
                                 ? (uiState.lastEval.isEarlyReview
                                     ? `✨ Chính xác! (Ôn sớm — Giữ nguyên Hộp ${uiState.lastEval.newBox} & lịch hẹn cũ, +0 XP)`
-                                    : `✅ Chính xác! Lên Hộp ${uiState.lastEval.newBox} (+${uiState.lastEval.xpGain} XP • Hẹn ôn sau ${uiState.lastEval.waitDays || 1} ngày)`)
+                                    : (uiState.lastEval.patch?.foreverMastered
+                                        ? `🏆 Xuất sắc! Từ này đã vượt mốc 90 ngày và tốt nghiệp vào trí nhớ vĩnh viễn (+${uiState.lastEval.xpGain} XP)`
+                                        : `✅ Chính xác! ${uiState.lastEval.newBox === 4 ? 'Đạt Hộp 4 (Đã thuộc)' : `Lên Hộp ${uiState.lastEval.newBox}`} (+${uiState.lastEval.xpGain} XP • Hẹn ôn sau ${uiState.lastEval.waitDays} ngày)`))
                                 : `❌ Chưa đúng — Đáp án: "${escapeHtml(q.mode === 'meaning_quiz' ? q.vi : q.exactAnswer)}" (Về Hộp 1)`}
                         </div>
-                        <div class="text-xs text-slate-700">
-                            <strong>${escapeHtml(q.word)}</strong> <span class="font-mono text-slate-500">${escapeHtml(q.ipa)}</span> — ${escapeHtml(q.vi)}
-                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-700">
+  <strong class="text-sm text-slate-900">${escapeHtml(q.word)}</strong>
+  ${q.pos ? `<span class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-600 text-[11px] font-semibold">${escapeHtml(q.pos)}</span>` : ''}
+  ${q.ipa ? `<span class="font-mono text-slate-500">${escapeHtml(q.ipa)}</span>` : ''}
+  <span>— ${escapeHtml(q.vi)}</span>
+  <button type="button"
+    onclick="event.stopPropagation(); window.vaSrsSpeak('${escapeHtml(q.word).replace(/'/g, "\\'")}', this)"
+    class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 transition"
+    title="Nghe phát âm từ">
+    <i class="fa-solid fa-volume-high text-xs"></i>
+  </button>
+</div>
                         <div class="flex justify-end pt-1">
                             <button type="button" onclick="window.vaSrsNext()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold">
                                 ${uiState.idx + 1 >= uiState.queue.length ? 'Hoàn thành' : 'Thẻ tiếp theo'} <i class="fa-solid fa-arrow-right ml-1"></i>
@@ -466,6 +506,21 @@
         if (!q || uiState.answered) return;
         uiState.hintStep = Math.min((q.exactAnswer || '').length, uiState.hintStep + 1);
         renderSrsPanel();
+    };
+    window.vaSrsSpeak = function (text, btnEl = null) {
+        const word = String(text || '').trim();
+        if (!word) return;
+        if (typeof speakText === 'function') {
+            speakText(word, btnEl, 0.92);
+            return;
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(word);
+            utter.lang = 'en-US';
+            utter.rate = 0.92;
+            window.speechSynthesis.speak(utter);
+        }
     };
     window.vaSrsNext = nextSrsCard;
 

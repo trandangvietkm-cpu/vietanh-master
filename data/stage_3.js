@@ -1168,6 +1168,58 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "exampleEn": "I'm learning English for my job these days.",
                 "exampleVi": "Dạo này mình đang học tiếng Anh để phục vụ công việc."
             },
+            {
+                "id": "v_s3_t1_07",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_pos_neg",
+                "topic": "travel",
+                "level": "A2",
+                "term": "check in",
+                "pos": "phr.v",
+                "ipa": "/tʃek ɪn/",
+                "vi": "làm thủ tục (sân bay, khách sạn)",
+                "exampleEn": "I'm waiting in line to check in at the airport.",
+                "exampleVi": "Mình đang xếp hàng chờ làm thủ tục ở sân bay."
+            },
+            {
+                "id": "v_s3_t1_08",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_pos_neg",
+                "topic": "office",
+                "level": "A2",
+                "term": "properly",
+                "pos": "adv",
+                "ipa": "/ˈprɒpərli/",
+                "vi": "đúng cách, bình thường",
+                "exampleEn": "My computer isn't working properly today.",
+                "exampleVi": "Hôm nay máy tính của mình không hoạt động bình thường."
+            },
+            {
+                "id": "v_s3_t1_09",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_pos_neg",
+                "topic": "daily",
+                "level": "A2",
+                "term": "get better",
+                "pos": "phr",
+                "ipa": "/ɡet ˈbetər/",
+                "vi": "tiến bộ, tốt hơn",
+                "exampleEn": "Your English is getting better really fast.",
+                "exampleVi": "Tiếng Anh của bạn đang tiến bộ rất nhanh đấy."
+            },
+            {
+                "id": "v_s3_t1_10",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_pos_neg",
+                "topic": "interview",
+                "level": "A2",
+                "term": "opportunity",
+                "pos": "n",
+                "ipa": "/ˌɒpərˈtjuːnəti/",
+                "vi": "cơ hội",
+                "exampleEn": "I'm currently looking for a new opportunity in design.",
+                "exampleVi": "Hiện tại mình đang tìm kiếm một cơ hội mới trong ngành thiết kế."
+            },
 
             // --- TỪ VỰNG TRẠM 2: HIỆN TẠI TIẾP DIỄN (?) ---
             {
@@ -1221,6 +1273,84 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "vi": "làm, phụ trách (dự án)",
                 "exampleEn": "What project are you working on these days?",
                 "exampleVi": "Dạo này bạn đang làm dự án nào thế?"
+            },
+            {
+                "id": "v_s3_t2_05",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_question",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "look good",
+                "pos": "phr",
+                "ipa": "/lʊk ɡʊd/",
+                "vi": "trông ngon, trông đẹp",
+                "exampleEn": "What are you drinking? It looks good.",
+                "exampleVi": "Bạn đang uống gì trông ngon thế?"
+            },
+            {
+                "id": "v_s3_t2_06",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_question",
+                "topic": "office",
+                "level": "A2",
+                "term": "talk to",
+                "pos": "phr",
+                "ipa": "/tɔːk tuː/",
+                "vi": "nói chuyện với",
+                "exampleEn": "Who are you talking to?",
+                "exampleVi": "Bạn đang nói chuyện với ai thế?"
+            },
+            {
+                "id": "v_s3_t2_07",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_question",
+                "topic": "office",
+                "level": "A2",
+                "term": "project",
+                "pos": "n",
+                "ipa": "/ˈprɒdʒekt/",
+                "vi": "dự án",
+                "exampleEn": "What project are you working on these days?",
+                "exampleVi": "Dạo này bạn đang làm dự án nào thế?"
+            },
+            {
+                "id": "v_s3_t2_08",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_question",
+                "topic": "office",
+                "level": "A2",
+                "term": "lead",
+                "pos": "v",
+                "ipa": "/liːd/",
+                "vi": "dẫn dắt, phụ trách",
+                "exampleEn": "Who's leading the meeting this afternoon?",
+                "exampleVi": "Chiều nay ai phụ trách buổi họp thế?"
+            },
+            {
+                "id": "v_s3_t2_09",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_question",
+                "topic": "interview",
+                "level": "A2",
+                "term": "skill",
+                "pos": "n",
+                "ipa": "/skɪl/",
+                "vi": "kỹ năng",
+                "exampleEn": "Are you learning any new skills at the moment?",
+                "exampleVi": "Hiện tại bạn có đang học thêm kỹ năng mới nào không?"
+            },
+            {
+                "id": "v_s3_t2_10",
+                "stageId": "stage_3",
+                "structId": "struct_present_continuous_question",
+                "topic": "interview",
+                "level": "A2",
+                "term": "at the moment",
+                "pos": "phr",
+                "ipa": "/æt ðə ˈmoʊmənt/",
+                "vi": "hiện tại, ngay lúc này",
+                "exampleEn": "Are you learning any new skills at the moment?",
+                "exampleVi": "Hiện tại bạn có đang học thêm kỹ năng mới nào không?"
             }
         ]
     });

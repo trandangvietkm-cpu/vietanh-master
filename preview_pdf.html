@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>100 Ngày Làm Chủ 1000 Từ Cốt Lõi — ViệtAnh Master</title>
+  <style>
+    @page { size: A4 portrait; margin: 9mm 8mm 8mm 8mm; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #0f172a;
+      margin: 0;
+      font-size: 19px;
+    }
+    .day-page {
+      page-break-after: always;
+      padding-top: 0;
+      padding-bottom: 2px;
+      box-sizing: border-box;
+    }
+    .day-page:last-child {
+      page-break-after: auto;
+    }
+    .day-header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 13px;
+      margin-bottom: 9px;
+    }
+    .day-header--pv {
+      background: linear-gradient(135deg, #92400e, #d97706);
+    }
+    .day-header h2 {
+      margin: 0 0 3px;
+      font-size: 26px;
+      line-height: 1.22;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .day-header p {
+      margin: 0;
+      font-size: 18px;
+      color: #ffffff;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .word-item {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 8px 14px;
+      margin-bottom: 7px;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .word-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      line-height: 1.25;
+    }
+    .word-top strong {
+      font-size: 24px;
+      color: #0f172a;
+    }
+    .word-top em {
+      font-size: 16.5px;
+      color: #64748b;
+    }
+    .ipa {
+      color: #4f46e5;
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 17.5px;
+      margin-left: 4px;
+    }
+    .vi {
+      font-weight: 700;
+      font-size: 21.5px;
+      color: #0f766e;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .example-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .ex-left {
+      flex: 1.15;
+      min-width: 0;
+    }
+    .ex-right {
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+    }
+    .ex-en {
+      font-style: italic;
+      font-size: 18.5px;
+      color: #1e293b;
+      margin: 0 0 2px;
+      line-height: 1.3;
+    }
+    .ex-ipa {
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 15px;
+      color: #4f46e5;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .ex-vi {
+      font-size: 18px;
+      color: #334155;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .pv-card {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .pv-empty {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      font-size: 18px;
+      color: #64748b;
+    }
+    .page-footer {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 16px;
+      color: #334155;
+      line-height: 1.35;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .page-footer a {
+      color: #1d4ed8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .page-footer .share-note {
+      margin: 2px 0 0;
+      font-size: 15px;
+      color: #64748b;
+      font-style: italic;
+    }
+    .page-footer {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 16px;
+      color: #334155;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .footer-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .page-footer a {
+      color: #1d4ed8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .page-footer .share-note {
+      margin: 2px 0 0;
+      font-size: 15px;
+      color: #64748b;
+      font-style: italic;
+    }
+    .qr-box {
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .qr-box img {
+      width: 68px;
+      height: 68px;
+      display: block;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px;
+      background: #ffffff;
+    }
+    .qr-caption {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div id="pdf-root"></div>
+  <script src="data/phrasal_verbs.js"></script>
+  <script src="data/warmup_packs.js"></script>
+  <script>
+    const root = document.getElementById('pdf-root');
+    const CHUNK_SIZE = 5;
+    const APP_URL = 'https://vietanhmaster.com/';
+
+    const pvMap = {};
+    (window.VA_PHRASAL_VERBS || []).forEach(pv => {
+      if (pv && pv.id) pvMap[pv.id] = pv;
+    });
+
+    function chunkArray(arr, size) {
+      const chunks = [];
+      for (let i = 0; i < arr.length; i += size) {
+        chunks.push(arr.slice(i, i + size));
+      }
+      return chunks;
+    }
+
+    function renderEntryCard(item, prefix, cardClass) {
+      return `
+        <div class="${cardClass}">
+          <div class="word-top">
+            <span><strong>${prefix} ${item.term}</strong> <em>(${item.pos || 'phr.v'})</em> <span class="ipa">${item.ipa || ''}</span></span>
+            <span class="vi">${item.vi || ''}</span>
+          </div>
+          <div class="example-row">
+            <div class="ex-left">
+              <p class="ex-en">"${item.example || ''}"</p>
+              ${item.exampleIpa ? `<p class="ex-ipa">${item.exampleIpa}</p>` : ''}
+            </div>
+            <div class="ex-right">
+              <p class="ex-vi">${item.exampleVi || ''}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const QR_SRC = 'qr-vietanhmaster.png';
+
+    function renderFooter() {
+      return `
+        <footer class="page-footer">
+          <div class="footer-text">
+            <div>
+              Tài liệu này là một phần của <strong>100 ngày làm chủ 1000 từ cốt lõi</strong> trên
+              <strong>ViệtAnh Master</strong> (nghe, ôn từ cũ, nghe chép &amp; đặt câu). Ghé ứng dụng để xem lộ trình tổng quát:
+              <a href="${APP_URL}" target="_blank" rel="noopener noreferrer">${APP_URL}</a>
+            </div>
+            <p class="share-note">Nếu có chia sẻ vui lòng dẫn nguồn.</p>
+          </div>
+          <div class="qr-box">
+            <img src="${QR_SRC}" alt="QR ViệtAnh Master" />
+            <span class="qr-caption">Quét mở app</span>
+          </div>
+        </footer>
+      `;
+    }
+
+    const htmlParts = [];
+    (window.VA_WARMUP_PACKS || []).forEach(pack => {
+      const groups = chunkArray(pack.words || [], CHUNK_SIZE);
+      const pvItems = (pack.phrasalVerbIds || []).map(id => pvMap[id]).filter(Boolean);
+
+      groups.forEach((groupWords, gIdx) => {
+        const startNum = gIdx * CHUNK_SIZE + 1;
+        const wordsHtml = groupWords.map((w, idx) => renderEntryCard(w, `${startNum + idx}.`, 'word-item')).join('');
+
+        htmlParts.push(`
+          <section class="day-page">
+            <div class="day-header">
+              <h2>Ngày ${pack.day}: ${pack.title}</h2>
+              <p>10 từ cốt lõi + 2 cụm động từ • ~${pack.estimatedMin} phút/ngày</p>
+            </div>
+            ${wordsHtml}
+            ${renderFooter()}
+          </section>
+        `);
+      });
+
+      const pvCardsHtml = pvItems.length > 0
+        ? pvItems.map((pv, idx) => renderEntryCard(pv, `PV${idx + 1}.`, 'pv-card')).join('')
+        : `<div class="pv-empty">Chưa có dữ liệu cụm động từ liên kết cho Ngày ${pack.day}.</div>`;
+
+      htmlParts.push(`
+        <section class="day-page">
+          <div class="day-header day-header--pv">
+            <h2>Ngày ${pack.day}: ${pack.title} — Cụm động từ</h2>
+            <p>10 từ cốt lõi + 2 cụm động từ • ~${pack.estimatedMin} phút/ngày</p>
+          </div>
+          ${pvCardsHtml}
+          ${renderFooter()}
+        </section>
+      `);
+    });
+
+    root.innerHTML = htmlParts.join('');
+  </script>
+</body>
+</html>

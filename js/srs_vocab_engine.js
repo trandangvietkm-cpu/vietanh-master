@@ -21,7 +21,7 @@
      */
     function getVocabBox(item) {
         if (!item) return 1;
-        if (item.foreverMastered || (item.mastered && (item.reviewStage || 0) >= 3)) return 4;
+        if (item.foreverMastered) return 4;
         const stage = Number(item.reviewStage) || 0;
         if (stage <= 0) return 1;
         if (stage === 1) return 2;
@@ -144,7 +144,7 @@
     }
 
     /**
-     * 6. Chấm đáp án & tính trạng thái Hộp mới sau khi trả lời (Chuẩn SRS: Ôn sớm không nhảy Hộp)
+     * 6. Chấm đáp án & tính trạng thái Hộp mới sau khi trả lời (Chuẩn SRS: 1 → 3 → 7 → 14 → 30 → 90 ngày)
      */
     function evaluateAnswer(question, userInput) {
         const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -171,7 +171,7 @@
                 newBox: getVocabBox(question),
                 patch: {
                     reviewStage: curStage,
-                    mastered: Boolean(question.mastered),
+                    mastered: getVocabBox(question) >= 4,
                     foreverMastered: Boolean(question.foreverMastered),
                     nextReviewDue: question.nextReviewDue || null
                 }
@@ -186,10 +186,10 @@
 
         if (isCorrect) {
             nextStage = curStage + 1;
-            const daysMap = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
+            const daysMap = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30, 6: 90 };
             xpGain = question.box === 1 ? 15 : (question.box === 2 ? 20 : 30);
 
-            if (nextStage >= 6) {
+            if (nextStage >= 7) {
                 nextMastered = true;
                 nextForever = true;
                 waitDays = 0;

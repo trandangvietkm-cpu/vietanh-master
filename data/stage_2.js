@@ -1894,6 +1894,1945 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         }
                     }
                 ]
+            },
+            {
+                id: "struct_countable_how_much_many",
+                number: 10,
+                stageId: "stage_2",
+                stage: "Chặng 2: Nhịp sống, Ăn uống & Mua sắm",
+                orderInStage: 4,
+                level: "A1",
+                topics: ["food_shop", "daily", "office", "travel"],
+                title: "Danh từ đếm được / không đếm được & How much / How many",
+                shortName: "How much / How many",
+                formula: "How many + N (số nhiều)...?  |  How much + N (không đếm được)...?  |  How much is/are...?",
+                description: "Phân biệt danh từ đếm được và không đếm được trong ăn uống, mua sắm và đời sống; hỏi số lượng và hỏi giá tiền tự nhiên.",
+                tips: [
+                    "Danh từ đếm được có dạng số nhiều (eggs, oranges, emails) và đi với 'How many + N số nhiều'.",
+                    "Danh từ không đếm được KHÔNG dùng 'a/an' và KHÔNG thêm '-s' (bread, rice, sugar, water, money, time, information), đi với 'How much'.",
+                    "Hỏi giá tiền: dùng 'How much is + N số ít?' và 'How much are + N số nhiều?'."
+                ],
+                requiredPatterns: [],
+                situations: [
+                    {
+                        id: "st2_04_01",
+                        context: "Tình huống 1/15 • Bữa sáng quen thuộc (Danh từ không đếm được)",
+                        stageTag: "Chặng 2: Ăn uống",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng danh từ không đếm được 'bread' và 'butter' không có 'a/an' hay '-s'.",
+                        vi: "Mình thường ăn bánh mì với bơ vào bữa sáng.",
+                        sampleCasual: "I usually eat bread and butter for breakfast.",
+                        sampleFormal: "I usually have bread with butter for breakfast.",
+                        ipa: "/aɪ ˈjuːʒuəli iːt brɛd ænd ˈbʌtər fɔːr ˈbrɛkfəst/",
+                        grammarHint: "'bread' (bánh mì) và 'butter' (bơ) đều không đếm được nên không dùng 'a' và không thêm '-s'; dùng 'for breakfast'.",
+                        hints: [
+                            { en: "bread and butter", vi: "bánh mì với bơ" },
+                            { en: "for breakfast", vi: "cho bữa sáng / vào bữa sáng" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "I usually have bread and butter for breakfast." },
+                            { label: "Cách nói khác", en: "I usually eat bread with butter for breakfast." }
+                        ],
+                        keywords: ["usually", "eat", "bread", "butter", "breakfast"],
+                        aiExplanation: {
+                            "context_summary": "Chia sẻ món ăn sáng đơn giản, quen thuộc trong đời sống hàng ngày.",
+                            "grammar_points": [
+                                "'bread' và 'butter' là danh từ KHÔNG đếm được nên không dùng 'a bread' hay 'breads'.",
+                                "Cụm tự nhiên khi nói ăn món gì vào bữa nào: 'eat/have + món ăn + for breakfast/lunch/dinner'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I usually have bread and butter for breakfast.",
+                                    "note_vi": "Người bản xứ rất hay dùng 'have' thay cho 'eat' khi nói về bữa ăn."
+                                },
+                                {
+                                    "en": "I normally have toast and butter in the morning.",
+                                    "note_vi": "Nếu là bánh mì nướng lát, người bản xứ thường gọi là 'toast'."
+                                }
+                            ],
+                            "pro_tip": "Nếu muốn đếm bánh mì trong tiếng Anh, hãy dùng đơn vị đo: 'a slice of bread' (một lát bánh mì) hoặc 'a loaf of bread' (một ổ bánh mì)."
+                        }
+                    },
+                    {
+                        id: "st2_04_02",
+                        context: "Tình huống 2/15 • Đi siêu thị (Kết hợp không đếm được & đếm được)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Phân biệt 'rice' (không đếm được, không -s) và 'eggs' (đếm được, có -s) sau 'some'.",
+                        vi: "Chúng mình cần mua một ít gạo và trứng.",
+                        sampleCasual: "We need to buy some rice and eggs.",
+                        sampleFormal: "We need to buy some rice and some eggs.",
+                        ipa: "/wiː niːd tuː baɪ sʌm raɪs ænd ɛɡz/",
+                        grammarHint: "'some' đi được với cả danh từ không đếm được ('rice') lẫn danh từ đếm được số nhiều ('eggs').",
+                        hints: [
+                            { en: "need to buy", vi: "cần mua" },
+                            { en: "some rice", vi: "một ít gạo" },
+                            { en: "eggs", vi: "trứng" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "We need to get some rice and eggs." }
+                        ],
+                        keywords: ["need", "buy", "some", "rice", "eggs"],
+                        aiExplanation: {
+                            "context_summary": "Câu nói rất quen thuộc khi hai người bàn nhau mua đồ ăn ở chợ hoặc siêu thị.",
+                            "grammar_points": [
+                                "'rice' (gạo/cơm) không đếm được nên giữ nguyên, KHÔNG thêm '-s' thành 'rices'.",
+                                "'egg' đếm được nên khi đi với 'some' bắt buộc dùng số nhiều 'eggs'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "We need to get some rice and eggs.",
+                                    "note_vi": "Trong văn nói đi chợ/siêu thị, 'get' cực kỳ tự nhiên thay cho 'buy'."
+                                },
+                                {
+                                    "en": "We need to pick up some rice and eggs.",
+                                    "note_vi": "'pick up' mang nghĩa ghé qua mua nhanh trên đường về."
+                                }
+                            ],
+                            "pro_tip": "Ghi nhớ nhanh: 'some' dùng được cho cả 2 nhóm — nhưng phía sau phải chia đúng (không đếm được giữ nguyên: some rice; đếm được thêm -s: some eggs)."
+                        }
+                    },
+                    {
+                        id: "st2_04_03",
+                        context: "Tình huống 3/15 • Hỏi quầy lễ tân sân bay (Danh từ không đếm được hay nhầm)",
+                        stageTag: "Chặng 2: Di chuyển",
+                        level: "A1",
+                        topic: "travel",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "'information' là danh từ không đếm được, không bao giờ thêm '-s' hay dùng 'an'.",
+                        vi: "Mình cần một ít thông tin về chuyến bay.",
+                        sampleCasual: "I need some information about the flight.",
+                        sampleFormal: "I would like some information about the flight.",
+                        ipa: "/aɪ niːd sʌm ˌɪnfərˈmeɪʃən əˈbaʊt ðə flaɪt/",
+                        grammarHint: "'information' luôn ở dạng không đếm được (dùng 'some information', KHÔNG viết 'an information' hay 'informations').",
+                        hints: [
+                            { en: "some information", vi: "một ít thông tin" },
+                            { en: "about the flight", vi: "về chuyến bay" }
+                        ],
+                        alternatives: [
+                            { label: "Lịch sự hơn", en: "I'd like some information about the flight." }
+                        ],
+                        keywords: ["need", "some", "information", "about", "flight"],
+                        aiExplanation: {
+                            "context_summary": "Câu rất hữu ích khi hỏi nhân viên hàng không, lễ tân khách sạn hoặc tổng đài.",
+                            "grammar_points": [
+                                "'information' là một trong những danh từ không đếm được hay bị dùng sai nhất: tuyệt đối KHÔNG viết 'an information' hay 'informations'.",
+                                "Dùng giới từ 'about' khi muốn nói 'về điều gì đó' ('about the flight')."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I'd like some information about the flight.",
+                                    "note_vi": "Lịch sự, nhẹ nhàng hơn khi nói với nhân viên hỗ trợ."
+                                },
+                                {
+                                    "en": "Could you give me some information about the flight?",
+                                    "note_vi": "Dạng câu hỏi nhờ giúp đỡ rất lịch sự."
+                                }
+                            ],
+                            "pro_tip": "Nhóm danh từ hay bị tưởng nhầm là đếm được nhưng thực chất KHÔNG đếm được: information, advice (lời khuyên), luggage (hành lý), furniture (nội thất)."
+                        }
+                    },
+                    {
+                        id: "st2_04_04",
+                        context: "Tình huống 4/15 • Báo lịch bận với đồng nghiệp (Phủ định với 'any')",
+                        stageTag: "Chặng 2: Công việc",
+                        level: "A1",
+                        topic: "office",
+                        tense: "present",
+                        form: "negative",
+                        explanation: "Dùng 'any' trong câu phủ định với danh từ không đếm được 'free time'.",
+                        vi: "Sáng nay mình không có chút thời gian rảnh nào.",
+                        sampleCasual: "I don't have any free time this morning.",
+                        sampleFormal: "I do not have any free time this morning.",
+                        ipa: "/aɪ doʊnt hæv ˈɛni friː taɪm ðɪs ˈmɔːrnɪŋ/",
+                        grammarHint: "Trong câu phủ định, đổi 'some' thành 'any' trước danh từ không đếm được 'free time'; không dùng giới từ trước 'this morning'.",
+                        hints: [
+                            { en: "any free time", vi: "chút thời gian rảnh nào" },
+                            { en: "this morning", vi: "sáng nay" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "I have no free time this morning." }
+                        ],
+                        keywords: ["don't", "have", "any", "free", "time", "morning"],
+                        aiExplanation: {
+                            "context_summary": "Cách nói lịch sự và rõ ràng khi bạn kín lịch họp hoặc việc gấp trong buổi sáng.",
+                            "grammar_points": [
+                                "'time' (thời gian) là danh từ không đếm được, không dùng 'a free time'.",
+                                "Trong câu phủ định, dùng 'don't have any + N' để nhấn mạnh không còn chút nào."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I have no free time this morning.",
+                                    "note_vi": "Ngắn gọn, nhấn mạnh lịch rất kín."
+                                },
+                                {
+                                    "en": "I'm completely booked this morning.",
+                                    "note_vi": "Cách nói công sở cực kỳ tự nhiên ('Sáng nay lịch mình kín mít rồi')."
+                                }
+                            ],
+                            "pro_tip": "Không dùng 'in' trước 'this morning' (tránh viết 'in this morning'). Chỉ cần nói gọn 'this morning'."
+                        }
+                    },
+                    {
+                        id: "st2_04_05",
+                        context: "Tình huống 5/15 • Trò chuyện làm quen (How many + people)",
+                        stageTag: "Chặng 2: Nhịp sống",
+                        level: "A1",
+                        topic: "daily",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng 'How many + people' vì 'people' là danh từ đếm được số nhiều.",
+                        vi: "Gia đình bạn có bao nhiêu người?",
+                        sampleCasual: "How many people are in your family?",
+                        sampleFormal: "How many people are there in your family?",
+                        ipa: "/haʊ ˈmɛni ˈpiːpəl ɑːr ɪn jʊr ˈfæməli/",
+                        grammarHint: "Dùng 'How many' trước 'people' (số nhiều) và chia động từ To be số nhiều 'are'.",
+                        hints: [
+                            { en: "How many people", vi: "Bao nhiêu người" },
+                            { en: "in your family", vi: "trong gia đình bạn" }
+                        ],
+                        alternatives: [
+                            { label: "Đầy đủ chuẩn ngữ pháp", en: "How many people are there in your family?" }
+                        ],
+                        keywords: ["how", "many", "people", "are", "family"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi giao tiếp cực kỳ phổ biến khi làm quen và hỏi thăm về gia đình nhau.",
+                            "grammar_points": [
+                                "'people' là danh từ đếm được số nhiều (số ít là 'person') nên dùng 'How many people' và động từ 'are'.",
+                                "Trong văn nói tự nhiên có thể bỏ 'there' ('How many people are in your family?'), còn đầy đủ là 'are there'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How many people are there in your family?",
+                                    "note_vi": "Đầy đủ cấu trúc 'How many ... are there?', rất chuẩn trong bài thi và văn viết."
+                                },
+                                {
+                                    "en": "How big is your family?",
+                                    "note_vi": "Cách hỏi thân mật khác của người bản xứ."
+                                }
+                            ],
+                            "pro_tip": "Tránh nói 'How many peoples' hoặc 'How much people'. Luôn là 'How many people are...'."
+                        }
+                    },
+                    {
+                        id: "st2_04_06",
+                        context: "Tình huống 6/15 • Hỏi thói quen uống cà phê (Đếm qua đơn vị đo)",
+                        stageTag: "Chặng 2: Ăn uống",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "'coffee' không đếm được nhưng 'cups of coffee' đếm được nên dùng 'How many'.",
+                        vi: "Mỗi ngày bạn uống mấy tách cà phê?",
+                        sampleCasual: "How many cups of coffee do you drink every day?",
+                        sampleFormal: "How many cups of coffee do you have each day?",
+                        ipa: "/haʊ ˈmɛni kʌps ʌv ˈkɔːfi duː juː drɪŋk ˈɛvri deɪ/",
+                        grammarHint: "Hỏi số tách dùng 'How many cups of coffee' + 'do you drink' + 'every day'.",
+                        hints: [
+                            { en: "cups of coffee", vi: "tách cà phê" },
+                            { en: "every day", vi: "mỗi ngày" }
+                        ],
+                        alternatives: [
+                            { label: "Gọn hơn", en: "How many cups of coffee do you drink a day?" },
+                            { label: "Tự nhiên khác", en: "How many cups of coffee do you have every day?" }
+                        ],
+                        keywords: ["how", "many", "cups", "coffee", "drink", "day"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi mở chuyện rất tự nhiên giữa đồng nghiệp văn phòng hoặc bạn bè thích cà phê.",
+                            "grammar_points": [
+                                "Bình thường 'coffee' không đếm được, nhưng khi gắn đơn vị chứa 'cups of' thì danh từ chính là 'cups' (đếm được số nhiều) → dùng 'How many cups of coffee'.",
+                                "Đảo trợ động từ 'do' trước chủ ngữ 'you': 'do you drink'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How many cups of coffee do you drink a day?",
+                                    "note_vi": "'a day' ngắn gọn và cực kỳ phổ biến trong văn nói thay cho 'every day'."
+                                },
+                                {
+                                    "en": "How much coffee do you drink a day?",
+                                    "note_vi": "Nếu hỏi lượng cà phê nói chung (không hỏi số tách) thì dùng 'How much coffee'."
+                                }
+                            ],
+                            "pro_tip": "Mẹo đếm chất lỏng cực dễ: a glass of water (1 ly nước), a bottle of milk (1 chai sữa), two cups of coffee (2 tách cà phê)."
+                        }
+                    },
+                    {
+                        id: "st2_04_07",
+                        context: "Tình huống 7/15 • Mua trái cây ngoài chợ (How many + oranges)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Hỏi số lượng trái cây đếm được bằng 'How many + N-s/es'.",
+                        vi: "Bạn muốn mua mấy quả cam?",
+                        sampleCasual: "How many oranges do you want to buy?",
+                        sampleFormal: "How many oranges would you like to buy?",
+                        ipa: "/haʊ ˈmɛni ˈɔːrɪndʒɪz duː juː wɑːnt tuː baɪ/",
+                        grammarHint: "'orange' là danh từ đếm được nên phải thêm '-s' thành 'oranges' sau 'How many'.",
+                        hints: [
+                            { en: "How many oranges", vi: "Mấy quả cam" },
+                            { en: "want to buy", vi: "muốn mua" }
+                        ],
+                        alternatives: [
+                            { label: "Ngắn gọn hơn", en: "How many oranges do you want?" },
+                            { label: "Lịch sự hơn", en: "How many oranges would you like?" }
+                        ],
+                        keywords: ["how", "many", "oranges", "want", "buy"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi thực tế khi đi chợ/siêu thị cùng bạn hoặc khi nhân viên bán hàng hỏi khách.",
+                            "grammar_points": [
+                                "Sau 'How many', danh từ đếm được LUÔN ở dạng số nhiều ('oranges').",
+                                "Cấu trúc câu hỏi với động từ thường: 'How many + N(s/es) + do you want to buy?'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How many oranges do you want?",
+                                    "note_vi": "Trong cửa hàng thì không nhất thiết phải nói thêm 'to buy', rất gọn."
+                                },
+                                {
+                                    "en": "How many oranges would you like?",
+                                    "note_vi": "Câu nhân viên bán hàng hay dùng để hỏi khách một cách lịch sự."
+                                }
+                            ],
+                            "pro_tip": "Chú ý phát âm số nhiều của 'orange': thêm 1 âm tiết thành /ˈɔːrɪndʒɪz/ (o-rin-jiz)."
+                        }
+                    },
+                    {
+                        id: "st2_04_08",
+                        context: "Tình huống 8/15 • Trò chuyện công sở (How many + emails)",
+                        stageTag: "Chặng 2: Công việc",
+                        level: "A1",
+                        topic: "office",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Hỏi số lượng thư điện tử nhận được mỗi ngày với 'How many emails'.",
+                        vi: "Mỗi ngày bạn nhận được bao nhiêu email?",
+                        sampleCasual: "How many emails do you get every day?",
+                        sampleFormal: "How many emails do you receive every day?",
+                        ipa: "/haʊ ˈmɛni ˈiːmeɪlz duː juː ɡɛt ˈɛvri deɪ/",
+                        grammarHint: "'email' đếm được nên dùng 'How many emails' + 'do you get / receive'.",
+                        hints: [
+                            { en: "emails", vi: "các email / thư điện tử" },
+                            { en: "get / receive", vi: "nhận được" }
+                        ],
+                        alternatives: [
+                            { label: "Gọn hơn", en: "How many emails do you get a day?" }
+                        ],
+                        keywords: ["how", "many", "emails", "get", "every", "day"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi thăm khối lượng công việc quen thuộc của dân văn phòng.",
+                            "grammar_points": [
+                                "'email' là danh từ đếm được khi chỉ từng bức thư cụ thể → 'How many emails'.",
+                                "Trong giao tiếp đời thường, 'get' rất tự nhiên; trong văn phong lịch sự có thể dùng 'receive'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How many emails do you get a day?",
+                                    "note_vi": "Ngắn gọn, tự nhiên nhất khi nói chuyện với đồng nghiệp."
+                                },
+                                {
+                                    "en": "How many emails do you usually get in a day?",
+                                    "note_vi": "Thêm 'usually' để hỏi mức trung bình hàng ngày."
+                                }
+                            ],
+                            "pro_tip": "Người Việt hay quên thêm '-s' vào 'emails' sau 'How many'. Hãy nhớ: sau 'How many' là số nhiều 100%."
+                        }
+                    },
+                    {
+                        id: "st2_04_09",
+                        context: "Tình huống 9/15 • Hỏi lịch làm việc (How many + days)",
+                        stageTag: "Chặng 2: Công việc",
+                        level: "A1",
+                        topic: "office",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng 'How many days a week' để hỏi số ngày làm việc trong tuần.",
+                        vi: "Một tuần bạn làm việc mấy ngày?",
+                        sampleCasual: "How many days a week do you work?",
+                        sampleFormal: "How many days per week do you work?",
+                        ipa: "/haʊ ˈmɛni deɪz ə wiːk duː juː wɜːrk/",
+                        grammarHint: "Cụm rất tự nhiên: 'How many days a week + do you + V?' (hoặc đặt 'a week' ở cuối câu).",
+                        hints: [
+                            { en: "How many days a week", vi: "Mấy ngày một tuần" },
+                            { en: "work", vi: "làm việc" }
+                        ],
+                        alternatives: [
+                            { label: "Đặt cuối câu", en: "How many days do you work a week?" },
+                            { label: "Cách nói khác", en: "How many days do you work every week?" }
+                        ],
+                        keywords: ["how", "many", "days", "week", "work"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi tự nhiên khi tìm hiểu lịch làm việc hoặc lịch học của bạn bè, đồng nghiệp.",
+                            "grammar_points": [
+                                "'day' là danh từ đếm được → dùng 'How many days'.",
+                                "Cụm 'a week' (một tuần) có thể đi liền sau 'days' ('How many days a week do you work?') hoặc đặt cuối câu ('How many days do you work a week?')."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How many days do you work a week?",
+                                    "note_vi": "Trật tự quen thuộc với người mới học, hoàn toàn chuẩn xác."
+                                },
+                                {
+                                    "en": "How many days a week do you go to the office?",
+                                    "note_vi": "Rất hay dùng để hỏi lịch làm việc tại văn phòng (hybrid/WFH)."
+                                }
+                            ],
+                            "pro_tip": "Cụm 'How many days a week...?' và 'How many hours a day...?' là 2 mẫu hỏi cực kỳ thông dụng nên học thuộc nguyên cụm."
+                        }
+                    },
+                    {
+                        id: "st2_04_10",
+                        context: "Tình huống 10/15 • Hỏi thói quen sức khỏe (How much + water)",
+                        stageTag: "Chặng 2: Nhịp sống",
+                        level: "A1",
+                        topic: "daily",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng 'How much' trước danh từ chất lỏng không đếm được 'water'.",
+                        vi: "Mỗi ngày bạn uống bao nhiêu nước?",
+                        sampleCasual: "How much water do you drink every day?",
+                        sampleFormal: "How much water do you drink per day?",
+                        ipa: "/haʊ mʌtʃ ˈwɔːtər duː juː drɪŋk ˈɛvri deɪ/",
+                        grammarHint: "'water' không đếm được nên bắt buộc dùng 'How much water' (KHÔNG dùng 'How many').",
+                        hints: [
+                            { en: "How much water", vi: "Bao nhiêu nước" },
+                            { en: "drink", vi: "uống" }
+                        ],
+                        alternatives: [
+                            { label: "Gọn hơn", en: "How much water do you drink a day?" }
+                        ],
+                        keywords: ["how", "much", "water", "drink", "day"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi quan tâm sức khỏe quen thuộc giữa bạn bè và đồng nghiệp.",
+                            "grammar_points": [
+                                "'water' (nước) là chất lỏng không đếm được → bắt buộc dùng 'How much water'.",
+                                "Câu hỏi Hiện tại đơn với chủ ngữ 'you': 'How much + N + do you + V?'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How much water do you drink a day?",
+                                    "note_vi": "Ngắn gọn, tự nhiên trong văn nói."
+                                },
+                                {
+                                    "en": "How many glasses of water do you drink a day?",
+                                    "note_vi": "Nếu đổi sang hỏi 'mấy ly nước' thì lại dùng 'How many glasses of water'."
+                                }
+                            ],
+                            "pro_tip": "Đặt câu 6 và câu 10 cạnh nhau để nhớ chắc quy tắc: 'How many cups of coffee...' (đếm tách) vs. 'How much water...' (hỏi lượng chất lỏng)."
+                        }
+                    },
+                    {
+                        id: "st2_04_11",
+                        context: "Tình huống 11/15 • Pha đồ uống cho bạn (How much + sugar)",
+                        stageTag: "Chặng 2: Ăn uống",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng 'How much sugar' vì 'sugar' (đường) là danh từ không đếm được.",
+                        vi: "Bạn muốn bao nhiêu đường trong cà phê?",
+                        sampleCasual: "How much sugar do you want in your coffee?",
+                        sampleFormal: "How much sugar would you like in your coffee?",
+                        ipa: "/haʊ mʌtʃ ˈʃʊɡər duː juː wɑːnt ɪn jʊr ˈkɔːfi/",
+                        grammarHint: "'sugar' không đếm được nên dùng 'How much sugar'; 'trong cà phê của bạn' là 'in your coffee'.",
+                        hints: [
+                            { en: "How much sugar", vi: "Bao nhiêu đường" },
+                            { en: "in your coffee", vi: "trong cà phê của bạn" }
+                        ],
+                        alternatives: [
+                            { label: "Chuẩn bản xứ", en: "How much sugar do you take in your coffee?" }
+                        ],
+                        keywords: ["how", "much", "sugar", "want", "coffee"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi rất lịch sự và tự nhiên khi pha cà phê hoặc gọi đồ uống hộ bạn bè.",
+                            "grammar_points": [
+                                "'sugar' (đường) là chất hạt mịn không đếm được → dùng 'How much sugar'.",
+                                "Giới từ 'in' dùng cho thứ pha trộn bên trong đồ uống ('in your coffee')."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How much sugar would you like in your coffee?",
+                                    "note_vi": "Lịch sự hơn khi mời khách hoặc đồng nghiệp."
+                                },
+                                {
+                                    "en": "How much sugar do you take in your coffee?",
+                                    "note_vi": "Người bản xứ rất hay dùng động từ 'take' khi hỏi thói quen thêm đường/sữa vào trà, cà phê."
+                                }
+                            ],
+                            "pro_tip": "Chú ý phát âm 'sugar' là /ˈʃʊɡər/ (âm đầu 'sh' nặng, không đọc là 'su-gơ')."
+                        }
+                    },
+                    {
+                        id: "st2_04_12",
+                        context: "Tình huống 12/15 • Kiểm tra giờ trước khi đi (How much + time)",
+                        stageTag: "Chặng 2: Nhịp sống",
+                        level: "A1",
+                        topic: "daily",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng 'How much time' với cụm 'have left' (còn lại).",
+                        vi: "Chúng ta còn bao nhiêu thời gian?",
+                        sampleCasual: "How much time do we have left?",
+                        sampleFormal: "How much time do we have?",
+                        ipa: "/haʊ mʌtʃ taɪm duː wiː hæv lɛft/",
+                        grammarHint: "'time' không đếm được nên dùng 'How much time'; thêm 'left' ở cuối mang nghĩa 'còn lại'.",
+                        hints: [
+                            { en: "How much time", vi: "Bao nhiêu thời gian" },
+                            { en: "have left", vi: "còn lại" }
+                        ],
+                        alternatives: [
+                            { label: "Ngắn gọn hơn", en: "How much time do we have?" }
+                        ],
+                        keywords: ["how", "much", "time", "have", "left"],
+                        aiExplanation: {
+                            "context_summary": "Câu cửa miệng cực kỳ thông dụng khi sắp tới giờ họp, giờ ra sân bay hoặc giờ làm bài.",
+                            "grammar_points": [
+                                "'time' (thời gian) không đếm được → dùng 'How much time' (KHÔNG dùng 'How many time').",
+                                "Thêm 'left' ở cuối câu ('do we have left?') để diễn tả nghĩa 'còn lại bao nhiêu'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How much time do we have?",
+                                    "note_vi": "Ngắn gọn, bỏ 'left' vẫn hiểu rõ trong ngữ cảnh."
+                                },
+                                {
+                                    "en": "How much time is left?",
+                                    "note_vi": "Nhấn mạnh 'Còn lại bao nhiêu thời gian nữa?'."
+                                }
+                            ],
+                            "pro_tip": "Phân biệt: 'How much time?' (bao nhiêu thời gian — không đếm được) vs. 'How many times?' (mấy lần — đếm được)."
+                        }
+                    },
+                    {
+                        id: "st2_04_13",
+                        context: "Tình huống 13/15 • Hỏi về chi tiêu hàng tuần (How much + money)",
+                        stageTag: "Chặng 2: Nhịp sống",
+                        level: "A1",
+                        topic: "daily",
+                        tense: "present",
+                        form: "question",
+                        explanation: "'money' không đếm được nên dùng 'How much money'; cấu trúc 'spend money on sth'.",
+                        vi: "Mỗi tuần bạn tiêu bao nhiêu tiền cho đồ ăn?",
+                        sampleCasual: "How much money do you spend on food every week?",
+                        sampleFormal: "How much money do you spend on food per week?",
+                        ipa: "/haʊ mʌtʃ ˈmʌni duː juː spɛnd ɑːn fuːd ˈɛvri wiːk/",
+                        grammarHint: "'money' là danh từ không đếm được → 'How much money'; nhớ giới từ 'on' trong 'spend ... on food'.",
+                        hints: [
+                            { en: "How much money", vi: "Bao nhiêu tiền" },
+                            { en: "spend ... on food", vi: "tiêu ... cho đồ ăn" },
+                            { en: "every week", vi: "mỗi tuần" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "How much do you spend on food every week?" },
+                            { label: "Gọn hơn", en: "How much money do you spend on food a week?" }
+                        ],
+                        keywords: ["how", "much", "money", "spend", "food", "week"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi quen thuộc khi trò chuyện với bạn bè về chi phí sinh hoạt hàng tuần.",
+                            "grammar_points": [
+                                "'money' (tiền bạc nói chung) luôn là danh từ KHÔNG đếm được → bắt buộc dùng 'How much money' (chỉ đơn vị tiền tệ như 'dollars' mới đếm được).",
+                                "Cấu trúc cố định: 'spend (money/time) ON + danh từ' (chi tiêu cho cái gì)."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How much do you spend on food every week?",
+                                    "note_vi": "Trong văn nói, có thể bỏ chữ 'money' vì động từ 'spend' đã ngầm hiểu là tiêu tiền."
+                                },
+                                {
+                                    "en": "How much do you usually spend on food a week?",
+                                    "note_vi": "Thêm 'usually' để hỏi mức chi tiêu trung bình."
+                                }
+                            ],
+                            "pro_tip": "Nhớ dùng giới từ 'on' sau 'spend' ('spend money on food'), không dùng 'for'."
+                        }
+                    },
+                    {
+                        id: "st2_04_14",
+                        context: "Tình huống 14/15 • Hỏi giá 1 món đồ (How much is...?)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Hỏi giá của 1 món đồ số ít bằng 'How much is + N (số ít)?'.",
+                        vi: "Chiếc áo sơ mi này giá bao nhiêu?",
+                        sampleCasual: "How much is this shirt?",
+                        sampleFormal: "How much does this shirt cost?",
+                        ipa: "/haʊ mʌtʃ ɪz ðɪs ʃɜːrt/",
+                        grammarHint: "Hỏi giá 1 món đồ số ít: 'How much is this + N?' (hoặc 'How much does this + N + cost?').",
+                        hints: [
+                            { en: "How much is...", vi: "... giá bao nhiêu?" },
+                            { en: "this shirt", vi: "chiếc áo sơ mi này" }
+                        ],
+                        alternatives: [
+                            { label: "Cách hỏi khác", en: "How much does this shirt cost?" }
+                        ],
+                        keywords: ["how", "much", "is", "this", "shirt"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi mua sắm thiết yếu nhất mọi người học tiếng Anh đều cần dùng.",
+                            "grammar_points": [
+                                "Hỏi giá 1 món đồ số ít ('this shirt') dùng 'How much IS + danh từ số ít?'.",
+                                "Cấu trúc tương đương dùng động từ thường: 'How much does this shirt cost?'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How much does this shirt cost?",
+                                    "note_vi": "Đầy đủ và rõ nghĩa hơn một chút."
+                                },
+                                {
+                                    "en": "Excuse me, how much is this shirt?",
+                                    "note_vi": "Thêm 'Excuse me' ở đầu để hỏi nhân viên bán hàng thật lịch sự."
+                                }
+                            ],
+                            "pro_tip": "Tránh nói 'How much is this shirt cost?' (bị dư 'is'). Hãy chọn 1 trong 2: 'How much IS this shirt?' HOẶC 'How much DOES this shirt cost?'."
+                        }
+                    },
+                    {
+                        id: "st2_04_15",
+                        context: "Tình huống 15/15 • Hỏi giá đồ số nhiều (How much are...?)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Hỏi giá đồ số nhiều (như đôi giày 'shoes') bằng 'How much are + N (số nhiều)?'.",
+                        vi: "Đôi giày này giá bao nhiêu?",
+                        sampleCasual: "How much are these shoes?",
+                        sampleFormal: "How much do these shoes cost?",
+                        ipa: "/haʊ mʌtʃ ɑːr ðiːz ʃuːz/",
+                        grammarHint: "'shoes' là danh từ số nhiều nên phải dùng 'How much ARE these shoes?' (KHÔNG dùng 'is').",
+                        hints: [
+                            { en: "How much are...", vi: "... giá bao nhiêu? (số nhiều)" },
+                            { en: "these shoes", vi: "đôi giày này" }
+                        ],
+                        alternatives: [
+                            { label: "Cách hỏi khác", en: "How much do these shoes cost?" },
+                            { label: "Dùng 'pair of'", en: "How much is this pair of shoes?" }
+                        ],
+                        keywords: ["how", "much", "are", "these", "shoes"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi giá cực kỳ thông dụng khi mua giày dép, quần áo, kính mắt hoặc nhiều món đồ cùng lúc.",
+                            "grammar_points": [
+                                "Với đồ vật số nhiều ('these shoes', 'these apples', 'these pants'), phải chia động từ số nhiều 'ARE' → 'How much are these shoes?'.",
+                                "Nếu dùng động từ 'cost', chia số nhiều với 'do': 'How much do these shoes cost?'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "How much do these shoes cost?",
+                                    "note_vi": "Dùng động từ 'cost', hoàn toàn tương đương."
+                                },
+                                {
+                                    "en": "How much is this pair of shoes?",
+                                    "note_vi": "Khi thêm 'pair of' (một đôi), chủ ngữ là 'pair' (số ít) nên dùng 'is'."
+                                }
+                            ],
+                            "pro_tip": "Phân biệt nhanh câu 14 & 15: 1 cái dùng 'How much IS this...?' — từ 2 cái hoặc đồ đi theo đôi (shoes, glasses, pants) dùng 'How much ARE these...?'."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "struct_quantifiers_a1",
+                number: 11,
+                stageId: "stage_2",
+                stage: "Chặng 2: Nhịp sống, Ăn uống & Mua sắm",
+                orderInStage: 5,
+                level: "A1",
+                topics: ["food_shop", "daily", "office", "travel"],
+                title: "Lượng từ (a lot of / a little / a few / not much / not many)",
+                shortName: "Lượng từ (Quantifiers)",
+                formula: "a lot of + N  |  a few + N (đếm được)  |  a little + N (không đếm được)  |  not many / not much / not any",
+                description: "Diễn tả số lượng nhiều, một ít hay không có chút nào trong ăn uống, mua sắm và sinh hoạt hằng ngày một cách tự nhiên.",
+                tips: [
+                    "'a lot of' (hoặc 'lots of') dùng được cho cả danh từ đếm được số nhiều lẫn danh từ không đếm được trong câu khẳng định.",
+                    "'a few' (một vài) đi với danh từ đếm được số nhiều; 'a little' (một ít, một chút) đi với danh từ không đếm được.",
+                    "Trong câu phủ định, dùng 'not many + N số nhiều' và 'not much + N không đếm được' (hoặc 'not any' cho cả hai)."
+                ],
+                requiredPatterns: [],
+                situations: [
+                    {
+                        id: "st2_05_01",
+                        context: "Tình huống 1/15 • Nhận xét quán xá đông khách (a lot of + đếm được)",
+                        stageTag: "Chặng 2: Ăn uống",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng 'a lot of' trước danh từ đếm được số nhiều 'customers'.",
+                        vi: "Quán cà phê này lúc nào cũng có rất nhiều khách.",
+                        sampleCasual: "This coffee shop always has a lot of customers.",
+                        sampleFormal: "This cafe always has many customers.",
+                        ipa: "/ðɪs ˈkɔːfi ʃɑːp ˈɔːlweɪz hæz ə lɑːt ʌv ˈkʌstəmərz/",
+                        grammarHint: "'always' đứng trước 'has'; dùng 'a lot of customers' (nhớ thêm '-s' vào 'customers').",
+                        hints: [
+                            { en: "always has", vi: "lúc nào cũng có" },
+                            { en: "a lot of customers", vi: "rất nhiều khách hàng" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "This cafe always has lots of customers." },
+                            { label: "Cách nói khác", en: "This coffee shop always has many customers." }
+                        ],
+                        keywords: ["coffee", "shop", "always", "has", "lot", "customers"],
+                        aiExplanation: {
+                            "context_summary": "Nhận xét về một quán cà phê đông khách, nổi tiếng trong khu vực.",
+                            "grammar_points": [
+                                "'a lot of' rất tự nhiên trong câu khẳng định văn nói và đi được với danh từ đếm được số nhiều ('customers').",
+                                "Trạng từ tần suất 'always' đứng trước động từ 'has'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "This cafe always has lots of customers.",
+                                    "note_vi": "'lots of' mang nghĩa tương đương 'a lot of', nghe thân mật và tự nhiên."
+                                },
+                                {
+                                    "en": "This coffee shop is always packed.",
+                                    "note_vi": "Cách nói cực kỳ bản xứ ('Quán này lúc nào cũng đông nghịt khách')."
+                                }
+                            ],
+                            "pro_tip": "Trong giao tiếp khẳng định hàng ngày, người bản xứ thích dùng 'a lot of' hơn 'many' (This shop has a lot of customers)."
+                        }
+                    },
+                    {
+                        id: "st2_05_02",
+                        context: "Tình huống 2/15 • Thói quen tốt cho sức khỏe (a lot of + không đếm được)",
+                        stageTag: "Chặng 2: Nhịp sống",
+                        level: "A1",
+                        topic: "daily",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng 'a lot of' trước danh từ không đếm được 'water'.",
+                        vi: "Mỗi ngày mình uống rất nhiều nước.",
+                        sampleCasual: "I drink a lot of water every day.",
+                        sampleFormal: "I drink a lot of water each day.",
+                        ipa: "/aɪ drɪŋk ə lɑːt ʌv ˈwɔːtər ˈɛvri deɪ/",
+                        grammarHint: "'water' không đếm được nên không thêm '-s'; dùng 'a lot of water' (KHÔNG dùng 'many water').",
+                        hints: [
+                            { en: "a lot of water", vi: "rất nhiều nước" },
+                            { en: "every day", vi: "mỗi ngày" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "I drink lots of water every day." }
+                        ],
+                        keywords: ["drink", "lot", "water", "every", "day"],
+                        aiExplanation: {
+                            "context_summary": "Chia sẻ thói quen uống đủ nước mỗi ngày.",
+                            "grammar_points": [
+                                "'a lot of' dùng tốt cho cả danh từ không đếm được như 'water', 'coffee', 'time', 'money'.",
+                                "Tuyệt đối không dùng 'many water' hay 'waters'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I drink lots of water every day.",
+                                    "note_vi": "'lots of' ngắn gọn, rất hay dùng trong văn nói."
+                                },
+                                {
+                                    "en": "I drink plenty of water every day.",
+                                    "note_vi": "'plenty of' mang sắc thái tích cực ('uống dư dả/đủ nhiều nước')."
+                                }
+                            ],
+                            "pro_tip": "Mẹo an toàn: Trong câu khẳng định, nếu phân vân chưa kịp nhớ danh từ đó đếm được hay không, dùng 'a lot of' luôn đúng!"
+                        }
+                    },
+                    {
+                        id: "st2_05_03",
+                        context: "Tình huống 3/15 • Báo tình hình công việc (a lot of + work)",
+                        stageTag: "Chặng 2: Công việc",
+                        level: "A1",
+                        topic: "office",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "'work' (công việc nói chung) là danh từ không đếm được nên đi với 'a lot of'.",
+                        vi: "Hôm nay cô ấy có rất nhiều việc phải làm.",
+                        sampleCasual: "She has a lot of work to do today.",
+                        sampleFormal: "She has a great deal of work to do today.",
+                        ipa: "/ʃiː hæz ə lɑːt ʌv wɜːrk tuː duː təˈdeɪ/",
+                        grammarHint: "'work' không đếm được (không thêm '-s'); dùng cụm 'a lot of work to do' (rất nhiều việc để làm).",
+                        hints: [
+                            { en: "a lot of work", vi: "rất nhiều công việc" },
+                            { en: "to do today", vi: "phải làm hôm nay" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "She has lots of work to do today." }
+                        ],
+                        keywords: ["she", "has", "lot", "work", "today"],
+                        aiExplanation: {
+                            "context_summary": "Giải thích với đồng nghiệp rằng ai đó đang rất bận rộn trong ngày.",
+                            "grammar_points": [
+                                "'work' (công việc) là danh từ không đếm được → dùng 'a lot of work' (KHÔNG viết 'many works').",
+                                "Cấu trúc 'have + danh từ + to do' diễn tả việc cần làm."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "She has lots of work to do today.",
+                                    "note_vi": "Thân mật, tự nhiên trong văn phòng."
+                                },
+                                {
+                                    "en": "She has a lot on her plate today.",
+                                    "note_vi": "Thành ngữ công sở cực kỳ tự nhiên ('Hôm nay cô ấy ngập đầu trong việc')."
+                                }
+                            ],
+                            "pro_tip": "Phân biệt 'job' (đếm được: a job, many jobs) và 'work' (không đếm được: a lot of work, much work)."
+                        }
+                    },
+                    {
+                        id: "st2_05_04",
+                        context: "Tình huống 4/15 • Kể về mối quan hệ bạn bè (a few + đếm được)",
+                        stageTag: "Chặng 2: Nhịp sống",
+                        level: "A1",
+                        topic: "daily",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng 'a few' (một vài) trước danh từ đếm được số nhiều 'close friends'.",
+                        vi: "Mình có vài người bạn thân ở Hà Nội.",
+                        sampleCasual: "I have a few close friends in Hanoi.",
+                        sampleFormal: "I have several close friends in Hanoi.",
+                        ipa: "/aɪ hæv ə fjuː kloʊz frɛndz ɪn həˈnɔɪ/",
+                        grammarHint: "'a few' luôn đi với danh từ đếm được số nhiều ('close friends', nhớ thêm '-s').",
+                        hints: [
+                            { en: "a few", vi: "một vài (đếm được)" },
+                            { en: "close friends", vi: "bạn thân" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "I have a few good friends in Hanoi." }
+                        ],
+                        keywords: ["have", "few", "close", "friends", "hanoi"],
+                        aiExplanation: {
+                            "context_summary": "Chia sẻ tự nhiên về vòng bạn bè thân thiết khi trò chuyện làm quen.",
+                            "grammar_points": [
+                                "'a few' dùng cho danh từ đếm được số nhiều ('friends'), mang nghĩa tích cực ('có một vài người bạn').",
+                                "Cụm từ tự nhiên chỉ bạn thân: 'close friends' hoặc 'good friends'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I have a few good friends in Hanoi.",
+                                    "note_vi": "'good friends' cũng rất hay dùng để chỉ bạn thân."
+                                },
+                                {
+                                    "en": "I've got a few close friends in Hanoi.",
+                                    "note_vi": "Cách nói phổ biến ở Anh-Anh (UK)."
+                                }
+                            ],
+                            "pro_tip": "Nhớ phân biệt: 'a few' (có 'a' = có một vài, đủ dùng) vs. 'few' (không 'a' = rất ít, hầu như không có)."
+                        }
+                    },
+                    {
+                        id: "st2_05_05",
+                        context: "Tình huống 5/15 • Đi chợ nấu ăn (a few more + đếm được)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng 'a few' trước danh từ số nhiều 'tomatoes' (tận cùng bằng -o thêm -es).",
+                        vi: "Chúng mình cần mua vài quả cà chua.",
+                        sampleCasual: "We need to buy a few tomatoes.",
+                        sampleFormal: "We need to purchase a few tomatoes.",
+                        ipa: "/wiː niːd tuː baɪ ə fjuː təˈmeɪtoʊz/",
+                        grammarHint: "'tomato' đếm được nên sau 'a few' phải chuyển sang số nhiều 'tomatoes'.",
+                        hints: [
+                            { en: "a few", vi: "một vài" },
+                            { en: "tomatoes", vi: "những quả cà chua" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "We need to get a few tomatoes." }
+                        ],
+                        keywords: ["need", "buy", "few", "tomatoes"],
+                        aiExplanation: {
+                            "context_summary": "Câu trao đổi ngắn gọn khi mua rau củ quả ở siêu thị hoặc cửa hàng thực phẩm.",
+                            "grammar_points": [
+                                "'a few' + danh từ đếm được số nhiều ('tomatoes').",
+                                "Danh từ 'tomato' và 'potato' khi chuyển sang số nhiều đều thêm '-es' (tomatoes, potatoes)."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "We need to get a few tomatoes.",
+                                    "note_vi": "'get' rất tự nhiên trong ngữ cảnh đi chợ/siêu thị."
+                                },
+                                {
+                                    "en": "Let's grab a few tomatoes.",
+                                    "note_vi": "Câu rủ ngắn gọn của người bản xứ khi đang đi dọc quầy hàng."
+                                }
+                            ],
+                            "pro_tip": "Chú ý chính tả số nhiều: 'tomatoes' và 'potatoes' có chữ 'e' trước 's'."
+                        }
+                    },
+                    {
+                        id: "st2_05_06",
+                        context: "Tình huống 6/15 • Nhắn bạn đợi một lát (a few minutes)",
+                        stageTag: "Chặng 2: Nhịp sống",
+                        level: "A1",
+                        topic: "daily",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng cụm giao tiếp cố định 'a few minutes' (một vài phút).",
+                        vi: "Làm ơn đợi mình một vài phút nhé.",
+                        sampleCasual: "Please wait for me for a few minutes.",
+                        sampleFormal: "Please wait a few minutes for me.",
+                        ipa: "/pliːz weɪt fɔːr miː fɔːr ə fjuː ˈmɪnɪts/",
+                        grammarHint: "'minute' đếm được nên dùng 'a few minutes' (có '-s'); 'wait for me' là đợi mình.",
+                        hints: [
+                            { en: "wait for me", vi: "đợi mình" },
+                            { en: "a few minutes", vi: "một vài phút" }
+                        ],
+                        alternatives: [
+                            { label: "Gọn tự nhiên", en: "Please wait a few minutes." },
+                            { label: "Thân mật", en: "Give me a few minutes, please." }
+                        ],
+                        keywords: ["please", "wait", "few", "minutes"],
+                        aiExplanation: {
+                            "context_summary": "Câu nhắn tin hoặc nói chuyện cực kỳ phổ biến khi bạn sắp tới điểm hẹn và muốn bạn đợi thêm chút.",
+                            "grammar_points": [
+                                "'minute' là đơn vị thời gian đếm được nên dùng 'a few minutes' (KHÔNG dùng 'a little minutes')."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Give me a few minutes, please.",
+                                    "note_vi": "Cách nói cực kỳ tự nhiên của người bản xứ ('Cho mình xin vài phút nhé')."
+                                },
+                                {
+                                    "en": "Please wait a few minutes.",
+                                    "note_vi": "Ngắn gọn, lịch sự."
+                                }
+                            ],
+                            "pro_tip": "Phân biệt rõ: 'a little time' (một ít thời gian — không đếm được) nhưng 'a few minutes' (một vài phút — đếm được)."
+                        }
+                    },
+                    {
+                        id: "st2_05_07",
+                        context: "Tình huống 7/15 • Xin thêm gia vị/đường ở quán (a little + không đếm được)",
+                        stageTag: "Chặng 2: Ăn uống",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng 'a little' trước danh từ không đếm được 'sugar' trong lời đề nghị lịch sự.",
+                        vi: "Cho mình xin một chút đường vào trà được không?",
+                        sampleCasual: "Can I have a little sugar in my tea?",
+                        sampleFormal: "Could I have a little sugar in my tea, please?",
+                        ipa: "/kæn aɪ hæv ə ˈlɪtəl ˈʃʊɡər ɪn maɪ tiː/",
+                        grammarHint: "'sugar' không đếm được nên dùng 'a little sugar' (KHÔNG dùng 'a few sugar').",
+                        hints: [
+                            { en: "Can I have...", vi: "Cho mình xin..." },
+                            { en: "a little sugar", vi: "một chút đường" }
+                        ],
+                        alternatives: [
+                            { label: "Lịch sự hơn", en: "Could I have a little sugar in my tea, please?" },
+                            { label: "Thêm 'some'", en: "Can I have a little bit of sugar in my tea?" }
+                        ],
+                        keywords: ["can", "have", "little", "sugar", "tea"],
+                        aiExplanation: {
+                            "context_summary": "Câu gọi đồ / xin thêm đường rất lịch sự và tự nhiên tại quán cà phê hoặc nhà hàng.",
+                            "grammar_points": [
+                                "'sugar' (đường) là danh từ không đếm được → dùng 'a little sugar' (một chút đường).",
+                                "Mẫu câu xin phép lịch sự: 'Can I have + món đồ...?' hoặc 'Could I have...?'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Could I have a little sugar in my tea, please?",
+                                    "note_vi": "'Could I have... please?' lịch sự và mềm mại hơn."
+                                },
+                                {
+                                    "en": "Can I get a little bit of sugar for my tea?",
+                                    "note_vi": "'a little bit of' nghe rất đời thường, thân thiện."
+                                }
+                            ],
+                            "pro_tip": "Không dùng 'a few' cho đường, muối, sữa, nước. Với các chất này luôn dùng 'a little' (a little sugar, a little milk)."
+                        }
+                    },
+                    {
+                        id: "st2_05_08",
+                        context: "Tình huống 8/15 • Khiêm tốn nói về khả năng ngoại ngữ (a little + ngôn ngữ)",
+                        stageTag: "Chặng 2: Du lịch",
+                        level: "A1",
+                        topic: "travel",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Tên ngôn ngữ (English) không đếm được nên đi với 'a little'.",
+                        vi: "Anh ấy nói được một chút tiếng Anh.",
+                        sampleCasual: "He speaks a little English.",
+                        sampleFormal: "He can speak a little English.",
+                        ipa: "/hiː spiːks ə ˈlɪtəl ˈɪŋɡlɪʃ/",
+                        grammarHint: "Chủ ngữ 'He' chia 'speaks'; 'English' không đếm được nên dùng 'a little English'.",
+                        hints: [
+                            { en: "speaks", vi: "nói (chia với He)" },
+                            { en: "a little English", vi: "một chút tiếng Anh" }
+                        ],
+                        alternatives: [
+                            { label: "Dùng 'can'", en: "He can speak a little English." },
+                            { label: "Thân mật", en: "He speaks a little bit of English." }
+                        ],
+                        keywords: ["he", "speaks", "little", "english"],
+                        aiExplanation: {
+                            "context_summary": "Câu giao tiếp cực kỳ hữu ích khi đi du lịch hoặc giới thiệu khả năng ngôn ngữ ở mức cơ bản.",
+                            "grammar_points": [
+                                "Chủ ngữ 'He' nên động từ 'speak' thêm '-s' thành 'speaks'.",
+                                "Tên ngôn ngữ ('English', 'Vietnamese', 'French') là danh từ không đếm được → đi với 'a little'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "He can speak a little English.",
+                                    "note_vi": "Dùng 'can speak' nhấn mạnh vào khả năng giao tiếp."
+                                },
+                                {
+                                    "en": "He speaks a little bit of English.",
+                                    "note_vi": "Cách nói rất tự nhiên và khiêm tốn của người bản xứ."
+                                }
+                            ],
+                            "pro_tip": "Bạn có thể áp dụng ngay cho bản thân: 'I speak a little English.' (Mình nói được một chút tiếng Anh)."
+                        }
+                    },
+                    {
+                        id: "st2_05_09",
+                        context: "Tình huống 9/15 • Kiểm tra đồ ăn còn lại trong bếp (There is + a little)",
+                        stageTag: "Chặng 2: Ăn uống",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng 'There is + a little' với danh từ không đếm được 'rice'.",
+                        vi: "Vẫn còn một ít cơm trong nồi.",
+                        sampleCasual: "There is still a little rice in the pot.",
+                        sampleFormal: "There is still a small amount of rice in the pot.",
+                        ipa: "/ðɛr ɪz stɪl ə ˈlɪtəl raɪs ɪn ðə pɑːt/",
+                        grammarHint: "'rice' không đếm được nên dùng 'There is' (số ít) + 'a little rice'; 'still' đứng sau 'is'.",
+                        hints: [
+                            { en: "still", vi: "vẫn còn" },
+                            { en: "a little rice", vi: "một ít cơm" },
+                            { en: "in the pot", vi: "trong nồi" }
+                        ],
+                        alternatives: [
+                            { label: "Dạng rút gọn", en: "There's still a little rice in the pot." },
+                            { label: "Gọn hơn", en: "There is a little rice left in the pot." }
+                        ],
+                        keywords: ["there", "still", "little", "rice", "pot"],
+                        aiExplanation: {
+                            "context_summary": "Câu nói đời thường quen thuộc trong bữa ăn gia đình ở Việt Nam.",
+                            "grammar_points": [
+                                "'rice' (cơm/gạo) không đếm được nên chia động từ số ít 'There is' và dùng lượng từ 'a little'.",
+                                "Trạng từ 'still' (vẫn) đứng ngay sau động từ To be 'is'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "There's still a little rice in the pot.",
+                                    "note_vi": "Rút gọn 'There's' giúp câu nói mượt mà hơn."
+                                },
+                                {
+                                    "en": "There's a little rice left in the rice cooker.",
+                                    "note_vi": "Nếu là nồi cơm điện, người bản xứ gọi là 'rice cooker'."
+                                }
+                            ],
+                            "pro_tip": "Phân biệt từ vựng bếp núc: 'pot' (nồi nấu thông thường), 'pan' (chảo), 'rice cooker' (nồi cơm điện)."
+                        }
+                    },
+                    {
+                        id: "st2_05_10",
+                        context: "Tình huống 10/15 • Nhận xét văn phòng vắng người (There aren't many)",
+                        stageTag: "Chặng 2: Công việc",
+                        level: "A1",
+                        topic: "office",
+                        tense: "present",
+                        form: "negative",
+                        explanation: "Dùng 'There aren't many' trước danh từ đếm được số nhiều 'people'.",
+                        vi: "Hôm nay không có nhiều người trong văn phòng.",
+                        sampleCasual: "There aren't many people in the office today.",
+                        sampleFormal: "There are not many people in the office today.",
+                        ipa: "/ðɛr ɑːrnt ˈmɛni ˈpiːpəl ɪn ði ˈɔːfɪs təˈdeɪ/",
+                        grammarHint: "'people' là danh từ đếm được số nhiều nên dùng 'There aren't many people'.",
+                        hints: [
+                            { en: "There aren't many", vi: "Không có nhiều (số nhiều)" },
+                            { en: "people", vi: "người" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "There are not many people in the office today." }
+                        ],
+                        keywords: ["there", "aren't", "many", "people", "office", "today"],
+                        aiExplanation: {
+                            "context_summary": "Nhận xét tự nhiên khi bước vào văn phòng vào ngày nghỉ lễ cận kề hoặc ngày làm việc từ xa.",
+                            "grammar_points": [
+                                "'people' là danh từ đếm được số nhiều nên đi với 'aren't many' (KHÔNG dùng 'isn't much people').",
+                                "Trước 'office' (bắt đầu bằng nguyên âm), mạo từ 'the' đọc là /ðiː/."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "The office is pretty quiet today.",
+                                    "note_vi": "Cách nói gián tiếp tự nhiên ('Hôm nay văn phòng khá vắng vẻ')."
+                                },
+                                {
+                                    "en": "Not many people came into the office today.",
+                                    "note_vi": "Cách diễn đạt đời thường rất phổ biến."
+                                }
+                            ],
+                            "pro_tip": "Ghi nhớ cặp phủ định chuẩn: 'not many + danh từ đếm được số nhiều' (aren't many people, don't have many friends)."
+                        }
+                    },
+                    {
+                        id: "st2_05_11",
+                        context: "Tình huống 11/15 • Trò chuyện mua sắm (don't have many + clothes)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "negative",
+                        explanation: "'clothes' (quần áo) luôn ở dạng số nhiều nên đi với 'don't have many'.",
+                        vi: "Mình không có nhiều quần áo mùa đông.",
+                        sampleCasual: "I don't have many winter clothes.",
+                        sampleFormal: "I do not have many winter clothes.",
+                        ipa: "/aɪ doʊnt hæv ˈmɛni ˈwɪntər kloʊðz/",
+                        grammarHint: "'clothes' luôn là danh từ số nhiều nên dùng 'many' ('don't have many winter clothes').",
+                        hints: [
+                            { en: "don't have many", vi: "không có nhiều" },
+                            { en: "winter clothes", vi: "quần áo mùa đông" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "I don't have a lot of winter clothes." }
+                        ],
+                        keywords: ["don't", "have", "many", "winter", "clothes"],
+                        aiExplanation: {
+                            "context_summary": "Câu nói quen thuộc khi thời tiết chuyển lạnh hoặc khi chuẩn bị đi du lịch xứ lạnh.",
+                            "grammar_points": [
+                                "Trong tiếng Anh, 'clothes' (quần áo) LUÔN là danh từ số nhiều (không có dạng số ít 'a clothe') nên đi với 'many' ('many winter clothes')."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I don't have a lot of winter clothes.",
+                                    "note_vi": "Trong câu phủ định, 'a lot of' cũng dùng được và nghe rất tự nhiên."
+                                },
+                                {
+                                    "en": "I need to buy some winter clothes.",
+                                    "note_vi": "Diễn đạt tiếp theo tự nhiên khi đi mua sắm."
+                                }
+                            ],
+                            "pro_tip": "Chú ý phát âm 'clothes' chỉ có 1 âm tiết: /kloʊðz/ (không đọc tách thành 2 âm tiết 'clo-thes')."
+                        }
+                    },
+                    {
+                        id: "st2_05_12",
+                        context: "Tình huống 12/15 • Nhắc giờ giấc (don't have much + time)",
+                        stageTag: "Chặng 2: Nhịp sống",
+                        level: "A1",
+                        topic: "daily",
+                        tense: "present",
+                        form: "negative",
+                        explanation: "'time' không đếm được nên trong câu phủ định dùng 'don't have much time'.",
+                        vi: "Chúng ta không còn nhiều thời gian đâu.",
+                        sampleCasual: "We don't have much time left.",
+                        sampleFormal: "We do not have much time remaining.",
+                        ipa: "/wiː doʊnt hæv mʌtʃ taɪm lɛft/",
+                        grammarHint: "'time' không đếm được nên dùng 'much' ('don't have much time left', KHÔNG dùng 'many time').",
+                        hints: [
+                            { en: "don't have much time", vi: "không có nhiều thời gian" },
+                            { en: "left", vi: "còn lại" }
+                        ],
+                        alternatives: [
+                            { label: "Ngắn gọn hơn", en: "We don't have much time." }
+                        ],
+                        keywords: ["we", "don't", "have", "much", "time", "left"],
+                        aiExplanation: {
+                            "context_summary": "Câu cửa miệng cực kỳ phổ biến khi nhắc bạn bè hoặc đồng nghiệp khẩn trương lên.",
+                            "grammar_points": [
+                                "'time' (thời gian) là danh từ không đếm được → dùng 'much' trong câu phủ định ('don't have much time').",
+                                "Tính từ 'left' đặt sau danh từ mang nghĩa 'còn lại'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "We don't have much time.",
+                                    "note_vi": "Ngắn gọn, bỏ 'left' vẫn tự nhiên trong hội thoại."
+                                },
+                                {
+                                    "en": "We're running out of time.",
+                                    "note_vi": "Cụm bản xứ cực hay ('Chúng ta sắp hết giờ rồi')."
+                                }
+                            ],
+                            "pro_tip": "Nhớ nguyên tắc đối xứng: 'not many + đếm được' vs. 'not much + không đếm được' (not much time, not much money)."
+                        }
+                    },
+                    {
+                        id: "st2_05_13",
+                        context: "Tình huống 13/15 • Kiểm tra tủ lạnh (There isn't much + milk)",
+                        stageTag: "Chặng 2: Ăn uống",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "negative",
+                        explanation: "Dùng 'There isn't much' với danh từ chất lỏng không đếm được 'milk'.",
+                        vi: "Trong tủ lạnh không còn nhiều sữa.",
+                        sampleCasual: "There isn't much milk left in the fridge.",
+                        sampleFormal: "There is not much milk left in the refrigerator.",
+                        ipa: "/ðɛr ˈɪzənt mʌtʃ mɪlk lɛft ɪn ðə frɪdʒ/",
+                        grammarHint: "'milk' không đếm được nên dùng số ít 'There isn't much milk'.",
+                        hints: [
+                            { en: "There isn't much milk", vi: "Không có nhiều sữa" },
+                            { en: "in the fridge", vi: "trong tủ lạnh" }
+                        ],
+                        alternatives: [
+                            { label: "Gọn hơn", en: "There isn't much milk in the fridge." },
+                            { label: "Dùng 'We'", en: "We don't have much milk left." }
+                        ],
+                        keywords: ["there", "isn't", "much", "milk", "fridge"],
+                        aiExplanation: {
+                            "context_summary": "Nói khi mở tủ lạnh và thấy sữa sắp hết, cần ghi vào danh sách đi siêu thị.",
+                            "grammar_points": [
+                                "'milk' không đếm được → chia số ít phủ định 'There isn't' và dùng lượng từ 'much'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "There isn't much milk in the fridge.",
+                                    "note_vi": "Ngắn gọn, dễ nhớ."
+                                },
+                                {
+                                    "en": "We're running low on milk.",
+                                    "note_vi": "Cách nói rất tự nhiên của người bản xứ ('Nhà mình sắp hết sữa rồi')."
+                                }
+                            ],
+                            "pro_tip": "So sánh câu 10 và câu 13 để nắm chắc: 'There aren't many people' (số nhiều) vs. 'There isn't much milk' (không đếm được)."
+                        }
+                    },
+                    {
+                        id: "st2_05_14",
+                        context: "Tình huống 14/15 • Thanh toán khi mua sắm (don't have any + không đếm được)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "negative",
+                        explanation: "Dùng 'not any' với danh từ không đếm được 'cash' để nhấn mạnh bằng không.",
+                        vi: "Mình không mang theo chút tiền mặt nào cả.",
+                        sampleCasual: "I don't have any cash on me.",
+                        sampleFormal: "I do not have any cash with me.",
+                        ipa: "/aɪ doʊnt hæv ˈɛni kæʃ ɑːn miː/",
+                        grammarHint: "Dùng 'don't have any + cash' (không đếm được); cụm 'on me' nghĩa là mang theo bên người.",
+                        hints: [
+                            { en: "don't have any cash", vi: "không có chút tiền mặt nào" },
+                            { en: "on me", vi: "mang theo bên người" }
+                        ],
+                        alternatives: [
+                            { label: "Cách nói khác", en: "I don't have any cash with me." },
+                            { label: "Ngắn gọn", en: "I don't have any cash." }
+                        ],
+                        keywords: ["don't", "have", "any", "cash"],
+                        aiExplanation: {
+                            "context_summary": "Câu giao tiếp thực tế cực kỳ hay dùng ở quầy thu ngân hoặc khi đi ăn uống cùng bạn bè.",
+                            "grammar_points": [
+                                "'not any' dùng được cho cả danh từ không đếm được ('any cash') lẫn danh từ số nhiều để nhấn mạnh 'không có chút nào'.",
+                                "Cụm giới từ cố định: 'have sth on me / with me' = mang theo thứ gì bên người."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I don't have any cash with me.",
+                                    "note_vi": "Tương đương 'on me', rất dễ nhớ."
+                                },
+                                {
+                                    "en": "I have no cash on me.",
+                                    "note_vi": "Dùng 'have no + N' ngắn gọn và nhấn mạnh."
+                                }
+                            ],
+                            "pro_tip": "Khi nói chuyện ở quầy thanh toán, thêm 'on me' vào cuối câu ('I don't have any cash on me') nghe tự nhiên như người bản xứ."
+                        }
+                    },
+                    {
+                        id: "st2_05_15",
+                        context: "Tình huống 15/15 • Lịch làm việc trống (don't have any + đếm được số nhiều)",
+                        stageTag: "Chặng 2: Công việc",
+                        level: "A1",
+                        topic: "office",
+                        tense: "present",
+                        form: "negative",
+                        explanation: "Dùng 'not any' với danh từ đếm được số nhiều 'meetings'.",
+                        vi: "Hôm nay mình không có cuộc họp nào cả.",
+                        sampleCasual: "I don't have any meetings today.",
+                        sampleFormal: "I do not have any meetings scheduled today.",
+                        ipa: "/aɪ doʊnt hæv ˈɛni ˈmiːtɪŋz təˈdeɪ/",
+                        grammarHint: "Sau 'don't have any', danh từ đếm được phải để dạng số nhiều ('meetings').",
+                        hints: [
+                            { en: "don't have any", vi: "không có ... nào" },
+                            { en: "meetings", vi: "các cuộc họp" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "I have no meetings today." }
+                        ],
+                        keywords: ["don't", "have", "any", "meetings", "today"],
+                        aiExplanation: {
+                            "context_summary": "Câu nói vui vẻ quen thuộc nơi công sở khi cả ngày không bị vướng lịch họp.",
+                            "grammar_points": [
+                                "Với danh từ đếm được, sau 'not any' luôn dùng SỐ NHIỀU ('any meetings', KHÔNG viết 'any meeting').",
+                                "Không dùng giới từ trước 'today'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I have no meetings today.",
+                                    "note_vi": "Ngắn gọn, dứt khoát hơn."
+                                },
+                                {
+                                    "en": "My calendar is completely free today.",
+                                    "note_vi": "Cách nói công sở tự nhiên ('Hôm nay lịch của mình trống hoàn toàn')."
+                                }
+                            ],
+                            "pro_tip": "Tổng kết nhanh: 'not any' đi với không đếm được giữ nguyên ('any cash'), đi với đếm được luôn thêm '-s' ('any meetings')."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "struct_ordering_shopping_a1",
+                number: 12,
+                stageId: "stage_2",
+                stage: "Chặng 2: Nhịp sống, Ăn uống & Mua sắm",
+                orderInStage: 6,
+                level: "A1",
+                topics: ["food_shop", "travel", "daily"],
+                title: "Gọi món, Mua sắm & Chọn quà lưu niệm (Can I have...? / I'd like...)",
+                shortName: "Gọi món & Mua sắm",
+                formula: "Can / Could I have + N, please?  |  I'd like + N / to V  |  Do you have this in...?",
+                description: "Giao tiếp thực tế khi gọi đồ ăn thức uống tại quán, thử đồ, hỏi cỡ/màu, chọn quà lưu niệm và thanh toán lịch sự.",
+                tips: [
+                    "Khi gọi món hoặc mua đồ, dùng 'I'd like...' (I would like) hoặc 'Can I have..., please?' sẽ lịch sự hơn nhiều so với 'I want...'.",
+                    "Hỏi cỡ và màu sắc: 'Do you have this in a medium / in black?' (dùng giới từ 'in' trước cỡ và màu).",
+                    "Cụm mua sắm thông dụng: 'try ... on' (thử đồ), 'pay by card' (trả bằng thẻ), 'I'll take this one' (mình lấy cái này)."
+                ],
+                requiredPatterns: [],
+                situations: [
+                    {
+                        id: "st2_06_01",
+                        context: "Tình huống 1/15 • Gọi đồ uống ở quán cà phê (Can I have...?)",
+                        stageTag: "Chặng 2: Gọi món",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng mẫu câu gọi đồ cực kỳ phổ biến 'Can I have + đồ uống, please?'.",
+                        vi: "Cho mình một ly cà phê sữa đá nhé?",
+                        sampleCasual: "Can I have an iced milk coffee, please?",
+                        sampleFormal: "Could I have an iced coffee with milk, please?",
+                        ipa: "/kæn aɪ hæv æn aɪst mɪlk ˈkɔːfi pliːz/",
+                        grammarHint: "Dùng 'Can I have + an iced milk coffee, please?' ('iced' bắt đầu bằng nguyên âm /aɪ/ nên dùng 'an').",
+                        hints: [
+                            { en: "Can I have...", vi: "Cho mình..." },
+                            { en: "an iced milk coffee", vi: "một ly cà phê sữa đá" },
+                            { en: "please", vi: "làm ơn / nhé" }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "Can I get an iced milk coffee, please?" },
+                            { label: "Lịch sự hơn", en: "Could I have an iced coffee with milk, please?" }
+                        ],
+                        keywords: ["can", "have", "iced", "milk", "coffee", "please"],
+                        aiExplanation: {
+                            "context_summary": "Câu gọi đồ uống chuẩn bản xứ và thân thiện nhất khi đứng ở quầy cà phê.",
+                            "grammar_points": [
+                                "'Can I have + món, please?' là cách gọi món tự nhiên nhất ở quán cà phê và nhà hàng.",
+                                "Từ 'iced' (có đá) phát âm là /aɪst/ (nguyên âm) nên phải dùng 'an iced...'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Can I get an iced milk coffee, please?",
+                                    "note_vi": "Người Mỹ cực kỳ hay dùng 'Can I get...?' khi gọi đồ tại quầy."
+                                },
+                                {
+                                    "en": "I'd like an iced coffee with milk, please.",
+                                    "note_vi": "Cách gọi món lịch sự bằng câu khẳng định."
+                                }
+                            ],
+                            "pro_tip": "Khi nói 'cà phê đá' hay 'trà đá', dùng tính từ 'iced' (iced coffee, iced tea) — không nói 'ice coffee'."
+                        }
+                    },
+                    {
+                        id: "st2_06_02",
+                        context: "Tình huống 2/15 • Gọi món ăn tại nhà hàng (I'd like...)",
+                        stageTag: "Chặng 2: Gọi món",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng 'I'd like + món ăn, please.' để gọi món lịch sự thay cho 'I want'.",
+                        vi: "Mình muốn gọi một bát phở bò.",
+                        sampleCasual: "I'd like a bowl of beef pho, please.",
+                        sampleFormal: "I would like to order a bowl of beef pho, please.",
+                        ipa: "/aɪd laɪk ə boʊl ʌv biːf fʌ pliːz/",
+                        grammarHint: "Dùng 'I'd like' (rút gọn của I would like) + 'a bowl of' (một bát) + tên món ăn.",
+                        hints: [
+                            { en: "I'd like...", vi: "Mình muốn gọi..." },
+                            { en: "a bowl of", vi: "một bát" },
+                            { en: "beef pho", vi: "phở bò" }
+                        ],
+                        alternatives: [
+                            { label: "Cách nói khác", en: "I'd like to order a bowl of beef pho." },
+                            { label: "Dạng câu hỏi", en: "Can I have a bowl of beef pho, please?" }
+                        ],
+                        keywords: ["like", "bowl", "beef", "pho", "please"],
+                        aiExplanation: {
+                            "context_summary": "Câu gọi món ăn lịch sự, ngắn gọn tại nhà hàng hoặc quán ăn.",
+                            "grammar_points": [
+                                "'I'd like' (I would like) là cách nói lịch sự của 'I want' khi giao tiếp với nhân viên phục vụ.",
+                                "Cụm đơn vị đựng thức ăn: 'a bowl of...' (một bát), 'a plate of...' (một đĩa)."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I'll have a bowl of beef pho, please.",
+                                    "note_vi": "'I'll have...' là cách nói cực kỳ tự nhiên khi đã quyết định chọn món từ thực đơn."
+                                },
+                                {
+                                    "en": "I'd like to order a bowl of beef pho.",
+                                    "note_vi": "Dùng kèm động từ 'order' (gọi món)."
+                                }
+                            ],
+                            "pro_tip": "Tránh nói 'Give me a bowl of pho' vì nghe như ra lệnh, khá bất lịch sự. Chỉ cần đổi thành 'I'd like...' hoặc 'Can I have...' + 'please' là ghi điểm ngay."
+                        }
+                    },
+                    {
+                        id: "st2_06_03",
+                        context: "Tình huống 3/15 • Yêu cầu điều chỉnh đồ uống (ít đá)",
+                        stageTag: "Chặng 2: Gọi món",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Thêm yêu cầu tùy chỉnh đồ uống bằng 'with less ice' hoặc 'without ice'.",
+                        vi: "Cho mình ly này ít đá được không?",
+                        sampleCasual: "Can I have it with less ice, please?",
+                        sampleFormal: "Could I have this with less ice, please?",
+                        ipa: "/kæn aɪ hæv ɪt wɪð lɛs aɪs pliːz/",
+                        grammarHint: "'ice' (đá) không đếm được nên dùng 'less ice' (ít đá hơn), nối bằng giới từ 'with'.",
+                        hints: [
+                            { en: "with less ice", vi: "với ít đá hơn" },
+                            { en: "please", vi: "làm ơn / nhé" }
+                        ],
+                        alternatives: [
+                            { label: "Lịch sự hơn", en: "Could I have it with less ice, please?" },
+                            { label: "Dùng 'this'", en: "Can I have this with less ice, please?" }
+                        ],
+                        keywords: ["can", "have", "with", "less", "ice", "please"],
+                        aiExplanation: {
+                            "context_summary": "Câu yêu cầu rất thiết thực khi gọi trà sữa, cà phê hoặc nước ép.",
+                            "grammar_points": [
+                                "'ice' (đá lạnh) là danh từ không đếm được nên dùng 'less ice' (ít đá hơn), không dùng 'fewer ice'.",
+                                "Dùng 'with + tùy chỉnh' để nói yêu cầu pha chế: 'with less ice', 'with less sugar', 'with no ice'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Could I get that with light ice, please?",
+                                    "note_vi": "Ở Mỹ, người bản xứ rất hay gọi 'ít đá' là 'light ice'."
+                                },
+                                {
+                                    "en": "Less ice, please.",
+                                    "note_vi": "Cách nói cực gọn ngay sau khi vừa đọc tên đồ uống."
+                                }
+                            ],
+                            "pro_tip": "Mở rộng nhanh cho quán cà phê: 'less ice' (ít đá), 'no ice' (không đá), 'less sugar' (ít đường), 'no sugar' (không đường)."
+                        }
+                    },
+                    {
+                        id: "st2_06_04",
+                        context: "Tình huống 4/15 • Chọn mang đi thay vì uống tại quán",
+                        stageTag: "Chặng 2: Gọi món",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng 'to go' (Anh–Mỹ) hoặc 'to take away' (Anh–Anh) để nói mua mang về.",
+                        vi: "Mình muốn mang về nhé.",
+                        sampleCasual: "I'd like it to go, please.",
+                        sampleFormal: "I would like this to take away, please.",
+                        ipa: "/aɪd laɪk ɪt tuː ɡoʊ pliːz/",
+                        grammarHint: "Cụm 'to go' (Mỹ) và 'to take away' (Anh) đều mang nghĩa 'mang đi / mang về'.",
+                        hints: [
+                            { en: "I'd like it", vi: "Mình muốn nó" },
+                            { en: "to go", vi: "mang về (Anh–Mỹ)" }
+                        ],
+                        alternatives: [
+                            { label: "Anh–Anh (UK)", en: "I'd like it to take away, please." },
+                            { label: "Dạng câu hỏi", en: "Can I have it to go, please?" }
+                        ],
+                        keywords: ["like", "to", "go", "please"],
+                        aiExplanation: {
+                            "context_summary": "Câu trả lời quen thuộc khi nhân viên quán hỏi bạn 'For here or to go?' (Dùng tại quán hay mang về?).",
+                            "grammar_points": [
+                                "Cấu trúc 'I'd like + it/this + to go, please.' dùng để báo nhân viên đóng gói mang đi.",
+                                "Trong tiếng Anh-Mỹ dùng 'to go', còn tiếng Anh-Anh/Úc dùng 'to take away'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Can I get it to go, please?",
+                                    "note_vi": "Dạng câu hỏi rất tự nhiên tại quầy."
+                                },
+                                {
+                                    "en": "To go, please.",
+                                    "note_vi": "Trả lời ngắn gọn khi nhân viên hỏi 'For here or to go?'."
+                                }
+                            ],
+                            "pro_tip": "Nhớ cặp đối lập khi vào quán: 'For here' / 'Eat in' (dùng tại chỗ) vs. 'To go' / 'Take away' (mang về)."
+                        }
+                    },
+                    {
+                        id: "st2_06_05",
+                        context: "Tình huống 5/15 • Xin thêm nước lọc ở bàn ăn",
+                        stageTag: "Chặng 2: Gọi món",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Xin thêm đồ miễn phí hoặc nước uống lịch sự bằng 'Could I have...?'.",
+                        vi: "Cho mình xin thêm một ly nước lọc được không?",
+                        sampleCasual: "Can I have a glass of water, please?",
+                        sampleFormal: "Could I have a glass of water, please?",
+                        ipa: "/kæn aɪ hæv ə ɡlæs ʌv ˈwɔːtər pliːz/",
+                        grammarHint: "Dùng đơn vị đo 'a glass of water' (một ly nước) kèm 'please' ở cuối câu.",
+                        hints: [
+                            { en: "a glass of water", vi: "một ly nước" },
+                            { en: "Can I have...", vi: "Cho mình xin..." }
+                        ],
+                        alternatives: [
+                            { label: "Tự nhiên khác", en: "Can I have some water, please?" },
+                            { label: "Lịch sự hơn", en: "Could I get a glass of water, please?" }
+                        ],
+                        keywords: ["can", "have", "glass", "water", "please"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi cơ bản và lịch sự tại nhà hàng, quán ăn hoặc trên máy bay.",
+                            "grammar_points": [
+                                "Dùng 'a glass of water' (1 ly nước) hoặc 'a bottle of water' (1 chai nước) để nói rõ lượng cần gọi.",
+                                "'Could I have...?' lịch sự và nhẹ nhàng hơn một bậc so với 'Can I have...?'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Could I get some water, please?",
+                                    "note_vi": "Rất tự nhiên trong nhà hàng."
+                                },
+                                {
+                                    "en": "Could we get some water for the table?",
+                                    "note_vi": "Dùng khi đi theo nhóm và xin nước cho cả bàn."
+                                }
+                            ],
+                            "pro_tip": "Khi đi nhà hàng nước ngoài, nhân viên có thể hỏi 'Still or sparkling?' — 'still water' là nước lọc thường, 'sparkling water' là nước có ga."
+                        }
+                    },
+                    {
+                        id: "st2_06_06",
+                        context: "Tình huống 6/15 • Gọi tính tiền sau khi ăn xong",
+                        stageTag: "Chặng 2: Gọi món",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Gọi hóa đơn tính tiền bằng 'Can I have the bill/check, please?'.",
+                        vi: "Cho mình xin hóa đơn tính tiền nhé?",
+                        sampleCasual: "Can I have the bill, please?",
+                        sampleFormal: "Could we have the check, please?",
+                        ipa: "/kæn aɪ hæv ðə bɪl pliːz/",
+                        grammarHint: "Dùng 'the bill' (Anh–Anh, phổ biến toàn cầu) hoặc 'the check' (Anh–Mỹ), luôn có mạo từ 'the'.",
+                        hints: [
+                            { en: "the bill / the check", vi: "hóa đơn tính tiền" },
+                            { en: "Can I have...", vi: "Cho mình xin..." }
+                        ],
+                        alternatives: [
+                            { label: "Anh–Mỹ (US)", en: "Can I have the check, please?" },
+                            { label: "Đi theo nhóm", en: "Can we have the bill, please?" }
+                        ],
+                        keywords: ["can", "have", "the", "bill", "please"],
+                        aiExplanation: {
+                            "context_summary": "Câu không thể thiếu khi kết thúc bữa ăn và muốn gọi nhân viên tính tiền.",
+                            "grammar_points": [
+                                "Luôn dùng mạo từ xác định 'the' trước 'bill' hoặc 'check' ('the bill', 'the check') vì chỉ đích danh hóa đơn của bàn mình.",
+                                "Nếu đi cùng bạn bè, bạn có thể đổi 'I' thành 'we': 'Can we have the bill, please?'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Could we get the check, please?",
+                                    "note_vi": "Cách nói cực kỳ phổ biến ở nhà hàng tại Mỹ."
+                                },
+                                {
+                                    "en": "Excuse me, can we pay?",
+                                    "note_vi": "Ngắn gọn, dễ nhớ khi vẫy gọi nhân viên."
+                                }
+                            ],
+                            "pro_tip": "Phân biệt: 'bill / check' là phiếu tính tiền trước khi trả ở nhà hàng; 'receipt' là biên lai nhận lại sau khi đã thanh toán xong."
+                        }
+                    },
+                    {
+                        id: "st2_06_07",
+                        context: "Tình huống 7/15 • Từ chối lịch sự khi nhân viên shop hỏi thăm",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Câu cửa miệng lịch sự khi muốn tự xem đồ trong cửa hàng.",
+                        vi: "Không, cảm ơn bạn. Mình chỉ đang xem qua thôi.",
+                        sampleCasual: "No, thank you. I'm just looking.",
+                        sampleFormal: "No, thank you. I am just browsing.",
+                        ipa: "/noʊ θæŋk juː aɪm dʒʌst ˈlʊkɪŋ/",
+                        grammarHint: "Dùng 'No, thank you.' (hoặc 'No, thanks.') + 'I'm just looking.' (Mình chỉ xem thôi).",
+                        hints: [
+                            { en: "No, thank you.", vi: "Không, cảm ơn bạn." },
+                            { en: "just looking", vi: "chỉ đang xem thôi" }
+                        ],
+                        alternatives: [
+                            { label: "Gọn thân mật", en: "No, thanks. I'm just looking." },
+                            { label: "Tự nhiên khác", en: "I'm just looking, thank you." }
+                        ],
+                        keywords: ["no", "thank", "you", "just", "looking"],
+                        aiExplanation: {
+                            "context_summary": "Câu trả lời tự nhiên nhất khi bước vào shop và nhân viên hỏi 'Can I help you?'.",
+                            "grammar_points": [
+                                "Khi từ chối sự giúp đỡ, luôn kèm 'thank you / thanks' để giữ phép lịch sự ('No, thank you.').",
+                                "Cụm 'I'm just looking.' (hoặc 'I'm just browsing.') là câu chuẩn bản xứ báo rằng bạn muốn tự do xem đồ trước."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I'm just looking around, thanks.",
+                                    "note_vi": "Thêm 'around' nghe rất nhẹ nhàng, thân thiện."
+                                },
+                                {
+                                    "en": "I'm good for now, thank you.",
+                                    "note_vi": "Cách nói đời thường ở Mỹ ('Hiện tại mình ổn rồi, cảm ơn bạn')."
+                                }
+                            ],
+                            "pro_tip": "Chỉ cần nhớ đúng 3 từ 'I'm just looking, thanks.' là bạn hoàn toàn tự tin đi dạo bất kỳ cửa hàng nào ở nước ngoài."
+                        }
+                    },
+                    {
+                        id: "st2_06_08",
+                        context: "Tình huống 8/15 • Chọn quà lưu niệm khi đi du lịch (I'd like to buy...)",
+                        stageTag: "Chặng 2: Chọn quà",
+                        level: "A1",
+                        topic: "travel",
+                        tense: "present",
+                        form: "affirmative",
+                        explanation: "Dùng 'I'd like to buy + món quà + for + người nhận'.",
+                        vi: "Mình muốn mua một món quà lưu niệm cho gia đình.",
+                        sampleCasual: "I'd like to buy a souvenir for my family.",
+                        sampleFormal: "I would like to purchase a souvenir for my family.",
+                        ipa: "/aɪd laɪk tuː baɪ ə ˌsuːvəˈnɪr fɔːr maɪ ˈfæməli/",
+                        grammarHint: "Sau 'I'd like' đi với động từ phải có 'to' ('I'd like to buy'); dùng giới từ 'for' trước người nhận.",
+                        hints: [
+                            { en: "I'd like to buy", vi: "Mình muốn mua" },
+                            { en: "a souvenir", vi: "một món quà lưu niệm" },
+                            { en: "for my family", vi: "cho gia đình mình" }
+                        ],
+                        alternatives: [
+                            { label: "Dùng 'gift'", en: "I'd like to buy a gift for my family." },
+                            { label: "Tự nhiên khác", en: "I'm looking for a souvenir for my family." }
+                        ],
+                        keywords: ["like", "buy", "souvenir", "for", "family"],
+                        aiExplanation: {
+                            "context_summary": "Câu mở lời rất hay khi vào cửa hàng lưu niệm và muốn nhờ nhân viên gợi ý quà tặng.",
+                            "grammar_points": [
+                                "Cấu trúc 'I'd like + to + V nguyên mẫu' ('I'd like to buy...') dùng để diễn tả mong muốn một cách lịch sự.",
+                                "Cấu trúc mua cái gì cho ai: 'buy + sth + for + sb'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I'm looking for a souvenir for my family.",
+                                    "note_vi": "Dùng khi bạn muốn nhân viên tư vấn thêm lựa chọn."
+                                },
+                                {
+                                    "en": "I want to get some souvenirs for my family.",
+                                    "note_vi": "Dùng số nhiều 'souvenirs' nếu định mua nhiều món nhỏ."
+                                }
+                            ],
+                            "pro_tip": "Chú ý phát âm 'souvenir': trọng âm rơi vào âm tiết cuối /ˌsuːvəˈnɪr/ (su-vơ-nia)."
+                        }
+                    },
+                    {
+                        id: "st2_06_09",
+                        context: "Tình huống 9/15 • Hỏi xin mặc thử quần áo (try on)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng cụm động từ 'try ... on' (mặc thử) với 'Can I...?'.",
+                        vi: "Mình có thể thử chiếc áo khoác này không?",
+                        sampleCasual: "Can I try this jacket on?",
+                        sampleFormal: "Could I try on this jacket, please?",
+                        ipa: "/kæn aɪ traɪ ðɪs ˈdʒækɪt ɑːn/",
+                        grammarHint: "Cụm động từ 'try on' có thể tách ('try this jacket on') hoặc liền ('try on this jacket') đều đúng.",
+                        hints: [
+                            { en: "Can I...?", vi: "Mình có thể... không?" },
+                            { en: "try ... on", vi: "mặc thử" },
+                            { en: "this jacket", vi: "chiếc áo khoác này" }
+                        ],
+                        alternatives: [
+                            { label: "Viết liền 'try on'", en: "Can I try on this jacket?" },
+                            { label: "Gọn khi cầm trên tay", en: "Can I try this on?" }
+                        ],
+                        keywords: ["can", "try", "this", "jacket", "on"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi thiết yếu nhất khi mua quần áo hoặc giày dép tại cửa hàng.",
+                            "grammar_points": [
+                                "Cụm động từ 'try on' nghĩa là mặc thử (quần áo) hoặc đi thử (giày dép).",
+                                "Với danh từ ('this jacket'), đặt giữa hay sau 'on' đều đúng: 'try this jacket on' = 'try on this jacket'. Nhưng với đại từ ('it/them') BẮT BUỘC đặt ở giữa: 'try it on'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Can I try this on?",
+                                    "note_vi": "Khi tay đang cầm sẵn chiếc áo, không cần nhắc lại chữ 'jacket'."
+                                },
+                                {
+                                    "en": "Could I try this jacket on, please?",
+                                    "note_vi": "Lịch sự hơn với 'Could' và 'please'."
+                                }
+                            ],
+                            "pro_tip": "Nhớ quy tắc vàng của đại từ: luôn nói 'try it on' (thử nó) / 'try them on' (thử chúng), KHÔNG nói 'try on it'."
+                        }
+                    },
+                    {
+                        id: "st2_06_10",
+                        context: "Tình huống 10/15 • Hỏi vị trí phòng thử đồ",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Hỏi đường tìm phòng thử đồ bằng 'Where is the fitting room?'.",
+                        vi: "Xin lỗi, phòng thử đồ ở đâu vậy ạ?",
+                        sampleCasual: "Excuse me, where is the fitting room?",
+                        sampleFormal: "Excuse me, where are the fitting rooms?",
+                        ipa: "/ɪkˈskjuːz miː wɛr ɪz ðə ˈfɪtɪŋ ruːm/",
+                        grammarHint: "Mở đầu bằng 'Excuse me,' cho lịch sự; phòng thử đồ là 'the fitting room' hoặc 'the changing room'.",
+                        hints: [
+                            { en: "Excuse me", vi: "Xin lỗi (để hỏi)" },
+                            { en: "the fitting room", vi: "phòng thử đồ" }
+                        ],
+                        alternatives: [
+                            { label: "Dạng rút gọn", en: "Excuse me, where's the fitting room?" },
+                            { label: "Anh–Anh (UK)", en: "Excuse me, where is the changing room?" }
+                        ],
+                        keywords: ["excuse", "me", "where", "fitting", "room"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi ngắn gọn, lịch sự để tìm phòng thử đồ trong shop thời trang hoặc trung tâm thương mại.",
+                            "grammar_points": [
+                                "Mở đầu bằng 'Excuse me,' khi muốn thu hút sự chú ý của nhân viên bán hàng.",
+                                "Phòng thử đồ có 2 cách gọi phổ biến nhất: 'fitting room' (Mỹ) và 'changing room' (Anh)."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Excuse me, where's the changing room?",
+                                    "note_vi": "Rất phổ biến ở Anh và châu Âu."
+                                },
+                                {
+                                    "en": "Where can I try this on?",
+                                    "note_vi": "Cách hỏi rất tự nhiên ('Mình có thể thử cái này ở đâu?')."
+                                }
+                            ],
+                            "pro_tip": "Đừng dịch sát 'phòng thử đồ' thành 'try room'. Luôn dùng 'fitting room' hoặc 'changing room'."
+                        }
+                    },
+                    {
+                        id: "st2_06_11",
+                        context: "Tình huống 11/15 • Hỏi cỡ quần áo (Do you have this in...?)",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng mẫu câu 'Do you have this in + cỡ?' khi cần đổi size.",
+                        vi: "Bạn có chiếc này cỡ vừa không?",
+                        sampleCasual: "Do you have this in a medium?",
+                        sampleFormal: "Do you have this in medium size?",
+                        ipa: "/duː juː hæv ðɪs ɪn ə ˈmiːdiəm/",
+                        grammarHint: "Dùng giới từ 'in' trước cỡ quần áo: 'in a small / in a medium / in a large'.",
+                        hints: [
+                            { en: "Do you have this...", vi: "Bạn có chiếc này..." },
+                            { en: "in a medium", vi: "cỡ vừa (size M)" }
+                        ],
+                        alternatives: [
+                            { label: "Cách nói khác", en: "Do you have this in size M?" },
+                            { label: "Hỏi cỡ lớn hơn", en: "Do you have this in a bigger size?" }
+                        ],
+                        keywords: ["do", "you", "have", "this", "in", "medium"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi cực kỳ quen thuộc khi món đồ bạn thích trên kệ hết cỡ phù hợp với mình.",
+                            "grammar_points": [
+                                "Cấu trúc chuẩn khi hỏi cỡ: 'Do you have this + IN + a small / a medium / a large?'.",
+                                "Luôn dùng giới từ 'in' trước kích cỡ và màu sắc."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Do you have this in a size medium?",
+                                    "note_vi": "Rất rõ ràng và thông dụng."
+                                },
+                                {
+                                    "en": "Do you have a bigger size?",
+                                    "note_vi": "Dùng khi muốn hỏi cỡ lớn hơn (hoặc 'a smaller size' cho cỡ nhỏ hơn)."
+                                }
+                            ],
+                            "pro_tip": "Thuộc nhanh bộ 3 cỡ cơ bản: small (S), medium (M), large (L) — chỉ cần thay vào sau 'Do you have this in a...'."
+                        }
+                    },
+                    {
+                        id: "st2_06_12",
+                        context: "Tình huống 12/15 • Hỏi màu sắc khác cho đôi giày",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng 'Do you have these shoes in + màu sắc?' cho đồ vật số nhiều.",
+                        vi: "Bạn có đôi giày này màu đen không?",
+                        sampleCasual: "Do you have these shoes in black?",
+                        sampleFormal: "Do you have this pair of shoes in black?",
+                        ipa: "/duː juː hæv ðiːz ʃuːz ɪn blæk/",
+                        grammarHint: "'shoes' là số nhiều nên dùng 'these shoes'; dùng giới từ 'in' trước màu sắc ('in black', không thêm 'color').",
+                        hints: [
+                            { en: "these shoes", vi: "đôi giày này" },
+                            { en: "in black", vi: "màu đen" }
+                        ],
+                        alternatives: [
+                            { label: "Gọn khi đang cầm giày", en: "Do you have these in black?" }
+                        ],
+                        keywords: ["do", "you", "have", "these", "shoes", "in", "black"],
+                        aiExplanation: {
+                            "context_summary": "Hỏi nhân viên cửa hàng xem sản phẩm có phiên bản màu sắc khác hay không.",
+                            "grammar_points": [
+                                "Vì 'shoes' là danh từ số nhiều nên dùng 'these shoes' (không dùng 'this shoes').",
+                                "Dùng 'in + tên màu' ('in black', 'in blue', 'in white') — KHÔNG thêm chữ 'color'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Do you have these in black?",
+                                    "note_vi": "Khi đang cầm đôi giày trên tay, bỏ chữ 'shoes' nghe cực kỳ gọn."
+                                },
+                                {
+                                    "en": "Do these come in black?",
+                                    "note_vi": "Cách hỏi rất chuẩn bản xứ ('Mẫu này có bản màu đen không?')."
+                                }
+                            ],
+                            "pro_tip": "Nhớ không nói 'in black color' — trong tiếng Anh chỉ cần nói gọn 'in black'."
+                        }
+                    },
+                    {
+                        id: "st2_06_13",
+                        context: "Tình huống 13/15 • Quyết định chốt mua sản phẩm",
+                        stageTag: "Chặng 2: Mua sắm",
+                        level: "A1",
+                        topic: "travel",
+                        tense: "future",
+                        form: "affirmative",
+                        explanation: "Dùng câu cửa miệng mua sắm 'I'll take this one, please.' khi quyết định mua.",
+                        vi: "Mình lấy cái này nhé.",
+                        sampleCasual: "I'll take this one, please.",
+                        sampleFormal: "I will take this one, please.",
+                        ipa: "/aɪl teɪk ðɪs wʌn pliːz/",
+                        grammarHint: "Dùng 'I'll take' (quyết định ngay lúc nói) + 'this one' (cái này) để tránh lặp tên đồ vật.",
+                        hints: [
+                            { en: "I'll take...", vi: "Mình sẽ lấy..." },
+                            { en: "this one", vi: "cái này" }
+                        ],
+                        alternatives: [
+                            { label: "Dùng 'I'd like'", en: "I'd like this one, please." },
+                            { label: "Ngắn gọn", en: "I'll take it." }
+                        ],
+                        keywords: ["take", "this", "one", "please"],
+                        aiExplanation: {
+                            "context_summary": "Câu chốt đơn tự nhiên và thông dụng nhất tại cửa hàng quần áo, quà lưu niệm hoặc chợ.",
+                            "grammar_points": [
+                                "Khi quyết định mua ngay tại thời điểm nói, người bản xứ luôn dùng 'I'll take...' (thay vì 'I buy...').",
+                                "Dùng 'this one' (cái này — số ít) hoặc 'these ones' (những cái này — số nhiều) để thay thế cho danh từ đã biết."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "I'll take it.",
+                                    "note_vi": "Ngắn gọn khi chỉ đang xem duy nhất 1 món đồ."
+                                },
+                                {
+                                    "en": "I'd like to buy this one, please.",
+                                    "note_vi": "Cách nói đầy đủ và lịch sự."
+                                }
+                            ],
+                            "pro_tip": "Tránh nói 'I buy this' ở quầy tính tiền. Chỉ cần nói 'I'll take this one, please.' là chuẩn như người bản xứ."
+                        }
+                    },
+                    {
+                        id: "st2_06_14",
+                        context: "Tình huống 14/15 • Hỏi phương thức thanh toán ở quầy thu ngân",
+                        stageTag: "Chặng 2: Thanh toán",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Dùng giới từ 'by' với 'card' ('pay by card') và 'in' với 'cash' ('pay in cash').",
+                        vi: "Mình có thể thanh toán bằng thẻ không?",
+                        sampleCasual: "Can I pay by card?",
+                        sampleFormal: "Could I pay by credit card, please?",
+                        ipa: "/kæn aɪ peɪ baɪ kɑːrd/",
+                        grammarHint: "Cụm cố định: 'pay by card' (trả bằng thẻ, không dùng 'a' giữa 'by' và 'card').",
+                        hints: [
+                            { en: "Can I pay...", vi: "Mình có thể thanh toán..." },
+                            { en: "by card", vi: "bằng thẻ" }
+                        ],
+                        alternatives: [
+                            { label: "Cách nói khác", en: "Can I pay with a card?" },
+                            { label: "Hỏi cửa hàng", en: "Do you take cards?" }
+                        ],
+                        keywords: ["can", "pay", "by", "card"],
+                        aiExplanation: {
+                            "context_summary": "Câu hỏi cực kỳ phổ biến tại quầy thu ngân ở quán ăn, siêu thị hoặc cửa hàng khi đi du lịch.",
+                            "grammar_points": [
+                                "Cụm giới từ cố định: 'pay by card' (không có 'a/the' ở giữa), hoặc 'pay with a card'.",
+                                "Nếu trả bằng tiền mặt, dùng 'pay in cash' hoặc 'pay with cash'."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Do you take credit cards?",
+                                    "note_vi": "Cách hỏi cực tự nhiên của người bản xứ ('Quán mình có nhận thẻ không?')."
+                                },
+                                {
+                                    "en": "Can I pay with my card?",
+                                    "note_vi": "Cũng rất tự nhiên trong giao tiếp hàng ngày."
+                                }
+                            ],
+                            "pro_tip": "Ghi nhớ cặp giới từ thanh toán: 'pay BY card' (không 'a') vs. 'pay IN cash'."
+                        }
+                    },
+                    {
+                        id: "st2_06_15",
+                        context: "Tình huống 15/15 • Xin túi đựng và hóa đơn sau khi thanh toán",
+                        stageTag: "Chặng 2: Thanh toán",
+                        level: "A1",
+                        topic: "food_shop",
+                        tense: "present",
+                        form: "question",
+                        explanation: "Yêu cầu túi đựng và biên lai thanh toán ('receipt' có âm 'p' câm).",
+                        vi: "Cho mình xin một cái túi và hóa đơn được không?",
+                        sampleCasual: "Can I have a bag and a receipt, please?",
+                        sampleFormal: "Could I have a bag and the receipt, please?",
+                        ipa: "/kæn aɪ hæv ə bæɡ ænd ə rɪˈsiːt pliːz/",
+                        grammarHint: "Dùng 'Can I have a bag and a receipt, please?'; lưu ý chữ 'p' trong 'receipt' là âm câm.",
+                        hints: [
+                            { en: "a bag", vi: "một cái túi" },
+                            { en: "a receipt", vi: "một tờ hóa đơn / biên lai" }
+                        ],
+                        alternatives: [
+                            { label: "Dùng 'the receipt'", en: "Can I have a bag and the receipt, please?" },
+                            { label: "Lịch sự hơn", en: "Could I get a bag and a receipt, please?" }
+                        ],
+                        keywords: ["can", "have", "bag", "receipt", "please"],
+                        aiExplanation: {
+                            "context_summary": "Câu giao tiếp hoàn chỉnh ở bước cuối cùng khi mua đồ xong tại quầy thu ngân.",
+                            "grammar_points": [
+                                "'bag' và 'receipt' đều là danh từ đếm được số ít nên cần mạo từ 'a' hoặc 'the'.",
+                                "'receipt' là biên lai thanh toán dùng để đối chiếu, đổi trả hoặc hoàn thuế khi đi du lịch."
+                            ],
+                            "native_alternatives": [
+                                {
+                                    "en": "Could I get a bag and the receipt, please?",
+                                    "note_vi": "Rất tự nhiên, lịch sự tại quầy thu ngân."
+                                },
+                                {
+                                    "en": "I don't need a bag, just the receipt please.",
+                                    "note_vi": "Hữu ích khi bạn đã mang sẵn túi riêng và chỉ cần lấy biên lai."
+                                }
+                            ],
+                            "pro_tip": "Chú ý phát âm 'receipt': chữ 'p' hoàn toàn CÂM, đọc là /rɪˈsiːt/ (ri-sít), tuyệt đối không đọc thành 'ri-síp'."
+                        }
+                    }
+                ]
             }
 
 
@@ -2288,6 +4227,396 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "vi": "cái ô / cây dù",
                 "exampleEn": "Do you have an umbrella?",
                 "exampleVi": "Bạn có một chiếc ô không?"
+            },
+            {
+                "id": "v_s2_t4_01",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "bread",
+                "pos": "n",
+                "ipa": "/brɛd/",
+                "vi": "bánh mì (không đếm được)",
+                "exampleEn": "I usually eat bread and butter for breakfast.",
+                "exampleVi": "Mình thường ăn bánh mì với bơ vào bữa sáng."
+            },
+            {
+                "id": "v_s2_t4_02",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "butter",
+                "pos": "n",
+                "ipa": "/ˈbʌtər/",
+                "vi": "bơ (không đếm được)",
+                "exampleEn": "I usually eat bread and butter for breakfast.",
+                "exampleVi": "Mình thường ăn bánh mì với bơ vào bữa sáng."
+            },
+            {
+                "id": "v_s2_t4_03",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "rice",
+                "pos": "n",
+                "ipa": "/raɪs/",
+                "vi": "gạo, cơm (không đếm được)",
+                "exampleEn": "We need to buy some rice and eggs.",
+                "exampleVi": "Chúng mình cần mua một ít gạo và trứng."
+            },
+            {
+                "id": "v_s2_t4_04",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "egg",
+                "pos": "n",
+                "ipa": "/ɛɡ/",
+                "vi": "quả trứng",
+                "exampleEn": "We need to buy some rice and eggs.",
+                "exampleVi": "Chúng mình cần mua một ít gạo và trứng."
+            },
+            {
+                "id": "v_s2_t4_05",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "travel",
+                "level": "A1",
+                "term": "information",
+                "pos": "n",
+                "ipa": "/ˌɪnfərˈmeɪʃən/",
+                "vi": "thông tin (không đếm được)",
+                "exampleEn": "I need some information about the flight.",
+                "exampleVi": "Mình cần một ít thông tin về chuyến bay."
+            },
+            {
+                "id": "v_s2_t4_06",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "travel",
+                "level": "A1",
+                "term": "flight",
+                "pos": "n",
+                "ipa": "/flaɪt/",
+                "vi": "chuyến bay",
+                "exampleEn": "I need some information about the flight.",
+                "exampleVi": "Mình cần một ít thông tin về chuyến bay."
+            },
+            {
+                "id": "v_s2_t4_07",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "orange",
+                "pos": "n",
+                "ipa": "/ˈɔːrɪndʒ/",
+                "vi": "quả cam",
+                "exampleEn": "How many oranges do you want to buy?",
+                "exampleVi": "Bạn muốn mua mấy quả cam?"
+            },
+            {
+                "id": "v_s2_t4_08",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "sugar",
+                "pos": "n",
+                "ipa": "/ˈʃʊɡər/",
+                "vi": "đường (không đếm được)",
+                "exampleEn": "How much sugar do you want in your coffee?",
+                "exampleVi": "Bạn muốn bao nhiêu đường trong cà phê?"
+            },
+            {
+                "id": "v_s2_t4_09",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "daily",
+                "level": "A1",
+                "term": "spend",
+                "pos": "v",
+                "ipa": "/spɛnd/",
+                "vi": "tiêu (tiền), dành (thời gian)",
+                "exampleEn": "How much money do you spend on food every week?",
+                "exampleVi": "Mỗi tuần bạn tiêu bao nhiêu tiền cho đồ ăn?"
+            },
+            {
+                "id": "v_s2_t4_10",
+                "stageId": "stage_2",
+                "structId": "struct_countable_how_much_many",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "cost",
+                "pos": "v",
+                "ipa": "/kɔːst/",
+                "vi": "có giá, tốn (tiền)",
+                "exampleEn": "How much does this shirt cost?",
+                "exampleVi": "Chiếc áo sơ mi này giá bao nhiêu?"
+            },
+            {
+                "id": "v_s2_t5_01",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "daily",
+                "level": "A1",
+                "term": "a lot of",
+                "pos": "phr",
+                "ipa": "/ə lɑːt ʌv/",
+                "vi": "rất nhiều",
+                "exampleEn": "I drink a lot of water every day.",
+                "exampleVi": "Mình uống rất nhiều nước mỗi ngày."
+            },
+            {
+                "id": "v_s2_t5_02",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "daily",
+                "level": "A1",
+                "term": "a few",
+                "pos": "phr",
+                "ipa": "/ə fjuː/",
+                "vi": "một vài (dùng với danh từ đếm được)",
+                "exampleEn": "I have a few close friends in Hanoi.",
+                "exampleVi": "Mình có vài người bạn thân ở Hà Nội."
+            },
+            {
+                "id": "v_s2_t5_03",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "a little",
+                "pos": "phr",
+                "ipa": "/ə ˈlɪtəl/",
+                "vi": "một ít, một chút (không đếm được)",
+                "exampleEn": "Can I have a little sugar in my tea?",
+                "exampleVi": "Cho mình xin một chút đường vào trà được không?"
+            },
+            {
+                "id": "v_s2_t5_04",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "customer",
+                "pos": "n",
+                "ipa": "/ˈkʌstəmər/",
+                "vi": "khách hàng",
+                "exampleEn": "This coffee shop always has a lot of customers.",
+                "exampleVi": "Quán cà phê này lúc nào cũng có rất nhiều khách."
+            },
+            {
+                "id": "v_s2_t5_05",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "daily",
+                "level": "A1",
+                "term": "close friend",
+                "pos": "n",
+                "ipa": "/kloʊz frɛnd/",
+                "vi": "bạn thân",
+                "exampleEn": "I have a few close friends in Hanoi.",
+                "exampleVi": "Mình có vài người bạn thân ở Hà Nội."
+            },
+            {
+                "id": "v_s2_t5_06",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "tomato",
+                "pos": "n",
+                "ipa": "/təˈmeɪtoʊ/",
+                "vi": "quả cà chua",
+                "exampleEn": "We need to buy a few tomatoes.",
+                "exampleVi": "Chúng mình cần mua vài quả cà chua."
+            },
+            {
+                "id": "v_s2_t5_07",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "daily",
+                "level": "A1",
+                "term": "minute",
+                "pos": "n",
+                "ipa": "/ˈmɪnɪt/",
+                "vi": "phút",
+                "exampleEn": "Please wait a few minutes.",
+                "exampleVi": "Làm ơn đợi một vài phút nhé."
+            },
+            {
+                "id": "v_s2_t5_08",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "pot",
+                "pos": "n",
+                "ipa": "/pɑːt/",
+                "vi": "cái nồi",
+                "exampleEn": "There is still a little rice in the pot.",
+                "exampleVi": "Vẫn còn một ít cơm trong nồi."
+            },
+            {
+                "id": "v_s2_t5_09",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "winter clothes",
+                "pos": "n",
+                "ipa": "/ˈwɪntər kloʊðz/",
+                "vi": "quần áo mùa đông",
+                "exampleEn": "I don't have many winter clothes.",
+                "exampleVi": "Mình không có nhiều quần áo mùa đông."
+            },
+            {
+                "id": "v_s2_t5_10",
+                "stageId": "stage_2",
+                "structId": "struct_quantifiers_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "cash",
+                "pos": "n",
+                "ipa": "/kæʃ/",
+                "vi": "tiền mặt",
+                "exampleEn": "I don't have any cash on me.",
+                "exampleVi": "Mình không mang theo chút tiền mặt nào cả."
+            },
+            {
+                "id": "v_s2_t6_01",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "I'd like",
+                "pos": "phr",
+                "ipa": "/aɪd laɪk/",
+                "vi": "tôi muốn (lịch sự khi gọi món/mua đồ)",
+                "exampleEn": "I'd like a bowl of beef pho, please.",
+                "exampleVi": "Mình muốn gọi một bát phở bò."
+            },
+            {
+                "id": "v_s2_t6_02",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "to go",
+                "pos": "phr",
+                "ipa": "/tuː ɡoʊ/",
+                "vi": "mang về, mang đi (đồ ăn/uống)",
+                "exampleEn": "I'd like it to go, please.",
+                "exampleVi": "Mình muốn mang về nhé."
+            },
+            {
+                "id": "v_s2_t6_03",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "bill",
+                "pos": "n",
+                "ipa": "/bɪl/",
+                "vi": "hóa đơn tính tiền (nhà hàng)",
+                "exampleEn": "Can I have the bill, please?",
+                "exampleVi": "Cho mình xin hóa đơn tính tiền nhé?"
+            },
+            {
+                "id": "v_s2_t6_04",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "just looking",
+                "pos": "phr",
+                "ipa": "/dʒʌst ˈlʊkɪŋ/",
+                "vi": "chỉ xem qua thôi",
+                "exampleEn": "No, thank you. I'm just looking.",
+                "exampleVi": "Không, cảm ơn bạn. Mình chỉ đang xem qua thôi."
+            },
+            {
+                "id": "v_s2_t6_05",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "travel",
+                "level": "A1",
+                "term": "souvenir",
+                "pos": "n",
+                "ipa": "/ˌsuːvəˈnɪr/",
+                "vi": "quà lưu niệm",
+                "exampleEn": "I'd like to buy a souvenir for my family.",
+                "exampleVi": "Mình muốn mua một món quà lưu niệm cho gia đình."
+            },
+            {
+                "id": "v_s2_t6_06",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "try on",
+                "pos": "phr.v",
+                "ipa": "/traɪ ɑːn/",
+                "vi": "mặc thử, đi thử",
+                "exampleEn": "Can I try this jacket on?",
+                "exampleVi": "Mình có thể thử chiếc áo khoác này không?"
+            },
+            {
+                "id": "v_s2_t6_07",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "fitting room",
+                "pos": "n",
+                "ipa": "/ˈfɪtɪŋ ruːm/",
+                "vi": "phòng thử đồ",
+                "exampleEn": "Excuse me, where is the fitting room?",
+                "exampleVi": "Xin lỗi, phòng thử đồ ở đâu vậy ạ?"
+            },
+            {
+                "id": "v_s2_t6_08",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "medium",
+                "pos": "n",
+                "ipa": "/ˈmiːdiəm/",
+                "vi": "cỡ vừa (size M)",
+                "exampleEn": "Do you have this in a medium?",
+                "exampleVi": "Bạn có chiếc này cỡ vừa không?"
+            },
+            {
+                "id": "v_s2_t6_09",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "pay by card",
+                "pos": "phr",
+                "ipa": "/peɪ baɪ kɑːrd/",
+                "vi": "thanh toán bằng thẻ",
+                "exampleEn": "Can I pay by card?",
+                "exampleVi": "Mình có thể thanh toán bằng thẻ không?"
+            },
+            {
+                "id": "v_s2_t6_10",
+                "stageId": "stage_2",
+                "structId": "struct_ordering_shopping_a1",
+                "topic": "food_shop",
+                "level": "A1",
+                "term": "receipt",
+                "pos": "n",
+                "ipa": "/rɪˈsiːt/",
+                "vi": "biên lai, hóa đơn thanh toán",
+                "exampleEn": "Can I have a bag and a receipt, please?",
+                "exampleVi": "Cho mình xin một cái túi và hóa đơn được không?"
             }
         ]
     });

@@ -1325,6 +1325,43 @@
             openStructureWorkspace(structId);
         }
 
+        function toggleRoadmapStage(stageId) {
+            if (!state.expandedRoadmapStages) state.expandedRoadmapStages = {};
+            state.expandedRoadmapStages[stageId] = !state.expandedRoadmapStages[stageId];
+            renderLearningRoadmap();
+        }
+
+        function toggleAllRoadmapStages(expandAll) {
+            state.roadmapAccordionInitialized = true;
+            state.expandedRoadmapStages = {};
+            if (expandAll && Array.isArray(ROADMAP_STAGES)) {
+                ROADMAP_STAGES.forEach(stg => {
+                    const hasContent = SENTENCE_STRUCTURES.some(st => st.stageId === stg.id);
+                    if (hasContent) state.expandedRoadmapStages[stg.id] = true;
+                });
+            }
+            renderLearningRoadmap();
+        }
+
+        function jumpToRoadmapStage(stageId) {
+            if (!state.expandedRoadmapStages) state.expandedRoadmapStages = {};
+            const stageStructs = SENTENCE_STRUCTURES.filter(st => st.stageId === stageId);
+            if (stageStructs.length > 0) {
+                state.expandedRoadmapStages[stageId] = true;
+                const firstIncomplete = stageStructs.find(st =>
+                    (st.situations || []).some(sit => (state.completedSituations[sit.id] || 0) < 7)
+                );
+                state.focusedRoadmapStructId = (firstIncomplete || stageStructs[0]).id;
+            }
+            renderLearningRoadmap();
+            setTimeout(() => {
+                const targetEl = document.getElementById(`roadmap-stage-card-${stageId}`);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 40);
+        }
+
         // Bảng màu nhận diện riêng cho 8 Chặng (tương thích cả Sáng & Tối)
         const STAGE_COLOR_THEMES = {
             1: { hex: '#4f46e5', soft: 'rgba(79, 70, 229, 0.11)', pillBg: 'rgba(79, 70, 229, 0.14)', pillText: '#4338ca' }, // Indigo
@@ -1336,10 +1373,6 @@
             7: { hex: '#7c3aed', soft: 'rgba(124, 58, 237, 0.11)', pillBg: 'rgba(124, 58, 237, 0.14)', pillText: '#6d28d9' }, // Violet
             8: { hex: '#0d9488', soft: 'rgba(13, 148, 136, 0.11)', pillBg: 'rgba(13, 148, 136, 0.14)', pillText: '#0f766e' }  // Teal
         };
-
-        function getStageColorTheme(stageNumber) {
-            return STAGE_COLOR_THEMES[stageNumber] || STAGE_COLOR_THEMES[1];
-        }
 
         function getStageColorTheme(stageNumber) {
             return STAGE_COLOR_THEMES[stageNumber] || STAGE_COLOR_THEMES[1];
@@ -1358,6 +1391,13 @@
         function renderLearningRoadmap() {
             const container = document.getElementById('structure-roadmap-view');
             if (!container) return;
+
+            // Tự động ẩn ô tìm kiếm thừa phía trên Chặng 1 (nếu còn trong DOM)
+            const redundantSearch = document.querySelector('#structure-mode-container input[placeholder*="Tìm bài"]');
+            if (redundantSearch) {
+                const searchWrapper = redundantSearch.closest('div.relative') || redundantSearch.parentElement;
+                if (searchWrapper) searchWrapper.classList.add('hidden');
+            }
 
             // Đồng bộ bộ đếm tổng trên góc phải
             let totalCompletedAll = 0;
@@ -1383,6 +1423,93 @@
                     : (SENTENCE_STRUCTURES[0] ? SENTENCE_STRUCTURES[0].id : null);
             }
 
+            // Khởi tạo trạng thái Accordion lần đầu: chỉ mở duy nhất Chặng đang học dở
+            if (!state.roadmapAccordionInitialized) {
+                state.expandedRoadmapStages = {};
+                const defaultOpenStageId = nextRecommendedStruct
+                    ? nextRecommendedStruct.stageId
+                    : (ROADMAP_STAGES[0] ? ROADMAP_STAGES[0].id : null);
+                if (defaultOpenStageId) {
+                    state.expandedRoadmapStages[defaultOpenStageId] = true;
+                }
+                state.roadmapAccordionInitialized = true;
+            }
+            if (!state.expandedRoadmapStages) state.expandedRoadmapStages = {};
+
+            const contentStages = ROADMAP_STAGES.filter(stg => SENTENCE_STRUCTURES.some(st => st.stageId === stg.id));
+            const anyStageExpanded = contentStages.some(stg => Boolean(state.expandedRoadmapStages[stg.id]));
+
+            // Thanh nhảy nhanh 8 Chặng + Nút Mở/Thu gọn tất cả
+            const quickPillsHtml = ROADMAP_STAGES.map(stageInfo => {
+                const theme = getStageColorTheme(stageInfo.number);
+                const stageStructs = SENTENCE_STRUCTURES.filter(st => st.stageId === stageInfo.id);
+                const hasContent = stageStructs.length > 0;
+                const isExpanded = hasContent && Boolean(state.expandedRoadmapStages[stageInfo.id]);
+
+                let stageTotal = 0;
+                let stageDone = 0;
+                stageStructs.forEach(st => {
+                    stageTotal += (st.situations || []).length;
+                    stageDone += (st.situations || []).filter(sit => (state.completedSituations[sit.id] || 0) >= 7).length;
+                });
+                const isMastered = hasContent && stageTotal > 0 && stageDone === stageTotal;
+                const isCurrentStage = nextRecommendedStruct && nextRecommendedStruct.stageId === stageInfo.id;
+
+                if (!hasContent) {
+                    return `
+                        <button type="button" onclick="jumpToRoadmapStage('${stageInfo.id}')" title="${stageInfo.title} (Sắp ra mắt)"
+                            class="shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-50 text-slate-400 border border-slate-200/70 hover:bg-slate-100 transition-all">
+                            Chặng ${stageInfo.number}
+                        </button>`;
+                }
+
+                if (isExpanded) {
+                    const activeBg = isMastered ? '#059669' : theme.hex;
+                    return `
+                        <button type="button" onclick="jumpToRoadmapStage('${stageInfo.id}')" title="${stageInfo.title}"
+                            class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-white shadow-2xs transition-all inline-flex items-center gap-1"
+                            style="background:${activeBg};">
+                            ${isMastered ? '<i class="fa-solid fa-check text-[9px]"></i>' : ''}
+                            <span>Chặng ${stageInfo.number}</span>
+                        </button>`;
+                }
+
+                if (isMastered) {
+                    return `
+                        <button type="button" onclick="jumpToRoadmapStage('${stageInfo.id}')" title="${stageInfo.title} (Đã hoàn thành)"
+                            class="shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-all inline-flex items-center gap-1">
+                            <i class="fa-solid fa-check text-[9px]"></i>
+                            <span>Chặng ${stageInfo.number}</span>
+                        </button>`;
+                }
+
+                return `
+                    <button type="button" onclick="jumpToRoadmapStage('${stageInfo.id}')" title="${stageInfo.title}"
+                        class="shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200/80 transition-all inline-flex items-center gap-1.5">
+                        ${isCurrentStage ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${theme.hex};"></span>` : ''}
+                        <span>Chặng ${stageInfo.number}</span>
+                    </button>`;
+            }).join('');
+
+            const quickJumpBarHtml = `
+                <div class="bg-white p-3 sm:p-3.5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] sm:text-xs font-extrabold text-slate-500 flex items-center gap-1.5">
+                            <i class="fa-solid fa-compass text-indigo-500"></i>
+                            <span>Chọn nhanh Chặng học</span>
+                        </span>
+                        <button type="button" onclick="toggleAllRoadmapStages(${anyStageExpanded ? 'false' : 'true'})"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition-all inline-flex items-center gap-1">
+                            <i class="fa-solid ${anyStageExpanded ? 'fa-angles-up' : 'fa-angles-down'} text-[10px]"></i>
+                            <span>${anyStageExpanded ? 'Thu gọn tất cả' : 'Mở tất cả'}</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                        ${quickPillsHtml}
+                    </div>
+                </div>
+            `;
+
             const stagesHtml = ROADMAP_STAGES.map((stageInfo) => {
                 const theme = getStageColorTheme(stageInfo.number);
                 const stageStructs = SENTENCE_STRUCTURES.filter(st => st.stageId === stageInfo.id);
@@ -1390,8 +1517,8 @@
 
                 if (!hasContent) {
                     return `
-                        <div class="relative bg-white/70 rounded-2xl border border-dashed border-slate-300/90 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 opacity-80"
-                             style="border-left: 5px solid ${theme.hex};">
+                        <div id="roadmap-stage-card-${stageInfo.id}" class="relative bg-white/70 rounded-2xl border border-dashed border-slate-300/90 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 opacity-80"
+                             style="border-left: 5px solid ${theme.hex}; scroll-margin-top: 84px;">
                             <div class="flex items-center gap-3 min-w-0 flex-1">
                                 <div class="w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0"
                                      style="background: ${theme.pillBg}; color: ${theme.hex};">
@@ -1421,8 +1548,10 @@
                 const stagePercent = stageTotalSits > 0 ? Math.round((stageDoneSits / stageTotalSits) * 100) : 0;
                 const isStageMastered = stageTotalSits > 0 && stageDoneSits === stageTotalSits;
                 const accentHex = isStageMastered ? '#059669' : theme.hex;
+                const isExpanded = Boolean(state.expandedRoadmapStages[stageInfo.id]);
+                const stageHasNext = nextRecommendedStruct && nextRecommendedStruct.stageId === stageInfo.id;
 
-                const stationsHtml = stageStructs.map((st, idx) => {
+                const stationsHtml = !isExpanded ? '' : stageStructs.map((st, idx) => {
                     const total = (st.situations || []).length;
                     const done = (st.situations || []).filter(sit => (state.completedSituations[sit.id] || 0) >= 7).length;
                     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
@@ -1515,7 +1644,7 @@
                     `;
                 }).join('');
 
-                const checkpointBtnHtml = (stageStructs.length >= 2 || stageTotalSits >= 5) ? `
+                const checkpointBtnHtml = (isExpanded && (stageStructs.length >= 2 || stageTotalSits >= 5)) ? `
                     <div class="pt-2 pl-11">
                         <button type="button" onclick="startStageCheckpointReview('${stageInfo.id}')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-sm transition-all">
                             <i class="fa-solid fa-trophy text-amber-100"></i>
@@ -1524,11 +1653,21 @@
                     </div>
                 ` : '';
 
+                const collapsedStatusTag = !isExpanded
+                    ? (isStageMastered
+                        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">Hoàn thành</span>`
+                        : (stageHasNext
+                            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white" style="background:${accentHex};">Đang học</span>`
+                            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/80 text-slate-600 border border-slate-200/80">${stageStructs.length} trạm</span>`))
+                    : '';
+
                 return `
-                    <div class="bg-white rounded-3xl border ${isStageMastered ? 'border-emerald-300' : 'border-slate-200/90'} shadow-sm overflow-hidden"
-                         style="border-left: 5px solid ${accentHex};">
-                        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3"
-                             style="background: linear-gradient(90deg, ${isStageMastered ? 'rgba(16, 185, 129, 0.12)' : theme.soft} 0%, transparent 78%);">
+                    <div id="roadmap-stage-card-${stageInfo.id}" class="bg-white rounded-3xl border ${isStageMastered ? 'border-emerald-300' : 'border-slate-200/90'} shadow-sm overflow-hidden transition-all"
+                         style="border-left: 5px solid ${accentHex}; scroll-margin-top: 84px;">
+                        <div onclick="toggleRoadmapStage('${stageInfo.id}')"
+                             class="px-5 py-4 ${isExpanded ? 'border-b border-slate-100' : ''} flex flex-wrap items-center justify-between gap-3 cursor-pointer select-none transition-colors"
+                             style="background: linear-gradient(90deg, ${isStageMastered ? 'rgba(16, 185, 129, 0.12)' : theme.soft} 0%, transparent 78%);"
+                             title="${isExpanded ? 'Bấm để thu gọn chặng này' : 'Bấm để mở danh sách trạm'}">
                             <div class="flex items-start gap-3 min-w-0 flex-1">
                                 <div class="w-10 h-10 rounded-2xl text-white font-extrabold text-base flex items-center justify-center shadow-xs shrink-0"
                                      style="background:${accentHex};">
@@ -1539,24 +1678,30 @@
                                         <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">${stageInfo.title}</h3>
                                         <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold"
                                               style="background:${theme.pillBg}; color:${accentHex};">${stageInfo.levelRange}</span>
+                                        ${collapsedStatusTag}
                                     </div>
-                                    <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${stageInfo.desc}</p>
+                                    <p class="text-xs text-slate-500 mt-0.5 leading-relaxed ${isExpanded ? '' : 'line-clamp-1'}">${stageInfo.desc}</p>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-2.5 shrink-0">
+                            <div class="flex items-center gap-3 shrink-0">
                                 <div class="text-right">
                                     <div class="text-xs font-extrabold" style="color:${accentHex};">${stageDoneSits}/${stageTotalSits} câu</div>
-                                    <div class="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                                    <div class="w-20 sm:w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
                                         <div class="h-full rounded-full transition-all duration-500" style="width: ${stagePercent}%; background:${accentHex};"></div>
                                     </div>
                                 </div>
+                                <span class="w-7 h-7 rounded-xl bg-white/90 border border-slate-200/80 text-slate-500 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}"></i>
+                                </span>
                             </div>
                         </div>
 
-                        <div class="p-4 sm:p-5">
-                            ${stationsHtml}
-                            ${checkpointBtnHtml}
-                        </div>
+                        ${isExpanded ? `
+                            <div class="p-4 sm:p-5">
+                                ${stationsHtml}
+                                ${checkpointBtnHtml}
+                            </div>
+                        ` : ''}
                     </div>
                 `;
             }).join('');
@@ -1568,7 +1713,7 @@
                 </div>
             ` : '';
 
-            container.innerHTML = emptyBannerHtml + stagesHtml;
+            container.innerHTML = quickJumpBarHtml + emptyBannerHtml + stagesHtml;
         }
 
         function startStageCheckpointReview(stageId) {

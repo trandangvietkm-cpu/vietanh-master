@@ -366,8 +366,27 @@
         return "💡";
     }
 
+    function getVocabSrsBox(item) {
+        if (!item) return 1;
+        if (window.SrsVocabEngine && typeof window.SrsVocabEngine.getVocabBox === 'function') {
+            return window.SrsVocabEngine.getVocabBox(item);
+        }
+        if (item.foreverMastered) return 4;
+        const stage = Number(item.reviewStage) || 0;
+        if (stage <= 0) return 1;
+        if (stage === 1) return 2;
+        if (stage === 2) return 3;
+        return 4;
+    }
+
     function isVocabDueForReview(item) {
-        if (!item || !item.mastered || item.foreverMastered || !item.nextReviewDue) return false;
+        if (!item || item.foreverMastered) return false;
+        if (window.SrsVocabEngine && typeof window.SrsVocabEngine.isDueForReview === 'function') {
+            return window.SrsVocabEngine.isDueForReview(item);
+        }
+        const box = getVocabSrsBox(item);
+        if (box === 1) return true;
+        if (!item.nextReviewDue) return true;
         return new Date(item.nextReviewDue).getTime() <= Date.now();
     }
 
@@ -389,6 +408,12 @@
                 }
                 if (!item.emoji) {
                     item.emoji = suggestVisualEmoji(item.en, item.vi);
+                    modified = true;
+                }
+                // Tự đồng bộ trường mastered theo chuẩn 1 nguồn SRS (chỉ true khi đạt Hộp 4)
+                const shouldMastered = getVocabSrsBox(item) >= 4;
+                if (Boolean(item.mastered) !== shouldMastered) {
+                    item.mastered = shouldMastered;
                     modified = true;
                 }
             });
@@ -758,6 +783,9 @@
     let flashcardIndex = 0;
     let isFlashcardFlipped = false;
     let flashcardOrder = null;
+    let flashcardMode = localStorage.getItem('va_fc_mode') || 'en_vi'; // 'en_vi' | 'vi_en' | 'audio'
+    let flashcardAutoSpeak = localStorage.getItem('va_fc_auto_speak') !== '0'; // Mặc định bật
+    let currentFlashcardDeck = [];
 
     function injectVocabSubTabsIntoNotebook() {
         const notebookView = document.getElementById('view-notebook');
@@ -853,50 +881,27 @@
         renderVocabSection();
     };
 
-    // Lộ trình 6 mốc Spaced Repetition: 3 ngày -> 7 ngày -> 14 ngày -> 30 ngày -> 90 ngày -> 🏆 Đã thuộc vĩnh viễn
-    window.toggleVocabMastered = function (id) {
+    // Chỉ cho phép đưa từ Đã thuộc (Hộp 4) về lại Hộp 1 nếu người học muốn ôn lại từ đầu
+    window.resetVocabToBox1 = function (id) {
         const list = getVocabBank();
         const target = list.find(item => item.id === id);
         if (!target) return;
 
-        const isDue = isVocabDueForReview(target);
-        if (!target.mastered || isDue) {
-            target.mastered = true;
-            const stage = (target.reviewStage || 0) + 1;
-            target.reviewStage = stage;
+        if (!confirm(`Đưa từ "${target.en}" về lại Hộp 1 để luyện lại từ đầu theo SRS?`)) return;
 
-            const daysMap = { 1: 3, 2: 7, 3: 14, 4: 30, 5: 90 };
-
-            if (stage >= 6) {
-                target.foreverMastered = true;
-                target.nextReviewDue = null;
-                if (typeof addXP === 'function') addXP(5);
-                if (typeof showToast === 'function') {
-                    showToast(`🏆 Tuyệt đỉnh! Bạn đã chinh phục vĩnh viễn từ "${target.en}" qua 6 chu kỳ (+5 XP)!`, "success");
-                }
-            } else {
-                target.foreverMastered = false;
-                const waitDays = daysMap[stage];
-                const due = new Date();
-                due.setDate(due.getDate() + waitDays);
-                target.nextReviewDue = due.toISOString();
-
-                if (typeof showToast === 'function') {
-                    showToast(`🎉 Đã thuộc "${target.en}" (Mốc ${stage}/6)! Hẹn kiểm tra lại sau ${waitDays} ngày nữa.`, "success");
-                }
-            }
-        } else {
-            target.mastered = false;
-            target.foreverMastered = false;
-            target.reviewStage = 0;
-            target.nextReviewDue = null;
-            if (typeof showToast === 'function') {
-                showToast(`Đã đưa "${target.en}" về lại danh sách Đang học.`, "info");
-            }
-        }
+        target.mastered = false;
+        target.foreverMastered = false;
+        target.reviewStage = 0;
+        target.nextReviewDue = null;
 
         saveVocabBank(list);
+        if (typeof window.syncSrsVocabTabInReview === 'function') {
+            window.syncSrsVocabTabInReview();
+        }
         renderVocabSection();
+        if (typeof showToast === 'function') {
+            showToast(`↺ Đã đưa "${target.en}" về lại Hộp 1 để học lại.`, "info");
+        }
     };
 
     window.deleteVocabItem = function (id) {
@@ -914,6 +919,16 @@
         }
     };
 
+    function autoSpeakActiveFlashcard(delayMs = 80) {
+        if (!isFlashcardMode || currentFlashcardDeck.length === 0) return;
+        const idx = Math.min(flashcardIndex, currentFlashcardDeck.length - 1);
+        const item = currentFlashcardDeck[idx];
+        if (!item || !item.id) return;
+        setTimeout(() => {
+            if (isFlashcardMode) window.speakVocabById(item.id, 'en', null, 0.9);
+        }, delayMs);
+    }
+
     window.toggleVocabFlashcardMode = function () {
         isFlashcardMode = !isFlashcardMode;
         flashcardIndex = 0;
@@ -922,19 +937,50 @@
         const btnText = document.getElementById('toggle-flashcard-text');
         if (btnText) btnText.innerText = isFlashcardMode ? "Xem dạng Danh sách" : "Luyện Flashcard";
         renderVocabSection();
+        if (isFlashcardMode && flashcardMode === 'audio') {
+            autoSpeakActiveFlashcard(120);
+        }
+    };
+
+    window.setFlashcardStudyMode = function (mode) {
+        if (!['en_vi', 'vi_en', 'audio'].includes(mode)) return;
+        flashcardMode = mode;
+        localStorage.setItem('va_fc_mode', mode);
+        isFlashcardFlipped = false;
+        renderVocabSection();
+        if (mode === 'audio') {
+            autoSpeakActiveFlashcard(100);
+        }
+    };
+
+    window.toggleFlashcardAutoSpeak = function () {
+        flashcardAutoSpeak = !flashcardAutoSpeak;
+        localStorage.setItem('va_fc_auto_speak', flashcardAutoSpeak ? '1' : '0');
+        renderVocabSection();
+        if (typeof showToast === 'function') {
+            showToast(flashcardAutoSpeak ? "🔊 Đã bật tự động phát âm khi lật thẻ" : "🔇 Đã tắt tự động phát âm khi lật thẻ", "info");
+        }
     };
 
     window.flipCurrentFlashcard = function () {
         isFlashcardFlipped = !isFlashcardFlipped;
         renderVocabSection();
+        if (isFlashcardFlipped && flashcardAutoSpeak) {
+            autoSpeakActiveFlashcard(60);
+        }
     };
 
     window.stepFlashcard = function (delta, totalLen) {
-        if (totalLen <= 0) return;
-        flashcardIndex = (flashcardIndex + delta + totalLen) % totalLen;
+        const len = totalLen || currentFlashcardDeck.length;
+        if (len <= 0) return;
+        flashcardIndex = (flashcardIndex + delta + len) % len;
         isFlashcardFlipped = false;
         renderVocabSection();
+        if (flashcardMode === 'audio') {
+            autoSpeakActiveFlashcard(100);
+        }
     };
+
     window.shuffleVocabFlashcards = function () {
         const list = getVocabBank().map(v => v.id);
         for (let i = list.length - 1; i > 0; i--) {
@@ -945,10 +991,42 @@
         flashcardIndex = 0;
         isFlashcardFlipped = false;
         renderVocabSection();
+        if (flashcardMode === 'audio') {
+            autoSpeakActiveFlashcard(120);
+        }
         if (typeof showToast === 'function') {
             showToast("🔀 Đã xáo trộn thứ tự thẻ Flashcard!", "info");
         }
     };
+
+    // Phím tắt nhanh cho Flashcard trên máy tính: Space (Lật), ← / → (Chuyển thẻ), R (Nghe lại)
+    document.addEventListener('keydown', (e) => {
+        if (!isFlashcardMode || currentNotebookSubTab !== 'vocab') return;
+        const nbView = document.getElementById('view-notebook');
+        if (!nbView || nbView.classList.contains('hidden')) return;
+        if (currentFlashcardDeck.length === 0) return;
+
+        // Không kích hoạt phím tắt khi đang gõ trong ô nhập liệu hoặc đang mở cửa sổ popup
+        const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
+        if (document.getElementById('quick-add-vocab-modal') || document.getElementById('quick-add-sentence-modal')) return;
+
+        if (e.code === 'Space' || e.key === ' ') {
+            e.preventDefault();
+            window.flipCurrentFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            window.stepFlashcard(-1, currentFlashcardDeck.length);
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            window.stepFlashcard(1, currentFlashcardDeck.length);
+        } else if (e.key === 'r' || e.key === 'R') {
+            // Ở mặt trước chế độ Việt -> Anh không tự đọc để tránh lộ đáp án
+            if (flashcardMode === 'vi_en' && !isFlashcardFlipped) return;
+            e.preventDefault();
+            autoSpeakActiveFlashcard(0);
+        }
+    });
 
     // Đọc từ hoặc câu ví dụ trực tiếp theo ID (Không bao giờ bị lỗi với dấu nháy đơn ' như one's, I'm, don't)
     window.speakVocabById = function (vocabId, field, btnEl, rate = 0.9) {
@@ -1031,8 +1109,8 @@
         }
 
         const dueCount = allVocab.filter(v => isVocabDueForReview(v)).length;
-        const learningCount = allVocab.filter(v => !v.mastered || isVocabDueForReview(v)).length;
-        const masteredCount = allVocab.filter(v => v.mastered && !isVocabDueForReview(v)).length;
+        const learningCount = allVocab.filter(v => getVocabSrsBox(v) < 4).length;
+        const masteredCount = allVocab.filter(v => getVocabSrsBox(v) >= 4).length;
 
         const qTrimmed = String(vocabSearchQuery || '').trim();
         const qNorm = qTrimmed
@@ -1040,9 +1118,10 @@
             : '';
 
         const filtered = allVocab.filter(v => {
-            if (vocabFilterMode === 'learning' && !(!v.mastered || isVocabDueForReview(v))) return false;
+            const boxNum = getVocabSrsBox(v);
+            if (vocabFilterMode === 'learning' && boxNum >= 4) return false;
             if (vocabFilterMode === 'due' && !isVocabDueForReview(v)) return false;
-            if (vocabFilterMode === 'mastered' && !(v.mastered && !isVocabDueForReview(v))) return false;
+            if (vocabFilterMode === 'mastered' && boxNum < 4) return false;
             if (!isFlashcardMode && vocabLevelFilter !== 'all') {
                 const itemLvl = String(v.level || 'A2').toUpperCase();
                 if (itemLvl !== vocabLevelFilter) return false;
@@ -1173,7 +1252,7 @@
             return;
         }
 
-        // CHẾ ĐỘ FLASHCARD LẬT THẺ
+        // CHẾ ĐỘ FLASHCARD LẬT THẺ (3 CHẾ ĐỘ: ANH->VIỆT ẨN IPA | VIỆT->ANH | NGHE->ĐOÁN)
         if (isFlashcardMode) {
             const deck = Array.isArray(flashcardOrder)
                 ? [...filtered].sort((a, b) => {
@@ -1183,6 +1262,7 @@
                 })
                 : filtered;
 
+            currentFlashcardDeck = deck;
             const idx = Math.min(flashcardIndex, deck.length - 1);
             const item = deck[idx];
             const visualIcon = item.emoji || suggestVisualEmoji(item.en, item.vi);
@@ -1193,8 +1273,115 @@
                 ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200/80">${posVal}</span>`
                 : '';
 
-            container.innerHTML = filterBarHTML + `
-                <div class="bg-white rounded-3xl border-2 border-indigo-200/80 shadow-md p-6 sm:p-8 max-w-xl mx-auto space-y-6 text-center">
+            const modeBtnCls = (m) => flashcardMode === m
+                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-2xs transition-all'
+                : 'px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-white hover:text-indigo-700 transition-all';
+
+            const studyModeBarHTML = `
+                <div class="max-w-xl mx-auto flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-2xl border border-slate-200/90 shadow-2xs">
+                    <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl flex-wrap">
+                        <button type="button" onclick="setFlashcardStudyMode('en_vi')" class="${modeBtnCls('en_vi')}" title="Hiện từ tiếng Anh (ẩn IPA) → Đoán cách đọc & nghĩa">
+                            Anh → Việt
+                        </button>
+                        <button type="button" onclick="setFlashcardStudyMode('vi_en')" class="${modeBtnCls('vi_en')}" title="Hiện nghĩa tiếng Việt → Bật ra từ tiếng Anh">
+                            Việt → Anh
+                        </button>
+                        <button type="button" onclick="setFlashcardStudyMode('audio')" class="${modeBtnCls('audio')}" title="Nghe phát âm → Đoán từ & nghĩa">
+                            <i class="fa-solid fa-headphones mr-1 text-[11px]"></i>Nghe → Đoán
+                        </button>
+                    </div>
+                    <button type="button" onclick="toggleFlashcardAutoSpeak()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${flashcardAutoSpeak ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'}"
+                        title="Tự động đọc phát âm chuẩn khi lật sang mặt đáp án">
+                        <i class="fa-solid ${flashcardAutoSpeak ? 'fa-volume-high' : 'fa-volume-xmark'} text-[11px]"></i>
+                        <span>Tự đọc khi lật</span>
+                    </button>
+                </div>
+            `;
+
+            // Nội dung Mặt trước tùy theo 3 chế độ (đã bỏ lặp nhãn từ loại vì góc trên bên trái đã có)
+            let frontFaceHTML = '';
+            if (flashcardMode === 'vi_en') {
+                frontFaceHTML = `
+                    <div class="text-3xl mb-1">${visualIcon}</div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">Mặt trước (Việt → Anh) — Tự bật ra từ tiếng Anh</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">${item.vi}</h3>
+                    <p class="text-[11px] text-slate-400 mt-2">Chạm thẻ để lật xem từ tiếng Anh, phiên âm &amp; ví dụ</p>
+                `;
+            } else if (flashcardMode === 'audio') {
+                frontFaceHTML = `
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">Mặt trước (Nghe → Đoán) — Nghe kỹ &amp; đoán từ</span>
+                    <button type="button" onclick="event.stopPropagation(); speakVocabById('${item.id}', 'en', this, 0.9)"
+                        class="mt-2 w-16 h-16 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-200 flex items-center justify-center text-2xl transition-all active:scale-95"
+                        title="Bấm để nghe lại phát âm (Phím R)">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="mt-2">
+                        <button type="button" onclick="event.stopPropagation(); speakVocabById('${item.id}', 'en', this, 0.72)"
+                            class="px-3 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 transition-all"
+                            title="Nghe chậm 0.7x">
+                            <i class="fa-solid fa-gauge-simple-low mr-1"></i>Nghe chậm
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1.5">Chạm khoảng trống trên thẻ để lật kiểm tra từ &amp; nghĩa</p>
+                `;
+            } else {
+                // Chế độ 1: Anh -> Việt (ẩn IPA ở mặt trước để tự nhớ cách đọc)
+                frontFaceHTML = `
+                    <div class="text-3xl mb-1">${visualIcon}</div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">Mặt trước (Anh → Việt) — Tự nhẩm cách đọc &amp; nghĩa</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${item.en}</h3>
+                    <p class="text-[11px] text-slate-400 mt-2">Chạm thẻ để lật kiểm tra phiên âm IPA &amp; nghĩa</p>
+                `;
+            }
+
+            // Nội dung Mặt sau (Đầy đủ Tiếng Anh + IPA + Nghĩa Việt + Câu ví dụ + Loa)
+            const exampleBlockHTML = item.exampleEn ? `
+                <div class="mt-2 pt-2.5 border-t border-emerald-200/80 text-xs text-slate-600 w-full max-w-md flex items-center justify-center gap-2.5">
+                    <div class="text-center">
+                        <p class="font-semibold text-slate-800 italic">"${item.exampleEn}"</p>
+                        ${item.exampleVi ? `<p class="text-[11px] text-slate-500 mt-0.5">${item.exampleVi}</p>` : ''}
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); speakVocabById('${item.id}', 'example', this, 0.92)" class="w-8 h-8 rounded-full bg-white text-emerald-600 hover:bg-emerald-600 hover:text-white border border-emerald-200 shadow-2xs flex items-center justify-center shrink-0 transition-all" title="Nghe câu ví dụ">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                </div>
+            ` : '';
+
+            const isEnMainOnBack = (flashcardMode === 'vi_en' || flashcardMode === 'audio');
+            const backFaceHTML = `
+                ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.en}" class="w-20 h-20 object-cover rounded-2xl border border-emerald-200 shadow-2xs mb-1" onerror="this.style.display='none'">` : `<div class="text-3xl mb-1">${visualIcon}</div>`}
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Mặt sau (Đáp án &amp; Ngữ cảnh thực tế)</span>
+                ${isEnMainOnBack ? `
+                    <div class="flex items-center justify-center gap-2 mt-1 flex-wrap">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-indigo-900">${item.en}</h3>
+                        <button type="button" onclick="event.stopPropagation(); speakVocabById('${item.id}', 'en', this, 0.9)" class="w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-2xs transition-all" title="Nghe phát âm từ">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    ${item.ipa ? `<p class="font-mono text-xs sm:text-sm text-indigo-600">${item.ipa}</p>` : ''}
+                    <p class="text-base sm:text-lg font-extrabold text-emerald-800 mt-0.5">${item.vi}</p>
+                ` : `
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-1">${item.vi}</h3>
+                    <div class="flex items-center justify-center gap-2 flex-wrap">
+                        <span class="text-sm font-extrabold text-indigo-700">${item.en}</span>
+                        ${item.ipa ? `<span class="font-mono text-xs text-slate-600">${item.ipa}</span>` : ''}
+                        <button type="button" onclick="event.stopPropagation(); speakVocabById('${item.id}', 'en', this, 0.9)" class="w-7 h-7 rounded-full bg-white text-indigo-600 hover:bg-indigo-600 hover:text-white border border-indigo-200 flex items-center justify-center transition-all" title="Nghe phát âm từ">
+                            <i class="fa-solid fa-volume-high text-[11px]"></i>
+                        </button>
+                    </div>
+                `}
+                ${exampleBlockHTML}
+            `;
+
+            // Luôn giữ nút Lật thẻ cố định ở giữa "Trước" và "Tiếp"
+            const centerActionBtnHTML = `
+                <button type="button" onclick="flipCurrentFlashcard()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition-all">
+                    <i class="fa-solid fa-rotate mr-1.5"></i>${isFlashcardFlipped ? 'Lật lại mặt trước' : 'Lật xem đáp án'}
+                </button>`;
+
+            container.innerHTML = filterBarHTML + studyModeBarHTML + `
+                <div class="bg-white rounded-3xl border-2 border-indigo-200/80 shadow-md p-6 sm:p-8 max-w-xl mx-auto space-y-5 text-center">
                     <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-400">
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">${item.topic || 'Từ vựng'} • ${item.level || 'A2'}</span>
@@ -1203,60 +1390,31 @@
                         <span class="shrink-0">Thẻ ${idx + 1} / ${deck.length}</span>
                     </div>
 
-                    <div onclick="flipCurrentFlashcard()" class="cursor-pointer min-h-[210px] rounded-2xl border-2 border-dashed ${isFlashcardFlipped ? 'border-emerald-300 bg-emerald-50/40' : 'border-indigo-200 bg-slate-50/70'} p-6 flex flex-col items-center justify-center gap-2 transition-all select-none">
-                        ${!isFlashcardFlipped ? `
-                            <div class="text-3xl mb-1">${visualIcon}</div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">Mặt trước (Tiếng Anh) — Chạm để lật xem nghĩa</span>
-                            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${item.en}</h3>
-                            <div class="flex items-center justify-center gap-2 mt-0.5">
-                                ${posVal ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white text-slate-600 border border-slate-200">${posVal}</span>` : ''}
-                                <p class="font-mono text-xs sm:text-sm text-indigo-600">${item.ipa || ''}</p>
-                            </div>
-                        ` : `
-                            ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.en}" class="w-20 h-20 object-cover rounded-2xl border border-emerald-200 shadow-2xs mb-1" onerror="this.style.display='none'">` : `<div class="text-3xl mb-1">${visualIcon}</div>`}
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Mặt sau (Nghĩa & Ngữ cảnh thực tế)</span>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-900 mt-1">${item.vi}</h3>
-                            <p class="text-sm font-bold text-indigo-700">
-                                ${item.en}
-                                ${posVal ? `<span class="mx-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-white text-slate-600 border border-emerald-200">${posVal}</span>` : ''}
-                                <span class="font-mono text-xs font-normal text-slate-500">${item.ipa || ''}</span>
-                            </p>
-                            ${item.exampleEn ? `
-                                <div class="mt-2 pt-2.5 border-t border-emerald-200/80 text-xs text-slate-600 w-full max-w-md flex items-center justify-center gap-2.5">
-                                    <div class="text-center">
-                                        <p class="font-semibold text-slate-800 italic">"${item.exampleEn}"</p>
-                                        ${item.exampleVi ? `<p class="text-[11px] text-slate-500 mt-0.5">${item.exampleVi}</p>` : ''}
-                                    </div>
-                                    <button type="button" onclick="event.stopPropagation(); speakVocabById('${item.id}', 'example', this, 0.92)" class="w-8 h-8 rounded-full bg-white text-emerald-600 hover:bg-emerald-600 hover:text-white border border-emerald-200 shadow-2xs flex items-center justify-center shrink-0 transition-all" title="Nghe câu ví dụ">
-                                        <i class="fa-solid fa-volume-high text-xs"></i>
-                                    </button>
-                                </div>
-                            ` : ''}
-                        `}
+                    <div onclick="flipCurrentFlashcard()" class="cursor-pointer min-h-[225px] rounded-2xl border-2 border-dashed ${isFlashcardFlipped ? 'border-emerald-300 bg-emerald-50/40' : 'border-indigo-200 bg-slate-50/70'} p-6 flex flex-col items-center justify-center gap-2 transition-all select-none">
+                        ${!isFlashcardFlipped ? frontFaceHTML : backFaceHTML}
                     </div>
 
                     <div class="flex items-center justify-between gap-2 pt-1">
                         <button type="button" onclick="stepFlashcard(-1, ${deck.length})" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
                             <i class="fa-solid fa-chevron-left mr-1"></i>Trước
                         </button>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="speakVocabById('${item.id}', 'en', this, 0.9)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">
-                                <i class="fa-solid fa-volume-high mr-1"></i>Nghe phát âm
-                            </button>
-                            <button type="button" onclick="toggleVocabMastered('${item.id}')" class="px-3.5 py-2.5 rounded-xl border text-xs font-extrabold ${item.mastered && !isVocabDueForReview(item) ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50'}">
-                                <i class="fa-solid fa-check mr-1"></i>${item.foreverMastered ? '🏆 Đã thuộc' : (item.mastered && !isVocabDueForReview(item) ? `Đã thuộc (${getDaysUntilReview(item)} ngày)` : 'Đánh dấu thuộc')}
-                            </button>
-                        </div>
+                        ${centerActionBtnHTML}
                         <button type="button" onclick="stepFlashcard(1, ${deck.length})" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
                             Tiếp<i class="fa-solid fa-chevron-right ml-1"></i>
                         </button>
+                    </div>
+
+                    <div class="hidden sm:flex items-center justify-center gap-4 pt-2 border-t border-slate-100 text-[11px] font-semibold text-slate-400">
+                        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">Space</kbd> Lật thẻ</span>
+                        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">→</kbd> Chuyển thẻ</span>
+                        <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">R</kbd> Nghe lại</span>
                     </div>
                 </div>
                 <details class="group max-w-xl mx-auto mt-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
                     <summary class="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none list-none hover:bg-slate-50/80 transition-colors">
                         <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-800">
                             <i class="fa-solid fa-circle-info text-indigo-600"></i>
-                            <span>Flashcard là gì &amp; Cách lật thẻ nhớ lâu?</span>
+                            <span>Flashcard 3 chiều &amp; Cách lật thẻ nhớ sâu</span>
                         </span>
                         <span class="text-xs font-bold text-indigo-600 group-open:hidden">Xem hướng dẫn</span>
                         <span class="text-xs font-bold text-slate-400 hidden group-open:inline">Thu gọn</span>
@@ -1264,15 +1422,19 @@
                     <div class="px-4 pb-4 pt-2 border-t border-slate-100 text-left space-y-2.5 text-xs text-slate-600 leading-relaxed">
                         <div class="flex items-start gap-2">
                             <span class="text-indigo-500 font-black mt-0.5">1.</span>
-                            <p><strong class="text-slate-800">Gợi nhớ chủ động (Active Recall):</strong> Tự nhẩm nghĩa tiếng Việt và cách đọc trước khi chạm lật thẻ kiểm tra — đây là cách xóa bỏ "ảo giác đã thuộc" hiệu quả nhất.</p>
+                            <p><strong class="text-slate-800">Luyện đủ 3 chiều phản xạ (Đọc – Dịch – Nghe):</strong>
+                                <br>• <strong>Anh → Việt:</strong> Mặt trước chủ động ẩn phiên âm IPA để bạn tự nhớ cách đọc và nghĩa, rồi lật mặt sau đối chiếu chuẩn xác.
+                                <br>• <strong>Việt → Anh:</strong> Nhìn nghĩa tiếng Việt tự bật ra từ tiếng Anh — đây là chiều rèn từ vựng chủ động tốt nhất để mở miệng nói và dịch câu.
+                                <br>• <strong>Nghe → Đoán:</strong> Nghe âm thanh đoán mặt chữ và nghĩa (có nút <em>Nghe chậm</em>) để luyện đôi tai nhạy bén khi giao tiếp thật.
+                            </p>
                         </div>
                         <div class="flex items-start gap-2">
                             <span class="text-indigo-500 font-black mt-0.5">2.</span>
-                            <p><strong class="text-slate-800">Tránh học vẹt thứ tự:</strong> Bấm nút <strong>Xáo trộn thẻ</strong> thường xuyên để não nhận diện từ độc lập như khi giao tiếp thật.</p>
+                            <p><strong class="text-slate-800">Tự đọc khi lật &amp; Xáo trộn thẻ:</strong> Bật <strong>Tự đọc khi lật</strong> để tai nghe ngay phát âm chuẩn mỗi khi kiểm tra đáp án; bấm <strong>Xáo trộn thẻ</strong> thường xuyên để tránh học vẹt theo thứ tự.</p>
                         </div>
                         <div class="flex items-start gap-2">
                             <span class="text-indigo-500 font-black mt-0.5">3.</span>
-                            <p><strong class="text-slate-800">Ôn nhẹ, không áp lực điểm số:</strong> Dùng Flashcard để lướt nhanh 5 phút mỗi ngày làm nóng trí nhớ, sau đó kết hợp với <strong>Hộp ôn SRS (4 Hộp)</strong> để ghi nhớ vĩnh viễn.</p>
+                            <p><strong class="text-slate-800">Phím tắt &amp; Phối hợp với SRS:</strong> Trên máy tính bấm <kbd class="px-1 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Space</kbd> để lật, <kbd class="px-1 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">←</kbd>/<kbd class="px-1 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">→</kbd> chuyển thẻ, <kbd class="px-1 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">R</kbd> nghe lại. Dùng Flashcard lướt nhanh 3–5 phút mỗi ngày làm nóng trí nhớ, sau đó vào <strong>Ôn từ SRS</strong> để kiểm tra và nâng Hộp ghi nhớ dài hạn.</p>
                         </div>
                     </div>
                 </details>
@@ -1293,34 +1455,52 @@
                 ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200/80">${posVal}</span>`
                 : '';
 
-            const srsEngine = window.SrsVocabEngine;
-            const srsNorm = (srsEngine && typeof srsEngine.normalizeItem === 'function') ? srsEngine.normalizeItem(item) : null;
-            const srsBoxNum = srsNorm ? (srsNorm.srsBox || 1) : (item.mastered ? 4 : 1);
-            const srsIsDue = (srsNorm && typeof srsEngine.isDue === 'function') ? srsEngine.isDue(srsNorm) : isDue;
-
-            const boxLabels = {
-                1: { text: 'Hộp 1 • Mới', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
-                2: { text: 'Hộp 2 • Quen', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
-                3: { text: 'Hộp 3 • Vững', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
-                4: { text: '🏆 Đã thuộc (Hộp 4)', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
-            };
+            const srsBoxNum = getVocabSrsBox(item);
+            const srsIsDue = isVocabDueForReview(item);
+            const daysText = daysLeft > 0 ? ` • còn ${daysLeft} ngày` : '';
 
             let reviewStatusBadge = '';
-            if (item.foreverMastered || srsBoxNum >= 4 || (item.mastered && !srsIsDue)) {
-                reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${boxLabels[4].cls}">${boxLabels[4].text}</span>`;
+            if (item.foreverMastered) {
+                reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border bg-emerald-50 text-emerald-700 border-emerald-200">🏆 Thuộc vĩnh viễn</span>`;
+            } else if (srsBoxNum === 1) {
+                reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200">📦 Hộp 1 • Mới</span>`;
             } else if (srsIsDue) {
                 reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200">⏰ Đến hạn ôn • Hộp ${srsBoxNum}</span>`;
+            } else if (srsBoxNum === 2) {
+                reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border bg-amber-50 text-amber-700 border-amber-200">📦 Hộp 2 • Quen${daysText}</span>`;
+            } else if (srsBoxNum === 3) {
+                reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border bg-sky-50 text-sky-700 border-sky-200">📦 Hộp 3 • Vững${daysText}</span>`;
             } else {
-                const info = boxLabels[srsBoxNum] || boxLabels[1];
-                reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${info.cls}">📦 ${info.text}</span>`;
+                reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border bg-emerald-50 text-emerald-700 border-emerald-200">🏆 Đã thuộc (Hộp 4)${daysText}</span>`;
+            }
+
+            let footerActionBtn = '';
+            if (srsIsDue) {
+                const isUrgentDue = srsBoxNum >= 2;
+                footerActionBtn = `
+                    <button type="button" onclick="window.vaOpenSrsForWord ? window.vaOpenSrsForWord('${item.id}') : (window.vaOpenSrsVocabReview && window.vaOpenSrsVocabReview())"
+                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${isUrgentDue ? 'bg-rose-600 hover:bg-rose-700 text-white border-rose-600' : 'bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border-indigo-200'}">
+                        <i class="fa-solid fa-play mr-1 text-[10px]"></i>Ôn ngay
+                    </button>`;
+            } else if (srsBoxNum >= 4 || item.foreverMastered) {
+                footerActionBtn = `
+                    <button type="button" onclick="resetVocabToBox1('${item.id}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-800 border-slate-200 transition-all"
+                        title="Đưa từ về lại Hộp 1 để luyện lại từ đầu">
+                        <i class="fa-solid fa-rotate-left mr-1 text-[10px]"></i>Học lại
+                    </button>`;
             }
 
             const visualBoxHTML = item.imageUrl
                 ? `<img src="${item.imageUrl}" alt="${item.en}" class="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0" onerror="this.style.display='none'">`
                 : `<div class="w-10 h-10 rounded-xl bg-indigo-50/80 border border-indigo-100 flex items-center justify-center text-lg shrink-0">${visualIcon}</div>`;
 
+            const cardBorderCls = (srsBoxNum >= 2 && srsIsDue)
+                ? 'border-rose-300 bg-rose-50/15'
+                : (srsBoxNum >= 4 ? 'border-emerald-200 bg-emerald-50/10' : 'border-slate-200/90');
+
             return `
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border ${isDue ? 'border-rose-300 bg-rose-50/15' : item.mastered ? 'border-emerald-200 bg-emerald-50/10' : 'border-slate-200/90'} shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-3.5">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border ${cardBorderCls} shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-3.5">
                     
                     <!-- TẦNG 1: HEADER (NHÃN + 3 ICON GỌN) -->
                     <div class="flex items-center justify-between gap-2">
@@ -1369,12 +1549,10 @@
                         ` : ''}
                     </div>
 
-                    <!-- TẦNG 3: FOOTER CỐ ĐỊNH SÁT ĐÁY -->
-                    <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <!-- TẦNG 3: FOOTER THUẦN SRS (TRÁI: HỘP + NGÀY CÒN LẠI | PHẢI: ÔN NGAY / HỌC LẠI) -->
+                    <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 min-h-[34px]">
                         <div>${reviewStatusBadge}</div>
-                        <button type="button" onclick="toggleVocabMastered('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${item.mastered && !isDue ? 'bg-emerald-600 text-white border-emerald-600' : isDue ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400 hover:text-emerald-700'}">
-                            <i class="fa-solid fa-check mr-1"></i>${isDue ? 'Ôn xong' : item.mastered ? 'Đã thuộc' : 'Thuộc'}
-                        </button>
+                        <div>${footerActionBtn}</div>
                     </div>
                 </div>
             `;
