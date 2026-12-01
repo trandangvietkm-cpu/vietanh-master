@@ -22,8 +22,8 @@
 
     // ==================== LỚP 1: DỊCH VỤ DỮ LIỆU (SẴN SÀNG CHUYỂN DATABASE) ====================
     const WordDetailService = {
-        // Sau này lên Database (Supabase/Firebase), chỉ cần sửa đúng 2 hàm getCached & saveCache này
-        async getCached(word) {
+        // Sau này lên Database (Supabase/Firebase), chỉ cần sửa đúng 3 hàm này
+        getCachedSync(word) {
             const key = normalizeWord(word);
             if (!key) return null;
             try {
@@ -34,6 +34,10 @@
             }
         },
 
+        async getCached(word) {
+            return this.getCachedSync(word);
+        },
+
         async saveCache(word, payload) {
             const key = normalizeWord(word);
             if (!key || !payload) return;
@@ -41,6 +45,9 @@
                 const map = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
                 map[key] = { ...payload, cachedAt: new Date().toISOString() };
                 localStorage.setItem(CACHE_KEY, JSON.stringify(map));
+                global.dispatchEvent(new CustomEvent('va-word-detail-updated', {
+                    detail: { word: key, payload: map[key] }
+                }));
             } catch (e) {
                 console.warn('[WordDetailService] Không thể lưu cache:', e);
             }

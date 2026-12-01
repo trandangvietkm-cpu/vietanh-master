@@ -9,19 +9,23 @@
 // ==================== 1. LUYỆN NGHE–NÓI & SHADOWING (1 LÕI — 2 VỎ BỌC) ====================
 const audioDrillState = {
     isOpen: false,
-    mountMode: 'inline',   // 'inline' (Tab trong Trạm / Chủ đề tự do) | 'modal' (Popup mỏng cho Hộp ôn tập / Checkpoint)
+    mountMode: 'inline',   // 'inline' (Tab trong Trạm / Chủ đề tự do) | 'modal' (Popup mỏng cho Hộp ôn tập / Checkpoint / Sổ tay)
+    isVocabMode: false,    // true khi phát danh sách Từ vựng từ Sổ tay
+    isNotebookMode: false, // true khi phát Podcast từ Sổ tay (Từ vựng hoặc Mẫu câu)
     structId: null,
     title: '',
     situations: [],
     index: 0,
-    mode: 'reflex',        // 'reflex' (Việt -> Nghỉ -> Anh) | 'shadowing' (Anh -> Nghỉ -> Nhại)
+    mode: 'reflex',        // 'reflex' (Việt -> Nghỉ -> Anh) | 'shadowing' (Anh -> Nghỉ -> Nhại / Podcast)
     isPlaying: false,
-    phase: 'idle',         // 'idle' | 'thinking' | 'speaking' | 'shadowing' | 'pause' | 'done'
+    phase: 'idle',         // 'idle' | 'speaking_vi' | 'thinking' | 'speaking' | 'shadowing' | 'pause' | 'done'
     speed: 0.85,           // 0.75 | 0.85 | 1.0
     waitSec: 5,            // 0 | 3 | 5 | 7
     continuousLoop: false,
     hideEnglish: false,
     speakVi: (localStorage.getItem('va_ad_speak_vi') !== '0'),
+    speakExample: (localStorage.getItem('va_ad_speak_ex') !== '0'),
+    speakUserExample: (localStorage.getItem('va_ad_speak_user_ex') !== '0'),
     revealedManually: false,
     remainingMs: 0,
     totalWaitMs: 5000,
@@ -73,9 +77,10 @@ function syncAudioDrillMediaSession() {
     const item = audioDrillState.situations[audioDrillState.index];
     const total = audioDrillState.situations.length || 0;
     const cur = audioDrillState.index + 1;
+    const unit = audioDrillState.isVocabMode ? 'Từ' : 'Câu';
     updateMediaSessionMetadata({
-        title: item ? `Câu ${cur}/${total}: ${item.vi}` : 'ViệtAnh Master',
-        artist: audioDrillState.title || 'Luyện Nghe–Nói & Shadowing',
+        title: item ? `${unit} ${cur}/${total}: ${audioDrillState.isNotebookMode ? item.sampleCasual : item.vi}` : 'ViệtAnh Master',
+        artist: audioDrillState.title || 'Luyện Nghe–Nói & Podcast',
         album: 'ViệtAnh Master • Audio Drill',
         isPlaying: audioDrillState.isPlaying,
         onPlay: () => { if (!audioDrillState.isPlaying) toggleAudioDrillPlay(); },
@@ -111,18 +116,24 @@ function closeAudioDrillModal() {
 function buildAudioDrillCoreHTML(displayTitle, totalCount, isModal = false) {
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const initPct = totalCount > 0 ? Math.round((1 / totalCount) * 100) : 0;
+    const unit = audioDrillState.isVocabMode ? 'từ' : 'câu';
+    const unitCap = audioDrillState.isVocabMode ? 'Từ' : 'Câu';
+    const headerPrefix = audioDrillState.isNotebookMode ? 'Podcast Sổ tay' : 'Luyện Nghe–Nói';
+    const subtitleText = audioDrillState.isNotebookMode
+        ? `Nghe & Shadowing thuần tiếng Anh qua ${totalCount} ${unit} (Hỗ trợ lặp liên tục)`
+        : `Tự động phát & đếm ngược qua ${totalCount} ${unit} (Hỗ trợ phát xuyên màn hình khóa)`;
 
     return `
         <div class="${isModal ? 'bg-slate-50 rounded-t-3xl sm:rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-fade-in' : 'bg-white rounded-3xl border border-slate-200/90 shadow-md overflow-hidden'}">
             <!-- Header -->
-            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-900 px-5 py-4 text-white flex items-center justify-between gap-2">
+            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-700 px-5 py-4 text-white flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-9 h-9 rounded-2xl bg-white/15 flex items-center justify-center text-base shrink-0">
                         <i class="fa-solid fa-headphones text-amber-300"></i>
                     </div>
                     <div class="min-w-0">
-                        <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">Luyện Nghe–Nói • ${esc(displayTitle)}</h3>
-                        <p class="text-[11px] text-indigo-200 truncate">Tự động phát & đếm ngược qua ${totalCount} câu (Hỗ trợ phát xuyên màn hình khóa)</p>
+                        <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">${headerPrefix} • ${esc(displayTitle)}</h3>
+                        <p id="ad-subtitle-text" class="text-[11px] text-indigo-200 truncate">${subtitleText}</p>
                     </div>
                 </div>
                 ${isModal ? `
@@ -135,8 +146,8 @@ function buildAudioDrillCoreHTML(displayTitle, totalCount, isModal = false) {
             <!-- Body -->
             <div class="p-4 sm:p-6 space-y-4 ${isModal ? 'max-h-[84vh] overflow-y-auto' : 'bg-slate-50/40'}">
                 <div class="${isModal ? 'space-y-3.5' : 'max-w-xl mx-auto space-y-4'}">
-                    <!-- Chọn 2 chế độ: Phản xạ Nói vs Shadowing -->
-                    <div class="grid grid-cols-2 gap-1.5 bg-slate-200/75 p-1 rounded-2xl text-xs font-bold">
+                    <!-- Chọn 2 chế độ: Ẩn khi mở Podcast Sổ tay (chỉ giữ thuần Nghe & Shadowing) -->
+                    <div id="ad-mode-tabs-wrap" class="${audioDrillState.isNotebookMode ? 'hidden' : 'grid'} grid-cols-2 gap-1.5 bg-slate-200/75 p-1 rounded-2xl text-xs font-bold">
                         <button id="ad-mode-reflex" type="button" onclick="setAudioDrillMode('reflex')" class="py-2 px-2 rounded-xl transition-all flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-bolt text-amber-500"></i>
                             <span>Phản xạ Nói</span>
@@ -147,13 +158,14 @@ function buildAudioDrillCoreHTML(displayTitle, totalCount, isModal = false) {
                         </button>
                     </div>
 
-                    <!-- Thẻ Câu tiếng Việt -->
-                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 text-center space-y-2 relative">
-                        <button type="button" onclick="replayAudioDrillVietnamese(this)" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center transition-all" title="Nghe câu tiếng Việt">
+                    <!-- Thẻ Nghĩa / Câu tiếng Việt (Chỉ để đối chiếu mắt ở Podcast Sổ tay, không phát loa Việt) -->
+                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 text-center space-y-1.5 relative">
+                        <button id="ad-vi-speak-btn" type="button" onclick="replayAudioDrillVietnamese(this)" class="${audioDrillState.isNotebookMode ? 'hidden' : ''} absolute top-3 right-3 w-8 h-8 rounded-full bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center transition-all" title="Nghe tiếng Việt">
                             <i class="fa-solid fa-volume-high text-xs"></i>
                         </button>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Câu tiếng Việt</span>
+                        <span id="ad-vi-label" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${audioDrillState.isVocabMode ? 'Nghĩa tiếng Việt' : 'Câu tiếng Việt'}</span>
                         <p id="ad-vi-text" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug px-2">...</p>
+                        <p id="ad-ex-vi-text" class="hidden text-xs font-medium text-slate-500 px-2"></p>
                     </div>
 
                     <!-- Thanh trạng thái & đếm ngược khoảng lặng -->
@@ -162,42 +174,44 @@ function buildAudioDrillCoreHTML(displayTitle, totalCount, isModal = false) {
                         <p id="ad-status-text" class="relative z-10 text-xs sm:text-sm font-extrabold text-emerald-900">Bấm Phát để bắt đầu luyện Nghe–Nói</p>
                     </div>
 
-                    <!-- Thẻ Đáp án chuẩn -->
+                    <!-- Thẻ Đáp án chuẩn / Từ vựng & Ví dụ -->
                     <div onclick="revealAudioDrillAnswerManually()" class="cursor-pointer bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-1.5 relative transition-all hover:border-indigo-300" title="Chạm để hiện / ẩn đáp án">
                         <div class="flex items-center justify-between text-[11px] font-bold text-slate-400">
-                            <span class="uppercase tracking-wider">Đáp án chuẩn</span>
+                            <span id="ad-en-label" class="uppercase tracking-wider">${audioDrillState.isVocabMode ? 'Từ vựng & Ví dụ tiếng Anh' : 'Đáp án chuẩn'}</span>
                             <span id="ad-reveal-hint" class="text-indigo-500"></span>
                         </div>
                         <div id="ad-en-wrap" class="transition-all duration-200 space-y-1">
                             <p id="ad-en-text" class="text-base sm:text-lg font-extrabold text-indigo-950 leading-snug">...</p>
                             <p id="ad-ipa-text" class="font-mono text-xs text-indigo-600">...</p>
+                            <p id="ad-ex-en-text" class="hidden text-xs font-semibold text-slate-600 italic pt-1.5 mt-1 border-t border-slate-100"></p>
+                            <p id="ad-user-ex-text" class="hidden text-xs font-semibold text-indigo-800 bg-indigo-50/70 border border-indigo-200/70 rounded-xl px-2.5 py-1.5 mt-1.5"></p>
                         </div>
                     </div>
 
                     <!-- Thanh điều khiển chính -->
                     <div class="pt-1 space-y-3">
                         <div class="flex items-center justify-center gap-4 sm:gap-5">
-                            <button id="ad-loop-btn" type="button" onclick="toggleAudioDrillLoop()" class="w-10 h-10 rounded-full bg-white hover:bg-indigo-50 text-slate-500 border border-slate-200 shadow-2xs flex items-center justify-center transition-all" title="Bật / Tắt phát liên tục">
+                            <button id="ad-loop-btn" type="button" onclick="toggleAudioDrillLoop()" class="w-10 h-10 rounded-full bg-white hover:bg-indigo-50 text-slate-500 border border-slate-200 shadow-2xs flex items-center justify-center transition-all" title="Bật / Tắt phát lặp liên tục">
                                 <i class="fa-solid fa-repeat text-xs"></i>
                             </button>
-                            <button type="button" onclick="stepAudioDrill(-1)" class="w-11 h-11 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs flex items-center justify-center transition-all" title="Câu trước">
+                            <button type="button" onclick="stepAudioDrill(-1)" class="w-11 h-11 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs flex items-center justify-center transition-all" title="Trước">
                                 <i class="fa-solid fa-backward-step text-sm"></i>
                             </button>
                             <button id="ad-play-btn" type="button" onclick="toggleAudioDrillPlay()" class="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200 flex items-center justify-center text-xl transition-all" title="Phát / Tạm dừng">
                                 <i id="ad-play-icon" class="fa-solid fa-play ml-0.5"></i>
                             </button>
-                            <button type="button" onclick="stepAudioDrill(1)" class="w-11 h-11 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs flex items-center justify-center transition-all" title="Câu tiếp theo">
+                            <button type="button" onclick="stepAudioDrill(1)" class="w-11 h-11 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs flex items-center justify-center transition-all" title="Tiếp theo">
                                 <i class="fa-solid fa-forward-step text-sm"></i>
                             </button>
-                            <button type="button" onclick="replayAudioDrillCurrent()" class="w-10 h-10 rounded-full bg-white hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 border border-slate-200 shadow-2xs flex items-center justify-center transition-all" title="Nghe lại câu hiện tại">
+                            <button type="button" onclick="replayAudioDrillCurrent()" class="w-10 h-10 rounded-full bg-white hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 border border-slate-200 shadow-2xs flex items-center justify-center transition-all" title="Nghe lại mục hiện tại">
                                 <i class="fa-solid fa-rotate-right text-xs"></i>
                             </button>
                         </div>
 
-                        <!-- Bộ đếm câu & Thanh tiến độ -->
+                        <!-- Bộ đếm & Thanh tiến độ -->
                         <div class="space-y-1.5">
                             <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
-                                <span id="ad-counter-text">Câu 1 / ${totalCount}</span>
+                                <span id="ad-counter-text">${unitCap} 1 / ${totalCount}</span>
                                 <span id="ad-progress-pct" class="text-indigo-600">${initPct}%</span>
                             </div>
                             <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
@@ -213,13 +227,21 @@ function buildAudioDrillCoreHTML(displayTitle, totalCount, isModal = false) {
                                 Tốc độ: 0.85x
                             </button>
                             <button id="ad-wait-btn" type="button" onclick="cycleAudioDrillWait()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all">
-                                Chờ: 5s
+                                Chờ: 3s
                             </button>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <label id="ad-speak-vi-wrap" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer select-none" title="Tự động đọc câu tiếng Việt trước khi đếm ngược (Hỗ trợ luyện rảnh tay)">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label id="ad-speak-vi-wrap" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer select-none" title="Tự động đọc câu tiếng Việt trước khi đếm ngược">
                                 <input id="ad-speak-vi-toggle" type="checkbox" onchange="toggleAudioDrillSpeakVi(this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500">
                                 <span>Đọc tiếng Việt</span>
+                            </label>
+                            <label id="ad-speak-ex-wrap" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer select-none" title="Đọc câu ví dụ chuẩn của từ">
+                                <input id="ad-speak-ex-toggle" type="checkbox" onchange="toggleAudioDrillSpeakExample(this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Đọc ví dụ</span>
+                            </label>
+                            <label id="ad-speak-user-ex-wrap" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer select-none" title="Đọc thêm câu tiếng Anh bạn tự đặt">
+                                <input id="ad-speak-user-ex-toggle" type="checkbox" onchange="toggleAudioDrillSpeakUserExample(this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Đọc câu của tôi</span>
                             </label>
                             <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer select-none">
                                 <input id="ad-hide-en-toggle" type="checkbox" onchange="toggleAudioDrillHideEnglish(this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500">
@@ -249,6 +271,8 @@ function mountAudioDrillIntoPanel(list, displayTitle, startIndex = 0, structId =
 
     audioDrillState.isOpen = true;
     audioDrillState.mountMode = 'inline';
+    audioDrillState.isVocabMode = false;
+    audioDrillState.isNotebookMode = false;
     audioDrillState.structId = structId;
     audioDrillState.title = displayTitle || 'Luyện Nghe–Nói';
     audioDrillState.situations = validList;
@@ -271,17 +295,29 @@ function initAudioDrillTabForCurrentStruct() {
     mountAudioDrillIntoPanel(struct.situations, struct.shortName || struct.title, startIdx, struct.id);
 }
 
-// VỎ BỌC 2: Popup mỏng (Dùng cho Hộp ôn tập & Checkpoint)
+// VỎ BỌC 2: Popup mỏng (Dùng cho Hộp ôn tập, Checkpoint & Podcast Sổ tay)
 function openAudioDrillModal(optionsOrStructId = null) {
     let situations = [];
     let displayTitle = '';
     let startIndex = 0;
     let structId = null;
+    let isVocabMode = false;
+    let isNotebookMode = false;
+    let initialMode = null;
+    let initialLoop = null;
 
     if (optionsOrStructId && typeof optionsOrStructId === 'object' && Array.isArray(optionsOrStructId.list)) {
         situations = optionsOrStructId.list.filter(q => q && q.sampleCasual);
         displayTitle = optionsOrStructId.title || 'Luyện Nghe–Nói';
         startIndex = Math.max(0, Math.min(optionsOrStructId.startIndex || 0, situations.length - 1));
+        isVocabMode = Boolean(optionsOrStructId.isVocabMode);
+        isNotebookMode = Boolean(optionsOrStructId.isNotebookMode || optionsOrStructId.isVocabMode);
+        if (optionsOrStructId.initialMode === 'shadowing' || optionsOrStructId.initialMode === 'reflex') {
+            initialMode = optionsOrStructId.initialMode;
+        }
+        if (typeof optionsOrStructId.continuousLoop === 'boolean') {
+            initialLoop = optionsOrStructId.continuousLoop;
+        }
     } else {
         structId = (typeof optionsOrStructId === 'string' && optionsOrStructId)
             ? optionsOrStructId
@@ -295,22 +331,36 @@ function openAudioDrillModal(optionsOrStructId = null) {
     }
 
     if (!situations || situations.length === 0) {
-        if (typeof showToast === 'function') showToast('Chưa có câu hỏi nào để luyện Nghe–Nói.', 'warning');
+        if (typeof showToast === 'function') showToast('Chưa có dữ liệu nào để phát Nghe–Nói.', 'warning');
         return;
     }
 
     stopAudioDrillSession(false);
 
-    // Xóa DOM panel inline nếu đang tồn tại để tránh trùng ID phần tử
     const inlinePanel = document.getElementById('ws-audiodrill-panel');
     if (inlinePanel) inlinePanel.innerHTML = '';
 
     audioDrillState.isOpen = true;
     audioDrillState.mountMode = 'modal';
+    audioDrillState.isVocabMode = isVocabMode;
+    audioDrillState.isNotebookMode = isNotebookMode;
     audioDrillState.structId = structId;
     audioDrillState.title = displayTitle;
     audioDrillState.situations = situations;
     audioDrillState.index = startIndex;
+
+    if (isNotebookMode) {
+        // Podcast Sổ tay luôn chạy thuần Nghe & Shadowing tiếng Anh
+        audioDrillState.mode = 'shadowing';
+        audioDrillState.waitSec = 3;
+    } else if (initialMode) {
+        audioDrillState.mode = initialMode;
+        audioDrillState.waitSec = initialMode === 'shadowing' ? 3 : 5;
+    }
+
+    if (initialLoop !== null) {
+        audioDrillState.continuousLoop = initialLoop;
+    }
     audioDrillState.isPlaying = false;
     audioDrillState.phase = 'idle';
     audioDrillState.revealedManually = false;
@@ -403,6 +453,10 @@ function openAudioDrillForCurrentTopicList() {
 }
 
 function setAudioDrillMode(mode) {
+    if (audioDrillState.isNotebookMode) {
+        audioDrillState.mode = 'shadowing';
+        return;
+    }
     audioDrillState.mode = mode === 'shadowing' ? 'shadowing' : 'reflex';
     audioDrillState.waitSec = audioDrillState.mode === 'shadowing' ? 3 : 5;
     audioDrillState.revealedManually = false;
@@ -438,8 +492,8 @@ function toggleAudioDrillLoop() {
     if (typeof showToast === 'function') {
         showToast(
             audioDrillState.continuousLoop
-                ? '🔁 Đã bật Phát liên tục (Lặp lại toàn bộ danh sách)'
-                : 'Đã tắt chế độ lặp lại',
+                ? '🔁 Đã bật Phát lặp liên tục (Xoay vòng toàn bộ danh sách)'
+                : 'Đã tắt chế độ lặp liên tục',
             'info'
         );
     }
@@ -457,7 +511,20 @@ function toggleAudioDrillSpeakVi(checked) {
     updateAudioDrillUI();
 }
 
+function toggleAudioDrillSpeakExample(checked) {
+    audioDrillState.speakExample = Boolean(checked);
+    try { localStorage.setItem('va_ad_speak_ex', audioDrillState.speakExample ? '1' : '0'); } catch (e) {}
+    updateAudioDrillUI();
+}
+
+function toggleAudioDrillSpeakUserExample(checked) {
+    audioDrillState.speakUserExample = Boolean(checked);
+    try { localStorage.setItem('va_ad_speak_user_ex', audioDrillState.speakUserExample ? '1' : '0'); } catch (e) {}
+    updateAudioDrillUI();
+}
+
 function replayAudioDrillVietnamese(btnEl = null) {
+    if (audioDrillState.isNotebookMode) return;
     const item = audioDrillState.situations[audioDrillState.index];
     if (!item || !item.vi || typeof speakVietnameseText !== 'function') return;
     speakVietnameseText(item.vi, btnEl, 1.0, { audioId: item.id });
@@ -471,7 +538,8 @@ function revealAudioDrillAnswerManually() {
 function replayAudioDrillCurrent() {
     const item = audioDrillState.situations[audioDrillState.index];
     if (!item || typeof speakText !== 'function') return;
-    speakText(item.sampleCasual, null, audioDrillState.speed, { audioId: item.id });
+    const opts = audioDrillState.isNotebookMode ? {} : { audioId: item.id };
+    speakText(item.sampleCasual, null, audioDrillState.speed, opts);
 }
 
 function toggleAudioDrillPlay() {
@@ -543,6 +611,7 @@ function startAudioDrillCurrentItem() {
     if (!item) return;
 
     audioDrillState.revealedManually = false;
+    const baseOpts = audioDrillState.isNotebookMode ? {} : { audioId: item.id };
 
     const moveNextAfterShortPause = () => {
         if (!audioDrillState.isPlaying || myRunId !== audioDrillState.runId) return;
@@ -586,28 +655,64 @@ function startAudioDrillCurrentItem() {
         }, 1200);
     };
 
-    const speakNow = (afterSpeak) => {
+    const speakUserExampleIfEnabled = (afterUserEx) => {
+        if (!audioDrillState.isPlaying || myRunId !== audioDrillState.runId) return;
+        const userSentence = String(item.userExampleEn || '').trim();
+        if (audioDrillState.isVocabMode && audioDrillState.speakUserExample && userSentence) {
+            audioDrillState.timerId = setTimeout(() => {
+                if (!audioDrillState.isPlaying || myRunId !== audioDrillState.runId) return;
+                audioDrillState.phase = 'speaking';
+                updateAudioDrillUI();
+                speakText(userSentence, null, audioDrillState.speed, {
+                    onComplete: () => {
+                        if (typeof afterUserEx === 'function') afterUserEx();
+                    }
+                });
+            }, 1100);
+        } else if (typeof afterUserEx === 'function') {
+            afterUserEx();
+        }
+    };
+
+    const speakExampleIfEnabled = (afterEx) => {
+        if (!audioDrillState.isPlaying || myRunId !== audioDrillState.runId) return;
+        if (audioDrillState.isVocabMode && audioDrillState.speakExample && item.exampleEn) {
+            audioDrillState.timerId = setTimeout(() => {
+                if (!audioDrillState.isPlaying || myRunId !== audioDrillState.runId) return;
+                audioDrillState.phase = 'speaking';
+                updateAudioDrillUI();
+                speakText(item.exampleEn, null, audioDrillState.speed, {
+                    onComplete: () => {
+                        if (typeof afterEx === 'function') afterEx();
+                    }
+                });
+            }, 600);
+        } else if (typeof afterEx === 'function') {
+            afterEx();
+        }
+    };
+
+    const speakEnglishOnly = (afterSpeak) => {
         if (!audioDrillState.isPlaying || myRunId !== audioDrillState.runId) return;
         audioDrillState.phase = 'speaking';
         syncAudioDrillMediaSession();
         updateAudioDrillUI();
         speakText(item.sampleCasual, null, audioDrillState.speed, {
-            audioId: item.id,
+            ...baseOpts,
             onComplete: () => {
                 if (typeof afterSpeak === 'function') afterSpeak();
             }
         });
     };
 
-    if (audioDrillState.mode === 'reflex') {
+    if (!audioDrillState.isNotebookMode && audioDrillState.mode === 'reflex') {
         const proceedToThinkAndSpeakEn = () => {
             if (!audioDrillState.isPlaying || myRunId !== audioDrillState.runId) return;
+            const runAnswer = () => speakEnglishOnly(() => moveNextAfterShortPause());
             if (audioDrillState.waitSec > 0) {
-                runAudioDrillCountdown(audioDrillState.waitSec, 'thinking', myRunId, () => {
-                    speakNow(() => moveNextAfterShortPause());
-                });
+                runAudioDrillCountdown(audioDrillState.waitSec, 'thinking', myRunId, runAnswer);
             } else {
-                speakNow(() => moveNextAfterShortPause());
+                runAnswer();
             }
         };
 
@@ -616,24 +721,27 @@ function startAudioDrillCurrentItem() {
             syncAudioDrillMediaSession();
             updateAudioDrillUI();
             speakVietnameseText(item.vi, null, 1.0, {
-                audioId: item.id,
-                onComplete: () => {
-                    proceedToThinkAndSpeakEn();
-                }
+                ...baseOpts,
+                onComplete: () => proceedToThinkAndSpeakEn()
             });
         } else {
             proceedToThinkAndSpeakEn();
         }
     } else {
-        speakNow(() => {
+        // Chế độ Nghe & Shadowing (Podcast Sổ tay thuần tiếng Anh: Từ -> Ví dụ -> Câu của tôi -> Nhại)
+        const finishShadowingStep = () => {
             if (!audioDrillState.isPlaying || myRunId !== audioDrillState.runId) return;
             if (audioDrillState.waitSec > 0) {
-                runAudioDrillCountdown(audioDrillState.waitSec, 'shadowing', myRunId, () => {
-                    moveNextAfterShortPause();
-                });
+                runAudioDrillCountdown(audioDrillState.waitSec, 'shadowing', myRunId, () => moveNextAfterShortPause());
             } else {
                 moveNextAfterShortPause();
             }
+        };
+
+        speakEnglishOnly(() => {
+            speakExampleIfEnabled(() => {
+                speakUserExampleIfEnabled(finishShadowingStep);
+            });
         });
     }
 }
@@ -662,6 +770,19 @@ function updateAudioDrillUI() {
     const total = audioDrillState.situations.length;
     if (!item) return;
 
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const tabsWrap = document.getElementById('ad-mode-tabs-wrap');
+    if (tabsWrap) {
+        tabsWrap.classList.toggle('hidden', audioDrillState.isNotebookMode);
+        tabsWrap.classList.toggle('grid', !audioDrillState.isNotebookMode);
+    }
+
+    const viSpeakBtn = document.getElementById('ad-vi-speak-btn');
+    if (viSpeakBtn) {
+        viSpeakBtn.classList.toggle('hidden', audioDrillState.isNotebookMode);
+    }
+
     const reflexBtn = document.getElementById('ad-mode-reflex');
     const shadowBtn = document.getElementById('ad-mode-shadowing');
     const activePill = 'py-2 px-2 rounded-xl bg-white text-indigo-700 shadow-2xs font-extrabold transition-all flex items-center justify-center gap-1.5';
@@ -670,18 +791,49 @@ function updateAudioDrillUI() {
     if (shadowBtn) shadowBtn.className = audioDrillState.mode === 'shadowing' ? activePill : inactivePill;
 
     const viEl = document.getElementById('ad-vi-text');
+    const exViEl = document.getElementById('ad-ex-vi-text');
     const enEl = document.getElementById('ad-en-text');
     const ipaEl = document.getElementById('ad-ipa-text');
+    const exEnEl = document.getElementById('ad-ex-en-text');
+    const userExEl = document.getElementById('ad-user-ex-text');
     const enWrap = document.getElementById('ad-en-wrap');
     const revealHint = document.getElementById('ad-reveal-hint');
 
     if (viEl) viEl.innerText = item.vi || '';
+    if (exViEl) {
+        if (audioDrillState.isVocabMode && item.exampleVi) {
+            exViEl.innerText = item.exampleVi;
+            exViEl.classList.remove('hidden');
+        } else {
+            exViEl.innerText = '';
+            exViEl.classList.add('hidden');
+        }
+    }
     if (enEl) enEl.innerText = item.sampleCasual || '';
     if (ipaEl) ipaEl.innerText = item.ipa || (typeof sentenceToIPA === 'function' ? sentenceToIPA(item.sampleCasual) : '');
+    if (exEnEl) {
+        if (audioDrillState.isVocabMode && item.exampleEn) {
+            exEnEl.innerText = `"${item.exampleEn}"`;
+            exEnEl.classList.remove('hidden');
+        } else {
+            exEnEl.innerText = '';
+            exEnEl.classList.add('hidden');
+        }
+    }
+    if (userExEl) {
+        const userSentence = String(item.userExampleEn || '').trim();
+        if (audioDrillState.isVocabMode && userSentence) {
+            userExEl.innerHTML = `<span class="text-[10px] font-extrabold uppercase text-indigo-600 mr-1">Câu của tôi:</span>"${esc(userSentence)}"`;
+            userExEl.classList.remove('hidden');
+        } else {
+            userExEl.innerHTML = '';
+            userExEl.classList.add('hidden');
+        }
+    }
 
     const shouldBlur = !audioDrillState.revealedManually && (
         audioDrillState.hideEnglish ||
-        (audioDrillState.mode === 'reflex' && (audioDrillState.phase === 'speaking_vi' || audioDrillState.phase === 'thinking' || audioDrillState.phase === 'idle'))
+        (!audioDrillState.isNotebookMode && audioDrillState.mode === 'reflex' && (audioDrillState.phase === 'speaking_vi' || audioDrillState.phase === 'thinking' || audioDrillState.phase === 'idle'))
     );
 
     if (enWrap) {
@@ -711,13 +863,13 @@ function updateAudioDrillUI() {
             statusText.className = 'relative z-10 text-xs sm:text-sm font-extrabold text-indigo-800';
             fillEl.style.width = '100%';
             statusText.innerText = audioDrillState.mode === 'shadowing'
-                ? `🔊 Đang phát mẫu (${audioDrillState.speed}x)... Hãy lắng nghe ngữ điệu`
+                ? `🔊 Đang phát tiếng Anh (${audioDrillState.speed}x)... Hãy lắng nghe ngữ điệu`
                 : `🔊 Đang phát đáp án chuẩn (${audioDrillState.speed}x)...`;
         } else if (audioDrillState.phase === 'pause') {
             statusBox.className = 'relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 px-4 py-3 text-center transition-all';
             statusText.className = 'relative z-10 text-xs font-bold text-slate-600';
             fillEl.style.width = '0%';
-            statusText.innerText = 'Chuẩn bị sang câu tiếp theo...';
+            statusText.innerText = audioDrillState.isVocabMode ? 'Chuẩn bị sang từ tiếp theo...' : 'Chuẩn bị sang câu tiếp theo...';
         } else if (audioDrillState.phase === 'done') {
             statusBox.className = 'relative overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-center transition-all';
             statusText.className = 'relative z-10 text-xs sm:text-sm font-extrabold text-amber-900';
@@ -727,11 +879,15 @@ function updateAudioDrillUI() {
             statusBox.className = 'relative overflow-hidden rounded-2xl border border-indigo-100 bg-indigo-50/50 px-4 py-3 text-center transition-all';
             statusText.className = 'relative z-10 text-xs font-bold text-indigo-700';
             fillEl.style.width = '0%';
-            statusText.innerText = audioDrillState.mode === 'shadowing'
-                ? 'Bấm Phát để nghe mẫu rồi nhại lại theo nhịp'
-                : (audioDrillState.speakVi
-                    ? 'Bấm Phát: nghe tiếng Việt → tự nói → nghe đáp án chuẩn'
-                    : 'Bấm Phát: nhìn tiếng Việt → tự nói → nghe đáp án chuẩn');
+            statusText.innerText = audioDrillState.isVocabMode
+                ? 'Bấm Phát để nghe thụ động thuần tiếng Anh: Từ → Ví dụ → Câu của tôi'
+                : (audioDrillState.isNotebookMode
+                    ? 'Bấm Phát để nghe mẫu câu tiếng Anh lặp liên tục & nhại theo'
+                    : (audioDrillState.mode === 'shadowing'
+                        ? 'Bấm Phát để nghe mẫu rồi nhại lại theo nhịp'
+                        : (audioDrillState.speakVi
+                            ? 'Bấm Phát: nghe tiếng Việt → tự nói → nghe đáp án chuẩn'
+                            : 'Bấm Phát: nhìn tiếng Việt → tự nói → nghe đáp án chuẩn')));
         }
     }
 
@@ -740,12 +896,13 @@ function updateAudioDrillUI() {
         playIcon.className = audioDrillState.isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play ml-0.5';
     }
 
+    const unitCap = audioDrillState.isVocabMode ? 'Từ' : 'Câu';
     const curNum = audioDrillState.index + 1;
     const pct = Math.round((curNum / total) * 100);
     const counterEl = document.getElementById('ad-counter-text');
     const pctEl = document.getElementById('ad-progress-pct');
     const barEl = document.getElementById('ad-progress-bar');
-    if (counterEl) counterEl.innerText = `Câu ${curNum} / ${total}`;
+    if (counterEl) counterEl.innerText = `${unitCap} ${curNum} / ${total}`;
     if (pctEl) pctEl.innerText = `${pct}%`;
     if (barEl) barEl.style.width = `${pct}%`;
 
@@ -753,10 +910,10 @@ function updateAudioDrillUI() {
     if (loopBtn) {
         if (audioDrillState.continuousLoop) {
             loopBtn.className = 'w-10 h-10 rounded-full bg-indigo-600 text-white border border-indigo-600 shadow-sm shadow-indigo-200 flex items-center justify-center transition-all';
-            loopBtn.title = 'Đang bật Phát liên tục — Bấm để tắt';
+            loopBtn.title = 'Đang bật Phát lặp liên tục — Bấm để tắt';
         } else {
             loopBtn.className = 'w-10 h-10 rounded-full bg-white hover:bg-indigo-50 text-slate-500 border border-slate-200 shadow-2xs flex items-center justify-center transition-all';
-            loopBtn.title = 'Bật Phát liên tục';
+            loopBtn.title = 'Bật Phát lặp liên tục';
         }
     }
 
@@ -765,16 +922,29 @@ function updateAudioDrillUI() {
     const hideChk = document.getElementById('ad-hide-en-toggle');
     const speakViChk = document.getElementById('ad-speak-vi-toggle');
     const speakViWrap = document.getElementById('ad-speak-vi-wrap');
+    const speakExChk = document.getElementById('ad-speak-ex-toggle');
+    const speakExWrap = document.getElementById('ad-speak-ex-wrap');
+    const speakUserExChk = document.getElementById('ad-speak-user-ex-toggle');
+    const speakUserExWrap = document.getElementById('ad-speak-user-ex-wrap');
+
     if (speedBtn) speedBtn.innerText = `Tốc độ: ${audioDrillState.speed}x`;
     if (waitBtn) waitBtn.innerText = audioDrillState.waitSec === 0 ? 'Chờ: 0s' : `Chờ: ${audioDrillState.waitSec}s`;
     if (hideChk) hideChk.checked = audioDrillState.hideEnglish;
     if (speakViChk) speakViChk.checked = audioDrillState.speakVi;
+    if (speakExChk) speakExChk.checked = audioDrillState.speakExample;
+    if (speakUserExChk) speakUserExChk.checked = audioDrillState.speakUserExample;
+
     if (speakViWrap) {
-        if (audioDrillState.mode === 'reflex') speakViWrap.classList.remove('hidden');
+        if (!audioDrillState.isNotebookMode && audioDrillState.mode === 'reflex') speakViWrap.classList.remove('hidden');
         else speakViWrap.classList.add('hidden');
     }
+    if (speakExWrap) {
+        speakExWrap.classList.toggle('hidden', !audioDrillState.isVocabMode);
+    }
+    if (speakUserExWrap) {
+        speakUserExWrap.classList.toggle('hidden', !audioDrillState.isVocabMode);
+    }
 }
-
 
 // ==================== 2. TAB 3: NGHE CHÉP CHÍNH TẢ ĐỘC LẬP (STRICT MATCH • BẮT BUỘC GÕ ĐÚNG) ====================
 const VA_DICTATION_DONE_KEY = 'va_dictation_done';

@@ -530,3 +530,76 @@ html.va-dark [class^="bg-green-100"], html.va-dark [class*=" bg-green-100"] {
     background-color: rgba(16, 185, 129, 0.14) !important;
     border-color: rgba(52, 211, 153, 0.28) !important;
 }
+/* ==================== THẺ SỔ TAY 2 MẶT XOAY 3D ==================== */
+.va-card-3d-wrap {
+    perspective: 1200px;
+    height: 100%;
+}
+
+.va-card-3d-inner {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.va-card-3d-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.va-card-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background-color: #ffffff;
+}
+
+.va-card-front {
+    transform: rotateY(0deg);
+    pointer-events: auto;
+    z-index: 2;
+}
+
+.va-card-back {
+    transform: rotateY(180deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.va-card-3d-inner.is-flipped .va-card-front {
+    pointer-events: none;
+    z-index: 1;
+}
+
+.va-card-3d-inner.is-flipped .va-card-back {
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* Chấm vàng báo mặt sau có Ghi chú hoặc Dữ liệu AI */
+.va-flip-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background-color: #F59E0B;
+    border: 2px solid #ffffff;
+}
+
+/* Đồng bộ Chế độ Tối cho Thẻ 3D */
+html.va-dark .va-card-face {
+    background-color: var(--va-card) !important;
+}
+html.va-dark .va-flip-dot {
+    border-color: var(--va-card) !important;
+}
+html.va-dark .va-card-note-input {
+    background-color: var(--va-inner) !important;
+    color: #f8fafc !important;
+    border-color: var(--va-border) !important;
+}
