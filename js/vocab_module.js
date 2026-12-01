@@ -840,6 +840,8 @@
     let pendingDeleteTimer = null;
     let pendingResetVocabId = null;
     let pendingResetTimer = null;
+    let pendingMasterVocabId = null;
+    let pendingMasterTimer = null;
 
     function escHtml(str) {
         return String(str || '')
@@ -1213,6 +1215,53 @@
         flashcardIndex = 0;
         isFlashcardFlipped = false;
         renderVocabSection();
+    };
+
+    // Xác nhận 2 chạm tại chỗ để đánh dấu từ thuộc vĩnh viễn (rút khỏi ôn tập SRS)
+    window.markVocabForeverMastered = function (id) {
+        const list = getVocabBank();
+        const target = list.find(item => item.id === id);
+        if (!target) return;
+
+        if (pendingMasterVocabId !== id) {
+            pendingMasterVocabId = id;
+            clearTimeout(pendingMasterTimer);
+            const btn = document.getElementById(`va-vcard-master-${id}`);
+            if (btn) {
+                btn.className = 'flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold bg-emerald-600 text-white border border-emerald-600 transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap';
+                btn.innerHTML = '<i class="fa-solid fa-check text-[10px]"></i><span>Thuộc hẳn?</span>';
+            }
+            pendingMasterTimer = setTimeout(() => {
+                if (pendingMasterVocabId === id) {
+                    pendingMasterVocabId = null;
+                    const b = document.getElementById(`va-vcard-master-${id}`);
+                    if (b) {
+                        b.className = 'flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold bg-emerald-50/70 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap';
+                        b.innerHTML = '<i class="fa-solid fa-check text-[10px]"></i><span>Đã thuộc</span>';
+                    }
+                }
+            }, 3000);
+            return;
+        }
+
+        clearTimeout(pendingMasterTimer);
+        pendingMasterVocabId = null;
+        target.mastered = true;
+        target.foreverMastered = true;
+        target.reviewStage = Math.max(4, Number(target.reviewStage) || 4);
+        target.nextReviewDue = null;
+
+        saveVocabBank(list);
+        if (typeof window.syncSrsVocabTabInReview === 'function') {
+            window.syncSrsVocabTabInReview();
+        }
+        if (typeof updateCombinedNotebookBadge === 'function') {
+            updateCombinedNotebookBadge();
+        }
+        renderVocabSection();
+        if (typeof showToast === 'function') {
+            showToast(`🏆 Đã đánh dấu "${target.en}" thuộc vĩnh viễn (không nhắc ôn SRS nữa).`, "success");
+        }
     };
 
     // Xác nhận 2 chạm tại chỗ để đưa từ về lại Hộp 1
@@ -2104,6 +2153,7 @@
                                         <i class="fa-solid fa-pen text-[10px]"></i><span>Sửa</span>
                                     </button>
                                 ` : ''}
+                                ${masterPillHTML}
                                 ${resetPillHTML}
                                 <button id="va-vcard-del-${item.id}" type="button" onclick="deleteVocabItem('${item.id}')"
                                     class="flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold bg-rose-50/70 hover:bg-rose-100 text-rose-700 border border-rose-200/80 transition-all inline-flex items-center justify-center gap-1">
