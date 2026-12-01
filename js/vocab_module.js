@@ -2023,7 +2023,14 @@
                     : 'bg-slate-200';
                 return `<span class="flex-1 h-1.5 rounded-full ${colorCls}" title="Hộp ${n}"></span>`;
             }).join('');
-
+            const isAlreadyMastered = Boolean(item.foreverMastered || srsBoxNum >= 4);
+const masterPillHTML = !isAlreadyMastered ? `
+    <button id="va-vcard-master-${item.id}" type="button" onclick="markVocabForeverMastered('${item.id}')"
+        class="flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold bg-emerald-50/70 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap"
+        title="Đánh dấu đã thuộc vĩnh viễn (bỏ qua nhắc ôn SRS)">
+        <i class="fa-solid fa-check text-[10px]"></i><span>Đã thuộc</span>
+    </button>
+` : '';
             const resetPillHTML = (srsBoxNum >= 2 || item.foreverMastered) ? `
                 <button id="va-vcard-reset-${item.id}" type="button" onclick="resetVocabToBox1('${item.id}')"
                     class="flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold bg-amber-50/70 hover:bg-amber-100 text-amber-800 border border-amber-200/80 transition-all inline-flex items-center justify-center gap-1"
