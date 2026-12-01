@@ -3,25 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ViệtAnh Master - Luyện Dịch Việt - Anh Thông Minh</title>
+    <title>ViệtAnh Master – Tự học chắc gốc A1–B1</title>
+    <meta name="description" content="Ứng dụng tự học tiếng Anh giao tiếp thực chiến cho người Việt: Lộ trình 8 chặng A1–B1, Sổ tay SRS, Từ điển 3K và Phòng luyện phát âm IPA 44 âm.">
+
     <!-- Cấu hình PWA cho Android & iOS -->
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#4f46e5">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="ViệtAnh Master">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ViệtAnh Master">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="./icons/icon-va.svg">
+    <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png">
+
+    <!-- Open Graph / Chia sẻ link Facebook, Zalo -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:site_name" content="ViệtAnh Master">
+    <meta property="og:title" content="ViệtAnh Master – Tự học chắc gốc A1–B1">
+    <meta property="og:description" content="Từ tư duy Việt đến phản xạ Anh. Luyện dịch thực chiến, Sổ tay SRS và Phát âm IPA 44 âm miễn phí.">
+    <meta property="og:image" content="https://vietanhmaster.com/icons/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
+
+    <!-- Google Fonts: Be Vietnam Pro, JetBrains Mono & Caveat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- CSS Modules (Tách riêng giao diện chung, máy tính và điện thoại) -->
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=2">
     <link rel="stylesheet" href="./desktop.css" media="screen and (min-width: 769px)">
     <link rel="stylesheet" href="./mobile.css" media="screen and (max-width: 768px)">
     <style id="va-mobile-workspace-fullwidth">
@@ -242,12 +258,12 @@
         <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
             <!-- Logo & Tên ứng dụng -->
             <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="switchTab('home')">
-                <img src="./icons/icon-192.png" alt="ViệtAnh Master" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shrink-0 shadow-md">
+                <img src="./icons/icon-va.svg" alt="ViệtAnh Master" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shrink-0 shadow-md">
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-xl tracking-tight text-slate-900 leading-none whitespace-nowrap">
-                        ViệtAnh <span class="text-indigo-600">Master</span>
+                    <h1 class="font-extrabold text-base sm:text-xl tracking-tight leading-none whitespace-nowrap">
+                        <span class="va-brand-vietanh">ViệtAnh</span> <span class="va-brand-master">Master</span>
                     </h1>
-                    <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Luyện tư duy dịch tự nhiên như người bản xứ</p>
+                    <p class="text-[11px] font-medium hidden sm:block va-brand-slogan">Tự học chắc gốc A1–B1</p>
                 </div>
             </div>
 
@@ -1644,7 +1660,7 @@
     <script src="./js/vocab_quiz.js?v=7"></script>
     <script src="./js/vocab_quick_tools.js?v=5"></script>
     <script src="./js/mobile_shell.js?v=5"></script>
-    <script src="./js/desktop_shell.js?v=5"></script>
+    <script src="./js/desktop_shell.js?v=6"></script>
     <script src="./js/word_detail_modal.js?v=5"></script>
     <script src="./js/error_tracker.js?v=5"></script>
     <script src="./js/cloze_engine.js?v=5"></script>
@@ -1655,7 +1671,7 @@
     <script src="./js/warmup_module.js?v=1"></script>
     <script src="./js/checkpoint_exam.js?v=4"></script>
     <script src="./js/gemini_assistant.js?v=6"></script>
-    <script src="js/ipa_studio.js"></script>
+    <script src="./js/ipa_studio.js"></script>
 
     <!-- Kích hoạt Service Worker (PWA) -->
   <script>
@@ -1667,13 +1683,7 @@
       });
     }
   </script>
-  <script>
-document.addEventListener('contextmenu', function (e) {
-    if (!e.target.closest('input, textarea, [contenteditable="true"]')) {
-        e.preventDefault();
-    }
-});
-</script>
+  
 <!-- ==================== MODAL HƯỚNG DẪN NGƯỜI MỚI (ONBOARDING) ==================== -->
 <div id="va-onboarding-modal"
      onclick="if (event.target === this) closeOnboardingGuide()"

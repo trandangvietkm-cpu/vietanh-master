@@ -17,10 +17,11 @@
             <!-- Đầu Sidebar: Logo + Nút thu gọn -->
             <div class="va-ds-header">
                 <div class="va-ds-brand" onclick="switchTab('home')">
-                    <div class="va-ds-logo" style="overflow:hidden; padding:0;"><img src="./icons/icon-192.png" alt="ViệtAnh Master" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
-                    <div class="va-ds-brand-text">
-                        <div class="va-ds-title">ViệtAnh <span>Master</span></div>
-                        <div class="va-ds-sub">Luyện dịch tự nhiên</div>
+                    <div class="va-ds-logo" style="background:transparent; box-shadow:none; padding:0; overflow:visible;"><img src="./icons/logo-va.svg" alt="ViệtAnh Master" style="width:100%; height:100%; object-fit:contain; display:block;"></div>
+                        <div class="va-ds-brand-text">
+                            <div class="va-ds-title"><span class="va-brand-vietanh">ViệtAnh</span> <span class="va-brand-master">Master</span></div>
+                            <div class="va-ds-sub va-brand-slogan">Tự học chắc gốc A1–B1</div>
+                        </div>
                     </div>
                 </div>
                 <button type="button" id="va-ds-collapse-btn" class="va-ds-collapse-btn" title="Thu gọn / Mở rộng thanh bên">

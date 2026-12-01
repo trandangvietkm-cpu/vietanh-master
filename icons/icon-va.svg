@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ViệtAnh Master App Icon">
+                                <defs>
+                                    <!-- Nền gradient chéo Indigo -> Teal -> Emerald -->
+                                    <linearGradient id="icon-bg-grad" x1="8%" y1="94%" x2="92%" y2="6%">
+                                        <stop offset="0%" stop-color="#2E257E"/>
+                                        <stop offset="36%" stop-color="#4F46E5"/>
+                                        <stop offset="72%" stop-color="#0D9488"/>
+                                        <stop offset="100%" stop-color="#059669"/>
+                                    </linearGradient>
+
+                                    <radialGradient id="icon-glow-tr" cx="86%" cy="14%" r="58%">
+                                        <stop offset="0%" stop-color="#34D399" stop-opacity="0.34"/>
+                                        <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+                                    </radialGradient>
+
+                                    <!-- Đường bao VA đồng nhất tỷ lệ chuẩn -->
+                                    <path id="icon-va-silhouette" d="M 48 106 L 90 106 C 112 106 120.5 118 128 138 L 196.25 320 L 264.5 138 C 272 118 282 106 308 106 L 348 106 L 460.5 406 L 424 406 C 398 406 388 394 380.5 374 L 312.25 192 L 244 374 C 236.5 394 228 406 206 406 L 160.5 406 Z"/>
+
+                                    <clipPath id="icon-master-clip">
+                                        <use href="#icon-va-silhouette"/>
+                                    </clipPath>
+
+                                    <path id="icon-arrow-shape" d="M 256 368 C 296 320 348 282 406 244 L 392 212 L 468 224 L 430 294 L 418 268 C 362 298 304 328 256 368 Z"/>
+
+                                    <mask id="icon-right-leg-mask">
+                                        <rect width="512" height="512" fill="#FFFFFF"/>
+                                        <use href="#icon-arrow-shape" fill="#000000" stroke="#000000" stroke-width="28" stroke-linejoin="round"/>
+                                    </mask>
+
+                                    <!-- Sắc trắng ruy-băng 3D tinh tế -->
+                                    <linearGradient id="icon-white-base" x1="15%" y1="0%" x2="85%" y2="100%">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="100%" stop-color="#F1F5F9"/>
+                                    </linearGradient>
+
+                                    <linearGradient id="icon-white-fold" x1="20%" y1="0%" x2="80%" y2="100%">
+                                        <stop offset="0%" stop-color="#64748B" stop-opacity="0.32"/>
+                                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                                    </linearGradient>
+
+                                    <linearGradient id="icon-white-warm" x1="15%" y1="0%" x2="85%" y2="100%">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="72%" stop-color="#FFFBF2"/>
+                                        <stop offset="100%" stop-color="#FDE6C4"/>
+                                    </linearGradient>
+
+                                    <linearGradient id="icon-white-sweep" x1="15%" y1="95%" x2="85%" y2="10%">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="65%" stop-color="#FFFFFF"/>
+                                        <stop offset="100%" stop-color="#E2E8F0"/>
+                                    </linearGradient>
+
+                                    <linearGradient id="icon-amber-top" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#F59E0B"/>
+                                        <stop offset="52%" stop-color="#FBBF24"/>
+                                        <stop offset="100%" stop-color="#FDE68A"/>
+                                    </linearGradient>
+
+                                    <linearGradient id="icon-amber-bevel" x1="0%" y1="100%" x2="100%" y2="15%">
+                                        <stop offset="0%" stop-color="#B45309"/>
+                                        <stop offset="60%" stop-color="#D97706"/>
+                                        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.25"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Nền App Icon (tự động cập nhật rx khi gạt nút) -->
+                                <rect width="512" height="512" rx="0" fill="url(#icon-bg-grad)"/>
+                                <rect width="512" height="512" rx="0" fill="url(#icon-glow-tr)"/>
+
+                                <!-- Biểu tượng VA căn giữa tỷ lệ 0.78 -->
+                                <g transform="translate(56, 56) scale(0.78)">
+                                    <g clip-path="url(#icon-master-clip)">
+                                        <!-- Chân phải chữ A (có khe hở lộ nền gradient qua mũi tên) -->
+                                        <g mask="url(#icon-right-leg-mask)">
+                                            <path d="M 312.25 192 L 348 100 L 470 412 L 370 412 Z" fill="url(#icon-white-base)"/>
+                                            <path d="M 304 140 C 334 142 362 162 396 244 L 336 270 L 302 184 Z" fill="url(#icon-white-fold)"/>
+                                        </g>
+
+                                        <!-- Thanh giữa & Vòm đỉnh A -->
+                                        <path d="M 188 330 L 268 100 L 354 100 L 312.25 192 L 240 412 L 176 412 Z" fill="url(#icon-white-base)"/>
+
+                                        <!-- Chân trái chữ V ánh ấm nhẹ -->
+                                        <path d="M 40 100 L 132 100 L 204 328 L 160.5 412 L 40 100 Z" fill="url(#icon-white-warm)"/>
+
+                                        <!-- Ruy-băng mặt trước đáy V -->
+                                        <path d="M 112 276 C 142 332 184 344 216 312 C 254 274 292 204 325 165 L 330 184 L 244 412 L 152 412 Z" fill="url(#icon-white-sweep)"/>
+                                    </g>
+
+                                    <!-- Mũi tên Amber 3D -->
+                                    <use href="#icon-arrow-shape" fill="url(#icon-amber-top)"/>
+                                    <path d="M 256 368 C 304 328 362 298 418 268 L 413 255 C 354 285 300 313 266 346 Z" fill="url(#icon-amber-bevel)"/>
+
+                                    <!-- Lớp lưới soi cạnh mượt -->
+                                    
+                                </g>
+                            </svg>
