@@ -9,6 +9,7 @@
 
 (function () {
     const STORAGE_PRACTICED_KEY = 'va_ipa_practiced_v1';
+    const STORAGE_REWARDED_KEY = 'va_ipa_rewarded_xp_v1';
 
     // ==================== 1. DỮ LIỆU 44 ÂM IPA CHUẨN CHO NGƯỜI VIỆT ====================
     const IPA_SOUNDS = [
@@ -100,7 +101,7 @@
         {
             id: 'a_long', symbol: 'ɑː', group: 'vowel_long', pairId: 'wedge',
             name: 'Nguyên âm dài /ɑː/', voicing: 'vowel_long', hardVN: false,
-            mouth: 'Mở hàm sâu xuống dưới (như khi bác sĩ bảo "há miệng nói a"), cuống lưỡi hạ thấp, kéo dài âm "a" trầm trong họng.',
+            mouth: 'Mở hàm sâu xuống dưới (như khi bác sĩ bảo "há miệng nói a"), cuống lưỡi hạ thấp, kéo dài âm "a" trầm trong họng (khi mặt chữ có "r" như car, park, giọng Mỹ uốn lưỡi phát rõ âm /r/).',
             trap: 'Đọc nông ở đầu miệng giống chữ "a" tiếng Việt nên thiếu độ sâu và vang.',
             spelling: 'ar (car, park), a (father, fast)',
             examples: [
@@ -112,7 +113,7 @@
         {
             id: 'o_short', symbol: 'ɒ', group: 'vowel_short', pairId: 'o_long',
             name: 'Nguyên âm ngắn /ɒ/', voicing: 'vowel_short', hardVN: false,
-            mouth: 'Miệng mở rộng, môi hơi tròn nhẹ, phát âm rất ngắn và gọn gần giống chữ "o" tiếng Việt (giọng Mỹ hơi ngả sang "a").',
+            mouth: 'Miệng mở rộng, môi hơi tròn nhẹ, phát âm rất ngắn và gọn gần giống chữ "o" tiếng Việt (giọng Mỹ mở rộng hơn thành /ɑː/, ví dụ hot /hɑːt/).',
             trap: 'Đọc kéo dài và tròn môi quá mức sẽ biến thành âm /ɔː/.',
             spelling: 'o (hot, dog, box), a sau w (want, wash)',
             examples: [
@@ -124,7 +125,7 @@
         {
             id: 'o_long', symbol: 'ɔː', group: 'vowel_long', pairId: 'o_short',
             name: 'Nguyên âm dài /ɔː/', voicing: 'vowel_long', hardVN: false,
-            mouth: 'Chu môi tròn hơn âm /ɒ/, hạ hàm nhẹ và kéo dài âm "o" sâu từ cuống họng.',
+            mouth: 'Chu môi tròn hơn âm /ɒ/, hạ hàm nhẹ và kéo dài âm "o" sâu từ cuống họng (khi mặt chữ có "r" như door, morning, giọng Mỹ uốn lưỡi phát rõ âm /r/).',
             trap: 'Đọc ngắn và hời hợt khiến các từ như "call, door, saw" nghe thiếu lực.',
             spelling: 'or (morning), oor (door), al (call), aw (saw)',
             examples: [
@@ -198,7 +199,7 @@
         {
             id: 'ou', symbol: 'əʊ', group: 'diphthong', pairId: 'o_long',
             name: 'Nguyên âm đôi /əʊ/', voicing: 'diphthong', hardVN: false,
-            mouth: 'Bắt đầu từ âm "ơ/ô" thả lỏng rồi chu môi tròn dần trượt sang /ʊ/ (nghe như "ơ-u" / "ô-u" mềm).',
+            mouth: 'Bắt đầu từ âm "ơ/ô" thả lỏng rồi chu môi tròn dần trượt sang /ʊ/ (nghe như "ơ-u" / "ô-u" mềm; giọng Mỹ viết là /oʊ/, âm đầu tròn rõ chữ "ô" hơn).',
             trap: 'Đọc thẳng thành chữ "ô" cứng của tiếng Việt ("go" đọc thành "gô", "phone" thành "phôn"). Hãy nhớ chu tròn môi ở cuối!',
             spelling: 'o (go, no), o_e (home, phone), oa (boat), ow (know)',
             examples: [
@@ -222,7 +223,7 @@
         {
             id: 'ia', symbol: 'ɪə', group: 'diphthong', pairId: null,
             name: 'Nguyên âm đôi /ɪə/', voicing: 'diphthong', hardVN: false,
-            mouth: 'Bắt đầu từ /ɪ/ ngắn rồi thả lỏng miệng trượt nhẹ sang âm /ə/ (giống "i-ơ" nhẹ nhàng).',
+            mouth: 'Bắt đầu từ /ɪ/ ngắn rồi thả lỏng miệng trượt nhẹ sang âm /ə/ (giống "i-ơ" nhẹ nhàng; giọng Mỹ kéo liền sang âm /r/ cong lưỡi: here /hɪr/).',
             trap: 'Tách rời thành 2 tiếng riêng biệt thay vì trượt mượt trong 1 hơi.',
             spelling: 'ear (ear, near), ere (here), eer (beer)',
             examples: [
@@ -234,7 +235,7 @@
         {
             id: 'ea', symbol: 'eə', group: 'diphthong', pairId: null,
             name: 'Nguyên âm đôi /eə/', voicing: 'diphthong', hardVN: false,
-            mouth: 'Bắt đầu từ âm /e/ rồi thả lỏng hàm trượt nhanh về âm /ə/ nhẹ (nghe như "e-ơ" liền mạch).',
+            mouth: 'Bắt đầu từ âm /e/ rồi thả lỏng hàm trượt nhanh về âm /ə/ nhẹ (nghe như "e-ơ" liền mạch; giọng Mỹ kéo liền sang âm /r/ cong lưỡi: care /ker/).',
             trap: 'Đọc kéo thành "e" trơn (nhầm "hair" với "he" hoặc bỏ mất độ trượt).',
             spelling: 'air (hair, chair), are (care), ere (where)',
             examples: [
@@ -246,7 +247,7 @@
         {
             id: 'ua', symbol: 'ʊə', group: 'diphthong', pairId: null,
             name: 'Nguyên âm đôi /ʊə/', voicing: 'diphthong', hardVN: false,
-            mouth: 'Bắt đầu từ âm /ʊ/ tròn nhẹ rồi thả lỏng môi trượt về âm /ə/ (nghe như "u-ơ").',
+            mouth: 'Bắt đầu từ âm /ʊ/ tròn nhẹ rồi thả lỏng môi trượt về âm /ə/ (nghe như "u-ơ"; giọng Mỹ kéo liền sang âm /r/ cong lưỡi: tour /tʊr/).',
             trap: 'Đọc nặng thành "ua" tiếng Việt (ví dụ "tour" đọc thành "tua" cứng).',
             spelling: 'our (tour), oor (poor), ure (sure)',
             examples: [
@@ -663,32 +664,32 @@
             ]
         },
         {
-            id: 'wedge_a',
-            label: '/ʌ/ vs /ɑː/',
-            title: 'Âm /ʌ/ gọn ngắn vs /ɑː/ mở sâu',
-            tip: 'Âm /ʌ/ bật nhanh gọn (giống "ă"). Âm /ɑː/ mở rộng hàm xuống sâu và kéo dài trầm.',
+            id: 'wedge_ae',
+            label: '/ʌ/ vs /æ/',
+            title: 'Âm /ʌ/ gọn ngắn vs /æ/ bẹt mở hàm',
+            tip: 'Âm /ʌ/ bật gọn, thả lỏng (gần "ă"). Âm /æ/ phải hạ hàm dưới thật rộng nhưng kéo khóe miệng nói âm "e".',
             pairs: [
-                { a: { word: 'cut', ipa: '/kʌt/', vi: 'cắt' }, b: { word: 'cart', ipa: '/kɑːt/', vi: 'xe đẩy hàng' } },
-                { a: { word: 'hut', ipa: '/hʌt/', vi: 'túp lều' }, b: { word: 'heart', ipa: '/hɑːt/', vi: 'trái tim' } },
-                { a: { word: 'come', ipa: '/kʌm/', vi: 'đến' }, b: { word: 'calm', ipa: '/kɑːm/', vi: 'bình tĩnh' } },
-                { a: { word: 'luck', ipa: '/lʌk/', vi: 'may mắn' }, b: { word: 'lark', ipa: '/lɑːk/', vi: 'chim sơn ca' } }
+                { a: { word: 'cut', ipa: '/kʌt/', vi: 'cắt' }, b: { word: 'cat', ipa: '/kæt/', vi: 'con mèo' } },
+                { a: { word: 'cup', ipa: '/kʌp/', vi: 'cái cốc' }, b: { word: 'cap', ipa: '/kæp/', vi: 'mũ lưỡi trai' } },
+                { a: { word: 'hut', ipa: '/hʌt/', vi: 'túp lều' }, b: { word: 'hat', ipa: '/hæt/', vi: 'cái mũ' } },
+                { a: { word: 'bug', ipa: '/bʌɡ/', vi: 'con bọ' }, b: { word: 'bag', ipa: '/bæɡ/', vi: 'cái túi' } }
             ]
         }
     ];
 
     // ==================== 3. TRẠNG THÁI MODULE ====================
-    function loadPracticedSet() {
+    function loadIdSet(storageKey) {
         try {
-            const arr = JSON.parse(localStorage.getItem(STORAGE_PRACTICED_KEY) || '[]');
+            const arr = JSON.parse(localStorage.getItem(storageKey) || '[]');
             return new Set(Array.isArray(arr) ? arr : []);
         } catch (e) {
             return new Set();
         }
     }
 
-    function savePracticedSet(setObj) {
+    function saveIdSet(storageKey, setObj) {
         try {
-            localStorage.setItem(STORAGE_PRACTICED_KEY, JSON.stringify(Array.from(setObj)));
+            localStorage.setItem(storageKey, JSON.stringify(Array.from(setObj)));
         } catch (e) {}
     }
 
@@ -696,7 +697,8 @@
         subTab: 'chart',              // 'chart' | 'pairs'
         chartFilter: 'all',           // 'all' | 'hard' | 'vowels' | 'consonants'
         selectedSoundId: 'th_unvoiced',
-        practiced: loadPracticedSet(),
+        practiced: loadIdSet(STORAGE_PRACTICED_KEY),
+        rewardedXp: loadIdSet(STORAGE_REWARDED_KEY),
 
         // Tab 2: Minimal Pairs
         pairMode: 'compare',          // 'compare' | 'quiz'
@@ -710,6 +712,15 @@
     };
 
     // ==================== 4. HÀM TIỆN ÍCH (AUDIO, SỔ TAY, ESCAPE) ====================
+    let altSpeakTimer = null;
+
+    function clearAltSpeakTimer() {
+        if (altSpeakTimer) {
+            clearTimeout(altSpeakTimer);
+            altSpeakTimer = null;
+        }
+    }
+
     function escHtml(str) {
         return String(str || '')
             .replace(/&/g, '&amp;')
@@ -728,6 +739,7 @@
     }
 
     function speakWord(text, btnEl, rate = 0.9) {
+        clearAltSpeakTimer();
         const clean = String(text || '').trim();
         if (!clean) return;
         if (typeof window.speakText === 'function') {
@@ -754,14 +766,18 @@
         speakWord(word, btnEl || null, Number(rate) || 0.9);
     };
 
-    window.vaIpaSpeakAlternating = function (encodedA, encodedB) {
+    window.vaIpaSpeakAlternating = function (encodedA, encodedB, rate = 0.88) {
         const wordA = decodeURIComponent(encodedA || '');
         const wordB = decodeURIComponent(encodedB || '');
         if (!wordA || !wordB) return;
-        speakWord(wordA, null, 0.88);
-        setTimeout(() => {
-            speakWord(wordB, null, 0.88);
-        }, 950);
+
+        const r = Number(rate) || 0.88;
+        const delayMs = r < 0.75 ? 1200 : 950;
+        speakWord(wordA, null, r);
+        altSpeakTimer = setTimeout(() => {
+            altSpeakTimer = null;
+            speakWord(wordB, null, r);
+        }, delayMs);
     };
 
     window.vaIpaSaveWord = function (encodedWord, encodedVi, encodedIpa, btnEl) {
@@ -817,6 +833,7 @@
 
     // ==================== 5. HÀM ĐIỀU KHIỂN TAB 1 & TAB 2 ====================
     window.vaIpaSwitchSubTab = function (tab) {
+        clearAltSpeakTimer();
         ipaState.subTab = tab === 'pairs' ? 'pairs' : 'chart';
         renderIpaStudioPage();
     };
@@ -848,16 +865,23 @@
             ipaState.practiced.delete(soundId);
         } else {
             ipaState.practiced.add(soundId);
-            if (typeof addXP === 'function') addXP(3);
-            if (typeof showToast === 'function') {
-                showToast(`🎉 Đã đánh dấu hoàn thành âm /${SOUND_BY_ID[soundId].symbol}/ (+3 XP)!`, 'success');
+            if (!ipaState.rewardedXp.has(soundId)) {
+                ipaState.rewardedXp.add(soundId);
+                saveIdSet(STORAGE_REWARDED_KEY, ipaState.rewardedXp);
+                if (typeof addXP === 'function') addXP(3);
+                if (typeof showToast === 'function') {
+                    showToast(`🎉 Đã đánh dấu hoàn thành âm /${SOUND_BY_ID[soundId].symbol}/ (+3 XP)!`, 'success');
+                }
+            } else if (typeof showToast === 'function') {
+                showToast(`✓ Đã đánh dấu hoàn thành âm /${SOUND_BY_ID[soundId].symbol}/!`, 'info');
             }
         }
-        savePracticedSet(ipaState.practiced);
+        saveIdSet(STORAGE_PRACTICED_KEY, ipaState.practiced);
         renderIpaStudioPage();
     };
 
     window.vaIpaSelectPairSet = function (setId) {
+        clearAltSpeakTimer();
         ipaState.selectedPairSetId = setId;
         if (ipaState.pairMode === 'quiz' && ipaState.quizScope === 'current') {
             startEarQuiz('current');
@@ -867,6 +891,7 @@
     };
 
     window.vaIpaSetPairMode = function (mode) {
+        clearAltSpeakTimer();
         ipaState.pairMode = mode === 'quiz' ? 'quiz' : 'compare';
         if (ipaState.pairMode === 'quiz' && (ipaState.quizQuestions.length === 0 || ipaState.quizFinished)) {
             startEarQuiz(ipaState.quizScope);
@@ -885,6 +910,7 @@
     }
 
     function startEarQuiz(scope) {
+        clearAltSpeakTimer();
         ipaState.quizScope = scope === 'mixed' ? 'mixed' : 'current';
         ipaState.pairMode = 'quiz';
         const TOTAL_Q = 10;
@@ -1118,6 +1144,7 @@
         const active = SOUND_BY_ID[ipaState.selectedSoundId] || IPA_SOUNDS[0];
         const paired = active.pairId ? SOUND_BY_ID[active.pairId] : null;
         const isPracticed = ipaState.practiced.has(active.id);
+        const firstWordEnc = encodeURIComponent(active.examples[0] ? active.examples[0].word : '');
 
         let voicingBadge = '';
         if (active.voicing === 'unvoiced') {
@@ -1172,9 +1199,14 @@
             <div id="va-ipa-detail-card" class="bg-white rounded-3xl border-2 border-indigo-200/90 shadow-md p-5 space-y-4 lg:sticky lg:top-20">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-16 h-16 rounded-2xl bg-indigo-600 text-white font-mono text-3xl font-extrabold flex items-center justify-center shadow-sm shrink-0">
-                            /${escHtml(active.symbol)}/
-                        </div>
+                        <button type="button" onclick="vaIpaSpeak('${firstWordEnc}', 0.88, this)"
+                            title="Bấm để nghe từ mẫu"
+                            class="relative w-16 h-16 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-mono text-3xl font-extrabold flex items-center justify-center shadow-sm shrink-0 transition-all cursor-pointer">
+                            <span>/${escHtml(active.symbol)}/</span>
+                            <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white text-indigo-600 shadow-xs border border-indigo-100 flex items-center justify-center text-[9px]">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </span>
+                        </button>
                         <div class="min-w-0">
                             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${escHtml(active.name)}</h3>
                             <div class="flex flex-wrap items-center gap-1.5 mt-1">
@@ -1286,13 +1318,14 @@
                         </button>
                     </div>
                     <button type="button" onclick="vaIpaStartEarQuiz('mixed')"
-                        class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white shadow-xs transition-all cursor-pointer inline-flex items-center gap-1.5">
+                        style="background: linear-gradient(90deg, #f43f5e, #f97316);"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-white shadow-xs hover:opacity-95 transition-all cursor-pointer inline-flex items-center gap-1.5">
                         <i class="fa-solid fa-bolt"></i>
                         <span>Thử thách trộn 10 cặp (10 câu)</span>
                     </button>
                 </div>
 
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 pt-2 border-t border-slate-100 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                <div class="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible pb-0.5 pt-2 border-t border-slate-100 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                     ${setPillsHTML}
                 </div>
             </div>
@@ -1327,11 +1360,16 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-center">
-                            <button type="button" onclick="vaIpaSpeakAlternating('${encA}', '${encB}')"
+                        <div class="flex items-center justify-center gap-2">
+                            <button type="button" onclick="vaIpaSpeakAlternating('${encA}', '${encB}', 0.88)"
                                 class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-play text-[10px]"></i>
                                 <span>Nghe luân phiên: ${escHtml(p.a.word)} ↔ ${escHtml(p.b.word)}</span>
+                            </button>
+                            <button type="button" onclick="vaIpaSpeakAlternating('${encA}', '${encB}', 0.65)"
+                                class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 text-xs font-extrabold transition-all cursor-pointer"
+                                title="Nghe luân phiên chậm 0.65x">
+                                0.7x
                             </button>
                         </div>
                     </div>
@@ -1576,6 +1614,10 @@
                         <span class="text-indigo-500 font-black mt-0.5">3.</span>
                         <p><strong class="text-slate-800">Luyện tai trước, nói chuẩn sau:</strong> Sang tab <strong>Luyện tai cặp âm dễ nhầm</strong>, nghe luân phiên 0.7x rồi làm Mini-game 10 câu. Khi tai đã nghe rõ sự khác nhau giữa <em>ship/sheep</em> hay <em>bed/bad</em>, miệng bạn sẽ tự điều chỉnh phát âm theo rất nhanh.</p>
                     </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-indigo-500 font-black mt-0.5">4.</span>
+                        <p><strong class="text-slate-800">Lưu ý phiên âm &amp; giọng đọc:</strong> Bảng IPA hiển thị theo chuẩn 44 âm Oxford để đồng bộ với Từ điển 3K; giọng đọc mặc định là <strong>Anh – Mỹ (US)</strong>. Những âm có điểm khác giữa giọng Anh và Mỹ (như /ɒ/, /əʊ/ hay nhóm có âm /r/) đều đã có ghi chú ngay trong thẻ khẩu hình.</p>
+                    </div>
                 </div>
             </details>
         `;
@@ -1650,6 +1692,7 @@
 
         window.__vaIpaSwitchHooked = true;
         window.switchTab = function (tabName, ...args) {
+            clearAltSpeakTimer();
             const ipaView = ensureIpaViewElement();
             if (tabName === 'ipa') {
                 // Ẩn toàn bộ các trang khác trong <main>

@@ -1160,4 +1160,16 @@ Trả về JSON gồm:
     } else {
         injectHeaderGeminiButton();
     }
+    window.GeminiAssistantBridge = {
+        isUserEnabled: isUserAIEnabled,
+        isReady: isGeminiReady,
+        hasKey: () => Boolean(getStoredKey()),
+        callJSON: (promptText, responseSchema) => callGeminiJSON(promptText, responseSchema)
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectHeaderGeminiButton);
+    } else {
+        injectHeaderGeminiButton();
+    }
 })();

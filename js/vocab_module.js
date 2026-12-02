@@ -1019,6 +1019,94 @@
         if (displayEl) displayEl.classList.remove('hidden');
     };
 
+    const pendingAiUserExamples = {};
+
+    function getVocabGeminiStatus() {
+        if (window.GeminiAssistantBridge) {
+            const userEnabled = window.GeminiAssistantBridge.isUserEnabled();
+            const hasKey = window.GeminiAssistantBridge.hasKey();
+            const ready = window.GeminiAssistantBridge.isReady();
+            return { ready, userEnabled, hasKey };
+        }
+        let userEnabled = true;
+        let hasKey = false;
+        try {
+            const flag = localStorage.getItem('va_gemini_user_enabled');
+            userEnabled = flag === null ? true : flag === 'true';
+            hasKey = Boolean((localStorage.getItem('va_gemini_api_key') || '').trim());
+        } catch (e) {}
+        return { ready: userEnabled && hasKey, userEnabled, hasKey };
+    }
+
+    async function callGeminiCheckUserExample(word, viMeaning, userSentence) {
+        const status = getVocabGeminiStatus();
+        if (!status.userEnabled) throw new Error('AI_DISABLED');
+        if (!status.ready) throw new Error('NO_API_KEY');
+
+        const prompt = [
+            `Bạn là giáo viên tiếng Anh cho người Việt trình độ A1–B1.`,
+            `Học viên đặt câu ví dụ cho từ/cụm từ: "${word}" (nghĩa: "${viMeaning || ''}").`,
+            `Câu của học viên: "${userSentence}"`,
+            `Hãy kiểm tra ngữ pháp, độ tự nhiên và xem câu có dùng đúng từ/cụm từ "${word}" (hoặc dạng chia thì/số nhiều hợp lệ của nó) hay không.`,
+            `Trả về DUY NHẤT một JSON hợp lệ theo đúng cấu trúc yêu cầu.`
+        ].join('\n');
+
+        const schema = {
+            type: 'OBJECT',
+            properties: {
+                isCorrect: { type: 'BOOLEAN' },
+                containsWord: { type: 'BOOLEAN' },
+                correctedEn: { type: 'STRING' },
+                vi: { type: 'STRING' },
+                feedbackVi: { type: 'STRING' }
+            },
+            required: ['isCorrect', 'containsWord', 'correctedEn', 'vi', 'feedbackVi']
+        };
+
+        // Ưu tiên gọi qua bộ máy chuẩn của gemini_assistant.js (tự fallback model & retry khi quá tải)
+        if (window.GeminiAssistantBridge && typeof window.GeminiAssistantBridge.callJSON === 'function') {
+            const { parsed } = await window.GeminiAssistantBridge.callJSON(prompt, schema);
+            if (parsed && typeof parsed.correctedEn === 'string') return parsed;
+            throw new Error('GEMINI_INVALID_JSON');
+        }
+
+        // Dự phòng nếu gemini_assistant.js chưa tải
+        const apiKey = (localStorage.getItem('va_gemini_api_key') || '').trim();
+        const savedModel = (localStorage.getItem('va_gemini_model') || '').trim();
+        const modelsToTry = Array.from(new Set([savedModel, 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean)));
+
+        let lastErr = null;
+        for (const model of modelsToTry) {
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: {
+                            temperature: 0.2,
+                            responseMimeType: 'application/json',
+                            responseSchema: schema
+                        }
+                    })
+                });
+                if (!res.ok) {
+                    lastErr = new Error(`HTTP ${res.status}`);
+                    continue;
+                }
+                const data = await res.json();
+                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                const cleanJson = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+                const parsed = JSON.parse(cleanJson);
+                if (parsed && typeof parsed.correctedEn === 'string') return parsed;
+            } catch (err) {
+                lastErr = err;
+            }
+        }
+        throw lastErr || new Error('GEMINI_FAILED');
+    }
+
     window.saveVocabUserExampleInline = function (id) {
         const inputEl = document.getElementById(`va-uex-input-${id}`);
         if (!inputEl) return;
@@ -1033,17 +1121,148 @@
         const target = list.find(v => v.id === id);
         if (!target) return;
 
+        const prevVal = String(target.userExampleEn || '').trim();
         target.userExampleEn = val;
+
+        if (!val) {
+            target.userExampleVi = '';
+            target.userExampleVerified = false;
+        } else if (val !== prevVal) {
+            // Người dùng tự sửa tay -> hủy trạng thái đã duyệt cho đến khi bấm Chấm AI lại
+            target.userExampleVi = '';
+            target.userExampleVerified = false;
+        }
+
+        delete pendingAiUserExamples[id];
         saveVocabBank(list);
         renderVocabSection();
 
         if (typeof showToast === 'function') {
             if (val) {
-                showToast('✨ Đã lưu câu tiếng Anh của bạn (sẽ tự động phát trong Podcast)!', 'success');
+                showToast('✨ Đã lưu câu (sẽ phát trong Podcast)! Bấm ✨ Chấm AI nếu muốn duyệt đưa vào Hộp ôn SRS.', 'success');
             } else {
                 showToast('Đã xóa câu tự đặt của từ này.', 'info');
             }
         }
+    };
+
+    window.checkVocabUserExampleWithAI = async function (id) {
+        const inputEl = document.getElementById(`va-uex-input-${id}`);
+        const aiBox = document.getElementById(`va-uex-ai-box-${id}`);
+        const checkBtn = document.getElementById(`va-uex-ai-btn-${id}`);
+        if (!inputEl || !aiBox) return;
+
+        const val = inputEl.value.trim();
+        if (!val) {
+            if (typeof showToast === 'function') showToast('Hãy nhập một câu tiếng Anh trước khi bấm Chấm AI nhé!', 'warning');
+            inputEl.focus();
+            return;
+        }
+        if (!window.validateVocabUserExampleInput(id)) {
+            inputEl.focus();
+            return;
+        }
+
+        const list = getVocabBank();
+        const target = list.find(v => v.id === id);
+        if (!target) return;
+
+        const aiStatus = getVocabGeminiStatus();
+        if (!aiStatus.ready) {
+            aiBox.className = 'p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 space-y-1.5';
+            const msgHtml = !aiStatus.userEnabled
+                ? `<i class="fa-solid fa-pause-circle mr-1 text-amber-600"></i>Trợ lý <strong>Gemini AI đang tạm tắt</strong>. Hãy bật lại để chấm ngữ pháp, hoặc bấm <strong>Lưu câu</strong> để phát trong Podcast.`
+                : `<i class="fa-solid fa-key mr-1 text-amber-600"></i>Bạn chưa gắn khóa <strong>Gemini AI</strong>. Hãy gắn khóa miễn phí để chấm ngữ pháp, hoặc bấm <strong>Lưu câu</strong> để phát trong Podcast.`;
+            aiBox.innerHTML = `
+                <div>${msgHtml}</div>
+                <div class="flex justify-end">
+                    <button type="button" onclick="if(typeof openGeminiSettingsPage==='function') openGeminiSettingsPage()"
+                        class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold transition-all">
+                        <i class="fa-solid fa-sliders mr-1"></i>Mở Cài đặt AI
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        if (checkBtn) {
+            checkBtn.disabled = true;
+            checkBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Đang chấm...';
+        }
+        aiBox.className = 'p-2.5 rounded-xl bg-white border border-indigo-200 text-[11px] text-indigo-700 font-semibold flex items-center gap-1.5';
+        aiBox.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles fa-fade"></i><span>Gemini AI đang kiểm tra ngữ pháp &amp; cách dùng từ...</span>';
+
+        try {
+            const result = await callGeminiCheckUserExample(target.en, target.vi, val);
+            const finalEn = String(result.correctedEn || val).trim();
+            const finalVi = String(result.vi || '').trim();
+            const isOk = Boolean(result.isCorrect && result.containsWord);
+
+            pendingAiUserExamples[id] = { en: finalEn, vi: finalVi };
+
+            if (isOk) {
+                aiBox.className = 'p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] space-y-1.5';
+                aiBox.innerHTML = `
+                    <div class="font-extrabold text-emerald-800"><i class="fa-solid fa-circle-check mr-1"></i>Chuẩn ngữ pháp! ${escHtml(result.feedbackVi || '')}</div>
+                    ${finalVi ? `<div class="text-slate-600">Nghĩa: <em>"${escHtml(finalVi)}"</em></div>` : ''}
+                    <div class="flex justify-end pt-0.5">
+                        <button type="button" onclick="applyVerifiedUserExample('${id}')"
+                            class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold transition-all">
+                            <i class="fa-solid fa-check mr-1"></i>Lưu &amp; Đưa vào SRS
+                        </button>
+                    </div>
+                `;
+            } else {
+                aiBox.className = 'p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] space-y-1.5';
+                aiBox.innerHTML = `
+                    <div class="font-extrabold text-amber-900"><i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i>${escHtml(result.feedbackVi || 'Câu cần chỉnh nhẹ để đúng ngữ pháp hơn:')}</div>
+                    <div class="p-2 rounded-lg bg-white border border-amber-200/80 space-y-0.5">
+                        <div class="text-[10px] font-bold uppercase text-emerald-700">Gợi ý câu chuẩn:</div>
+                        <div class="font-bold text-slate-900 italic">"${escHtml(finalEn)}"</div>
+                        ${finalVi ? `<div class="text-[10px] text-slate-500">${escHtml(finalVi)}</div>` : ''}
+                    </div>
+                    <div class="flex justify-end gap-1.5 pt-0.5">
+                        <button type="button" onclick="applyVerifiedUserExample('${id}')"
+                            class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold transition-all">
+                            <i class="fa-solid fa-check mr-1"></i>Dùng câu AI sửa &amp; Vào SRS
+                        </button>
+                    </div>
+                `;
+            }
+        } catch (err) {
+            aiBox.className = 'p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-700';
+            aiBox.innerHTML = '<i class="fa-solid fa-wifi mr-1"></i>Không thể kết nối Gemini AI lúc này (kiểm tra mạng hoặc API Key). Bạn vẫn có thể bấm <strong>Lưu câu</strong> để dùng trong Podcast.';
+        } finally {
+            if (checkBtn) {
+                checkBtn.disabled = false;
+                checkBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Chấm AI';
+            }
+        }
+    };
+
+    window.applyVerifiedUserExample = function (id) {
+        const pending = pendingAiUserExamples[id];
+        if (!pending || !pending.en) return;
+
+        const list = getVocabBank();
+        const target = list.find(v => v.id === id);
+        if (!target) return;
+
+        target.userExampleEn = pending.en;
+        target.userExampleVi = pending.vi || '';
+        target.userExampleVerified = true;
+        delete pendingAiUserExamples[id];
+
+        saveVocabBank(list);
+        renderVocabSection();
+        if (typeof showToast === 'function') {
+            showToast('✅ Đã duyệt chuẩn ngữ pháp! Câu của bạn sẽ tự động xuất hiện trong Hộp ôn SRS.', 'success');
+        }
+    };
+
+    window.quickVerifyUserExampleFromCard = function (id) {
+        window.openVocabUserExampleEditor(id);
+        setTimeout(() => window.checkVocabUserExampleWithAI(id), 40);
     };
 
     window.saveVocabNoteInline = function (id) {
@@ -1953,7 +2172,7 @@
             } else if (srsBoxNum === 3) {
                 reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border bg-indigo-50 text-indigo-700 border-indigo-200">📦 Hộp 3 • Vững${daysText}</span>`;
             } else {
-                reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border bg-emerald-50 text-emerald-700 border-emerald-200">🏆 Đã thuộc (Hộp 4)${daysText}</span>`;
+               reviewStatusBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border bg-emerald-50 text-emerald-700 border-emerald-200">📦 Hộp 4 • Dài hạn${daysText}</span>`;
             }
 
             const frontFooterActionBtn = srsIsDue ? `
@@ -1970,19 +2189,33 @@
                 ? 'border-rose-300'
                 : (srsBoxNum >= 4 ? 'border-emerald-200' : 'border-slate-200/90');
 
-            // Khối "Câu tiếng Anh của tôi" trên Mặt trước (đọc trong Podcast)
+            // Khối "Câu tiếng Anh của tôi" trên Mặt trước (đọc trong Podcast & chỉ vào SRS khi AI duyệt)
+            const userExViVal = String(item.userExampleVi || '').trim();
+            const isUserExVerified = Boolean(userExVal && item.userExampleVerified === true);
+
             const userExampleFrontHTML = `
                 <div class="pt-0.5">
                     <div id="va-uex-display-${item.id}">
                         ${userExVal ? `
-                            <div class="p-2.5 rounded-xl bg-indigo-50/60 border border-indigo-200/75 text-xs flex items-start justify-between gap-2">
+                            <div class="p-2.5 rounded-xl ${isUserExVerified ? 'bg-emerald-50/55 border-emerald-200/80' : 'bg-indigo-50/60 border-indigo-200/75'} border text-xs flex items-start justify-between gap-2">
                                 <div class="min-w-0 leading-relaxed">
-                                    <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">
-                                        <i class="fa-solid fa-microphone-lines text-[9px]"></i>Câu của tôi
-                                    </span>
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">
+                                            <i class="fa-solid fa-microphone-lines text-[9px]"></i>Câu của tôi
+                                        </span>
+                                        ${isUserExVerified
+                                            ? `<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-700 text-[9px] font-extrabold"><i class="fa-solid fa-circle-check mr-0.5"></i>AI duyệt • Vào SRS</span>`
+                                            : `<span class="px-1.5 py-0.2 rounded bg-indigo-100/80 text-indigo-700 text-[9px] font-bold"><i class="fa-solid fa-headphones mr-0.5"></i>Phát trong Podcast</span>`}
+                                    </div>
                                     <p class="font-semibold text-slate-800 italic mt-0.5">"${escHtml(userExVal)}"</p>
+                                    ${userExViVal ? `<p class="text-[11px] text-slate-500 mt-0.5">${escHtml(userExViVal)}</p>` : ''}
                                 </div>
                                 <div class="flex items-center gap-1 shrink-0">
+                                    ${!isUserExVerified ? `
+                                        <button type="button" onclick="quickVerifyUserExampleFromCard('${item.id}')" class="w-7 h-7 rounded-full bg-amber-50 hover:bg-indigo-600 text-amber-600 hover:text-white border border-amber-200 flex items-center justify-center transition-all" title="Chấm ngữ pháp bằng Gemini AI để đưa vào SRS">
+                                            <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+                                        </button>
+                                    ` : ''}
                                     <button type="button" onclick="openVocabUserExampleEditor('${item.id}')" class="w-7 h-7 rounded-full bg-white text-slate-400 hover:text-indigo-600 border border-indigo-100 flex items-center justify-center transition-all" title="Sửa câu của tôi">
                                         <i class="fa-solid fa-pen text-[10px]"></i>
                                     </button>
@@ -1998,20 +2231,24 @@
                                 <span>Đặt câu tiếng Anh của riêng bạn (phát trong Podcast)</span>
                             </button>
                         `}
-                        </div>
-             <div id="va-uex-editor-${item.id}" class="hidden p-2.5 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-2">
+                    </div>
+                    <div id="va-uex-editor-${item.id}" class="hidden p-2.5 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-2">
                         <input id="va-uex-input-${item.id}" type="text" value="${escHtml(userExVal)}"
                             oninput="validateVocabUserExampleInput('${item.id}')"
                             onkeydown="if(event.key==='Enter'){event.preventDefault();saveVocabUserExampleInline('${item.id}');}else if(event.key==='Escape'){cancelVocabUserExampleEditor('${item.id}');}"
                             placeholder="VD: I work out at the gym after work."
                             class="va-card-note-input w-full px-3 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-medium text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-colors" />
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="va-uex-msg-${item.id}" class="text-[10px] font-semibold text-slate-400">Viết tiếng Anh để Podcast đọc chuẩn</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="va-uex-msg-${item.id}" class="text-[10px] font-semibold text-slate-400">Chấm AI để duyệt câu vào SRS</span>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button type="button" onclick="cancelVocabUserExampleEditor('${item.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-500 hover:bg-slate-200/70 transition-all">Hủy</button>
+                                <button id="va-uex-ai-btn-${item.id}" type="button" onclick="checkVocabUserExampleWithAI('${item.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300/80 transition-all">
+                                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Chấm AI
+                                </button>
                                 <button id="va-uex-save-${item.id}" type="button" onclick="saveVocabUserExampleInline('${item.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white transition-all">Lưu câu</button>
                             </div>
                         </div>
+                        <div id="va-uex-ai-box-${item.id}" class="hidden"></div>
                     </div>
                 </div>
             `;
@@ -2023,7 +2260,7 @@
                     : 'bg-slate-200';
                 return `<span class="flex-1 h-1.5 rounded-full ${colorCls}" title="Hộp ${n}"></span>`;
             }).join('');
-            const isAlreadyMastered = Boolean(item.foreverMastered || srsBoxNum >= 4);
+            const isAlreadyMastered = Boolean(item.foreverMastered);
 const masterPillHTML = !isAlreadyMastered ? `
     <button id="va-vcard-master-${item.id}" type="button" onclick="markVocabForeverMastered('${item.id}')"
         class="flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold bg-emerald-50/70 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap"
@@ -2460,6 +2697,9 @@ const masterPillHTML = !isAlreadyMastered ? `
             const idx = list.findIndex(i => i.id === editId);
             if (idx !== -1) {
                 const existing = list[idx];
+                const userExChanged = userExampleEn !== String(existing.userExampleEn || '').trim();
+                const nextUserExVerified = userExChanged ? false : Boolean(existing.userExampleVerified);
+                const nextUserExVi = userExChanged ? '' : (existing.userExampleVi || '');
                 if (isSystemVocabItem(existing)) {
                     list[idx] = {
                         ...existing,

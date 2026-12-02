@@ -1,6 +1,6 @@
 /**
  * KHO CỤM ĐỘNG TỪ (PHRASAL VERBS) A1–A2 (data/phrasal_verbs.js)
- * - Tổng số cụm: 153 cụm động từ thiết yếu (đã lọc trùng & chuẩn hóa IPA Anh-Mỹ)
+ * - Tổng số cụm: 200 cụm động từ thiết yếu (đã lọc trùng & chuẩn hóa IPA Anh-Mỹ)
  * - Độc lập với dictionary_core.js (không bị ghi đè khi chạy build_dictionary.py)
  * - Liên kết tự động với Từ điển 3K qua trường `baseVerb`
  */
