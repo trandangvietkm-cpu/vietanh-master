@@ -699,6 +699,8 @@
         selectedSoundId: 'th_unvoiced',
         practiced: loadIdSet(STORAGE_PRACTICED_KEY),
         rewardedXp: loadIdSet(STORAGE_REWARDED_KEY),
+        videoRate: 1,
+        videoLoop: false,
 
         // Tab 2: Minimal Pairs
         pairMode: 'compare',          // 'compare' | 'quiz'
@@ -740,6 +742,8 @@
 
     function speakWord(text, btnEl, rate = 0.9) {
         clearAltSpeakTimer();
+        const mouthVid = document.getElementById('va-ipa-mouth-video');
+        if (mouthVid && !mouthVid.paused) mouthVid.pause();
         const clean = String(text || '').trim();
         if (!clean) return;
         if (typeof window.speakText === 'function') {
@@ -779,6 +783,65 @@
             speakWord(wordB, null, r);
         }, delayMs);
     };
+
+    window.vaIpaHideVideoBox = function () {
+     const wrap = document.getElementById('va-ipa-video-wrap');
+     if (wrap) wrap.classList.add('hidden');
+ };
+
+ window.vaIpaSyncVideoUI = function () {
+     const vid = document.getElementById('va-ipa-mouth-video');
+     const btn = document.getElementById('va-ipa-video-playbtn');
+     const overlay = document.getElementById('va-ipa-video-overlay');
+     if (!vid) return;
+     const isPlaying = !vid.paused && !vid.ended;
+     if (btn) {
+         btn.innerHTML = isPlaying
+             ? '<i class="fa-solid fa-pause text-[10px]"></i><span>Tạm dừng</span>'
+             : '<i class="fa-solid fa-play text-[10px]"></i><span>Xem khẩu hình</span>';
+     }
+     if (overlay) {
+         overlay.classList.toggle('opacity-0', isPlaying);
+         overlay.classList.toggle('pointer-events-none', isPlaying);
+     }
+ };
+
+ window.vaIpaToggleVideo = function () {
+     const vid = document.getElementById('va-ipa-mouth-video');
+     if (!vid) return;
+     if (vid.paused || vid.ended) {
+         clearAltSpeakTimer();
+         if ('speechSynthesis' in window) {
+             try { window.speechSynthesis.cancel(); } catch (e) {}
+         }
+         vid.playbackRate = ipaState.videoRate || 1;
+         vid.loop = Boolean(ipaState.videoLoop);
+         if (vid.ended) vid.currentTime = 0;
+         vid.play().catch(() => {});
+     } else {
+         vid.pause();
+     }
+ };
+
+ window.vaIpaSetVideoRate = function (rate) {
+     ipaState.videoRate = Number(rate) || 1;
+     const vid = document.getElementById('va-ipa-mouth-video');
+     if (vid) vid.playbackRate = ipaState.videoRate;
+     document.querySelectorAll('[data-va-ipa-rate]').forEach(b => {
+         const active = Number(b.getAttribute('data-va-ipa-rate')) === ipaState.videoRate;
+         b.className = `px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${active ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}`;
+     });
+ };
+
+ window.vaIpaToggleVideoLoop = function () {
+     ipaState.videoLoop = !ipaState.videoLoop;
+     const vid = document.getElementById('va-ipa-mouth-video');
+     const btn = document.getElementById('va-ipa-video-loopbtn');
+     if (vid) vid.loop = ipaState.videoLoop;
+     if (btn) {
+         btn.className = `px-2 py-1 rounded-lg text-[10px] font-extrabold inline-flex items-center gap-1 transition-all cursor-pointer ${ipaState.videoLoop ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}`;
+     }
+ };
 
     window.vaIpaSaveWord = function (encodedWord, encodedVi, encodedIpa, btnEl) {
         const word = decodeURIComponent(encodedWord || '').trim();
@@ -847,9 +910,34 @@
         if (!SOUND_BY_ID[soundId]) return;
         ipaState.selectedSoundId = soundId;
         renderIpaStudioPage();
-        if (shouldSpeak && SOUND_BY_ID[soundId].examples[0]) {
-            speakWord(SOUND_BY_ID[soundId].examples[0].word, null, 0.88);
+
+        const fallbackSpeak = () => {
+            if (shouldSpeak && SOUND_BY_ID[soundId].examples[0]) {
+                speakWord(SOUND_BY_ID[soundId].examples[0].word, null, 0.88);
+            }
+        };
+
+        const vid = document.getElementById('va-ipa-mouth-video');
+        if (shouldSpeak && vid) {
+            clearAltSpeakTimer();
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            vid.playbackRate = ipaState.videoRate || 1;
+            vid.loop = Boolean(ipaState.videoLoop);
+            const playPromise = vid.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch((err) => {
+                    if (err && err.name === 'AbortError') return;
+                    if (ipaState.selectedSoundId === soundId) {
+                        fallbackSpeak();
+                    }
+                });
+            }
+        } else {
+            fallbackSpeak();
         }
+
         // Trên mobile, cuộn mượt tới thẻ khẩu hình để xem ngay
         if (window.innerWidth < 1024) {
             setTimeout(() => {
@@ -1216,6 +1304,46 @@
                         </div>
                     </div>
                 </div>
+<!-- Video khẩu hình thực tế (tự ẩn nếu chưa có file .mp4) -->
+             <div id="va-ipa-video-wrap" class="rounded-2xl bg-slate-50 border border-slate-200/80 overflow-hidden">
+               <div class="relative w-full aspect-video bg-slate-950 cursor-pointer overflow-hidden" style="aspect-ratio: 16 / 9;" onclick="vaIpaToggleVideo()">
+                     <video id="va-ipa-mouth-video"
+                         src="./video/ipa/${escHtml(active.id)}.mp4"
+                         playsinline preload="metadata"
+                         ${ipaState.videoLoop ? 'loop' : ''}
+                         onloadedmetadata="this.playbackRate = ${ipaState.videoRate || 1};"
+                         onplay="vaIpaSyncVideoUI()"
+                         onpause="vaIpaSyncVideoUI()"
+                         onended="vaIpaSyncVideoUI()"
+                         onerror="vaIpaHideVideoBox()"
+                         class="w-full h-full object-cover block">
+                     </video>
+                     <div id="va-ipa-video-overlay" class="absolute inset-0 bg-slate-950/25 flex items-center justify-center transition-opacity">
+                         <span class="w-12 h-12 rounded-full bg-indigo-600/90 text-white shadow-lg flex items-center justify-center text-base">
+                             <i class="fa-solid fa-play ml-0.5"></i>
+                         </span>
+                     </div>
+                 </div>
+                 <div class="px-3 py-2 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border-t border-slate-200/70">
+                     <button id="va-ipa-video-playbtn" type="button" onclick="vaIpaToggleVideo()"
+                         class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                         <i class="fa-solid fa-play text-[10px]"></i><span>Xem khẩu hình</span>
+                     </button>
+                     <div class="flex items-center gap-1">
+                         <button type="button" data-va-ipa-rate="1" onclick="vaIpaSetVideoRate(1)"
+                             class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 1 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">1x</button>
+                         <button type="button" data-va-ipa-rate="0.7" onclick="vaIpaSetVideoRate(0.7)"
+                             class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 0.7 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">0.7x</button>
+                         <button type="button" data-va-ipa-rate="0.5" onclick="vaIpaSetVideoRate(0.5)"
+                             class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 0.5 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">0.5x</button>
+                         <button id="va-ipa-video-loopbtn" type="button" onclick="vaIpaToggleVideoLoop()"
+                             class="px-2 py-1 rounded-lg text-[10px] font-extrabold inline-flex items-center gap-1 transition-all cursor-pointer ${ipaState.videoLoop ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}"
+                             title="Phát lặp liên tục">
+                             <i class="fa-solid fa-repeat text-[9px]"></i><span>Lặp</span>
+                         </button>
+                     </div>
+                 </div>
+             </div>
 
                 <!-- Hướng dẫn Khẩu hình -->
                 <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/70 space-y-1.5">
@@ -1721,6 +1849,12 @@
 
     window.onEnterIpaTab = renderIpaStudioPage;
     window.renderIpaStudioPage = renderIpaStudioPage;
+    window.renderIpaStudio = function () {
+     ipaState.practiced = loadIdSet(STORAGE_PRACTICED_KEY);
+     ipaState.rewardedXp = loadIdSet(STORAGE_REWARDED_KEY);
+     renderIpaStudioPage();
+    };
+    window.addEventListener('va-progress-restored', window.renderIpaStudio);
 
     function initIpaStudio() {
         ensureIpaViewElement();

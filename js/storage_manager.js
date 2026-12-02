@@ -563,6 +563,14 @@
             }
         }
 
+        function countIpaPracticed(raw) {
+            if (Array.isArray(raw)) return raw.length;
+            if (raw && typeof raw === 'object') {
+                return Object.keys(raw).filter(k => Boolean(raw[k])).length;
+            }
+            return 0;
+        }
+
         function exportStudentProgressJSON() {
             const vocabBank = safeReadStorageJSON('va_vocab_bank', []);
 
@@ -592,6 +600,10 @@
                     reviewBox: safeReadStorageJSON('va_review_box', []),
                     errorLogs: safeReadStorageJSON('va_error_logs', []),
                     warmupProgress: safeReadStorageJSON('va_warmup_progress_v1', null),
+                    ipaProgress: {
+                        practiced: safeReadStorageJSON('va_ipa_practiced_v1', null),
+                        rewardedXp: safeReadStorageJSON('va_ipa_rewarded_xp_v1', null)
+                    },
                     activities: {
                         dictationDone: safeReadStorageJSON('va_dictation_done', {}),
                         adSpeak: safeReadStorageJSON('va_ad_speak_v1', {}),
@@ -637,7 +649,7 @@
                     dailyCounts: d.dailyCounts || {}
                 };
 
-                if (typeof progress.xp === 'undefined' && !progress.completedSituations && !d.notebook && !d.vocabBank) {
+                if (typeof progress.xp === 'undefined' && !progress.completedSituations && !d.notebook && !d.vocabBank && !d.ipaProgress) {
                     throw new Error('File JSON không đúng định dạng sao lưu tiến độ của ViệtAnh Master.');
                 }
 
@@ -659,6 +671,9 @@
                 const completedCount = Object.keys(progress.completedSituations || {}).length;
                 const vocabCount = vocabBank.length;
                 const errorCount = Array.isArray(d.errorLogs) ? d.errorLogs.length : 0;
+                const ipaCount = (d.ipaProgress && typeof d.ipaProgress === 'object')
+                    ? countIpaPracticed(d.ipaProgress.practiced)
+                    : 0;
                 const streakNum = progress.streakMeta?.current ?? 0;
                 const expDate = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString('vi-VN') : 'Không rõ';
 
@@ -666,7 +681,7 @@
                     `Khôi phục tiến độ từ file "${file.name}" (bản v${parsed.version || 1})?\n\n` +
                     `• Thời điểm sao lưu: ${expDate}\n` +
                     `• Điểm XP: ${progress.xp || 0} XP | Chuỗi Streak: ${streakNum} ngày\n` +
-                    `• Câu đã đạt: ${completedCount} | Từ vựng Sổ tay: ${vocabCount} | Sổ lỗi: ${errorCount}\n\n` +
+                    `• Câu đã đạt: ${completedCount} | Từ vựng Sổ tay: ${vocabCount} | IPA: ${ipaCount}/44 âm | Sổ lỗi: ${errorCount}\n\n` +
                     `(Tiến độ hiện tại trên trình duyệt này sẽ được thay bằng bản sao lưu. Khóa Gemini AI vẫn giữ nguyên.)`
                 );
                 if (!ok) {
@@ -729,9 +744,21 @@
                     localStorage.setItem('va_error_logs', JSON.stringify(d.errorLogs));
                 }
 
-                // 5. Khôi phục Tiến độ 1000 từ cốt lõi (warmupProgress) & Các chế độ luyện tập phụ (activities)
+                // 5. Khôi phục Tiến độ 1000 từ cốt lõi (warmupProgress), Phát âm IPA (ipaProgress) & Các chế độ phụ (activities)
                 if (d.warmupProgress && typeof d.warmupProgress === 'object') {
                     localStorage.setItem('va_warmup_progress_v1', JSON.stringify(d.warmupProgress));
+                }
+                if (d.ipaProgress && typeof d.ipaProgress === 'object') {
+                    if (d.ipaProgress.practiced !== null && d.ipaProgress.practiced !== undefined) {
+                        localStorage.setItem('va_ipa_practiced_v1', JSON.stringify(d.ipaProgress.practiced));
+                    } else {
+                        localStorage.removeItem('va_ipa_practiced_v1');
+                    }
+                    if (d.ipaProgress.rewardedXp !== null && d.ipaProgress.rewardedXp !== undefined) {
+                        localStorage.setItem('va_ipa_rewarded_xp_v1', JSON.stringify(d.ipaProgress.rewardedXp));
+                    } else {
+                        localStorage.removeItem('va_ipa_rewarded_xp_v1');
+                    }
                 }
                 if (activities.dictationDone && typeof activities.dictationDone === 'object') {
                     localStorage.setItem('va_dictation_done', JSON.stringify(activities.dictationDone));
@@ -754,9 +781,14 @@
                 if (window.VA_WARMUP && typeof window.VA_WARMUP.renderAll === 'function') {
                     window.VA_WARMUP.renderAll();
                 }
+                if (typeof window.renderIpaStudio === 'function') {
+                    window.renderIpaStudio();
+                }
+                window.dispatchEvent(new CustomEvent('va-progress-restored'));
 
                 if (typeof showToast === 'function') {
-                    showToast(`✅ Đã khôi phục tiến độ thành công (${state.xp} XP • ${completedCount} câu • ${vocabCount} từ)!`, 'success');
+                    const ipaToastPart = ipaCount > 0 ? ` • ${ipaCount}/44 âm IPA` : '';
+                    showToast(`✅ Đã khôi phục tiến độ thành công (${state.xp} XP • ${completedCount} câu • ${vocabCount} từ${ipaToastPart})!`, 'success');
                 }
             } catch (err) {
                 if (typeof showToast === 'function') {

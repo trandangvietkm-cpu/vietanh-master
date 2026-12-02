@@ -1,7 +1,7 @@
 /**
  * MODULE CHI TIẾT TỪ VỰNG ĐA NGHĨA (js/word_detail_modal.js)
  * Kiến trúc 2 lớp:
- *  1. WordDetailService: Đọc Offline + Quét bài học + Gọi Gemini AI (JSON chuẩn) + Cache localStorage (sẵn sàng chuyển Database)
+ *  1. WordDetailService: Đọc Offline + Quét bài học (chống lộ đáp án) + Gọi Gemini AI (JSON chuẩn) + Cache localStorage
  *  2. WordDetailUI: Popup dùng chung cho cả Desktop (Modal) & Mobile (Bottom Sheet)
  */
 
@@ -20,9 +20,103 @@
         return String(word || '').trim().toLowerCase();
     }
 
+    function getAppState() {
+        try {
+            if (typeof state !== 'undefined' && state) return state;
+        } catch (e) {}
+        return global.state || null;
+    }
+
+    function isInPracticeView() {
+        const view = document.getElementById('view-practice');
+        if (view) return !view.classList.contains('hidden');
+        const badge = document.getElementById('badge-level');
+        return !!(badge && badge.offsetParent !== null);
+    }
+
+    function getActivePracticeQuestion() {
+        try {
+            if (typeof getActiveQuestionObject === 'function') return getActiveQuestionObject();
+            if (typeof global.getActiveQuestionObject === 'function') return global.getActiveQuestionObject();
+        } catch (e) {}
+        return null;
+    }
+
+    function highlightTargetWord(sentence, word) {
+        const raw = String(sentence || '');
+        const key = normalizeWord(word);
+        if (!raw || !key || key.length < 2) return escHtml(raw);
+
+        const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(\\b${escapedKey}(?:s|es|ed|ing)?\\b)`, 'gi');
+        let result = '';
+        let lastIndex = 0;
+        let match;
+
+        while ((match = regex.exec(raw)) !== null) {
+            result += escHtml(raw.slice(lastIndex, match.index));
+            result += `<mark class="bg-amber-200/80 text-slate-900 font-extrabold px-1 rounded">${escHtml(match[0])}</mark>`;
+            lastIndex = regex.lastIndex;
+        }
+        result += escHtml(raw.slice(lastIndex));
+        return result;
+    }
+
+    function vaWdSpeak(encodedText, btnEl, rate = 0.9) {
+        const text = decodeURIComponent(encodedText || '').trim();
+        if (!text) return;
+        if (typeof global.speakText === 'function') {
+            global.speakText(text, btnEl || null, rate);
+        } else if (typeof speakText === 'function') {
+            speakText(text, btnEl || null, rate);
+        }
+    }
+
+    function vaWdRevealSpoiler(el) {
+        if (!el) return;
+        const textEl = el.querySelector('[data-wd-spoiler-text]');
+        const hintEl = el.querySelector('[data-wd-spoiler-hint]');
+        if (textEl) {
+            textEl.classList.remove('blur-[5px]', 'select-none', 'opacity-70');
+        }
+        if (hintEl) hintEl.remove();
+        el.removeAttribute('onclick');
+        el.classList.remove('cursor-pointer');
+    }
+
+    function vaWdToggleExtraLessons(btnEl) {
+        const extraBox = document.getElementById('va-wd-extra-lessons');
+        if (!extraBox || !btnEl) return;
+        const isHidden = extraBox.classList.contains('hidden');
+        extraBox.classList.toggle('hidden');
+        const count = btnEl.getAttribute('data-extra-count') || '';
+        btnEl.innerHTML = isHidden
+            ? `<i class="fa-solid fa-chevron-up text-[10px]"></i><span>Thu gọn bớt câu ví dụ</span>`
+            : `<i class="fa-solid fa-chevron-down text-[10px]"></i><span>Xem thêm ${escHtml(count)} câu trong bài học</span>`;
+    }
+
+    function openGeminiSettingsFromModal() {
+        closeWordDetailModal();
+        const candidates = Array.from(document.querySelectorAll('header button, nav button, aside button, button'));
+        const geminiBtn = candidates.find(b => {
+            if (b.closest('#va-word-detail-modal')) return false;
+            const title = String(b.getAttribute('title') || '');
+            const text = String(b.textContent || '').trim();
+            return title.includes('Gemini AI') || text === 'Gemini AI';
+        });
+        if (geminiBtn) {
+            geminiBtn.click();
+            return;
+        }
+        if (typeof global.openGeminiSettings === 'function') {
+            global.openGeminiSettings();
+        } else if (typeof global.switchTab === 'function') {
+            global.switchTab('gemini');
+        }
+    }
+
     // ==================== LỚP 1: DỊCH VỤ DỮ LIỆU (SẴN SÀNG CHUYỂN DATABASE) ====================
     const WordDetailService = {
-        // Sau này lên Database (Supabase/Firebase), chỉ cần sửa đúng 3 hàm này
         getCachedSync(word) {
             const key = normalizeWord(word);
             if (!key) return null;
@@ -59,13 +153,22 @@
             return dict[key] || null;
         },
 
-        // Tự động quét tối đa 3 câu ví dụ có chứa từ này trong lộ trình bài học của người dùng
-        findLessonExamples(word, limit = 3) {
+        // Quét câu ví dụ trong lộ trình bài học (có chống lộ đáp án khi đang ở phòng Luyện dịch)
+        findLessonExamples(word, limit = 12) {
             const key = normalizeWord(word);
             if (!key || key.length < 2) return [];
+
             const structs = (typeof SENTENCE_STRUCTURES !== 'undefined' && Array.isArray(SENTENCE_STRUCTURES))
                 ? SENTENCE_STRUCTURES
                 : (Array.isArray(global.SENTENCE_STRUCTURES) ? global.SENTENCE_STRUCTURES : []);
+
+            const appState = getAppState();
+            const completedMap = (appState && appState.completedSituations) ? appState.completedSituations : {};
+            const inPractice = isInPracticeView();
+            const activeQ = inPractice ? getActivePracticeQuestion() : null;
+            const activeSitId = activeQ && activeQ.id ? String(activeQ.id) : '';
+            const activeStructId = (inPractice && appState && appState.practiceMode === 'structure') ? appState.selectedStructureId : null;
+            const activeSitIndex = (inPractice && appState && appState.practiceMode === 'structure') ? Number(appState.currentSituationIndex) : -1;
 
             const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             const wordRegex = new RegExp(`\\b${escaped}(s|es|ed|ing)?\\b`, 'i');
@@ -78,32 +181,51 @@
                     if (matches.length >= limit) break;
                     const sit = sits[idx];
                     const en = String(sit.sampleCasual || '');
-                    if (en && wordRegex.test(en)) {
-                        matches.push({
-                            structId: st.id,
-                            structName: st.shortName || st.title,
-                            sitIndex: idx,
-                            en: en,
-                            vi: sit.vi || ''
-                        });
-                    }
+                    if (!en || !wordRegex.test(en)) continue;
+
+                    // Ẩn hoàn toàn câu người dùng đang dịch hiện tại
+                    const isCurrentActive = inPractice && (
+                        (activeSitId && sit.id && String(sit.id) === activeSitId) ||
+                        (activeStructId && st.id === activeStructId && idx === activeSitIndex)
+                    );
+                    if (isCurrentActive) continue;
+
+                    const score = sit.id ? (completedMap[sit.id] || 0) : 0;
+                    const isCompleted = score >= 7;
+
+                    matches.push({
+                        structId: st.id,
+                        structName: st.shortName || st.title,
+                        sitIndex: idx,
+                        sitId: sit.id || '',
+                        en: en,
+                        vi: sit.vi || '',
+                        isCompleted: isCompleted,
+                        shouldBlur: inPractice && !isCompleted
+                    });
                 }
+            }
+
+            // Khi đang luyện dịch, ưu tiên đưa các câu đã hoàn thành lên trước
+            if (inPractice && matches.length > 1) {
+                matches.sort((a, b) => Number(b.isCompleted) - Number(a.isCompleted));
             }
             return matches;
         },
 
         getGeminiApiKey() {
+            const appState = getAppState();
             const candidates = [
                 localStorage.getItem('va_gemini_api_key'),
                 localStorage.getItem('gemini_api_key'),
                 localStorage.getItem('GEMINI_API_KEY'),
                 global.GEMINI_API_KEY,
-                (typeof state !== 'undefined' && state && state.apiKey) ? state.apiKey : ''
+                (appState && appState.apiKey) ? appState.apiKey : ''
             ];
             return String(candidates.find(k => k && String(k).trim().length > 10) || '').trim();
         },
 
-        // Gọi Gemini AI và ép trả về đúng Schema JSON chuẩn
+        // Gọi Gemini AI và ép trả về đúng Schema JSON chuẩn sư phạm
         async fetchDeepDetailFromAI(word, offlineEntry) {
             const apiKey = this.getGeminiApiKey();
             if (!apiKey) {
@@ -119,8 +241,8 @@
                 global.GEMINI_MODEL,
                 'gemini-flash-lite-latest',
                 'gemini-flash-latest',
-                'gemini-3.1-flash-lite',
-                'gemini-3.5-flash'
+                'gemini-2.5-flash-lite',
+                'gemini-2.5-flash'
             ].filter(Boolean)));
 
             const baseMeaning = offlineEntry ? `${offlineEntry.pos || ''} - ${offlineEntry.vi || ''}` : '';
@@ -135,11 +257,16 @@ Trả về DUY NHẤT một JSON hợp lệ (không thêm markdown) theo đúng 
   "collocations": [
     { "en": "cụm từ hay đi kèm", "vi": "nghĩa tiếng Việt" }
   ],
-  "synonyms": ["từ đồng nghĩa 1", "từ đồng nghĩa 2"],
-  "antonyms": ["từ trái nghĩa 1"],
-  "usage_note": "1-2 câu lưu ý ngắn gọn giúp người Việt tránh dùng sai từ này."
+  "synonyms": [],
+  "antonyms": [],
+  "usage_note": "1-2 câu lưu ý ngắn gọn giúp người Việt dùng tự nhiên và tránh lỗi hay mắc."
 }
-Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các từ loại chính nếu có); collocations tối đa 4 cụm thông dụng; synonyms/antonyms tối đa 3 từ.`;
+QUY TẮC BẮT BUỘC:
+1. "senses": tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các từ loại chính nếu có).
+2. "collocations": tối đa 4 cụm từ thực tế hay đi kèm trong đời sống.
+3. "synonyms": CHỈ liệt kê từ đồng nghĩa thật sự có thể thay thế tương đương về sắc thái/ngữ nghĩa (tối đa 3 từ). TUYỆT ĐỐI KHÔNG lấy từ bao hàm hoặc tên nhóm chung cho danh từ chỉ vật cụ thể (ví dụ KHÔNG trả về "fruit" cho "apple", KHÔNG trả về "furniture" cho "table", KHÔNG trả về "animal" cho "dog"). Nếu từ đó không có từ đồng nghĩa tương đương tự nhiên, BẮT BUỘC trả về mảng rỗng [].
+4. "antonyms": CHỈ liệt kê từ trái nghĩa rõ ràng (tối đa 3 từ). Nếu không có (như danh từ chỉ đồ vật), trả về [].
+5. "usage_note": Viết chính xác, dễ hiểu cho người mới; TRÁNH khẳng định quy tắc ngữ pháp tuyệt đối hóa kiểu "luôn luôn phải..." hoặc "không bao giờ..." khi tiếng Anh vẫn có ngoại lệ (hãy dùng cách diễn đạt chính xác như "thường đi với...", "trong hầu hết trường hợp...").`;
 
             let res = null;
             let lastStatus = 0;
@@ -158,7 +285,7 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
                 });
                 lastStatus = res.status;
                 if (res.ok) break;
-                if (res.status !== 404 && res.status !== 503 && res.status !== 429) break; // Nếu lỗi Key/Quota thì dừng luôn, chỉ thử tiếp khi 404
+                if (res.status !== 404 && res.status !== 503 && res.status !== 429) break;
             }
 
             if (!res || !res.ok) {
@@ -173,8 +300,8 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
                 word: parsed.word || word,
                 senses: Array.isArray(parsed.senses) ? parsed.senses.slice(0, 4) : [],
                 collocations: Array.isArray(parsed.collocations) ? parsed.collocations.slice(0, 4) : [],
-                synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms.slice(0, 4) : [],
-                antonyms: Array.isArray(parsed.antonyms) ? parsed.antonyms.slice(0, 3) : [],
+                synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms.filter(Boolean).slice(0, 3) : [],
+                antonyms: Array.isArray(parsed.antonyms) ? parsed.antonyms.filter(Boolean).slice(0, 3) : [],
                 usage_note: String(parsed.usage_note || '').trim()
             };
 
@@ -194,35 +321,46 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
         }
     }
 
-    function renderDeepAnalysisHTML(detail) {
+    function renderDeepAnalysisHTML(detail, word) {
         if (!detail) return '';
+        const encodedWord = encodeURIComponent(word || detail.word || '');
 
         const sensesHtml = (detail.senses || []).length > 0 ? `
             <div class="space-y-2">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
-                    <i class="fa-solid fa-layer-group"></i> Các nghĩa & Từ loại phổ biến
-                </h4>
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group"></i> Các nghĩa &amp; Từ loại phổ biến
+                    </h4>
+                    <button type="button" onclick="triggerDeepWordAI('${encodedWord}', true)"
+                        class="text-[11px] font-bold text-slate-400 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                        title="Gọi Gemini AI phân tích mới lại cho từ này">
+                        <i class="fa-solid fa-rotate text-[10px]"></i><span>Phân tích lại</span>
+                    </button>
+                </div>
                 <div class="space-y-2">
-                    ${detail.senses.map(s => `
-                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                ${s.pos ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200/70">${escHtml(s.pos)}</span>` : ''}
-                                <span class="text-sm font-extrabold text-slate-900">${escHtml(s.vi)}</span>
-                            </div>
-                            ${s.enEx ? `
-                                <div class="flex items-start justify-between gap-2 pt-0.5">
-                                    <div class="text-xs leading-relaxed">
-                                        <p class="font-semibold text-slate-700 italic">"${escHtml(s.enEx)}"</p>
-                                        ${s.viEx ? `<p class="text-slate-500">${escHtml(s.viEx)}</p>` : ''}
-                                    </div>
-                                    <button type="button" onclick="if(typeof speakText==='function') speakText('${escHtml(s.enEx).replace(/'/g, "\\'")}', this, 0.9)"
-                                        class="w-7 h-7 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-slate-200 flex items-center justify-center shrink-0 transition-all" title="Nghe câu ví dụ">
-                                        <i class="fa-solid fa-volume-low text-[11px]"></i>
-                                    </button>
+                    ${detail.senses.map(s => {
+                        const encEx = encodeURIComponent(s.enEx || '');
+                        return `
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    ${s.pos ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200/70">${escHtml(s.pos)}</span>` : ''}
+                                    <span class="text-sm font-extrabold text-slate-900">${escHtml(s.vi)}</span>
                                 </div>
-                            ` : ''}
-                        </div>
-                    `).join('')}
+                                ${s.enEx ? `
+                                    <div class="flex items-start justify-between gap-2 pt-0.5">
+                                        <div class="text-xs leading-relaxed">
+                                            <p class="font-semibold text-slate-700 italic">"${escHtml(s.enEx)}"</p>
+                                            ${s.viEx ? `<p class="text-slate-500">${escHtml(s.viEx)}</p>` : ''}
+                                        </div>
+                                        <button type="button" onclick="vaWdSpeak('${encEx}', this, 0.9)"
+                                            class="w-7 h-7 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-slate-200 flex items-center justify-center shrink-0 transition-all cursor-pointer" title="Nghe câu ví dụ">
+                                            <i class="fa-solid fa-volume-low text-[11px]"></i>
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    }).join('')}
                 </div>
             </div>
         ` : '';
@@ -233,18 +371,21 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
                     <i class="fa-solid fa-link"></i> Cụm từ hay đi kèm
                 </h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    ${detail.collocations.map(c => `
-                        <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <div class="text-xs font-extrabold text-slate-900">${escHtml(c.en)}</div>
-                                <div class="text-[11px] text-slate-600">${escHtml(c.vi)}</div>
+                    ${detail.collocations.map(c => {
+                        const encCol = encodeURIComponent(c.en || '');
+                        return `
+                            <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-xs font-extrabold text-slate-900">${escHtml(c.en)}</div>
+                                    <div class="text-[11px] text-slate-600">${escHtml(c.vi)}</div>
+                                </div>
+                                <button type="button" onclick="vaWdSpeak('${encCol}', this, 0.9)"
+                                    class="w-7 h-7 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-slate-200 flex items-center justify-center shrink-0 transition-all cursor-pointer" title="Nghe cụm từ">
+                                    <i class="fa-solid fa-volume-low text-[11px]"></i>
+                                </button>
                             </div>
-                            <button type="button" onclick="if(typeof speakText==='function') speakText('${escHtml(c.en).replace(/'/g, "\\'")}', this, 0.9)"
-                                class="w-7 h-7 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-slate-200 flex items-center justify-center shrink-0 transition-all">
-                                <i class="fa-solid fa-volume-low text-[11px]"></i>
-                            </button>
-                        </div>
-                    `).join('')}
+                        `;
+                    }).join('')}
                 </div>
             </div>
         ` : '';
@@ -257,7 +398,7 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
                         <div class="flex flex-wrap gap-1.5">
                             ${detail.synonyms.map(w => `
                                 <button type="button" onclick="openWordDetailModal('${encodeURIComponent(w)}')"
-                                    class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/70 transition-all">
+                                    class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/70 transition-all cursor-pointer">
                                     ${escHtml(w)}
                                 </button>
                             `).join('')}
@@ -270,7 +411,7 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
                         <div class="flex flex-wrap gap-1.5">
                             ${detail.antonyms.map(w => `
                                 <button type="button" onclick="openWordDetailModal('${encodeURIComponent(w)}')"
-                                    class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200/70 transition-all">
+                                    class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200/70 transition-all cursor-pointer">
                                     ${escHtml(w)}
                                 </button>
                             `).join('')}
@@ -291,42 +432,75 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
     }
 
     function renderRelatedPhrasalVerbsHTML(word) {
-    const key = String(word || '').trim().toLowerCase();
-    const list = (window.VA_PHRASAL_VERBS_BY_BASE && window.VA_PHRASAL_VERBS_BY_BASE[key]) || [];
-    if (list.length === 0) return '';
+        const key = normalizeWord(word);
+        const list = (global.VA_PHRASAL_VERBS_BY_BASE && global.VA_PHRASAL_VERBS_BY_BASE[key]) || [];
+        if (list.length === 0) return '';
 
-    const itemsHtml = list.map(pv => {
-        const safeSpeak = String(pv.example || pv.term || '').replace(/'/g, "\\'");
-        return `
-            <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100 space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="font-extrabold text-sm text-indigo-900">${escHtml(pv.term)}</span>
-                        ${pv.ipa ? `<span class="font-mono text-[11px] text-indigo-600">${escHtml(pv.ipa)}</span>` : ''}
-                        ${pv.level ? `<span class="px-1.5 py-0.5 rounded bg-white text-[10px] font-bold text-indigo-700 border border-indigo-200">${escHtml(pv.level)}</span>` : ''}
+        const itemsHtml = list.map(pv => {
+            const encSpeak = encodeURIComponent(pv.example || pv.term || '');
+            return `
+                <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-extrabold text-sm text-slate-900">${escHtml(pv.term)}</span>
+                            ${pv.ipa ? `<span class="font-mono text-[11px] text-indigo-600">${escHtml(pv.ipa)}</span>` : ''}
+                            ${pv.level ? `<span class="px-1.5 py-0.5 rounded bg-white text-[10px] font-bold text-indigo-700 border border-indigo-200">${escHtml(pv.level)}</span>` : ''}
+                        </div>
+                        <button type="button" onclick="vaWdSpeak('${encSpeak}', this, 0.9)" class="w-7 h-7 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200 flex items-center justify-center shrink-0 transition-all cursor-pointer" title="Nghe ví dụ">
+                            <i class="fa-solid fa-volume-high text-[11px]"></i>
+                        </button>
                     </div>
-                    <button type="button" onclick="if(typeof speakText==='function') speakText('${safeSpeak}', this)" class="w-7 h-7 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200 flex items-center justify-center shrink-0 transition-all" title="Nghe ví dụ">
-                        <i class="fa-solid fa-volume-high text-[11px]"></i>
-                    </button>
+                    <p class="text-xs font-bold text-slate-700">${escHtml(pv.vi)}</p>
+                    ${pv.example ? `<p class="text-xs text-slate-800 italic">"${escHtml(pv.example)}"</p>` : ''}
+                    ${pv.exampleIpa ? `<p class="font-mono text-[11px] text-indigo-500">${escHtml(pv.exampleIpa)}</p>` : ''}
+                    ${pv.exampleVi ? `<p class="text-[11px] text-slate-500">${escHtml(pv.exampleVi)}</p>` : ''}
+                    ${pv.note ? `<p class="text-[11px] text-slate-700 bg-amber-50/80 border border-amber-200/70 rounded-lg px-2 py-1 mt-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>${escHtml(pv.note)}</p>` : ''}
                 </div>
-                <p class="text-xs font-bold text-slate-700">${escHtml(pv.vi)}</p>
-                ${pv.example ? `<p class="text-xs text-slate-800 italic">"${escHtml(pv.example)}"</p>` : ''}
-                ${pv.exampleVi ? `<p class="text-[11px] text-slate-500">${escHtml(pv.exampleVi)}</p>` : ''}
-                ${pv.note ? `<p class="text-[11px] text-amber-800 bg-amber-50/80 border border-amber-200/70 rounded-lg px-2 py-1 mt-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>${escHtml(pv.note)}</p>` : ''}
+            `;
+        }).join('');
+
+        return `
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-700">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Cụm động từ hay dùng với "${escHtml(word)}" (${list.length})</span>
+                </div>
+                <div class="space-y-2">${itemsHtml}</div>
             </div>
         `;
-    }).join('');
+    }
 
-    return `
-        <div class="space-y-2 pt-2 border-t border-slate-100">
-            <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-700">
-                <i class="fa-solid fa-link"></i>
-                <span>Cụm động từ hay dùng với "${escHtml(word)}" (${list.length})</span>
+    function renderLessonItemHTML(m, targetWord) {
+        const highlightedEn = highlightTargetWord(m.en, targetWord);
+        const enBlockHtml = m.shouldBlur
+            ? `
+                <div onclick="vaWdRevealSpoiler(this)" class="cursor-pointer space-y-0.5" title="Chạm để mở câu tiếng Anh">
+                    <div data-wd-spoiler-text class="text-xs font-bold text-slate-800 blur-[5px] select-none opacity-70 transition-all">"${highlightedEn}"</div>
+                    <div data-wd-spoiler-hint class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-600">
+                        <i class="fa-solid fa-eye-slash text-[9px]"></i>
+                        <span>Câu chưa hoàn thành • Chạm để xem tiếng Anh</span>
+                    </div>
+                </div>
+            `
+            : `<div class="text-xs font-bold text-slate-800">"${highlightedEn}"</div>`;
+
+        return `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+                <div class="min-w-0 space-y-0.5">
+                    <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-bold text-indigo-600">
+                        <span>${escHtml(m.structName)} • Câu ${m.sitIndex + 1}</span>
+                        ${m.isCompleted ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px]">Đã xong</span>` : ''}
+                    </div>
+                    ${enBlockHtml}
+                    <div class="text-[11px] text-slate-500">${escHtml(m.vi)}</div>
+                </div>
+                <button type="button" onclick="closeWordDetailModal(); if(typeof jumpToSituation==='function') jumpToSituation('${m.structId}', ${m.sitIndex});"
+                    class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-slate-200 text-[11px] font-extrabold shrink-0 transition-all cursor-pointer">
+                    Mở câu
+                </button>
             </div>
-            <div class="space-y-2">${itemsHtml}</div>
-        </div>
-    `;
-}
+        `;
+    }
 
     function closeWordDetailModal() {
         const existing = document.getElementById('va-word-detail-modal');
@@ -334,35 +508,61 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
         document.body.style.overflow = '';
     }
 
-    async function triggerDeepWordAI(encodedWord) {
+    async function triggerDeepWordAI(encodedWord, forceRefresh = false) {
         const word = decodeURIComponent(encodedWord || '').trim();
         const container = document.getElementById('va-wd-ai-section');
         if (!word || !container) return;
 
+        if (!forceRefresh) {
+            const cached = await WordDetailService.getCached(word);
+            if (cached) {
+                container.innerHTML = renderDeepAnalysisHTML(cached, word);
+                return;
+            }
+        }
+
         container.innerHTML = `
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2">
                 <i class="fa-solid fa-spinner fa-spin text-indigo-600 text-lg"></i>
-                <p class="text-xs font-bold text-slate-600">Gemini AI đang phân tích nhiều nghĩa & cụm từ cho "${escHtml(word)}"...</p>
+                <p class="text-xs font-bold text-slate-600">Gemini AI đang phân tích nhiều nghĩa &amp; cụm từ cho "${escHtml(word)}"...</p>
             </div>
         `;
 
         try {
             const offlineEntry = WordDetailService.getOfflineEntry(word);
             const detail = await WordDetailService.fetchDeepDetailFromAI(word, offlineEntry);
-            container.innerHTML = renderDeepAnalysisHTML(detail);
+            container.innerHTML = renderDeepAnalysisHTML(detail, word);
         } catch (err) {
-            const isNoKey = err && err.message === 'NO_API_KEY';
+            const msg = String((err && err.message) || '');
+            const isNoKey = msg === 'NO_API_KEY';
+            const isAuthErr = msg.includes('401') || msg.includes('403');
+            const isQuotaErr = msg.includes('429');
+
+            let friendlyText = 'Không thể kết nối AI lúc này. Hãy kiểm tra mạng hoặc thử lại sau vài giây nhé.';
+            if (isNoKey) {
+                friendlyText = 'Tính năng này dùng Gemini AI miễn phí của riêng bạn. Hãy gắn Gemini API Key 1 lần duy nhất để mở khóa phân tích chuyên sâu & tự lưu về máy nhé!';
+            } else if (isAuthErr) {
+                friendlyText = 'Gemini API Key hiện chưa hợp lệ hoặc đã hết hạn. Hãy mở cài đặt Gemini AI để kiểm tra lại khóa nhé.';
+            } else if (isQuotaErr) {
+                friendlyText = 'Khóa Gemini AI đang tạm chạm giới hạn lượt gọi/phút. Bạn chờ khoảng 30 giây rồi bấm Thử lại nhé.';
+            }
+
             container.innerHTML = `
-                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 space-y-2">
-                    <p class="font-bold">
-                        ${isNoKey
-                            ? 'Chưa có Gemini API Key. Hãy bấm nút "Gemini AI" ở góc trên bên phải để nhập Key miễn phí nhé!'
-                            : 'Không thể kết nối AI lúc này (kiểm tra mạng hoặc API Key).'}
-                    </p>
-                    <button type="button" onclick="triggerDeepWordAI('${encodeURIComponent(word)}')"
-                        class="px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-700 font-bold hover:bg-rose-100 transition-all">
-                        Thử lại
-                    </button>
+                <div class="p-4 rounded-2xl ${isNoKey ? 'bg-indigo-50/70 border-indigo-200 text-slate-700' : 'bg-rose-50 border-rose-200 text-rose-700'} border text-xs space-y-3">
+                    <p class="font-bold leading-relaxed">${friendlyText}</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        ${(isNoKey || isAuthErr) ? `
+                            <button type="button" onclick="openGeminiSettingsFromModal()"
+                                class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                                <i class="fa-solid fa-key text-[10px]"></i>
+                                <span>Mở cài đặt Gemini AI</span>
+                            </button>
+                        ` : ''}
+                        <button type="button" onclick="triggerDeepWordAI('${encodeURIComponent(word)}', true)"
+                            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold hover:bg-slate-100 transition-all cursor-pointer">
+                            Thử lại
+                        </button>
+                    </div>
                 </div>
             `;
         }
@@ -376,47 +576,51 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
 
         const encoded = encodeURIComponent(word);
         const entry = WordDetailService.getOfflineEntry(word);
-        const lessonMatches = WordDetailService.findLessonExamples(word, 3);
+        const lessonMatches = WordDetailService.findLessonExamples(word, 12);
         const cachedAI = await WordDetailService.getCached(word);
         const isSaved = isWordSavedInBank(word);
 
         const saveBtnHtml = isSaved
             ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`
             : `<button type="button" onclick="if(typeof saveDictSearchWord==='function'){saveDictSearchWord('${encoded}', this);}else if(typeof window.saveWordToVocabBank==='function'){window.saveWordToVocabBank('${escHtml(word).replace(/'/g, "\\'")}', '${escHtml(entry ? entry.vi : '').replace(/'/g, "\\'")}', this);}"
-                class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 font-bold text-xs inline-flex items-center gap-1 transition-all">
+                class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 font-bold text-xs inline-flex items-center gap-1 transition-all cursor-pointer">
                 <i class="fa-solid fa-plus text-[10px]"></i>Lưu từ
                </button>`;
 
+        const INITIAL_SHOW = 3;
+        const primaryMatches = lessonMatches.slice(0, INITIAL_SHOW);
+        const extraMatches = lessonMatches.slice(INITIAL_SHOW);
+
         const lessonHtml = lessonMatches.length > 0 ? `
             <div class="space-y-2">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                    <i class="fa-solid fa-graduation-cap text-indigo-500"></i> Xuất hiện trong bài học của bạn
-                </h4>
-                <div class="space-y-1.5">
-                    ${lessonMatches.map(m => `
-                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <div class="text-[10px] font-bold text-indigo-600">${escHtml(m.structName)} • Câu ${m.sitIndex + 1}</div>
-                                <div class="text-xs font-bold text-slate-800">"${escHtml(m.en)}"</div>
-                                <div class="text-[11px] text-slate-500">${escHtml(m.vi)}</div>
-                            </div>
-                            <button type="button" onclick="closeWordDetailModal(); if(typeof jumpToSituation==='function') jumpToSituation('${m.structId}', ${m.sitIndex});"
-                                class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-slate-200 text-[11px] font-extrabold shrink-0 transition-all">
-                                Mở câu
-                            </button>
-                        </div>
-                    `).join('')}
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-graduation-cap text-indigo-500"></i> Xuất hiện trong bài học của bạn (${lessonMatches.length})
+                    </h4>
                 </div>
+                <div class="space-y-1.5">
+                    ${primaryMatches.map(m => renderLessonItemHTML(m, word)).join('')}
+                </div>
+                ${extraMatches.length > 0 ? `
+                    <div id="va-wd-extra-lessons" class="hidden space-y-1.5">
+                        ${extraMatches.map(m => renderLessonItemHTML(m, word)).join('')}
+                    </div>
+                    <button type="button" data-extra-count="${extraMatches.length}" onclick="vaWdToggleExtraLessons(this)"
+                        class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        <span>Xem thêm ${extraMatches.length} câu trong bài học</span>
+                    </button>
+                ` : ''}
             </div>
         ` : '';
 
         const aiSectionHtml = cachedAI
-            ? renderDeepAnalysisHTML(cachedAI)
+            ? renderDeepAnalysisHTML(cachedAI, word)
             : `
-                <button type="button" onclick="triggerDeepWordAI('${encoded}')"
-                    class="w-full py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center justify-center gap-2 transition-all">
+                <button type="button" onclick="triggerDeepWordAI('${encoded}', false)"
+                    class="w-full py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>Giải thích nhiều nghĩa & Cụm từ (AI)</span>
+                    <span>Giải thích nhiều nghĩa &amp; Cụm từ (AI)</span>
                 </button>
             `;
 
@@ -440,13 +644,13 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
                         ${entry && entry.ipa ? `<p class="font-mono text-xs text-indigo-600">${escHtml(entry.ipa)}</p>` : ''}
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="if(typeof speakText==='function') speakText('${escHtml(word).replace(/'/g, "\\'")}', this, 0.9)"
-                            class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center transition-all" title="Nghe phát âm">
+                        <button type="button" onclick="vaWdSpeak('${encoded}', this, 0.9)"
+                            class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center transition-all cursor-pointer" title="Nghe phát âm">
                             <i class="fa-solid fa-volume-high text-xs"></i>
                         </button>
                         ${saveBtnHtml}
                         <button type="button" onclick="closeWordDetailModal()"
-                            class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-all" title="Đóng">
+                            class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-all cursor-pointer" title="Đóng">
                             <i class="fa-solid fa-xmark text-sm"></i>
                         </button>
                     </div>
@@ -461,7 +665,8 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
                             ${entry.example ? `<p class="text-xs text-slate-600 italic">"${escHtml(entry.example)}"</p>` : ''}
                         </div>
                     ` : ''}
-                    ${renderRelatedPhrasalVerbsHTML(rawWord)}
+                    ${renderRelatedPhrasalVerbsHTML(word)}
+
                     <!-- TẦNG 2: PHÂN TÍCH CHUYÊN SÂU AI + CACHE -->
                     <div id="va-wd-ai-section">${aiSectionHtml}</div>
 
@@ -496,4 +701,8 @@ Yêu cầu: senses tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các 
     global.openWordDetailModal = openWordDetailModal;
     global.closeWordDetailModal = closeWordDetailModal;
     global.triggerDeepWordAI = triggerDeepWordAI;
+    global.vaWdSpeak = vaWdSpeak;
+    global.vaWdRevealSpoiler = vaWdRevealSpoiler;
+    global.vaWdToggleExtraLessons = vaWdToggleExtraLessons;
+    global.openGeminiSettingsFromModal = openGeminiSettingsFromModal;
 })(window);

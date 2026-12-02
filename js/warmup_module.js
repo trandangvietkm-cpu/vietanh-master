@@ -568,20 +568,26 @@
     }
 
     function openGeminiSettingsShortcut() {
+        const triggers = Array.from(document.querySelectorAll('button, a, [role="button"]'));
+        const geminiBtn =
+            document.querySelector(
+                '[onclick*="ai-settings"], [onclick*="AiSettings"], [onclick*="aiSettings"], [onclick*="gemini"], [data-tab="ai-settings"], [data-view="ai-settings"], #nav-ai-btn'
+            ) ||
+            triggers.find(el => {
+                const txt = (el.textContent || '').trim();
+                return /cài đặt gemini ai|^gemini ai$/i.test(txt) && !/hồ sơ|tài khoản/i.test(txt);
+            });
+
+        if (geminiBtn) {
+            geminiBtn.click();
+            return;
+        }
         if (typeof global.openAiSettingsModal === 'function') {
             global.openAiSettingsModal();
             return;
         }
-        const btn = document.querySelector('[onclick*="ai-settings"], [onclick*="AiSettings"], [onclick*="gemini"], #nav-ai-btn');
-        if (btn) {
-            btn.click();
-            return;
-        }
         if (typeof global.switchTab === 'function') {
-            global.switchTab('profile');
-        }
-        if (typeof global.showToast === 'function') {
-            global.showToast('Hãy mở mục "Gemini AI" ở góc trên bên phải để nhập API Key.', 'info');
+            global.switchTab('ai-settings');
         }
     }
 

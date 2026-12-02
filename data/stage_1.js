@@ -545,7 +545,7 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "cefrReason": "Sử dụng phủ định 'isn't' với danh từ chỉ nghề nghiệp đơn giản.",
                 "vi": "Anh ấy không phải là đầu bếp của nhà hàng này.",
                 "sampleCasual": "He isn't the chef here.",
-                "sampleFormal": "He is not the chef here.",
+                "sampleFormal": "He is not a chef at this restaurant.",
                 "ipa": "/hi ˈɪznt ðə ʃef hɪər/",
                 "grammarHint": "Dùng 'isn't' (is not) để phủ định danh từ.",
                 "keywords": [

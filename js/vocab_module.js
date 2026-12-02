@@ -2225,11 +2225,11 @@
                                 </div>
                             </div>
                         ` : `
-                            <button type="button" onclick="openVocabUserExampleEditor('${item.id}')"
-                                class="w-full py-2 px-3 rounded-xl border border-dashed border-slate-200 hover:border-indigo-300 bg-slate-50/50 hover:bg-indigo-50/40 text-[11px] font-semibold text-slate-400 hover:text-indigo-600 flex items-center justify-center gap-1.5 transition-all">
-                                <i class="fa-solid fa-plus text-[10px]"></i>
-                                <span>Đặt câu tiếng Anh của riêng bạn (phát trong Podcast)</span>
-                            </button>
+                                    <button type="button" onclick="openVocabUserExampleEditor('${item.id}')"
+                                     class="w-full py-2 px-3 rounded-xl border border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50 hover:bg-indigo-50 text-[11px] font-bold text-slate-600 hover:text-indigo-600 flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                                        <i class="fa-solid fa-plus text-[10px]"></i>
+                                        <span>Đặt câu tiếng Anh của riêng bạn (phát trong Podcast)</span>
+                                    </button>
                         `}
                     </div>
                     <div id="va-uex-editor-${item.id}" class="hidden p-2.5 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-2">
@@ -2289,7 +2289,6 @@ const masterPillHTML = !isAlreadyMastered ? `
                                     <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                         <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 text-indigo-700">${escHtml(item.level || 'A2')}</span>
                                         ${posBadge}
-                                        <span class="text-[11px] font-semibold text-slate-400 truncate max-w-[115px]">${escHtml(item.topic || 'Từ vựng')}</span>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
