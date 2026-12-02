@@ -16,6 +16,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "yêu cầu, xin, đề nghị",
         "example": "She asked for help.",
+        "exampleIpa": "/ʃi æskt fɔːr help/",
         "exampleVi": "Cô ấy đã yêu cầu giúp đỡ.",
         "note": "Luôn đi kèm danh từ ngay sau 'for': ask for help, ask for directions."
     },
@@ -30,6 +31,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "mời ai đi chơi, hẹn hò",
         "example": "He asked her out to dinner.",
+        "exampleIpa": "/hi æskt hɜːr aʊt tu ˈdɪnər/",
         "exampleVi": "Anh ấy mời cô ấy đi ăn tối.",
         "note": "Khi dùng đại từ (her, him), đặt ở giữa: 'ask her out'."
     },
@@ -44,6 +46,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "sao lưu dữ liệu; lùi lại",
         "example": "Please back up your files.",
+        "exampleIpa": "/pliːz bæk ʌp jʊr faɪlz/",
         "exampleVi": "Vui lòng sao lưu các tệp của bạn.",
         "meanings": [
             {
@@ -69,6 +72,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "thổi tắt (nến, lửa)",
         "example": "He blew out the candles.",
+        "exampleIpa": "/hi bluː aʊt ðə ˈkændlz/",
         "exampleVi": "Anh ấy thổi tắt những cây nến."
     },
     {
@@ -82,6 +86,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "nổ, phát nổ; nổi giận",
         "example": "The balloon blew up quickly.",
+        "exampleIpa": "/ðə bəˈluːn bluː ʌp ˈkwɪkli/",
         "exampleVi": "Quả bóng bay nổ rất nhanh."
     },
     {
@@ -95,6 +100,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "bị hỏng (xe, máy móc); suy sụp",
         "example": "My car broke down on the way.",
+        "exampleIpa": "/maɪ kɑːr broʊk daʊn ɑːn ðə weɪ/",
         "exampleVi": "Xe của tôi bị hỏng giữa đường."
     },
     {
@@ -108,6 +114,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đột nhập, xông vào",
         "example": "Someone broke in last night.",
+        "exampleIpa": "/ˈsʌmwʌn broʊk ɪn læst naɪt/",
         "exampleVi": "Có người đột nhập tối qua."
     },
     {
@@ -121,6 +128,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "chia tay, tan rã",
         "example": "They broke up last year.",
+        "exampleIpa": "/ðeɪ broʊk ʌp læst jɪr/",
         "exampleVi": "Họ đã chia tay năm ngoái."
     },
     {
@@ -134,6 +142,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "mang trả lại; gợi nhớ lại",
         "example": "Can you bring back my book tomorrow?",
+        "exampleIpa": "/kæn ju brɪŋ bæk maɪ bʊk təˈmɔːroʊ/",
         "exampleVi": "Bạn có thể mang trả sách cho tôi ngày mai không?",
         "meanings": [
             {
@@ -159,6 +168,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "mang vào, đưa ra (quy định mới)",
         "example": "They brought in new rules.",
+        "exampleIpa": "/ðeɪ brɔːt ɪn nuː ruːlz/",
         "exampleVi": "Họ đã đưa ra những quy tắc mới."
     },
     {
@@ -172,6 +182,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "phát hành, ra mắt; làm nổi bật",
         "example": "The company brought out a new phone.",
+        "exampleIpa": "/ðə ˈkʌmpəni brɔːt aʊt ə nuː foʊn/",
         "exampleVi": "Công ty đã phát hành điện thoại mới."
     },
     {
@@ -185,6 +196,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "đề cập đến; nuôi dưỡng",
         "example": "She brought up an interesting topic.",
+        "exampleIpa": "/ʃi brɔːt ʌp æn ˈɪntrəstɪŋ ˈtɑːpɪk/",
         "exampleVi": "Cô ấy đã đề cập đến một chủ đề thú vị."
     },
     {
@@ -213,6 +225,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "gọi đến, triệu tập",
         "example": "The manager called in the staff.",
+        "exampleIpa": "/ðə ˈmænɪdʒər kɔːld ɪn ðə stæf/",
         "exampleVi": "Quản lý đã triệu tập nhân viên."
     },
     {
@@ -226,6 +239,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "hủy bỏ (cuộc họp, sự kiện)",
         "example": "They called off the meeting.",
+        "exampleIpa": "/ðeɪ kɔːld ɔːf ðə ˈmiːtɪŋ/",
         "exampleVi": "Họ đã hủy cuộc họp."
     },
     {
@@ -239,6 +253,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "gọi to, kêu cứu",
         "example": "She called out for help.",
+        "exampleIpa": "/ʃi kɔːld aʊt fɔːr help/",
         "exampleVi": "Cô ấy đã gọi to cầu cứu."
     },
     {
@@ -252,6 +267,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "gọi điện thoại cho ai",
         "example": "I will call you up later.",
+        "exampleIpa": "/aɪ wɪl kɔːl ju ʌp ˈleɪtər/",
         "exampleVi": "Tôi sẽ gọi điện cho bạn sau."
     },
     {
@@ -279,6 +295,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tiếp tục",
         "example": "Please carry on with your work.",
+        "exampleIpa": "/pliːz ˈkæri ɑːn wɪð jʊr wɜːrk/",
         "exampleVi": "Làm ơn tiếp tục công việc của bạn."
     },
     {
@@ -292,6 +309,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "hiểu ra, nắm bắt được",
         "example": "It took me a while to catch on.",
+        "exampleIpa": "/ɪt tʊk mi ə waɪl tu kætʃ ɑːn/",
         "exampleVi": "Tôi mất một lúc để hiểu ra."
     },
     {
@@ -305,6 +323,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "bắt kịp, theo kịp",
         "example": "I need to catch up with my homework.",
+        "exampleIpa": "/aɪ niːd tu kætʃ ʌp wɪð maɪ ˈhoʊmwɜːrk/",
         "exampleVi": "Tôi cần bắt kịp bài tập về nhà."
     },
     {
@@ -318,6 +337,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "kiểm tra lại, quay lại kiểm tra",
         "example": "I'll check back later.",
+        "exampleIpa": "/aɪl tʃek bæk ˈleɪtər/",
         "exampleVi": "Tôi sẽ quay lại kiểm tra sau."
     },
     {
@@ -331,6 +351,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "làm thủ tục nhận phòng / lên máy bay",
         "example": "We checked in at the hotel at 3 p.m.",
+        "exampleIpa": "/wi tʃekt ɪn æt ðə hoʊˈtel æt θriː piː em/",
         "exampleVi": "Chúng tôi làm thủ tục nhận phòng khách sạn lúc 3 giờ chiều.",
         "antonymId": "pv_check_out"
     },
@@ -345,6 +366,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "trả phòng; xem thử, thanh toán",
         "example": "They checked out this morning.",
+        "exampleIpa": "/ðeɪ tʃekt aʊt ðɪs ˈmɔːrnɪŋ/",
         "exampleVi": "Họ đã trả phòng sáng nay.",
         "antonymId": "pv_check_in",
         "meanings": [
@@ -371,6 +393,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "kiểm tra, thăm hỏi tình hình",
         "example": "The doctor checked up on the patient.",
+        "exampleIpa": "/ðə ˈdɑːktər tʃekt ʌp ɑːn ðə ˈpeɪʃnt/",
         "exampleVi": "Bác sĩ đã kiểm tra bệnh nhân."
     },
     {
@@ -384,6 +407,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "dọn dẹp sạch sẽ",
         "example": "We need to clean up this mess.",
+        "exampleIpa": "/wi niːd tu kliːn ʌp ðɪs mes/",
         "exampleVi": "Chúng ta cần dọn dẹp đống bừa bộn này."
     },
     {
@@ -397,6 +421,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đi cùng; tiến triển",
         "example": "We invited her to come along.",
+        "exampleIpa": "/wi ɪnˈvaɪtɪd hɜːr tu kʌm əˈlɔːŋ/",
         "exampleVi": "Chúng tôi mời cô ấy đi cùng."
     },
     {
@@ -410,6 +435,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "quay lại, trở về",
         "example": "She came back from work at 5 p.m.",
+        "exampleIpa": "/ʃi keɪm bæk frʌm wɜːrk æt faɪv piː em/",
         "exampleVi": "Cô ấy trở về từ chỗ làm lúc 5 giờ chiều."
     },
     {
@@ -423,6 +449,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "hạ xuống, giảm xuống (giá cả)",
         "example": "Prices came down last week.",
+        "exampleIpa": "/ˈpraɪsɪz keɪm daʊn læst wiːk/",
         "exampleVi": "Giá cả đã giảm tuần trước."
     },
     {
@@ -436,6 +463,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đến từ, xuất thân từ",
         "example": "She comes from Vietnam.",
+        "exampleIpa": "/ʃi kʌmz frʌm ˌvjetˈnɑːm/",
         "exampleVi": "Cô ấy đến từ Việt Nam."
     },
     {
@@ -449,6 +477,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "vào trong",
         "example": "Please come in and sit down.",
+        "exampleIpa": "/pliːz kʌm ɪn ænd sɪt daʊn/",
         "exampleVi": "Làm ơn vào trong và ngồi xuống."
     },
     {
@@ -462,6 +491,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ra mắt, xuất bản",
         "example": "The new book came out last week.",
+        "exampleIpa": "/ðə nuː bʊk keɪm aʊt læst wiːk/",
         "exampleVi": "Cuốn sách mới đã ra mắt tuần trước."
     },
     {
@@ -475,6 +505,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ghé chơi (nhà ai đó)",
         "example": "Do you want to come over tonight?",
+        "exampleIpa": "/duː ju wɑːnt tu kʌm ˈoʊvər təˈnaɪt/",
         "exampleVi": "Bạn có muốn ghé chơi tối nay không?"
     },
     {
@@ -488,6 +519,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nghĩ ra, nảy ra (ý tưởng, kế hoạch)",
         "example": "She came up with a great idea.",
+        "exampleIpa": "/ʃi keɪm ʌp wɪð ə ɡreɪt aɪˈdiːə/",
         "exampleVi": "Cô ấy đã nghĩ ra một ý tưởng tuyệt vời."
     },
     {
@@ -501,6 +533,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "cắt giảm (chi phí, tiêu dùng)",
         "example": "The company cut back on expenses.",
+        "exampleIpa": "/ðə ˈkʌmpəni kʌt bæk ɑːn ɪkˈspensɪz/",
         "exampleVi": "Công ty đã cắt giảm chi phí."
     },
     {
@@ -514,6 +547,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "cắt đứt, ngắt kết nối",
         "example": "The phone line was cut off.",
+        "exampleIpa": "/ðə foʊn laɪn wəz kʌt ɔːf/",
         "exampleVi": "Đường dây điện thoại bị ngắt."
     },
     {
@@ -527,6 +561,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "cắt bỏ, ngừng hẳn (đồ ăn, thói quen)",
         "example": "I cut out sugar last month.",
+        "exampleIpa": "/aɪ kʌt aʊt ˈʃʊɡər læst mʌnθ/",
         "exampleVi": "Tôi đã bỏ đường từ tháng trước."
     },
     {
@@ -540,6 +575,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ăn mặc chỉnh tề, diện đồ đẹp",
         "example": "She dressed up for the party.",
+        "exampleIpa": "/ʃi drest ʌp fɔːr ðə ˈpɑːrti/",
         "exampleVi": "Cô ấy diện đồ đẹp đi dự tiệc."
     },
     {
@@ -553,6 +589,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tụt lại phía sau",
         "example": "He dropped back in the race.",
+        "exampleIpa": "/hi drɑːpt bæk ɪn ðə reɪs/",
         "exampleVi": "Anh ấy tụt lại trong cuộc đua."
     },
     {
@@ -566,6 +603,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ghé qua thăm bất chợt",
         "example": "I will drop by your house later.",
+        "exampleIpa": "/aɪ wɪl drɑːp baɪ jʊr haʊs ˈleɪtər/",
         "exampleVi": "Tôi sẽ ghé qua nhà bạn sau."
     },
     {
@@ -579,6 +617,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "thả ai xuống xe; giao hàng",
         "example": "I'll drop you off at the station.",
+        "exampleIpa": "/aɪl drɑːp ju ɔːf æt ðə ˈsteɪʃn/",
         "exampleVi": "Tôi sẽ thả bạn xuống ở nhà ga.",
         "antonymId": "pv_pick_up",
         "note": "Trái nghĩa với 'pick up' (đón ai đó)."
@@ -594,6 +633,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "bỏ học, bỏ cuộc giữa chừng",
         "example": "He dropped out of school.",
+        "exampleIpa": "/hi drɑːpt aʊt əv skuːl/",
         "exampleVi": "Anh ấy đã bỏ học."
     },
     {
@@ -621,6 +661,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tụt lại phía sau (học tập, tiến độ)",
         "example": "She fell behind in her studies.",
+        "exampleIpa": "/ʃi fel bɪˈhaɪnd ɪn hɜːr ˈstʌdiz/",
         "exampleVi": "Cô ấy bị tụt lại trong học tập."
     },
     {
@@ -634,6 +675,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ngã xuống",
         "example": "He fell down the stairs.",
+        "exampleIpa": "/hi fel daʊn ðə sterz/",
         "exampleVi": "Anh ấy bị ngã cầu thang."
     },
     {
@@ -647,6 +689,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tính đến, dự định",
         "example": "We figure on finishing soon.",
+        "exampleIpa": "/wi ˈfɪɡjər ɑːn ˈfɪnɪʃɪŋ suːn/",
         "exampleVi": "Chúng tôi dự định sẽ hoàn thành sớm."
     },
     {
@@ -660,6 +703,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "hiểu ra, tìm ra cách giải quyết",
         "example": "I can't figure out this problem.",
+        "exampleIpa": "/aɪ kænt ˈfɪɡjər aʊt ðɪs ˈprɑːbləm/",
         "exampleVi": "Tôi không thể hiểu được vấn đề này."
     },
     {
@@ -673,6 +717,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "điền vào (mẫu đơn, chỗ trống)",
         "example": "Please fill in this form.",
+        "exampleIpa": "/pliːz fɪl ɪn ðɪs fɔːrm/",
         "exampleVi": "Vui lòng điền vào mẫu đơn này."
     },
     {
@@ -686,6 +731,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "điền đầy đủ (mẫu đơn, hồ sơ)",
         "example": "Please fill out this application.",
+        "exampleIpa": "/pliːz fɪl aʊt ðɪs ˌæplɪˈkeɪʃn/",
         "exampleVi": "Vui lòng điền đầy đủ đơn đăng ký này."
     },
     {
@@ -699,6 +745,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "đổ đầy, làm đầy",
         "example": "Please fill up the gas tank.",
+        "exampleIpa": "/pliːz fɪl ʌp ðə ɡæs tæŋk/",
         "exampleVi": "Làm ơn đổ đầy bình xăng."
     },
     {
@@ -712,6 +759,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "tìm ra, phát hiện ra (thông tin)",
         "example": "I found out the answer.",
+        "exampleIpa": "/aɪ faʊnd aʊt ði ˈænsər/",
         "exampleVi": "Tôi đã tìm ra câu trả lời."
     },
     {
@@ -725,6 +773,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đi nghỉ xa; trốn thoát",
         "example": "We want to get away this weekend.",
+        "exampleIpa": "/wi wɑːnt tu ɡet əˈweɪ ðɪs ˈwiːkend/",
         "exampleVi": "Chúng tôi muốn đi nghỉ xa vào cuối tuần này."
     },
     {
@@ -738,6 +787,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "quay lại, trở về",
         "example": "What time did you get back last night?",
+        "exampleIpa": "/wʌt taɪm dɪd ju ɡet bæk læst naɪt/",
         "exampleVi": "Bạn đã về nhà lúc mấy giờ tối qua?"
     },
     {
@@ -751,6 +801,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "làm ai buồn, xuống tinh thần",
         "example": "The bad news really got me down.",
+        "exampleIpa": "/ðə bæd nuːz ˈrɪəli ɡɑːt mi daʊn/",
         "exampleVi": "Tin xấu thật sự làm tôi buồn."
     },
     {
@@ -764,6 +815,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "vào trong (ô tô, taxi, phòng)",
         "example": "He got in the car quickly.",
+        "exampleIpa": "/hi ɡɑːt ɪn ðə kɑːr ˈkwɪkli/",
         "exampleVi": "Anh ấy vào xe rất nhanh.",
         "antonymId": "pv_get_out",
         "note": "Dùng 'get in' cho xe con/taxi (không đứng thẳng được); dùng 'get on' cho xe buýt, tàu, máy bay."
@@ -809,6 +861,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ra khỏi (ô tô, taxi, phòng)",
         "example": "She got out of the taxi.",
+        "exampleIpa": "/ʃi ɡɑːt aʊt əv ðə ˈtæksi/",
         "exampleVi": "Cô ấy bước ra khỏi taxi.",
         "antonymId": "pv_get_in"
     },
@@ -823,6 +876,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "vượt qua, hoàn thành",
         "example": "She got through the difficult exam.",
+        "exampleIpa": "/ʃi ɡɑːt θruː ðə ˈdɪfɪkəlt ɪɡˈzæm/",
         "exampleVi": "Cô ấy đã vượt qua kỳ thi khó."
     },
     {
@@ -851,6 +905,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "tặng, phát miễn phí",
         "example": "They're giving away free samples.",
+        "exampleIpa": "/ðer ˈɡɪvɪŋ əˈweɪ friː ˈsæmplz/",
         "exampleVi": "Họ đang phát mẫu dùng thử miễn phí."
     },
     {
@@ -864,6 +919,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "trả lại",
         "example": "Please give me back my book.",
+        "exampleIpa": "/pliːz ɡɪv mi bæk maɪ bʊk/",
         "exampleVi": "Làm ơn trả lại sách cho tôi."
     },
     {
@@ -877,6 +933,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nhượng bộ, chịu thua",
         "example": "He finally gave in to their demands.",
+        "exampleIpa": "/hi ˈfaɪnəli ɡeɪv ɪn tu ðer dɪˈmændz/",
         "exampleVi": "Cuối cùng anh ấy cũng nhượng bộ yêu cầu của họ."
     },
     {
@@ -890,6 +947,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tỏa ra (mùi hương, nhiệt, ánh sáng)",
         "example": "The flowers give off a sweet smell.",
+        "exampleIpa": "/ðə ˈflaʊərz ɡɪv ɔːf ə swiːt smel/",
         "exampleVi": "Những bông hoa tỏa ra mùi thơm ngát."
     },
     {
@@ -903,6 +961,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "phân phát; cạn kiệt",
         "example": "They gave out free tickets.",
+        "exampleIpa": "/ðeɪ ɡeɪv aʊt friː ˈtɪkɪts/",
         "exampleVi": "Họ đã phát vé miễn phí."
     },
     {
@@ -930,6 +989,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tiếp tục, cứ tiến hành đi",
         "example": "You can go ahead with the plan.",
+        "exampleIpa": "/ju kæn ɡoʊ əˈhed wɪð ðə plæn/",
         "exampleVi": "Bạn có thể tiếp tục kế hoạch."
     },
     {
@@ -943,6 +1003,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đi xa, rời khỏi nơi nào đó",
         "example": "We're going away for the weekend.",
+        "exampleIpa": "/wɪr ˈɡoʊɪŋ əˈweɪ fɔːr ðə ˈwiːkend/",
         "exampleVi": "Chúng tôi sẽ đi chơi xa vào cuối tuần."
     },
     {
@@ -956,6 +1017,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "quay lại, trở về",
         "example": "I want to go back to my hometown.",
+        "exampleIpa": "/aɪ wɑːnt tu ɡoʊ bæk tu maɪ ˈhoʊmtaʊn/",
         "exampleVi": "Tôi muốn quay lại quê nhà."
     },
     {
@@ -969,6 +1031,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nuốt lời, không giữ lời hứa",
         "example": "He went back on his promise.",
+        "exampleIpa": "/hi went bæk ɑːn hɪz ˈprɑːmɪs/",
         "exampleVi": "Anh ấy đã không giữ lời hứa."
     },
     {
@@ -982,6 +1045,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đi vào trong",
         "example": "Let's go in and have a look.",
+        "exampleIpa": "/lets ɡoʊ ɪn ænd hæv ə lʊk/",
         "exampleVi": "Hãy vào trong xem thử nhé."
     },
     {
@@ -995,6 +1059,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tiếp tục",
         "example": "Please go on with your story.",
+        "exampleIpa": "/pliːz ɡoʊ ɑːn wɪð jʊr ˈstɔːri/",
         "exampleVi": "Làm ơn tiếp tục câu chuyện của bạn."
     },
     {
@@ -1008,6 +1073,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ra ngoài đi chơi; hẹn hò",
         "example": "We go out for dinner every Friday.",
+        "exampleIpa": "/wi ɡoʊ aʊt fɔːr ˈdɪnər ˈevri ˈfraɪdeɪ/",
         "exampleVi": "Chúng tôi ra ngoài ăn tối mỗi thứ Sáu.",
         "meanings": [
             {
@@ -1033,6 +1099,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "xem lại, ôn lại, kiểm tra kỹ",
         "example": "Let's go over the answers.",
+        "exampleIpa": "/lets ɡoʊ ˈoʊvər ði ˈænsərz/",
         "exampleVi": "Hãy xem lại các câu trả lời."
     },
     {
@@ -1046,6 +1113,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "trải qua (giai đoạn khó khăn)",
         "example": "She went through a difficult time.",
+        "exampleIpa": "/ʃi went θruː ə ˈdɪfɪkəlt taɪm/",
         "exampleVi": "Cô ấy đã trải qua một thời gian khó khăn."
     },
     {
@@ -1059,6 +1127,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "lớn lên, trưởng thành",
         "example": "I grew up in a small town.",
+        "exampleIpa": "/aɪ ɡruː ʌp ɪn ə smɔːl taʊn/",
         "exampleVi": "Tôi lớn lên ở một thị trấn nhỏ."
     },
     {
@@ -1072,6 +1141,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đợi một chút, giữ máy",
         "example": "Hang on! I'll be right there.",
+        "exampleIpa": "/hæŋ ɑːn aɪl bi raɪt ðer/",
         "exampleVi": "Đợi một chút! Tôi sẽ đến ngay."
     },
     {
@@ -1099,6 +1169,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "cúp máy (điện thoại)",
         "example": "She hung up the phone angrily.",
+        "exampleIpa": "/ʃi hʌŋ ʌp ðə foʊn ˈæŋɡrəli/",
         "exampleVi": "Cô ấy tức giận cúp máy."
     },
     {
@@ -1112,6 +1183,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "kìm nén, giữ lại (cảm xúc)",
         "example": "She held back her tears.",
+        "exampleIpa": "/ʃi held bæk hɜːr tɪrz/",
         "exampleVi": "Cô ấy đã kìm nén nước mắt."
     },
     {
@@ -1125,6 +1197,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "chờ máy, đợi một chút; giữ chặt",
         "example": "Please hold on a moment.",
+        "exampleIpa": "/pliːz hoʊld ɑːn ə ˈmoʊmənt/",
         "exampleVi": "Làm ơn chờ một chút.",
         "meanings": [
             {
@@ -1150,6 +1223,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "chịu đựng, cầm cự",
         "example": "The team held out until the end.",
+        "exampleIpa": "/ðə tiːm held aʊt ənˈtɪl ði end/",
         "exampleVi": "Đội đã cầm cự đến cuối cùng."
     },
     {
@@ -1163,6 +1237,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "giơ lên; làm chậm trễ",
         "example": "Hold up your hand, please.",
+        "exampleIpa": "/hoʊld ʌp jʊr hænd pliːz/",
         "exampleVi": "Làm ơn giơ tay lên."
     },
     {
@@ -1176,6 +1251,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nhanh quay lại",
         "example": "Hurry back! I'll miss you.",
+        "exampleIpa": "/ˈhɜːri bæk aɪl mɪs ju/",
         "exampleVi": "Nhanh quay lại nhé! Tôi sẽ nhớ bạn."
     },
     {
@@ -1189,6 +1265,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nhanh lên",
         "example": "Hurry up or we'll be late!",
+        "exampleIpa": "/ˈhɜːri ʌp ɔːr wiːl bi leɪt/",
         "exampleVi": "Nhanh lên kẻo chúng ta sẽ trễ!"
     },
     {
@@ -1202,6 +1279,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tham gia vào (trò chơi, hoạt động)",
         "example": "Can I join in the game?",
+        "exampleIpa": "/kæn aɪ dʒɔɪn ɪn ðə ɡeɪm/",
         "exampleVi": "Tôi có thể tham gia trò chơi không?"
     },
     {
@@ -1215,6 +1293,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "tránh xa khỏi",
         "example": "Keep away from the fire!",
+        "exampleIpa": "/kiːp əˈweɪ frʌm ðə ˈfaɪər/",
         "exampleVi": "Tránh xa ngọn lửa ra!"
     },
     {
@@ -1228,6 +1307,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tiếp tục làm gì",
         "example": "Keep on studying every day.",
+        "exampleIpa": "/kiːp ɑːn ˈstʌdiɪŋ ˈevri deɪ/",
         "exampleVi": "Hãy tiếp tục học mỗi ngày.",
         "note": "Sau 'keep on' động từ luôn thêm -ing: keep on trying, keep on talking."
     },
@@ -1242,6 +1322,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "không được vào, tránh xa",
         "example": "Keep out of the construction area.",
+        "exampleIpa": "/kiːp aʊt əv ðə kənˈstrʌkʃn ˈeriə/",
         "exampleVi": "Đừng vào khu vực xây dựng."
     },
     {
@@ -1255,6 +1336,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "theo kịp, giữ vững phong độ",
         "example": "He tries to keep up with the news.",
+        "exampleIpa": "/hi traɪz tu kiːp ʌp wɪð ðə nuːz/",
         "exampleVi": "Anh ấy cố gắng theo kịp tin tức."
     },
     {
@@ -1268,6 +1350,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "bắt đầu, khai mạc (trận đấu, sự kiện)",
         "example": "The game kicks off at 3 p.m.",
+        "exampleIpa": "/ðə ɡeɪm kɪks ɔːf æt θriː piː em/",
         "exampleVi": "Trận đấu bắt đầu lúc 3 giờ chiều."
     },
     {
@@ -1281,6 +1364,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "sa thải, cho nghỉ việc",
         "example": "The company laid off 50 workers.",
+        "exampleIpa": "/ðə ˈkʌmpəni leɪd ɔːf ˈfɪfti ˈwɜːrkərz/",
         "exampleVi": "Công ty đã sa thải 50 công nhân."
     },
     {
@@ -1294,6 +1378,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "làm ai thất vọng",
         "example": "Don't let me down.",
+        "exampleIpa": "/doʊnt let mi daʊn/",
         "exampleVi": "Đừng làm tôi thất vọng.",
         "note": "Đại từ (me, him, us) luôn đặt ở giữa: 'let me down'."
     },
@@ -1308,6 +1393,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "cho vào",
         "example": "He let me in without knocking.",
+        "exampleIpa": "/hi let mi ɪn wɪˈðaʊt ˈnɑːkɪŋ/",
         "exampleVi": "Anh ấy cho tôi vào mà không cần gõ cửa."
     },
     {
@@ -1321,6 +1407,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "lắng nghe",
         "example": "We listened to music last night.",
+        "exampleIpa": "/wi ˈlɪsnd tu ˈmjuːzɪk læst naɪt/",
         "exampleVi": "Chúng tôi đã nghe nhạc tối qua.",
         "note": "Luôn có 'to' trước thứ bạn nghe: 'listen to music' (không nói 'listen music')."
     },
@@ -1335,6 +1422,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đăng nhập",
         "example": "You need to log in to see the file.",
+        "exampleIpa": "/ju niːd tu lɔːɡ ɪn tu siː ðə faɪl/",
         "exampleVi": "Bạn cần đăng nhập để xem tệp.",
         "antonymId": "pv_log_out"
     },
@@ -1349,6 +1437,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đăng xuất",
         "example": "Don't forget to log out.",
+        "exampleIpa": "/doʊnt fərˈɡet tu lɔːɡ aʊt/",
         "exampleVi": "Đừng quên đăng xuất.",
         "antonymId": "pv_log_in"
     },
@@ -1363,6 +1452,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "chăm sóc, trông nom",
         "example": "She looks after her little brother.",
+        "exampleIpa": "/ʃi lʊks ˈæftər hɜːr ˈlɪtl ˈbrʌðər/",
         "exampleVi": "Cô ấy chăm sóc em trai của mình."
     },
     {
@@ -1376,6 +1466,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nhìn xung quanh, đi dạo xem",
         "example": "We looked around the market.",
+        "exampleIpa": "/wi lʊkt əˈraʊnd ðə ˈmɑːrkɪt/",
         "exampleVi": "Chúng tôi đã đi dạo nhìn quanh khu chợ."
     },
     {
@@ -1389,6 +1480,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nhìn vào",
         "example": "Look at this picture!",
+        "exampleIpa": "/lʊk æt ðɪs ˈpɪktʃər/",
         "exampleVi": "Nhìn vào bức tranh này!"
     },
     {
@@ -1402,6 +1494,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nhìn lại, hồi tưởng",
         "example": "Don't look back, just move on.",
+        "exampleIpa": "/doʊnt lʊk bæk dʒʌst muːv ɑːn/",
         "exampleVi": "Đừng nhìn lại, hãy tiếp tục tiến về phía trước."
     },
     {
@@ -1415,6 +1508,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tìm kiếm",
         "example": "I'm looking for my keys.",
+        "exampleIpa": "/aɪm ˈlʊkɪŋ fɔːr maɪ kiːz/",
         "exampleVi": "Tôi đang tìm chìa khóa của mình."
     },
     {
@@ -1428,6 +1522,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "mong chờ, trông đợi",
         "example": "I look forward to the weekend.",
+        "exampleIpa": "/aɪ lʊk ˈfɔːrwərd tu ðə ˈwiːkend/",
         "exampleVi": "Tôi rất mong chờ cuối tuần.",
         "note": "Nếu theo sau là động từ, phải dùng V-ing: 'I look forward to seeing you'."
     },
@@ -1442,6 +1537,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "coi chừng, cẩn thận",
         "example": "Look out! There's a car!",
+        "exampleIpa": "/lʊk aʊt ðerz ə kɑːr/",
         "exampleVi": "Coi chừng! Có xe kìa!"
     },
     {
@@ -1469,6 +1565,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "chạy trốn nhanh",
         "example": "The thief made off quickly.",
+        "exampleIpa": "/ðə θiːf meɪd ɔːf ˈkwɪkli/",
         "exampleVi": "Kẻ trộm đã chạy trốn rất nhanh."
     },
     {
@@ -1482,6 +1579,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "hiểu, nhận ra (âm thanh, chữ viết)",
         "example": "I can't make out what he's saying.",
+        "exampleIpa": "/aɪ kænt meɪk aʊt wʌt hiːz ˈseɪɪŋ/",
         "exampleVi": "Tôi không thể nghe rõ anh ấy đang nói gì."
     },
     {
@@ -1495,6 +1593,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "bịa chuyện; trang điểm; làm hòa",
         "example": "He made up a story.",
+        "exampleIpa": "/hi meɪd ʌp ə ˈstɔːri/",
         "exampleVi": "Anh ấy đã bịa ra một câu chuyện."
     },
     {
@@ -1508,6 +1607,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "bù đắp cho",
         "example": "She made up for being late.",
+        "exampleIpa": "/ʃi meɪd ʌp fɔːr ˈbiːɪŋ leɪt/",
         "exampleVi": "Cô ấy đã bù đắp vì đến muộn."
     },
     {
@@ -1521,6 +1621,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "dọn vào (nhà mới)",
         "example": "They moved in last weekend.",
+        "exampleIpa": "/ðeɪ muːvd ɪn læst ˈwiːkend/",
         "exampleVi": "Họ đã dọn vào nhà mới cuối tuần trước.",
         "antonymId": "pv_move_out"
     },
@@ -1535,6 +1636,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "dọn ra khỏi (nhà cũ)",
         "example": "He moved out after graduation.",
+        "exampleIpa": "/hi muːvd aʊt ˈæftər ˌɡrædʒuˈeɪʃn/",
         "exampleVi": "Anh ấy đã dọn ra ngoài sau khi tốt nghiệp.",
         "antonymId": "pv_move_in"
     },
@@ -1549,6 +1651,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "qua đời (cách nói lịch sự)",
         "example": "His grandfather passed away last year.",
+        "exampleIpa": "/hɪz ˈɡrænfɑːðər pæst əˈweɪ læst jɪr/",
         "exampleVi": "Ông của anh ấy đã qua đời năm ngoái."
     },
     {
@@ -1562,6 +1665,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đi ngang qua",
         "example": "I saw her pass by the window.",
+        "exampleIpa": "/aɪ sɔː hɜːr pæs baɪ ðə ˈwɪndoʊ/",
         "exampleVi": "Tôi thấy cô ấy đi ngang qua cửa sổ."
     },
     {
@@ -1575,6 +1679,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ngất xỉu, bất tỉnh",
         "example": "He passed out from the heat.",
+        "exampleIpa": "/hi pæst aʊt frʌm ðə hiːt/",
         "exampleVi": "Anh ấy bị ngất xỉu vì quá nóng."
     },
     {
@@ -1588,6 +1693,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "trả lại tiền, trả nợ",
         "example": "I will pay back the money tomorrow.",
+        "exampleIpa": "/aɪ wɪl peɪ bæk ðə ˈmʌni təˈmɔːroʊ/",
         "exampleVi": "Tôi sẽ trả lại tiền vào ngày mai."
     },
     {
@@ -1615,6 +1721,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "chọn ra, lựa ra",
         "example": "She picked out a red dress.",
+        "exampleIpa": "/ʃi pɪkt aʊt ə red dres/",
         "exampleVi": "Cô ấy đã chọn một chiếc váy màu đỏ."
     },
     {
@@ -1628,6 +1735,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "nhặt lên, nhấc máy; đón ai đó",
         "example": "He picked up the phone.",
+        "exampleIpa": "/hi pɪkt ʌp ðə foʊn/",
         "exampleVi": "Anh ấy nhấc điện thoại lên.",
         "antonymId": "pv_drop_off",
         "meanings": [
@@ -1654,6 +1762,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "chỉ ra, nêu ra",
         "example": "He pointed out the mistake.",
+        "exampleIpa": "/hi ˈpɔɪntɪd aʊt ðə mɪˈsteɪk/",
         "exampleVi": "Anh ấy đã chỉ ra lỗi sai."
     },
     {
@@ -1667,6 +1776,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "cất đi (vào đúng chỗ)",
         "example": "Please put away your toys.",
+        "exampleIpa": "/pliːz pʊt əˈweɪ jʊr tɔɪz/",
         "exampleVi": "Vui lòng cất đồ chơi đi."
     },
     {
@@ -1680,6 +1790,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "đặt xuống",
         "example": "She put down her bag on the chair.",
+        "exampleIpa": "/ʃi pʊt daʊn hɜːr bæɡ ɑːn ðə tʃer/",
         "exampleVi": "Cô ấy đặt túi xuống ghế."
     },
     {
@@ -1693,6 +1804,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "trì hoãn, hoãn lại",
         "example": "They put off the meeting until Monday.",
+        "exampleIpa": "/ðeɪ pʊt ɔːf ðə ˈmiːtɪŋ ənˈtɪl ˈmʌndeɪ/",
         "exampleVi": "Họ hoãn cuộc họp đến thứ Hai."
     },
     {
@@ -1706,6 +1818,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "mặc vào, đội vào, đeo vào",
         "example": "He put on his jacket and left.",
+        "exampleIpa": "/hi pʊt ɑːn hɪz ˈdʒækɪt ænd left/",
         "exampleVi": "Anh ấy mặc áo khoác vào rồi đi.",
         "antonymId": "pv_take_off",
         "note": "Trái nghĩa với 'take off' (cởi ra)."
@@ -1721,6 +1834,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "dựng lên (lều); cho ở nhờ",
         "example": "They put up a tent.",
+        "exampleIpa": "/ðeɪ pʊt ʌp ə tent/",
         "exampleVi": "Họ dựng một cái lều."
     },
     {
@@ -1734,6 +1848,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "bỏ chạy, chạy trốn",
         "example": "The dog ran away from home.",
+        "exampleIpa": "/ðə dɔːɡ ræn əˈweɪ frʌm hoʊm/",
         "exampleVi": "Con chó đã bỏ chạy khỏi nhà."
     },
     {
@@ -1747,6 +1862,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "hết, cạn kiệt",
         "example": "We ran out of milk this morning.",
+        "exampleIpa": "/wi ræn aʊt əv mɪlk ðɪs ˈmɔːrnɪŋ/",
         "exampleVi": "Sáng nay chúng tôi hết sữa rồi."
     },
     {
@@ -1760,6 +1876,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "khởi hành, bắt đầu chuyến đi",
         "example": "We set off early in the morning.",
+        "exampleIpa": "/wi set ɔːf ˈɜːrli ɪn ðə ˈmɔːrnɪŋ/",
         "exampleVi": "Chúng tôi khởi hành từ sáng sớm."
     },
     {
@@ -1773,6 +1890,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "khởi hành, bắt đầu hành trình",
         "example": "They set out early in the morning.",
+        "exampleIpa": "/ðeɪ set aʊt ˈɜːrli ɪn ðə ˈmɔːrnɪŋ/",
         "exampleVi": "Họ đã khởi hành vào sáng sớm."
     },
     {
@@ -1786,6 +1904,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "thiết lập, cài đặt; thành lập",
         "example": "She set up her new laptop.",
+        "exampleIpa": "/ʃi set ʌp hɜːr nuː ˈlæptɑːp/",
         "exampleVi": "Cô ấy đã cài đặt máy tính xách tay mới.",
         "meanings": [
             {
@@ -1811,6 +1930,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "khoe khoang",
         "example": "He loves to show off his car.",
+        "exampleIpa": "/hi lʌvz tu ʃoʊ ɔːf hɪz kɑːr/",
         "exampleVi": "Anh ấy thích khoe xe của mình."
     },
     {
@@ -1824,6 +1944,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "xuất hiện, có mặt",
         "example": "He didn't show up to the meeting.",
+        "exampleIpa": "/hi ˈdɪdnt ʃoʊ ʌp tu ðə ˈmiːtɪŋ/",
         "exampleVi": "Anh ấy đã không đến cuộc họp."
     },
     {
@@ -1837,6 +1958,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "tắt máy tính, ngừng hoạt động",
         "example": "I shut down my computer at 10.",
+        "exampleIpa": "/aɪ ʃʌt daʊn maɪ kəmˈpjuːtər æt ten/",
         "exampleVi": "Tôi tắt máy tính lúc 10 giờ."
     },
     {
@@ -1850,6 +1972,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ngồi xuống",
         "example": "The teacher asked us to sit down.",
+        "exampleIpa": "/ðə ˈtiːtʃər æskt ʌs tu sɪt daʊn/",
         "exampleVi": "Cô giáo yêu cầu chúng tôi ngồi xuống.",
         "antonymId": "pv_stand_up"
     },
@@ -1864,6 +1987,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "chậm lại, đi chậm lại",
         "example": "Slow down! You're driving too fast.",
+        "exampleIpa": "/sloʊ daʊn jʊr ˈdraɪvɪŋ tuː fæst/",
         "exampleVi": "Đi chậm lại! Bạn đang lái quá nhanh."
     },
     {
@@ -1877,6 +2001,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nói to lên",
         "example": "Please speak up, I can't hear you.",
+        "exampleIpa": "/pliːz spiːk ʌp aɪ kænt hɪr ju/",
         "exampleVi": "Làm ơn nói to lên, tôi không nghe thấy bạn."
     },
     {
@@ -1890,6 +2015,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đứng lên",
         "example": "Please stand up when the teacher comes in.",
+        "exampleIpa": "/pliːz stænd ʌp wen ðə ˈtiːtʃər kʌmz ɪn/",
         "exampleVi": "Vui lòng đứng dậy khi cô giáo bước vào.",
         "antonymId": "pv_sit_down"
     },
@@ -1904,6 +2030,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "tắt (đèn, thiết bị điện)",
         "example": "Please switch off the lights.",
+        "exampleIpa": "/pliːz swɪtʃ ɔːf ðə laɪts/",
         "exampleVi": "Vui lòng tắt đèn."
     },
     {
@@ -1917,6 +2044,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "tháo rời (máy móc, đồ vật)",
         "example": "He took apart the machine to fix it.",
+        "exampleIpa": "/hi tʊk əˈpɑːrt ðə məˈʃiːn tu fɪks ɪt/",
         "exampleVi": "Anh ấy đã tháo rời máy để sửa."
     },
     {
@@ -1930,6 +2058,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "mang đi (đồ ăn, đồ uống)",
         "example": "Can I take away this coffee?",
+        "exampleIpa": "/kæn aɪ teɪk əˈweɪ ðɪs ˈkɔːfi/",
         "exampleVi": "Tôi có thể mang ly cà phê này đi không?"
     },
     {
@@ -1943,6 +2072,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "rút lại (lời nói); mang trả lại",
         "example": "I take back what I said.",
+        "exampleIpa": "/aɪ teɪk bæk wʌt aɪ sed/",
         "exampleVi": "Tôi rút lại những gì tôi đã nói."
     },
     {
@@ -1954,8 +2084,8 @@ window.VA_PHRASAL_VERBS = [
         "level": "A1",
         "topic": "travel",
         "separable": true,
-        "vi": "cởi ra (quần áo, giày); cất cánh (máy bay)",
         "example": "She took off her shoes before entering.",
+        "exampleIpa": "/ʃi tʊk ɔːf hɜːr ʃuːz bɪˈfɔːr ˈentərɪŋ/",
         "exampleVi": "Cô ấy cởi giày trước khi vào nhà.",
         "antonymId": "pv_put_on",
         "meanings": [
@@ -1982,6 +2112,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "đảm nhận, nhận thêm (công việc)",
         "example": "She took on extra work last week.",
+        "exampleIpa": "/ʃi tʊk ɑːn ˈekstrə wɜːrk læst wiːk/",
         "exampleVi": "Cô ấy đảm nhận thêm công việc tuần trước."
     },
     {
@@ -1995,6 +2126,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "lấy ra; mời ai đi ăn",
         "example": "She took out her notebook.",
+        "exampleIpa": "/ʃi tʊk aʊt hɜːr ˈnoʊtbʊk/",
         "exampleVi": "Cô ấy lấy sổ tay ra.",
         "meanings": [
             {
@@ -2020,6 +2152,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "vứt đi, bỏ đi",
         "example": "Don't throw away that paper!",
+        "exampleIpa": "/doʊnt θroʊ əˈweɪ ðæt ˈpeɪpər/",
         "exampleVi": "Đừng vứt tờ giấy đó đi!"
     },
     {
@@ -2033,6 +2166,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "thử (quần áo, giày dép)",
         "example": "I want to try on this dress.",
+        "exampleIpa": "/aɪ wɑːnt tu traɪ ɑːn ðɪs dres/",
         "exampleVi": "Tôi muốn thử chiếc váy này."
     },
     {
@@ -2046,6 +2180,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "quay lại, quay người lại",
         "example": "He turned around when I called him.",
+        "exampleIpa": "/hi tɜːrnd əˈraʊnd wen aɪ kɔːld hɪm/",
         "exampleVi": "Anh ấy quay lại khi tôi gọi anh."
     },
     {
@@ -2059,6 +2194,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "vặn nhỏ (âm lượng); từ chối (lời mời)",
         "example": "Turn down the music, please.",
+        "exampleIpa": "/tɜːrn daʊn ðə ˈmjuːzɪk pliːz/",
         "exampleVi": "Làm ơn vặn nhỏ nhạc xuống.",
         "antonymId": "pv_turn_up",
         "meanings": [
@@ -2117,6 +2253,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "xuất hiện (bất ngờ); vặn to âm lượng",
         "example": "He turned up late for the party.",
+        "exampleIpa": "/hi tɜːrnd ʌp leɪt fɔːr ðə ˈpɑːrti/",
         "exampleVi": "Anh ấy đến trễ bữa tiệc.",
         "antonymId": "pv_turn_down"
     },
@@ -2146,6 +2283,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tập thể dục; diễn ra tốt đẹp / giải quyết",
         "example": "Everything worked out well.",
+        "exampleIpa": "/ˈevriθɪŋ wɜːrkt aʊt wel/",
         "exampleVi": "Mọi chuyện đã diễn ra tốt đẹp.",
         "meanings": [
             {
@@ -2185,6 +2323,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "cộng lại; có lý, hợp lý",
         "example": "Please add up these numbers.",
+        "exampleIpa": "/pliːz æd ʌp ðiːz ˈnʌmbərz/",
         "exampleVi": "Vui lòng cộng những con số này lại."
     },
     {
@@ -2198,6 +2337,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "đột nhập vào (nhà, xe)",
         "example": "Someone broke into my car last night.",
+        "exampleIpa": "/ˈsʌmwʌn broʊk ˈɪntuː maɪ kɑːr læst naɪt/",
         "exampleVi": "Ai đó đã đột nhập vào xe tôi tối qua."
     },
     {
@@ -2211,6 +2351,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "vui lên, phấn chấn lên",
         "example": "Cheer up! Everything will be fine.",
+        "exampleIpa": "/tʃɪr ʌp ˈevriθɪŋ wɪl bi faɪn/",
         "exampleVi": "Vui lên nào! Mọi chuyện rồi sẽ ổn thôi."
     },
     {
@@ -2224,6 +2365,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "dọn dẹp sạch sẽ; làm sáng tỏ",
         "example": "Let's clear up the kitchen after dinner.",
+        "exampleIpa": "/lets klɪr ʌp ðə ˈkɪtʃɪn ˈæftər ˈdɪnər/",
         "exampleVi": "Hãy dọn dẹp bếp sau bữa tối nhé."
     },
     {
@@ -2237,6 +2379,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tình cờ thấy, tình cờ gặp",
         "example": "I came across an old photo of us.",
+        "exampleIpa": "/aɪ keɪm əˈkrɔːs æn oʊld ˈfoʊtoʊ əv ʌs/",
         "exampleVi": "Tôi tình cờ thấy một bức ảnh cũ của chúng ta."
     },
     {
@@ -2250,6 +2393,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "cắt giảm (đồ ăn, chi tiêu)",
         "example": "I'm trying to cut down on coffee.",
+        "exampleIpa": "/aɪm ˈtraɪɪŋ tu kʌt daʊn ɑːn ˈkɔːfi/",
         "exampleVi": "Tôi đang cố gắng cắt giảm cà phê."
     },
     {
@@ -2263,6 +2407,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "cắt nhỏ ra",
         "example": "She cut up the vegetables for soup.",
+        "exampleIpa": "/ʃi kʌt ʌp ðə ˈvedʒtəblz fɔːr suːp/",
         "exampleVi": "Cô ấy cắt nhỏ rau củ để nấu súp."
     },
     {
@@ -2276,6 +2421,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "giải quyết, xử lý (vấn đề, khách hàng)",
         "example": "I have to deal with this problem today.",
+        "exampleIpa": "/aɪ hæv tu diːl wɪð ðɪs ˈprɑːbləm təˈdeɪ/",
         "exampleVi": "Hôm nay tôi phải xử lý vấn đề này."
     },
     {
@@ -2289,6 +2435,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "phụ thuộc vào, tùy thuộc vào",
         "example": "It depends on the weather tomorrow.",
+        "exampleIpa": "/ɪt dɪˈpendz ɑːn ðə ˈweðər təˈmɔːroʊ/",
         "exampleVi": "Điều đó còn tùy thuộc vào thời tiết ngày mai."
     },
     {
@@ -2302,6 +2449,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "kết cục là, rốt cuộc lại",
         "example": "We ended up staying home all day.",
+        "exampleIpa": "/wi ˈendɪd ʌp ˈsteɪɪŋ hoʊm ɔːl deɪ/",
         "exampleVi": "Cuối cùng chúng tôi lại ở nhà cả ngày."
     },
     {
@@ -2315,6 +2463,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "hòa thuận, hợp nhau",
         "example": "I get along well with my coworkers.",
+        "exampleIpa": "/aɪ ɡet əˈlɔːŋ wel wɪð maɪ ˈkoʊwɜːrkərz/",
         "exampleVi": "Tôi rất hòa thuận với đồng nghiệp của mình."
     },
     {
@@ -2328,6 +2477,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "vượt qua (nỗi buồn, cú sốc); khỏi bệnh",
         "example": "It took her weeks to get over the flu.",
+        "exampleIpa": "/ɪt tʊk hɜːr wiːks tu ɡet ˈoʊvər ðə fluː/",
         "exampleVi": "Cô ấy mất mấy tuần mới khỏi bệnh cúm."
     },
     {
@@ -2341,6 +2491,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "loại bỏ, vứt bỏ",
         "example": "I want to get rid of these old clothes.",
+        "exampleIpa": "/aɪ wɑːnt tu ɡet rɪd əv ðiːz oʊld kloʊðz/",
         "exampleVi": "Tôi muốn bỏ bớt đống quần áo cũ này."
     },
     {
@@ -2354,6 +2505,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "giảm xuống (giá cả, nhiệt độ); đi xuống",
         "example": "Gas prices went down this week.",
+        "exampleIpa": "/ɡæs ˈpraɪsɪz went daʊn ðɪs wiːk/",
         "exampleVi": "Giá xăng tuần này đã giảm xuống."
     },
     {
@@ -2367,6 +2519,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "reo (chuông báo thức); ôi thiu (thức ăn)",
         "example": "My alarm went off at 6 a.m.",
+        "exampleIpa": "/maɪ əˈlɑːrm went ɔːf æt sɪks eɪ em/",
         "exampleVi": "Chuông báo thức của tôi reo lúc 6 giờ sáng."
     },
     {
@@ -2380,6 +2533,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "nộp (bài tập, báo cáo, đơn)",
         "example": "Please hand in your report by Friday.",
+        "exampleIpa": "/pliːz hænd ɪn jʊr rɪˈpɔːrt baɪ ˈfraɪdeɪ/",
         "exampleVi": "Vui lòng nộp báo cáo của bạn trước thứ Sáu."
     },
     {
@@ -2393,6 +2547,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "phát ra, phân phát (tài liệu, tờ rơi)",
         "example": "The teacher handed out the worksheets.",
+        "exampleIpa": "/ðə ˈtiːtʃər ˈhændɪd aʊt ðə ˈwɜːrkʃiːts/",
         "exampleVi": "Giáo viên đã phát phiếu bài tập ra."
     },
     {
@@ -2406,6 +2561,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "giúp đỡ, phụ giúp",
         "example": "Thanks for helping me out today.",
+        "exampleIpa": "/θæŋks fɔːr ˈhelpɪŋ mi aʊt təˈdeɪ/",
         "exampleVi": "Cảm ơn bạn đã giúp mình hôm nay."
     },
     {
@@ -2419,6 +2575,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "xem xét, tìm hiểu kỹ, điều tra",
         "example": "We will look into the issue right away.",
+        "exampleIpa": "/wi wɪl lʊk ˈɪntuː ði ˈɪʃuː raɪt əˈweɪ/",
         "exampleVi": "Chúng tôi sẽ xem xét vấn đề này ngay lập tức."
     },
     {
@@ -2432,6 +2589,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "bước tiếp, chuyển sang phần tiếp theo",
         "example": "Let's move on to the next lesson.",
+        "exampleIpa": "/lets muːv ɑːn tu ðə nekst ˈlesn/",
         "exampleVi": "Hãy chuyển sang bài học tiếp theo nhé."
     },
     {
@@ -2445,6 +2603,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "đặt lại chỗ cũ",
         "example": "Please put the book back on the shelf.",
+        "exampleIpa": "/pliːz pʊt ðə bʊk bæk ɑːn ðə ʃelf/",
         "exampleVi": "Làm ơn đặt cuốn sách lại lên kệ."
     },
     {
@@ -2458,6 +2617,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "dập tắt (lửa, thuốc lá)",
         "example": "Firefighters quickly put out the fire.",
+        "exampleIpa": "/ˈfaɪərfaɪtərz ˈkwɪkli pʊt aʊt ðə ˈfaɪər/",
         "exampleVi": "Lính cứu hỏa nhanh chóng dập tắt đám cháy."
     },
     {
@@ -2471,6 +2631,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "lắp ráp, ghép lại thành một",
         "example": "We put together the new desk in an hour.",
+        "exampleIpa": "/wi pʊt təˈɡeðər ðə nuː desk ɪn æn ˈaʊər/",
         "exampleVi": "Chúng tôi lắp ráp chiếc bàn mới trong một giờ."
     },
     {
@@ -2484,6 +2645,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "chịu đựng (tiếng ồn, người khó tính)",
         "example": "I can't put up with this noise anymore.",
+        "exampleIpa": "/aɪ kænt pʊt ʌp wɪð ðɪs nɔɪz ˌeniˈmɔːr/",
         "exampleVi": "Tôi không thể chịu đựng tiếng ồn này thêm nữa."
     },
     {
@@ -2497,6 +2659,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tin cậy, dựa vào ai/cái gì",
         "example": "You can always rely on me.",
+        "exampleIpa": "/ju kæn ˈɔːlweɪz rɪˈlaɪ ɑːn mi/",
         "exampleVi": "Bạn luôn có thể tin tưởng vào tôi."
     },
     {
@@ -2510,6 +2673,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tình cờ gặp ai; gặp phải vấn đề",
         "example": "I ran into my old teacher at the mall.",
+        "exampleIpa": "/aɪ ræn ˈɪntuː maɪ oʊld ˈtiːtʃər æt ðə mɔːl/",
         "exampleVi": "Tôi tình cờ gặp cô giáo cũ ở trung tâm thương mại."
     },
     {
@@ -2523,6 +2687,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "chia sẻ với ai",
         "example": "Can you share your notes with me?",
+        "exampleIpa": "/kæn ju ʃer jʊr noʊts wɪð mi/",
         "exampleVi": "Bạn có thể chia sẻ ghi chú của bạn với tôi không?"
     },
     {
@@ -2536,6 +2701,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "sắp xếp lại; giải quyết ổn thỏa",
         "example": "Don't worry, we'll sort out the problem.",
+        "exampleIpa": "/doʊnt ˈwɜːri wiːl sɔːrt aʊt ðə ˈprɑːbləm/",
         "exampleVi": "Đừng lo, chúng ta sẽ giải quyết ổn thỏa vấn đề này."
     },
     {
@@ -2549,6 +2715,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tránh xa ra",
         "example": "Stay away from that broken glass.",
+        "exampleIpa": "/steɪ əˈweɪ frʌm ðæt ˈbroʊkən ɡlæs/",
         "exampleVi": "Tránh xa chỗ mảnh kính vỡ đó ra."
     },
     {
@@ -2562,6 +2729,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ở nhà (không đi ra ngoài)",
         "example": "I'm tired, so I'll stay in tonight.",
+        "exampleIpa": "/aɪm ˈtaɪərd soʊ aɪl steɪ ɪn təˈnaɪt/",
         "exampleVi": "Tôi mệt rồi nên tối nay sẽ ở nhà."
     },
     {
@@ -2575,6 +2743,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ở bên ngoài, về muộn",
         "example": "Don't stay out too late tonight.",
+        "exampleIpa": "/doʊnt steɪ aʊt tuː leɪt təˈnaɪt/",
         "exampleVi": "Tối nay đừng về quá muộn nhé."
     },
     {
@@ -2588,6 +2757,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "ghé qua (nhanh, tiện đường)",
         "example": "Feel free to stop by anytime.",
+        "exampleIpa": "/fiːl friː tu stɑːp baɪ ˈenitaɪm/",
         "exampleVi": "Cứ thoải mái ghé qua bất cứ lúc nào nhé."
     },
     {
@@ -2601,6 +2771,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "chăm sóc; lo liệu việc gì",
         "example": "Please take care of yourself.",
+        "exampleIpa": "/pliːz teɪk ker əv jʊrˈself/",
         "exampleVi": "Hãy nhớ chăm sóc bản thân nhé."
     },
     {
@@ -2614,6 +2785,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "ghi chép lại; tháo xuống",
         "example": "Let me take down your phone number.",
+        "exampleIpa": "/let mi teɪk daʊn jʊr foʊn ˈnʌmbər/",
         "exampleVi": "Để tôi ghi lại số điện thoại của bạn."
     },
     {
@@ -2627,6 +2799,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tham gia vào (sự kiện, hoạt động)",
         "example": "Many students took part in the contest.",
+        "exampleIpa": "/ˈmeni ˈstuːdnts tʊk pɑːrt ɪn ðə ˈkɑːntest/",
         "exampleVi": "Rất nhiều học sinh đã tham gia cuộc thi."
     },
     {
@@ -2640,6 +2813,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "diễn ra, xảy ra (sự kiện có kế hoạch)",
         "example": "The meeting will take place at 9 a.m.",
+        "exampleIpa": "/ðə ˈmiːtɪŋ wɪl teɪk pleɪs æt naɪn eɪ em/",
         "exampleVi": "Cuộc họp sẽ diễn ra lúc 9 giờ sáng."
     },
     {
@@ -2653,6 +2827,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "bắt đầu một sở thích mới; chiếm (thời gian/không gian)",
         "example": "She decided to take up yoga.",
+        "exampleIpa": "/ʃi dɪˈsaɪdɪd tu teɪk ʌp ˈjoʊɡə/",
         "exampleVi": "Cô ấy quyết định bắt đầu tập yoga."
     },
     {
@@ -2666,6 +2841,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nói về, bàn về",
         "example": "What are you talking about?",
+        "exampleIpa": "/wʌt ɑːr ju ˈtɔːkɪŋ əˈbaʊt/",
         "exampleVi": "Bạn đang nói về chuyện gì thế?"
     },
     {
@@ -2679,6 +2855,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "suy nghĩ về, cân nhắc",
         "example": "I'll think about your offer.",
+        "exampleIpa": "/aɪl θɪŋk əˈbaʊt jʊr ˈɔːfər/",
         "exampleVi": "Tôi sẽ suy nghĩ về đề nghị của bạn."
     },
     {
@@ -2692,6 +2869,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "nghĩ tới, nảy ra ý tưởng; có ý kiến về",
         "example": "What do you think of this movie?",
+        "exampleIpa": "/wʌt duː ju θɪŋk əv ðɪs ˈmuːvi/",
         "exampleVi": "Bạn nghĩ sao về bộ phim này?"
     },
     {
@@ -2705,6 +2883,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "quay đầu lại, quay trở lại",
         "example": "The road was closed, so we had to turn back.",
+        "exampleIpa": "/ðə roʊd wəz kloʊzd soʊ wi hæd tu tɜːrn bæk/",
         "exampleVi": "Đường bị đóng nên chúng tôi phải quay đầu lại."
     },
     {
@@ -2718,6 +2897,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "nộp (bài tập, công việc); đi ngủ",
         "example": "Don't forget to turn in your homework.",
+        "exampleIpa": "/doʊnt fərˈɡet tu tɜːrn ɪn jʊr ˈhoʊmwɜːrk/",
         "exampleVi": "Đừng quên nộp bài tập về nhà nhé."
     },
     {
@@ -2731,6 +2911,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "hóa ra là, kết quả là",
         "example": "It turned out to be a great day.",
+        "exampleIpa": "/ɪt tɜːrnd aʊt tu bi ə ɡreɪt deɪ/",
         "exampleVi": "Hóa ra đó lại là một ngày tuyệt vời."
     },
     {
@@ -2744,6 +2925,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "dùng hết sạch",
         "example": "Who used up all the hot water?",
+        "exampleIpa": "/huː juːzd ʌp ɔːl ðə hɑːt ˈwɔːtər/",
         "exampleVi": "Ai đã dùng hết sạch nước nóng rồi?"
     },
     {
@@ -2757,6 +2939,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": true,
         "vi": "khởi động (thể thao); hâm nóng (đồ ăn)",
         "example": "Always warm up before running.",
+        "exampleIpa": "/ˈɔːlweɪz wɔːrm ʌp bɪˈfɔːr ˈrʌnɪŋ/",
         "exampleVi": "Luôn khởi động trước khi chạy bộ nhé."
     },
     {
@@ -2770,6 +2953,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "coi chừng, cẩn thận!",
         "example": "Watch out! The floor is wet.",
+        "exampleIpa": "/wɑːtʃ aʊt ðə flɔːr ɪz wet/",
         "exampleVi": "Cẩn thận! Sàn nhà đang ướt đấy."
     },
     {
@@ -2783,6 +2967,7 @@ window.VA_PHRASAL_VERBS = [
         "separable": false,
         "vi": "tập trung làm, cải thiện kỹ năng/dự án",
         "example": "I'm working on my English pronunciation.",
+        "exampleIpa": "/aɪm ˈwɜːrkɪŋ ɑːn maɪ ˈɪŋɡlɪʃ prəˌnʌnsiˈeɪʃn/",
         "exampleVi": "Tôi đang luyện cải thiện phát âm tiếng Anh của mình."
     }
 ];

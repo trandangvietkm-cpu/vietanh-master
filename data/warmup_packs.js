@@ -826,6 +826,832 @@ window.VA_WARMUP_PACKS = [
                 "exampleVi": "Bạn nên tự hào về sự nỗ lực của chính mình."
             }
         ]
+    },
+    {
+        "day": 8,
+        "id": "warmup_day_08",
+        "title": "Gia đình & Sự quan tâm",
+        "subtitle": "10 từ cốt lõi + 2 cụm động từ gắn kết người thân",
+        "topic": "daily",
+        "estimatedMin": 10,
+        "reviewDays": [
+            7,
+            6
+        ],
+        "phrasalVerbIds": [
+            "pv_look_after",
+            "pv_grow_up"
+        ],
+        "words": [
+            {
+                "term": "family",
+                "pos": "n",
+                "ipa": "/ˈfæməli/",
+                "level": "A1",
+                "vi": "gia đình",
+                "example": "My family loves spending Sunday afternoons at home.",
+                "exampleIpa": "/maɪ ˈfæməli lʌvz ˈspendɪŋ ˈsʌndeɪ ˌæftərˈnuːnz æt hoʊm/",
+                "exampleVi": "Gia đình tôi rất thích dành buổi chiều Chủ nhật ở nhà."
+            },
+            {
+                "term": "parent",
+                "pos": "n",
+                "ipa": "/ˈperənt/",
+                "level": "A1",
+                "vi": "bố hoặc mẹ, phụ huynh",
+                "example": "Every parent wants their children to be safe.",
+                "exampleIpa": "/ˈevri ˈperənt wɑːnts ðer ˈtʃɪldrən tu bi seɪf/",
+                "exampleVi": "Bậc cha mẹ nào cũng mong con cái mình được an toàn."
+            },
+            {
+                "term": "child",
+                "pos": "n",
+                "ipa": "/tʃaɪld/",
+                "level": "A1",
+                "vi": "đứa trẻ, con cái",
+                "example": "The little child is sleeping peacefully on the bed.",
+                "exampleIpa": "/ðə ˈlɪtl tʃaɪld ɪz ˈsliːpɪŋ ˈpiːsfəli ɑːn ðə bed/",
+                "exampleVi": "Em bé đang ngủ rất yên bình trên giường."
+            },
+            {
+                "term": "wife",
+                "pos": "n",
+                "ipa": "/waɪf/",
+                "level": "A1",
+                "vi": "vợ",
+                "example": "My wife makes the best homemade soup in winter.",
+                "exampleIpa": "/maɪ waɪf meɪks ðə best ˌhoʊmˈmeɪd suːp ɪn ˈwɪntər/",
+                "exampleVi": "Vợ tôi nấu món súp nhà làm ngon nhất vào mùa đông."
+            },
+            {
+                "term": "husband",
+                "pos": "n",
+                "ipa": "/ˈhʌzbənd/",
+                "level": "A1",
+                "vi": "chồng",
+                "example": "Her husband drives her to work every morning.",
+                "exampleIpa": "/hɜːr ˈhʌzbənd draɪvz hɜːr tu wɜːrk ˈevri ˈmɔːrnɪŋ/",
+                "exampleVi": "Chồng cô ấy đưa cô ấy đi làm mỗi sáng."
+            },
+            {
+                "term": "young",
+                "pos": "adj",
+                "ipa": "/jʌŋ/",
+                "level": "A1",
+                "vi": "trẻ tuổi",
+                "example": "He looks very young for his age.",
+                "exampleIpa": "/hi lʊks ˈveri jʌŋ fɔːr hɪz eɪdʒ/",
+                "exampleVi": "Anh ấy trông rất trẻ so với tuổi của mình."
+            },
+            {
+                "term": "close",
+                "pos": "adj",
+                "ipa": "/kloʊs/",
+                "level": "A2",
+                "vi": "thân thiết, gần gũi",
+                "example": "I am very close to my older sister.",
+                "exampleIpa": "/aɪ æm ˈveri kloʊs tu maɪ ˈoʊldər ˈsɪstər/",
+                "exampleVi": "Tôi rất thân thiết với chị gái của mình."
+            },
+            {
+                "term": "care",
+                "pos": "v",
+                "ipa": "/ker/",
+                "level": "A2",
+                "vi": "quan tâm, lo lắng",
+                "example": "I really care about my family's health.",
+                "exampleIpa": "/aɪ ˈrɪəli ker əˈbaʊt maɪ ˈfæməliz helθ/",
+                "exampleVi": "Tôi thực sự quan tâm đến sức khỏe của gia đình mình."
+            },
+            {
+                "term": "visit",
+                "pos": "v",
+                "ipa": "/ˈvɪzɪt/",
+                "level": "A1",
+                "vi": "đến thăm",
+                "example": "We plan to visit our grandparents next weekend.",
+                "exampleIpa": "/wi plæn tu ˈvɪzɪt ˈaʊər ˈɡrænperənts nekst ˈwiːkend/",
+                "exampleVi": "Chúng tôi dự định về thăm ông bà vào cuối tuần tới."
+            },
+            {
+                "term": "love",
+                "pos": "v",
+                "ipa": "/lʌv/",
+                "level": "A1",
+                "vi": "yêu thương, rất thích",
+                "example": "I love cooking dinner for my kids.",
+                "exampleIpa": "/aɪ lʌv ˈkʊkɪŋ ˈdɪnər fɔːr maɪ kɪdz/",
+                "exampleVi": "Tôi rất thích nấu bữa tối cho các con của mình."
+            }
+        ]
+    },
+    {
+        "day": 9,
+        "id": "warmup_day_09",
+        "title": "Quần áo & Chuẩn bị ra ngoài",
+        "subtitle": "10 từ cốt lõi + 2 cụm động từ thay trang phục hàng ngày",
+        "topic": "daily",
+        "estimatedMin": 10,
+        "reviewDays": [
+            8,
+            7
+        ],
+        "phrasalVerbIds": [
+            "pv_put_on",
+            "pv_take_off"
+        ],
+        "words": [
+            {
+                "term": "wear",
+                "pos": "v",
+                "ipa": "/wer/",
+                "level": "A1",
+                "vi": "mặc, đội, đeo",
+                "example": "I usually wear a T-shirt and jeans on weekends.",
+                "exampleIpa": "/aɪ ˈjuːʒuəli wer ə ˈtiːʃɜːrt ænd dʒiːnz ɑːn ˈwiːkendz/",
+                "exampleVi": "Cuối tuần tôi thường mặc áo phông và quần bò."
+            },
+            {
+                "term": "shirt",
+                "pos": "n",
+                "ipa": "/ʃɜːrt/",
+                "level": "A1",
+                "vi": "áo sơ mi",
+                "example": "This white shirt fits you really well.",
+                "exampleIpa": "/ðɪs waɪt ʃɜːrt fɪts ju ˈrɪəli wel/",
+                "exampleVi": "Chiếc áo sơ mi trắng này hợp với bạn lắm."
+            },
+            {
+                "term": "jacket",
+                "pos": "n",
+                "ipa": "/ˈdʒækɪt/",
+                "level": "A1",
+                "vi": "áo khoác",
+                "example": "Bring a light jacket because it is windy outside.",
+                "exampleIpa": "/brɪŋ ə laɪt ˈdʒækɪt bɪˈkɔːz ɪt ɪz ˈwɪndi ˌaʊtˈsaɪd/",
+                "exampleVi": "Mang theo áo khoác mỏng vì ngoài trời đang có gió đấy."
+            },
+            {
+                "term": "shoe",
+                "pos": "n",
+                "ipa": "/ʃuː/",
+                "level": "A1",
+                "vi": "chiếc giày",
+                "example": "Wait a second, I need to tie my shoe.",
+                "exampleIpa": "/weɪt ə ˈsekənd aɪ niːd tu taɪ maɪ ʃuː/",
+                "exampleVi": "Đợi chút nhé, tôi cần buộc lại dây giày."
+            },
+            {
+                "term": "hat",
+                "pos": "n",
+                "ipa": "/hæt/",
+                "level": "A1",
+                "vi": "cái mũ, nón",
+                "example": "Put on a hat to protect yourself from the sun.",
+                "exampleIpa": "/pʊt ɑːn ə hæt tu prəˈtekt jʊrˈself frʌm ðə sʌn/",
+                "exampleVi": "Đội mũ vào để che nắng nhé."
+            },
+            {
+                "term": "pocket",
+                "pos": "n",
+                "ipa": "/ˈpɑːkɪt/",
+                "level": "A2",
+                "vi": "túi quần, túi áo",
+                "example": "My keys are right here in my coat pocket.",
+                "exampleIpa": "/maɪ kiːz ɑːr raɪt hɪr ɪn maɪ koʊt ˈpɑːkɪt/",
+                "exampleVi": "Chìa khóa của tôi ở ngay trong túi áo khoác này."
+            },
+            {
+                "term": "warm",
+                "pos": "adj",
+                "ipa": "/wɔːrm/",
+                "level": "A1",
+                "vi": "ấm áp",
+                "example": "This sweater keeps me warm in cold weather.",
+                "exampleIpa": "/ðɪs ˈswetər kiːps mi wɔːrm ɪn koʊld ˈweðər/",
+                "exampleVi": "Chiếc áo len này giữ ấm cho tôi rất tốt khi trời lạnh."
+            },
+            {
+                "term": "fit",
+                "pos": "v",
+                "ipa": "/fɪt/",
+                "level": "A2",
+                "vi": "vừa vặn",
+                "example": "These new shoes fit me perfectly.",
+                "exampleIpa": "/ðiːz nuː ʃuːz fɪt mi ˈpɜːrfɪktli/",
+                "exampleVi": "Đôi giày mới này đi vừa in chân tôi."
+            },
+            {
+                "term": "mirror",
+                "pos": "n",
+                "ipa": "/ˈmɪrər/",
+                "level": "A2",
+                "vi": "cái gương",
+                "example": "She checked her hair in the mirror before leaving.",
+                "exampleIpa": "/ʃi tʃekt hɜːr her ɪn ðə ˈmɪrər bɪˈfɔːr ˈliːvɪŋ/",
+                "exampleVi": "Cô ấy soi gương chỉnh lại tóc trước khi ra ngoài."
+            },
+            {
+                "term": "outside",
+                "pos": "adv",
+                "ipa": "/ˌaʊtˈsaɪd/",
+                "level": "A1",
+                "vi": "bên ngoài",
+                "example": "Let's wait outside near the main gate.",
+                "exampleIpa": "/lets weɪt ˌaʊtˈsaɪd nɪr ðə meɪn ɡeɪt/",
+                "exampleVi": "Chúng ta ra ngoài đứng chờ gần cổng chính nhé."
+            }
+        ]
+    },
+    {
+        "day": 10,
+        "id": "warmup_day_10",
+        "title": "Thời tiết & Sinh hoạt cuối tuần",
+        "subtitle": "10 từ cốt lõi + 2 cụm động từ ở nhà hay đi chơi",
+        "topic": "daily",
+        "estimatedMin": 10,
+        "reviewDays": [
+            9,
+            8
+        ],
+        "phrasalVerbIds": [
+            "pv_stay_in",
+            "pv_go_out"
+        ],
+        "words": [
+            {
+                "term": "weather",
+                "pos": "n",
+                "ipa": "/ˈweðər/",
+                "level": "A1",
+                "vi": "thời tiết",
+                "example": "The weather is cool and breezy this evening.",
+                "exampleIpa": "/ðə ˈweðər ɪz kuːl ænd ˈbriːzi ðɪs ˈiːvnɪŋ/",
+                "exampleVi": "Tối nay thời tiết mát mẻ và có gió nhẹ."
+            },
+            {
+                "term": "rain",
+                "pos": "n",
+                "ipa": "/reɪn/",
+                "level": "A1",
+                "vi": "cơn mưa",
+                "example": "I like listening to the sound of rain at night.",
+                "exampleIpa": "/aɪ laɪk ˈlɪsnɪŋ tu ðə saʊnd əv reɪn æt naɪt/",
+                "exampleVi": "Tôi thích nghe tiếng mưa rơi vào ban đêm."
+            },
+            {
+                "term": "sunny",
+                "pos": "adj",
+                "ipa": "/ˈsʌni/",
+                "level": "A1",
+                "vi": "có nắng",
+                "example": "It is a bright and sunny Saturday morning.",
+                "exampleIpa": "/ɪt ɪz ə braɪt ænd ˈsʌni ˈsætərdeɪ ˈmɔːrnɪŋ/",
+                "exampleVi": "Đây là một buổi sáng thứ Bảy tươi sáng và đầy nắng."
+            },
+            {
+                "term": "cold",
+                "pos": "adj",
+                "ipa": "/koʊld/",
+                "level": "A1",
+                "vi": "lạnh",
+                "example": "The wind feels quite cold after sunset.",
+                "exampleIpa": "/ðə wɪnd fiːlz kwaɪt koʊld ˈæftər ˈsʌnset/",
+                "exampleVi": "Gió khá lạnh sau khi mặt trời lặn."
+            },
+            {
+                "term": "hot",
+                "pos": "adj",
+                "ipa": "/hɑːt/",
+                "level": "A1",
+                "vi": "nóng",
+                "example": "It gets really hot here in the middle of July.",
+                "exampleIpa": "/ɪt ɡets ˈrɪəli hɑːt hɪr ɪn ðə ˈmɪdl əv dʒuˈlaɪ/",
+                "exampleVi": "Ở đây trời rất nóng vào giữa tháng Bảy."
+            },
+            {
+                "term": "park",
+                "pos": "n",
+                "ipa": "/pɑːrk/",
+                "level": "A1",
+                "vi": "công viên",
+                "example": "Many people jog in the park early in the morning.",
+                "exampleIpa": "/ˈmeni ˈpiːpl dʒɑːɡ ɪn ðə pɑːrk ˈɜːrli ɪn ðə ˈmɔːrnɪŋ/",
+                "exampleVi": "Nhiều người chạy bộ trong công viên vào sáng sớm."
+            },
+            {
+                "term": "movie",
+                "pos": "n",
+                "ipa": "/ˈmuːvi/",
+                "level": "A1",
+                "vi": "bộ phim",
+                "example": "Let's watch a funny movie together tonight.",
+                "exampleIpa": "/lets wɑːtʃ ə ˈfʌni ˈmuːvi təˈɡeðər təˈnaɪt/",
+                "exampleVi": "Tối nay chúng ta cùng xem một bộ phim hài nhé."
+            },
+            {
+                "term": "book",
+                "pos": "n",
+                "ipa": "/bʊk/",
+                "level": "A1",
+                "vi": "cuốn sách",
+                "example": "I am reading a really interesting book right now.",
+                "exampleIpa": "/aɪ æm ˈriːdɪŋ ə ˈrɪəli ˈɪntrəstɪŋ bʊk raɪt naʊ/",
+                "exampleVi": "Hiện tại tôi đang đọc một cuốn sách rất thú vị."
+            },
+            {
+                "term": "relax",
+                "pos": "v",
+                "ipa": "/rɪˈlæks/",
+                "level": "A1",
+                "vi": "thư giãn",
+                "example": "I just want to stay home and relax today.",
+                "exampleIpa": "/aɪ dʒʌst wɑːnt tu steɪ hoʊm ænd rɪˈlæks təˈdeɪ/",
+                "exampleVi": "Hôm nay tôi chỉ muốn ở nhà nghỉ ngơi thư giãn thôi."
+            },
+            {
+                "term": "free",
+                "pos": "adj",
+                "ipa": "/friː/",
+                "level": "A1",
+                "vi": "rảnh rỗi; miễn phí",
+                "example": "Are you free for a quick coffee this afternoon?",
+                "exampleIpa": "/ɑːr ju friː fɔːr ə kwɪk ˈkɔːfi ðɪs ˌæftərˈnuːn/",
+                "exampleVi": "Chiều nay bạn có rảnh đi uống nhanh ly cà phê không?"
+            }
+        ]
+    },
+    {
+        "day": 11,
+        "id": "warmup_day_11",
+        "title": "Sức khỏe & Vận động",
+        "subtitle": "10 từ cốt lõi + 2 cụm động từ rèn luyện thể chất",
+        "topic": "daily",
+        "estimatedMin": 10,
+        "reviewDays": [
+            10,
+            9
+        ],
+        "phrasalVerbIds": [
+            "pv_warm_up",
+            "pv_work_out"
+        ],
+        "words": [
+            {
+                "term": "health",
+                "pos": "n",
+                "ipa": "/helθ/",
+                "level": "A1",
+                "vi": "sức khỏe",
+                "example": "Good sleep is very important for your health.",
+                "exampleIpa": "/ɡʊd sliːp ɪz ˈveri ɪmˈpɔːrtnt fɔːr jʊr helθ/",
+                "exampleVi": "Giấc ngủ ngon rất quan trọng đối với sức khỏe của bạn."
+            },
+            {
+                "term": "body",
+                "pos": "n",
+                "ipa": "/ˈbɑːdi/",
+                "level": "A1",
+                "vi": "cơ thể",
+                "example": "Drinking enough water helps your body stay strong.",
+                "exampleIpa": "/ˈdrɪŋkɪŋ ɪˈnʌf ˈwɔːtər helps jʊr ˈbɑːdi steɪ strɔːŋ/",
+                "exampleVi": "Uống đủ nước giúp cơ thể bạn luôn khỏe mạnh."
+            },
+            {
+                "term": "sleep",
+                "pos": "v",
+                "ipa": "/sliːp/",
+                "level": "A1",
+                "vi": "ngủ",
+                "example": "I try to sleep at least seven hours every night.",
+                "exampleIpa": "/aɪ traɪ tu sliːp æt liːst ˈsevn ˈaʊərz ˈevri naɪt/",
+                "exampleVi": "Tôi cố gắng ngủ ít nhất bảy tiếng mỗi đêm."
+            },
+            {
+                "term": "rest",
+                "pos": "n",
+                "ipa": "/rest/",
+                "level": "A2",
+                "vi": "sự nghỉ ngơi",
+                "example": "Take a short rest if your eyes feel tired.",
+                "exampleIpa": "/teɪk ə ʃɔːrt rest ɪf jʊr aɪz fiːl ˈtaɪərd/",
+                "exampleVi": "Hãy nghỉ ngơi một lát nếu mắt bạn thấy mỏi."
+            },
+            {
+                "term": "walk",
+                "pos": "v",
+                "ipa": "/wɔːk/",
+                "level": "A1",
+                "vi": "đi bộ",
+                "example": "We often walk around the lake after dinner.",
+                "exampleIpa": "/wi ˈɔːfn wɔːk əˈraʊnd ðə leɪk ˈæftər ˈdɪnər/",
+                "exampleVi": "Chúng tôi thường đi bộ quanh hồ sau bữa tối."
+            },
+            {
+                "term": "run",
+                "pos": "v",
+                "ipa": "/rʌn/",
+                "level": "A1",
+                "vi": "chạy bộ",
+                "example": "He likes to run three kilometers every morning.",
+                "exampleIpa": "/hi laɪks tu rʌn θriː kɪˈlɑːmɪtərz ˈevri ˈmɔːrnɪŋ/",
+                "exampleVi": "Anh ấy thích chạy bộ ba cây số mỗi sáng."
+            },
+            {
+                "term": "strong",
+                "pos": "adj",
+                "ipa": "/strɔːŋ/",
+                "level": "A1",
+                "vi": "khỏe mạnh, mạnh mẽ",
+                "example": "Regular exercise keeps your heart strong.",
+                "exampleIpa": "/ˈreɡjələr ˈeksərsaɪz kiːps jʊr hɑːrt strɔːŋ/",
+                "exampleVi": "Tập thể dục đều đặn giúp trái tim bạn khỏe mạnh."
+            },
+            {
+                "term": "sick",
+                "pos": "adj",
+                "ipa": "/sɪk/",
+                "level": "A1",
+                "vi": "bị ốm, không khỏe",
+                "example": "Stay home and drink hot tea if you feel sick.",
+                "exampleIpa": "/steɪ hoʊm ænd drɪŋk hɑːt tiː ɪf ju fiːl sɪk/",
+                "exampleVi": "Nếu thấy không khỏe thì cứ ở nhà uống trà nóng nhé."
+            },
+            {
+                "term": "water",
+                "pos": "n",
+                "ipa": "/ˈwɔːtər/",
+                "level": "A1",
+                "vi": "nước uống",
+                "example": "Remember to drink plenty of water during the day.",
+                "exampleIpa": "/rɪˈmembər tu drɪŋk ˈplenti əv ˈwɔːtər ˈdʊrɪŋ ðə deɪ/",
+                "exampleVi": "Nhớ uống thật nhiều nước trong suốt cả ngày nhé."
+            },
+            {
+                "term": "energy",
+                "pos": "n",
+                "ipa": "/ˈenərdʒi/",
+                "level": "A2",
+                "vi": "năng lượng",
+                "example": "A healthy breakfast gives me energy for work.",
+                "exampleIpa": "/ə ˈhelθi ˈbrekfəst ɡɪvz mi ˈenərdʒi fɔːr wɜːrk/",
+                "exampleVi": "Một bữa sáng lành mạnh cho tôi năng lượng làm việc."
+            }
+        ]
+    },
+    {
+        "day": 12,
+        "id": "warmup_day_12",
+        "title": "Chọn đồ & Mua sắm",
+        "subtitle": "10 từ cốt lõi + 2 cụm động từ thử đồ và chọn lựa",
+        "topic": "food_shop",
+        "estimatedMin": 10,
+        "reviewDays": [
+            11,
+            10
+        ],
+        "phrasalVerbIds": [
+            "pv_try_on",
+            "pv_pick_out"
+        ],
+        "words": [
+            {
+                "term": "shop",
+                "pos": "n",
+                "ipa": "/ʃɑːp/",
+                "level": "A1",
+                "vi": "cửa hàng",
+                "example": "There is a small bakery shop near my house.",
+                "exampleIpa": "/ðer ɪz ə smɔːl ˈbeɪkəri ʃɑːp nɪr maɪ haʊs/",
+                "exampleVi": "Gần nhà tôi có một tiệm bánh nhỏ."
+            },
+            {
+                "term": "buy",
+                "pos": "v",
+                "ipa": "/baɪ/",
+                "level": "A1",
+                "vi": "mua",
+                "example": "I need to buy some fresh fruit on the way home.",
+                "exampleIpa": "/aɪ niːd tu baɪ sʌm freʃ fruːt ɑːn ðə weɪ hoʊm/",
+                "exampleVi": "Tôi cần mua ít hoa quả tươi trên đường về nhà."
+            },
+            {
+                "term": "sell",
+                "pos": "v",
+                "ipa": "/sel/",
+                "level": "A1",
+                "vi": "bán",
+                "example": "They sell handmade bags at reasonable prices.",
+                "exampleIpa": "/ðeɪ sel ˌhændˈmeɪd bæɡz æt ˈriːznəbl ˈpraɪsɪz/",
+                "exampleVi": "Họ bán túi thủ công với mức giá rất hợp lý."
+            },
+            {
+                "term": "size",
+                "pos": "n",
+                "ipa": "/saɪz/",
+                "level": "A2",
+                "vi": "kích cỡ",
+                "example": "Do you have this shirt in a medium size?",
+                "exampleIpa": "/duː ju hæv ðɪs ʃɜːrt ɪn ə ˈmiːdiəm saɪz/",
+                "exampleVi": "Cửa hàng có chiếc áo này cỡ vừa không?"
+            },
+            {
+                "term": "color",
+                "pos": "n",
+                "ipa": "/ˈkʌlər/",
+                "level": "A1",
+                "vi": "màu sắc",
+                "example": "Blue is my favorite color for summer clothes.",
+                "exampleIpa": "/bluː ɪz maɪ ˈfeɪvərɪt ˈkʌlər fɔːr ˈsʌmər kloʊðz/",
+                "exampleVi": "Xanh dương là màu yêu thích của tôi cho đồ mùa hè."
+            },
+            {
+                "term": "expensive",
+                "pos": "adj",
+                "ipa": "/ɪkˈspensɪv/",
+                "level": "A1",
+                "vi": "đắt tiền",
+                "example": "That leather bag looks nice, but it is too expensive.",
+                "exampleIpa": "/ðæt ˈleðər bæɡ lʊks naɪs bʌt ɪt ɪz tuː ɪkˈspensɪv/",
+                "exampleVi": "Chiếc túi da đó trông đẹp đấy nhưng hơi đắt quá."
+            },
+            {
+                "term": "discount",
+                "pos": "n",
+                "ipa": "/ˈdɪskaʊnt/",
+                "level": "A2",
+                "vi": "giảm giá, chiết khấu",
+                "example": "Students get a ten percent discount at this store.",
+                "exampleIpa": "/ˈstuːdnts ɡet ə ten pərˈsent ˈdɪskaʊnt æt ðɪs stɔːr/",
+                "exampleVi": "Học sinh được giảm giá mười phần trăm ở cửa hàng này."
+            },
+            {
+                "term": "cash",
+                "pos": "n",
+                "ipa": "/kæʃ/",
+                "level": "A2",
+                "vi": "tiền mặt",
+                "example": "Sorry, I only have cash in my wallet today.",
+                "exampleIpa": "/ˈsɑːri aɪ ˈoʊnli hæv kæʃ ɪn maɪ ˈwɑːlɪt təˈdeɪ/",
+                "exampleVi": "Xin lỗi, hôm nay trong ví tôi chỉ có tiền mặt thôi."
+            },
+            {
+                "term": "receipt",
+                "pos": "n",
+                "ipa": "/rɪˈsiːt/",
+                "level": "A2",
+                "vi": "biên lai, hóa đơn",
+                "example": "Please keep the receipt in case you want to exchange it.",
+                "exampleIpa": "/pliːz kiːp ðə rɪˈsiːt ɪn keɪs ju wɑːnt tu ɪksˈtʃeɪndʒ ɪt/",
+                "exampleVi": "Vui lòng giữ lại biên lai phòng khi bạn muốn đổi hàng."
+            },
+            {
+                "term": "customer",
+                "pos": "n",
+                "ipa": "/ˈkʌstəmər/",
+                "level": "A1",
+                "vi": "khách hàng",
+                "example": "The staff always greet every customer with a smile.",
+                "exampleIpa": "/ðə stæf ˈɔːlweɪz ɡriːt ˈevri ˈkʌstəmər wɪð ə smaɪl/",
+                "exampleVi": "Nhân viên lúc nào cũng chào đón mọi khách hàng bằng nụ cười."
+            }
+        ]
+    },
+    {
+        "day": 13,
+        "id": "warmup_day_13",
+        "title": "Dọn dẹp & Góc sống ngăn nắp",
+        "subtitle": "10 từ cốt lõi + 2 cụm động từ dọn dẹp và cất đồ",
+        "topic": "daily",
+        "estimatedMin": 10,
+        "reviewDays": [
+            12,
+            11
+        ],
+        "phrasalVerbIds": [
+            "pv_clean_up",
+            "pv_put_away"
+        ],
+        "words": [
+            {
+                "term": "room",
+                "pos": "n",
+                "ipa": "/ruːm/",
+                "level": "A1",
+                "vi": "căn phòng",
+                "example": "My room feels much bigger after I tidy it up.",
+                "exampleIpa": "/maɪ ruːm fiːlz mʌtʃ ˈbɪɡər ˈæftər aɪ ˈtaɪdi ɪt ʌp/",
+                "exampleVi": "Phòng tôi trông rộng hơn hẳn sau khi dọn gọn lại."
+            },
+            {
+                "term": "floor",
+                "pos": "n",
+                "ipa": "/flɔːr/",
+                "level": "A1",
+                "vi": "sàn nhà",
+                "example": "Be careful, the floor is still wet from mopping.",
+                "exampleIpa": "/bi ˈkerfl ðə flɔːr ɪz stɪl wet frʌm ˈmɑːpɪŋ/",
+                "exampleVi": "Cẩn thận nhé, sàn nhà mới lau vẫn còn ướt đấy."
+            },
+            {
+                "term": "desk",
+                "pos": "n",
+                "ipa": "/desk/",
+                "level": "A1",
+                "vi": "bàn làm việc, bàn học",
+                "example": "I always clear my desk before going to bed.",
+                "exampleIpa": "/aɪ ˈɔːlweɪz klɪr maɪ desk bɪˈfɔːr ˈɡoʊɪŋ tu bed/",
+                "exampleVi": "Tôi luôn dọn gọn bàn làm việc trước khi đi ngủ."
+            },
+            {
+                "term": "shelf",
+                "pos": "n",
+                "ipa": "/ʃelf/",
+                "level": "A2",
+                "vi": "cái kệ, giá sách",
+                "example": "Put the dictionary back on the top shelf.",
+                "exampleIpa": "/pʊt ðə ˈdɪkʃəneri bæk ɑːn ðə tɑːp ʃelf/",
+                "exampleVi": "Đặt cuốn từ điển lại lên ngăn kệ trên cùng nhé."
+            },
+            {
+                "term": "box",
+                "pos": "n",
+                "ipa": "/bɑːks/",
+                "level": "A1",
+                "vi": "cái hộp, thùng",
+                "example": "We keep old winter clothes in a large plastic box.",
+                "exampleIpa": "/wi kiːp oʊld ˈwɪntər kloʊðz ɪn ə lɑːrdʒ ˈplæstɪk bɑːks/",
+                "exampleVi": "Chúng tôi cất quần áo mùa đông cũ trong một thùng nhựa lớn."
+            },
+            {
+                "term": "wash",
+                "pos": "v",
+                "ipa": "/wɑːʃ/",
+                "level": "A1",
+                "vi": "rửa, giặt",
+                "example": "Let me wash the dishes while you rest.",
+                "exampleIpa": "/let mi wɑːʃ ðə ˈdɪʃɪz waɪl ju rest/",
+                "exampleVi": "Để tôi rửa bát cho, bạn cứ nghỉ ngơi đi."
+            },
+            {
+                "term": "tidy",
+                "pos": "adj",
+                "ipa": "/ˈtaɪdi/",
+                "level": "A2",
+                "vi": "gọn gàng, ngăn nắp",
+                "example": "A tidy workspace helps me think more clearly.",
+                "exampleIpa": "/ə ˈtaɪdi ˈwɜːrkspeɪs helps mi θɪŋk mɔːr ˈklɪrli/",
+                "exampleVi": "Một góc làm việc gọn gàng giúp tôi suy nghĩ sáng suốt hơn."
+            },
+            {
+                "term": "mess",
+                "pos": "n",
+                "ipa": "/mes/",
+                "level": "A2",
+                "vi": "sự bừa bộn",
+                "example": "Sorry about the mess, I am packing for a trip.",
+                "exampleIpa": "/ˈsɑːri əˈbaʊt ðə mes aɪ æm ˈpækɪŋ fɔːr ə trɪp/",
+                "exampleVi": "Xin lỗi vì hơi bừa bộn nhé, tôi đang xếp đồ đi du lịch."
+            },
+            {
+                "term": "empty",
+                "pos": "adj",
+                "ipa": "/ˈempti/",
+                "level": "A2",
+                "vi": "trống rỗng",
+                "example": "The laundry basket is finally empty.",
+                "exampleIpa": "/ðə ˈlɔːndri ˈbæskɪt ɪz ˈfaɪnəli ˈempti/",
+                "exampleVi": "Cuối cùng thì giỏ quần áo bẩn cũng trống không rồi."
+            },
+            {
+                "term": "trash",
+                "pos": "n",
+                "ipa": "/træʃ/",
+                "level": "A2",
+                "vi": "rác thải",
+                "example": "Could you take out the trash before dinner?",
+                "exampleIpa": "/kʊd ju teɪk aʊt ðə træʃ bɪˈfɔːr ˈdɪnər/",
+                "exampleVi": "Bạn mang túi rác đi đổ trước bữa tối giúp tôi được không?"
+            }
+        ]
+    },
+    {
+        "day": 14,
+        "id": "warmup_day_14",
+        "title": "Tự học & Kiên trì mỗi ngày",
+        "subtitle": "10 từ cốt lõi + 2 cụm động từ duy trì thói quen học",
+        "topic": "office",
+        "estimatedMin": 10,
+        "reviewDays": [
+            13,
+            12
+        ],
+        "phrasalVerbIds": [
+            "pv_keep_on",
+            "pv_find_out"
+        ],
+        "words": [
+            {
+                "term": "study",
+                "pos": "v",
+                "ipa": "/ˈstʌdi/",
+                "level": "A1",
+                "vi": "học tập, nghiên cứu",
+                "example": "I study English for twenty minutes every evening.",
+                "exampleIpa": "/aɪ ˈstʌdi ˈɪŋɡlɪʃ fɔːr ˈtwenti ˈmɪnɪts ˈevri ˈiːvnɪŋ/",
+                "exampleVi": "Tôi học tiếng Anh hai mươi phút vào mỗi buổi tối."
+            },
+            {
+                "term": "read",
+                "pos": "v",
+                "ipa": "/riːd/",
+                "level": "A1",
+                "vi": "đọc",
+                "example": "I like to read short stories before sleep.",
+                "exampleIpa": "/aɪ laɪk tu riːd ʃɔːrt ˈstɔːriz bɪˈfɔːr sliːp/",
+                "exampleVi": "Tôi thích đọc truyện ngắn trước khi đi ngủ."
+            },
+            {
+                "term": "write",
+                "pos": "v",
+                "ipa": "/raɪt/",
+                "level": "A1",
+                "vi": "viết",
+                "example": "Try to write one simple sentence for each new word.",
+                "exampleIpa": "/traɪ tu raɪt wʌn ˈsɪmpl ˈsentəns fɔːr iːtʃ nuː wɜːrd/",
+                "exampleVi": "Hãy thử viết một câu đơn giản cho mỗi từ mới nhé."
+            },
+            {
+                "term": "speak",
+                "pos": "v",
+                "ipa": "/spiːk/",
+                "level": "A1",
+                "vi": "nói (ngôn ngữ)",
+                "example": "Do not worry about mistakes when you speak English.",
+                "exampleIpa": "/duː nɑːt ˈwɜːri əˈbaʊt mɪˈsteɪks wen ju spiːk ˈɪŋɡlɪʃ/",
+                "exampleVi": "Đừng lo mắc lỗi khi bạn nói tiếng Anh."
+            },
+            {
+                "term": "word",
+                "pos": "n",
+                "ipa": "/wɜːrd/",
+                "level": "A1",
+                "vi": "từ vựng, từ ngữ",
+                "example": "Repeat each new word out loud three times.",
+                "exampleIpa": "/rɪˈpiːt iːtʃ nuː wɜːrd aʊt laʊd θriː taɪmz/",
+                "exampleVi": "Hãy đọc to lặp lại mỗi từ mới ba lần."
+            },
+            {
+                "term": "meaning",
+                "pos": "n",
+                "ipa": "/ˈmiːnɪŋ/",
+                "level": "A1",
+                "vi": "ý nghĩa",
+                "example": "Guess the meaning of the word from the sentence.",
+                "exampleIpa": "/ɡes ðə ˈmiːnɪŋ əv ðə wɜːrd frʌm ðə ˈsentəns/",
+                "exampleVi": "Hãy đoán nghĩa của từ dựa vào cả câu văn."
+            },
+            {
+                "term": "mistake",
+                "pos": "n",
+                "ipa": "/mɪˈsteɪk/",
+                "level": "A1",
+                "vi": "lỗi sai",
+                "example": "Every mistake teaches you something useful.",
+                "exampleIpa": "/ˈevri mɪˈsteɪk ˈtiːtʃɪz ju ˈsʌmθɪŋ ˈjuːsfl/",
+                "exampleVi": "Mỗi lỗi sai đều dạy cho bạn một điều hữu ích."
+            },
+            {
+                "term": "habit",
+                "pos": "n",
+                "ipa": "/ˈhæbɪt/",
+                "level": "A2",
+                "vi": "thói quen",
+                "example": "Building a daily study habit takes patience.",
+                "exampleIpa": "/ˈbɪldɪŋ ə ˈdeɪli ˈstʌdi ˈhæbɪt teɪks ˈpeɪʃns/",
+                "exampleVi": "Xây dựng thói quen học hàng ngày cần sự kiên nhẫn."
+            },
+            {
+                "term": "goal",
+                "pos": "n",
+                "ipa": "/ɡoʊl/",
+                "level": "A2",
+                "vi": "mục tiêu",
+                "example": "My main goal is to hold a simple conversation.",
+                "exampleIpa": "/maɪ meɪn ɡoʊl ɪz tu hoʊld ə ˈsɪmpl ˌkɑːnvərˈseɪʃn/",
+                "exampleVi": "Mục tiêu chính của tôi là trò chuyện được bằng những câu đơn giản."
+            },
+            {
+                "term": "daily",
+                "pos": "adj",
+                "ipa": "/ˈdeɪli/",
+                "level": "A2",
+                "vi": "hằng ngày",
+                "example": "Small daily efforts lead to big results.",
+                "exampleIpa": "/smɔːl ˈdeɪli ˈefərts liːd tu bɪɡ rɪˈzʌlts/",
+                "exampleVi": "Những nỗ lực nhỏ mỗi ngày sẽ mang lại kết quả lớn."
+            }
+        ]
     }
 ];
 

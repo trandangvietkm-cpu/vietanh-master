@@ -5,12 +5,16 @@
  * - Tab Học tách rõ 2 nhóm: 10 từ vựng cốt lõi & 2 Phrasal Verbs
  * - Tab Nghe chép 12 câu/ngày (dùng MP3 sẵn có + evaluateDictationStrict)
  * - Tab Đặt câu tích hợp "AI Chấm câu" lưu vĩnh viễn vào localStorage + nút Áp dụng câu chuẩn & Sang từ tiếp theo
- * - Mô hình: Miễn phí 7 ngày đầu (84 mục) — Mở khóa trọn bộ 100 ngày (1000 từ + 200 Phrasal Verbs)
+ * - Lộ trình: Khởi động 7 ngày đầu (84 mục) — Mở khóa trọn bộ 100 ngày (1000 từ + 200 Phrasal Verbs)
+ * - Lưu ý kiến trúc (Hướng 1): Giao diện khóa đúng 7 ngày đầu khi IS_PRO_USER = false,
+ *   nhưng KHÔNG sửa mảng window.VA_WARMUP_PACKS để SRS vẫn tận dụng ngữ cảnh Ngày 8–100 chạy ngầm.
  */
 (function (global) {
     const STORAGE_KEY = 'va_warmup_progress_v1';
     const FREE_DAYS_LIMIT = 7;
     const TOTAL_ROADMAP_DAYS = 100;
+    const IS_PRO_USER = false; // Sau này trên Next.js gán động theo trạng thái tài khoản Pro
+    const PRO_UPGRADE_URL = 'https://zalo.me/0368041403'; // Điền link trang đăng ký / nâng cấp (nếu để trống sẽ mở mục Góp ý & Liên hệ)
 
     let progress = {
         activeDay: 1,
@@ -34,6 +38,11 @@
         dictationShowPeek: false
     };
 
+    function isDayUnlocked(day) {
+        const num = Number(day) || 1;
+        return IS_PRO_USER || num <= FREE_DAYS_LIMIT;
+    }
+
     function loadProgress() {
         try {
             const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -46,6 +55,10 @@
                 progress.dictationDone = (raw.dictationDone && typeof raw.dictationDone === 'object') ? raw.dictationDone : {};
             }
         } catch (e) {}
+
+        if (!isDayUnlocked(progress.activeDay)) {
+            progress.activeDay = FREE_DAYS_LIMIT;
+        }
     }
 
     function resetDictationState(idx = 0) {
@@ -74,16 +87,28 @@
         return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
-    function getPacks() {
+    function getAllPacks() {
         return Array.isArray(global.VA_WARMUP_PACKS) ? global.VA_WARMUP_PACKS : [];
+    }
+
+    function getPacks() {
+        const all = getAllPacks();
+        if (IS_PRO_USER) return all;
+        return all.filter(p => isDayUnlocked(p.day));
     }
 
     function getPackByDay(day) {
         const num = Number(day) || 1;
-        if (global.VA_WARMUP_BY_DAY && global.VA_WARMUP_BY_DAY[num]) {
-            return global.VA_WARMUP_BY_DAY[num];
-        }
-        return getPacks().find(p => p.day === num) || getPacks()[0] || null;
+        const unlocked = getPacks();
+        if (!isDayUnlocked(num)) return unlocked[0] || null;
+        return unlocked.find(p => p.day === num) || unlocked[0] || null;
+    }
+
+    function isTrialCompleted() {
+        if (IS_PRO_USER) return false;
+        const unlocked = getPacks();
+        if (unlocked.length < FREE_DAYS_LIMIT) return false;
+        return unlocked.every(p => progress.completedDays.includes(p.day));
     }
 
     function resolvePhrasalVerbs(pvIds) {
@@ -137,15 +162,19 @@
         const packs = getPacks();
         let totalItems = 0;
         let checkedCount = 0;
+        let completedDaysCount = 0;
         packs.forEach(p => {
             const items = getDayItems(p);
             const set = getCheckedSet(p.day);
             totalItems += items.length;
             checkedCount += items.filter(it => set.has(it.key)).length;
+            if (progress.completedDays.includes(p.day)) {
+                completedDaysCount += 1;
+            }
         });
         return {
             availableDays: packs.length,
-            completedDaysCount: progress.completedDays.length,
+            completedDaysCount,
             checkedCount,
             totalItems
         };
@@ -153,10 +182,16 @@
 
     function toggleItemChecked(day, itemKey) {
         const num = Number(day);
+        if (!isDayUnlocked(num)) {
+            showProUnlockInfo('locked_day');
+            return;
+        }
         const dKey = String(num);
         const pack = getPackByDay(num);
+        if (!pack) return;
         const items = getDayItems(pack);
         const set = getCheckedSet(num);
+        const wasTrialDone = isTrialCompleted();
 
         if (set.has(itemKey)) set.delete(itemKey);
         else set.add(itemKey);
@@ -170,7 +205,7 @@
             if (!wasDone) {
                 progress.completedDays.push(num);
                 progress.completedDays.sort((a, b) => a - b);
-                if (typeof global.showToast === 'function') {
+                if (typeof global.showToast === 'function' && !isTrialCompleted()) {
                     global.showToast(`🎉 Tuyệt vời! Bạn đã thuộc đủ ${items.length}/${items.length} mục và hoàn thành Ngày ${num}!`, 'success');
                 }
             }
@@ -178,12 +213,22 @@
             progress.completedDays = progress.completedDays.filter(d => d !== num);
         }
 
+        const isNowTrialDone = isTrialCompleted();
         saveProgress();
         renderAll();
+
+        // Tự động bật Popup chúc mừng & mời nâng cấp ngay khi hoàn thành đủ 7/7 ngày dùng thử
+        if (!wasTrialDone && isNowTrialDone) {
+            setTimeout(() => showProUnlockInfo('completed_trial'), 320);
+        }
     }
 
     function handleDayStatusClick(day) {
         const num = Number(day);
+        if (!isDayUnlocked(num)) {
+            showProUnlockInfo('locked_day');
+            return;
+        }
         const pack = getPackByDay(num);
         if (!pack) return;
         const items = getDayItems(pack);
@@ -207,8 +252,8 @@
             if (typeof global.showToast === 'function') {
                 global.showToast(`Chuyển sang Ngày ${num + 1}!`, 'success');
             }
-        } else if (typeof global.showToast === 'function') {
-            global.showToast(`🎉 Bạn đã hoàn thành trọn bộ ${totalDays} ngày miễn phí!`, 'success');
+        } else {
+            showProUnlockInfo(isTrialCompleted() ? 'completed_trial' : 'locked_day');
         }
     }
 
@@ -220,8 +265,13 @@
 
     function completeDay(day) {
         const num = Number(day);
+        if (!isDayUnlocked(num)) {
+            showProUnlockInfo('locked_day');
+            return;
+        }
         const pack = getPackByDay(num);
         if (!pack) return;
+        const wasTrialDone = isTrialCompleted();
 
         const allKeys = getDayItems(pack).map(it => it.key);
         progress.checkedItems[String(num)] = allKeys;
@@ -240,16 +290,24 @@
             resetDictationState(0);
             pageState.selectedSentenceTerm = (nextPack && nextPack.words && nextPack.words[0]) ? nextPack.words[0].term : '';
         }
+
+        const isNowTrialDone = isTrialCompleted();
         saveProgress();
         renderAll();
 
-        if (typeof global.showToast === 'function') {
+        if (!wasTrialDone && isNowTrialDone) {
+            setTimeout(() => showProUnlockInfo('completed_trial'), 320);
+        } else if (typeof global.showToast === 'function') {
             global.showToast(`🎉 Tuyệt vời! Bạn đã hoàn thành Ngày ${num}!`, 'success');
         }
     }
 
     function selectActiveDay(day) {
         const num = Number(day) || 1;
+        if (!isDayUnlocked(num)) {
+            showProUnlockInfo('locked_day');
+            return;
+        }
         const pack = getPackByDay(num);
         if (!pack) return;
         progress.activeDay = num;
@@ -640,10 +698,161 @@
         renderWarmupPage();
     }
 
-    function showProUnlockInfo() {
-        if (typeof global.showToast === 'function') {
-            global.showToast('🔒 Ngày 8–100 thuộc gói Mở khóa trọn bộ 100 ngày (1000 từ cốt lõi) — sẽ ra mắt khi nâng cấp bản Next.js!', 'info');
+    function closeProUpgradeModal() {
+        const modal = document.getElementById('va-wu-pro-modal');
+        if (modal) modal.remove();
+        document.removeEventListener('keydown', handleProModalEsc);
+    }
+
+    function handleProModalEsc(e) {
+        if (e.key === 'Escape') closeProUpgradeModal();
+    }
+
+    function handleProUpgradeAction() {
+        closeProUpgradeModal();
+        if (PRO_UPGRADE_URL) {
+            window.open(PRO_UPGRADE_URL, '_blank', 'noopener');
+            return;
         }
+        // Tự tìm nút "Góp ý & Đóng góp" trên menu (hỗ trợ cả desktop & mobile)
+        const triggers = Array.from(document.querySelectorAll('button, a, [role="button"]'));
+        const feedbackBtn =
+            document.querySelector('[onclick*="feedback"], [onclick*="Feedback"], [data-tab="feedback"]') ||
+            triggers.find(el => /góp ý\s*&\s*đóng góp/i.test(el.textContent || '') && el.offsetParent !== null) ||
+            triggers.find(el => /góp ý\s*&\s*đóng góp/i.test(el.textContent || '')) ||
+            triggers.find(el => /góp ý/i.test(el.textContent || ''));
+
+        if (feedbackBtn) {
+            feedbackBtn.click();
+        }
+        if (typeof global.showToast === 'function') {
+            global.showToast('💛 Cảm ơn bạn đã quan tâm! Hãy để lại lời nhắn ở mục Góp ý & Đóng góp để nhận ưu đãi mở khóa sớm bản 100 ngày nhé.', 'success');
+        }
+    }
+
+    function showProUnlockInfo(mode = 'auto') {
+        closeProUpgradeModal();
+
+        const stats = getTotalStats();
+        const trialDone = isTrialCompleted();
+        const isCelebration = mode === 'completed_trial' || (mode === 'auto' && trialDone);
+        const pct = stats.totalItems > 0 ? Math.round((stats.checkedCount / stats.totalItems) * 100) : 0;
+        const remainingDays = TOTAL_ROADMAP_DAYS - FREE_DAYS_LIMIT;
+        const remainingWords = remainingDays * 10;
+        const remainingPvs = remainingDays * 2;
+
+        const headerBadge = isCelebration
+            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-[11px] font-extrabold uppercase tracking-wider">
+                   <i class="fa-solid fa-trophy text-amber-300"></i>
+                   Hoàn thành chặng khởi động
+               </span>`
+            : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-extrabold uppercase tracking-wider">
+                   <i class="fa-solid fa-crown text-amber-300"></i>
+                   Lộ trình nâng cấp Pro
+               </span>`;
+
+        const titleText = isCelebration
+            ? `Chúc mừng bạn đã chinh phục trọn vẹn ${FREE_DAYS_LIMIT} ngày đầu!`
+            : `Mở khóa trọn bộ ${TOTAL_ROADMAP_DAYS} ngày làm chủ 1000 từ cốt lõi`;
+
+        const leadText = isCelebration
+            ? `Phần khó nhất khi tự học tiếng Anh là xây thói quen 10 phút mỗi ngày — và bạn vừa chứng minh mình làm được (${stats.checkedCount}/${stats.totalItems} mục). Đừng để đứt nhịp, hãy tiếp tục hành trình với ${remainingDays} ngày tiếp theo!`
+            : `Bạn đã đi được ${stats.completedDaysCount}/${stats.availableDays} ngày đầu tiên (${stats.checkedCount}/${stats.totalItems} mục • ${pct}%). Nâng cấp để mở khóa liền mạch từ Ngày ${FREE_DAYS_LIMIT + 1} đến Ngày ${TOTAL_ROADMAP_DAYS}.`;
+
+        const statsStrip = isCelebration
+            ? `<div class="grid grid-cols-3 gap-2 text-center">
+                   <div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200/80">
+                       <p class="text-lg font-extrabold text-emerald-700">${FREE_DAYS_LIMIT}/${FREE_DAYS_LIMIT}</p>
+                       <p class="text-[11px] font-bold text-emerald-800/80">Ngày hoàn thành</p>
+                   </div>
+                   <div class="p-2.5 rounded-2xl bg-indigo-50 border border-indigo-200/80">
+                       <p class="text-lg font-extrabold text-indigo-700">${FREE_DAYS_LIMIT * 10}</p>
+                       <p class="text-[11px] font-bold text-indigo-800/80">Từ cốt lõi</p>
+                   </div>
+                   <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-200/80">
+                       <p class="text-lg font-extrabold text-amber-700">${FREE_DAYS_LIMIT * 2}</p>
+                       <p class="text-[11px] font-bold text-amber-800/80">Phrasal Verbs</p>
+                   </div>
+               </div>`
+            : `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-1.5">
+                   <div class="flex items-center justify-between text-xs font-extrabold text-slate-700">
+                       <span>Tiến độ ${FREE_DAYS_LIMIT} ngày khởi động của bạn</span>
+                       <span class="text-indigo-600">${stats.checkedCount}/${stats.totalItems} mục (${pct}%)</span>
+                   </div>
+                   <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                       <div class="h-full rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all" style="width: ${pct}%"></div>
+                   </div>
+               </div>`;
+
+        const wrapper = document.createElement('div');
+        wrapper.id = 'va-wu-pro-modal';
+        wrapper.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs';
+        wrapper.onclick = function (e) {
+            if (e.target === wrapper) closeProUpgradeModal();
+        };
+
+        wrapper.innerHTML = `
+            <div class="va-wu-modal-card w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200/90 overflow-hidden">
+                <!-- Header gradient đồng bộ ViệtAnh Master -->
+                <div class="relative bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-800 p-5 sm:p-6 text-white">
+                    <button type="button" onclick="window.VA_WARMUP.closeProUpgradeModal()"
+                        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer"
+                        title="Đóng">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                    <div class="space-y-2.5 pr-8">
+                        ${headerBadge}
+                        <h3 class="text-lg sm:text-xl font-extrabold leading-snug tracking-tight">${titleText}</h3>
+                        <p class="text-xs sm:text-sm text-indigo-100/95 leading-relaxed">${leadText}</p>
+                    </div>
+                </div>
+
+                <!-- Nội dung quyền lợi & Thành tích -->
+                <div class="p-5 sm:p-6 space-y-4">
+                    ${statsStrip}
+
+                    <div class="space-y-2.5">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Quyền lợi khi mở khóa trọn bộ ${TOTAL_ROADMAP_DAYS} ngày</p>
+                        <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-layer-group text-[10px]"></i>
+                                </span>
+                                <p><strong>Mở trọn Ngày ${FREE_DAYS_LIMIT + 1} – Ngày ${TOTAL_ROADMAP_DAYS}:</strong> Bổ sung thêm <strong>${remainingWords} từ cốt lõi</strong> Oxford A1–B1 &amp; <strong>${remainingPvs} Phrasal Verbs</strong> giao tiếp thực tế.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-headphones text-[10px]"></i>
+                                </span>
+                                <p><strong>Audio thu âm chuẩn &amp; Nghe chép 1.200 câu:</strong> Luyện phản xạ nghe – nói – chép chính tả trọn lộ trình mọi lúc mọi nơi.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+                                </span>
+                                <p><strong>AI Chấm câu tích hợp &amp; Đồng bộ đa thiết bị:</strong> Không cần tự gắn API Key, đồng bộ Sổ tay &amp; SRS xuyên suốt điện thoại và máy tính trên phiên bản nâng cấp.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút hành động -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <button type="button" onclick="window.VA_WARMUP.handleProUpgradeAction()"
+                            class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-sm font-extrabold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-crown"></i>
+                            <span>${isCelebration ? `Mở khóa tiếp Ngày ${FREE_DAYS_LIMIT + 1}–${TOTAL_ROADMAP_DAYS}` : 'Đăng ký nhận suất mở khóa sớm'}</span>
+                        </button>
+                        <button type="button" onclick="window.VA_WARMUP.closeProUpgradeModal()"
+                            class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                            ${isCelebration ? `Ôn lại ${FREE_DAYS_LIMIT} ngày đầu` : 'Để sau'}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(wrapper);
+        document.addEventListener('keydown', handleProModalEsc);
     }
 
     // ==================== 1. THANH LỐI TẮT NHỎ GỌN TRÊN TRANG CHỦ ====================
@@ -678,7 +887,7 @@
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 truncate mt-0.5">
-                            ${esc(currentPack.title)} — Khởi động 10 phút/ngày (Miễn phí 7 ngày đầu)
+                            ${esc(currentPack.title)} — 10 phút mỗi ngày • 10 từ + 2 Phrasal Verbs
                         </p>
                     </div>
                 </div>
@@ -808,14 +1017,14 @@
             `;
         }).join('');
 
-        const lockedPillHtml = `
-            <button type="button" onclick="window.VA_WARMUP.showProUnlockInfo()"
+        const lockedPillHtml = !IS_PRO_USER ? `
+            <button type="button" onclick="window.VA_WARMUP.showProUnlockInfo('locked_day')"
                 class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-dashed border-amber-300 bg-amber-50/80 text-amber-800 hover:bg-amber-100 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
-                title="Mở khóa trọn bộ 100 ngày (Ngày 8 – 100)">
+                title="Mở khóa trọn bộ ${TOTAL_ROADMAP_DAYS} ngày (Ngày ${FREE_DAYS_LIMIT + 1} – ${TOTAL_ROADMAP_DAYS})">
                 <i class="fa-solid fa-lock text-[10px] text-amber-600"></i>
                 <span>Ngày ${FREE_DAYS_LIMIT + 1}–${TOTAL_ROADMAP_DAYS} (Pro)</span>
             </button>
-        `;
+        ` : '';
 
         const tabBtn = (id, icon, label) => {
             const active = pageState.tab === id;
@@ -1225,10 +1434,9 @@
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-extrabold uppercase tracking-wider">
-                                Miễn phí 7 ngày đầu
+                            <span class="text-xs font-bold text-indigo-200">
+                                <i class="fa-solid fa-bolt text-amber-300 mr-1"></i>10 phút mỗi ngày • 10 từ + 2 Phrasal Verbs
                             </span>
-                            <span class="text-xs font-bold text-indigo-200">10 phút mỗi ngày • 10 từ + 2 Phrasal Verbs</span>
                         </div>
                         <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">100 ngày làm chủ 1000 từ cốt lõi</h2>
                     </div>
@@ -1292,7 +1500,13 @@
                                     <span>Sang Ngày ${pack.day + 1}</span>
                                     <i class="fa-solid fa-arrow-right text-xs"></i>
                                 </button>
-                            ` : ''}
+                            ` : (!IS_PRO_USER ? `
+                                <button type="button" onclick="window.VA_WARMUP.showProUnlockInfo('${isTrialCompleted() ? 'completed_trial' : 'locked_day'}')"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all cursor-pointer">
+                                    <i class="fa-solid fa-crown text-xs"></i>
+                                    <span>Mở khóa Ngày ${FREE_DAYS_LIMIT + 1}</span>
+                                </button>
+                            ` : '')}
                         ` : `
                             <button type="button" onclick="window.VA_WARMUP.handleDayStatusClick(${pack.day})"
                                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
@@ -1320,22 +1534,32 @@
                 </div>
             </div>
 
+            ${!IS_PRO_USER ? `
             <!-- Banner định hướng mở khóa 100 ngày (chuẩn bị cho bản Next.js) -->
-            <div class="bg-gradient-to-r from-amber-50 via-white to-indigo-50 rounded-2xl border border-amber-200/80 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-gradient-to-r ${isTrialCompleted() ? 'from-emerald-50 via-white to-amber-50 border-emerald-200/90' : 'from-amber-50 via-white to-indigo-50 border-amber-200/80'} rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-crown"></i>
+                    <div class="w-10 h-10 rounded-xl ${isTrialCompleted() ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'} flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${isTrialCompleted() ? 'fa-trophy' : 'fa-crown'}"></i>
                     </div>
                     <div class="min-w-0">
-                        <p class="font-extrabold text-sm text-slate-900">Mở khóa trọn bộ 100 ngày (1000 từ cốt lõi + 200 Phrasal Verbs)</p>
-                        <p class="text-xs text-slate-600">Bạn đang trải nghiệm miễn phí 7 ngày đầu (84 mục). Trọn bộ Ngày 8–100 kèm MP3 thu âm sẵn & AI Chấm câu tích hợp sẽ mở khóa trong phiên bản nâng cấp sắp tới.</p>
+                        <p class="font-extrabold text-sm text-slate-900">
+                            ${isTrialCompleted()
+                                ? `Chúc mừng bạn đã hoàn thành ${FREE_DAYS_LIMIT} ngày đầu (${stats.checkedCount}/${stats.totalItems} mục)!`
+                                : 'Mở khóa trọn bộ 100 ngày (1000 từ cốt lõi + 200 Phrasal Verbs)'}
+                        </p>
+                        <p class="text-xs text-slate-600">
+                            ${isTrialCompleted()
+                                ? `Sẵn sàng giữ vững đà học để chinh phục tiếp Ngày ${FREE_DAYS_LIMIT + 1}–${TOTAL_ROADMAP_DAYS} kèm Audio thu âm sẵn &amp; AI Chấm câu tích hợp.`
+                                : `Chinh phục trọn bộ Ngày ${FREE_DAYS_LIMIT + 1}–${TOTAL_ROADMAP_DAYS} kèm Audio thu âm chuẩn &amp; AI Chấm câu tích hợp trong phiên bản nâng cấp sắp tới.`}
+                        </p>
                     </div>
                 </div>
-                <button type="button" onclick="window.VA_WARMUP.showProUnlockInfo()"
-                    class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition-all shrink-0 cursor-pointer">
-                    Xem lộ trình 100 ngày
+                <button type="button" onclick="window.VA_WARMUP.showProUnlockInfo('${isTrialCompleted() ? 'completed_trial' : 'auto'}')"
+                    class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-xs transition-all shrink-0 cursor-pointer">
+                    ${isTrialCompleted() ? `Mở khóa Ngày ${FREE_DAYS_LIMIT + 1}–${TOTAL_ROADMAP_DAYS}` : 'Xem quyền lợi bản Pro'}
                 </button>
             </div>
+            ` : ''}
         `;
     }
 
@@ -1364,6 +1588,13 @@
             .va-wu-days-scroll::-webkit-scrollbar-thumb {
                 background: rgba(255,255,255,0.48);
                 border-radius: 999px;
+            }
+            @keyframes vaWuPopIn {
+                from { opacity: 0; transform: translateY(10px) scale(0.97); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            .va-wu-modal-card {
+                animation: vaWuPopIn 0.22s ease-out;
             }
         `;
         document.head.appendChild(st);
@@ -1401,6 +1632,8 @@
         revealNextWarmupDictationHint,
         handleWarmupDictationKeydown,
         openGeminiSettingsShortcut,
-        showProUnlockInfo
+        showProUnlockInfo,
+        closeProUpgradeModal,
+        handleProUpgradeAction
     };
 })(window);
