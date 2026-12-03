@@ -5,7 +5,7 @@
  */
 
         function switchTab(tab) {
-           const targetTab = ['home', 'practice', 'notebook', 'review', 'dictionary', 'profile', 'cloze', 'warmup'].includes(tab)
+           const targetTab = ['home', 'practice', 'notebook', 'review', 'dictionary', 'profile', 'cloze', 'warmup', 'natural-expr'].includes(tab)
                 ? tab
                 : 'practice';
             state.activeTab = targetTab;
@@ -24,6 +24,9 @@
 
             // 2. Gỡ trạng thái phòng luyện mặc định
             document.body.classList.remove('va-in-workspace', 'va-in-topic-practice');
+            if (targetTab !== 'practice' && typeof resetReviewBoxSessionTracker === 'function') {
+                resetReviewBoxSessionTracker();
+            }
 
             // 3. Mở đúng 1 màn hình mục tiêu
             if (targetTab === 'home') {
@@ -47,10 +50,15 @@
                 document.getElementById('view-profile')?.classList.remove('hidden');
                 if (typeof window.onEnterProfileTab === 'function') window.onEnterProfileTab();
             } else if (targetTab === 'warmup') {
-                  document.getElementById('view-warmup')?.classList.remove('hidden');
+                document.getElementById('view-warmup')?.classList.remove('hidden');
                 if (window.VA_WARMUP && typeof window.VA_WARMUP.renderWarmupPage === 'function') {
-                 window.VA_WARMUP.renderWarmupPage();
-            }    
+                    window.VA_WARMUP.renderWarmupPage();
+                }
+            } else if (targetTab === 'natural-expr') {
+                document.getElementById('view-natural-expr')?.classList.remove('hidden');
+                if (window.VA_NATURAL_EXPR && typeof window.VA_NATURAL_EXPR.renderPage === 'function') {
+                    window.VA_NATURAL_EXPR.renderPage();
+                }
             } else if (targetTab === 'cloze') {
                  if (typeof window.onEnterClozeTab === 'function') window.onEnterClozeTab();
                 document.getElementById('view-cloze')?.classList.remove('hidden');
@@ -256,6 +264,7 @@ function syncTopicSubTabButtonsUI(target) {
 
         function backToStructureLibrary() {
             state.selectedStructureId = null;
+            if (typeof resetReviewBoxSessionTracker === 'function') resetReviewBoxSessionTracker();
             document.body.classList.remove('va-in-workspace');
             document.getElementById('structure-library-view').classList.remove('hidden');
             document.getElementById('structure-workspace-view').classList.add('hidden');
@@ -595,6 +604,12 @@ function syncTopicSubTabButtonsUI(target) {
             setPrimaryButtonMode('check');
             state.lastResult = null;
 
+            // Dọn thông báo kết quả cũ & cập nhật thanh trạng thái câu đến hạn trong Phiên ôn tập câu sai
+            document.getElementById('va-review-due-inline-notice')?.remove();
+            if (typeof syncReviewBoxSessionOnQuestionRender === 'function') {
+                syncReviewBoxSessionOnQuestionRender();
+            }
+
         }
 
         function updateShowAnswerButtonUI(isShowing) {
@@ -754,8 +769,12 @@ function syncTopicSubTabButtonsUI(target) {
             state.currentHintTab = lvl;
             state.activeHints[lvl] = true;
 
+            const activeQ = (typeof getActiveQuestionObject === 'function') ? getActiveQuestionObject() : null;
             if (typeof markSessionHintUsed === 'function') {
                 markSessionHintUsed(lvl);
+            }
+            if (typeof window.vaMarkReviewHintUsed === 'function' && activeQ) {
+                window.vaMarkReviewHintUsed(activeQ, lvl);
             }
 
             [1, 2, 3].forEach(i => {
@@ -765,6 +784,9 @@ function syncTopicSubTabButtonsUI(target) {
                 else box.classList.add('hidden');
             });
             updateHintButtonsUI();
+            if (typeof renderReviewHintRuleNoticeInModal === 'function') {
+                renderReviewHintRuleNoticeInModal(lvl);
+            }
         }
 
         function updateHintButtonsUI() {
@@ -872,11 +894,7 @@ function syncTopicSubTabButtonsUI(target) {
                 renderCurrentQuestion();
             } else {
                 if (state.activeCheckpointStageId === 'review_box') {
-                    const remainingReview = JSON.parse(localStorage.getItem('va_review_box')) || [];
-                    if (remainingReview.length === 0) {
-                        showReviewBoxCompleteModal();
-                        return;
-                    }
+                    if (handleNextQuestionInReviewBox()) return;
                 }
                 state.currentIndex = (state.currentIndex + 1) % state.filteredList.length;
                 renderCurrentQuestion();
@@ -992,6 +1010,11 @@ function syncTopicSubTabButtonsUI(target) {
                 showDirectAnswer();
             } else if (e.key === 'Escape') {
                 e.preventDefault();
+                const reviewCompleteModal = document.getElementById('va-review-complete-modal');
+                if (reviewCompleteModal) {
+                    reviewCompleteModal.remove();
+                    return;
+                }
                 const topicFilterModal = document.getElementById('topic-filter-modal');
                 if (topicFilterModal && !topicFilterModal.classList.contains('hidden')) {
                     closeTopicFilterModal();
@@ -1036,6 +1059,7 @@ function syncTopicSubTabButtonsUI(target) {
         }
 
         function handlePrimaryDockAction() {
+            if (document.getElementById('va-review-complete-modal')) return;
             const resultPanel = document.getElementById('result-panel');
             const isResultVisible = resultPanel && !resultPanel.classList.contains('hidden');
 
@@ -1071,40 +1095,561 @@ function syncTopicSubTabButtonsUI(target) {
                 const observer = new MutationObserver(() => {
                     const isVisible = !resultPanel.classList.contains('hidden');
                     setPrimaryButtonMode(isVisible ? 'next' : 'check');
+                    if (isVisible && state.activeCheckpointStageId === 'review_box') {
+                        handleReviewBoxAfterGrade();
+                        // Kiểm tra lại nhẹ sau 80ms phòng trường hợp va_review_box được ghi ngay sau khi hiện bảng kết quả
+                        setTimeout(() => {
+                            if (!resultPanel.classList.contains('hidden') && state.activeCheckpointStageId === 'review_box') {
+                                handleReviewBoxAfterGrade();
+                            }
+                        }, 80);
+                    }
                 });
                 observer.observe(resultPanel, { attributes: true, attributeFilter: ['class'] });
             }
         });
 
 // [Đã tách Tìm kiếm toàn màn hình, Hộp ôn tập & Modal Tâm sự tác giả sang: js/modals_search.js]
-function showReviewBoxCompleteModal() {
-            document.getElementById('va-review-complete-modal')?.remove();
+// ==================== ĐỒNG BỘ THÔNG BÁO HOÀN THÀNH CÂU ĐẾN HẠN HÔM NAY (PHIÊN ÔN CÂU SAI) ====================
+const reviewBoxSessionTracker = {
+    active: false,
+    listRef: null,
+    initialDueCount: 0,
+    prevDueCount: 0,
+    dueDoneAnnounced: false,
+    dueModalShown: false
+};
 
-            const modal = document.createElement('div');
-            modal.id = 'va-review-complete-modal';
-            modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs';
-            modal.innerHTML = `
-                <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7 text-center space-y-4">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shadow-xs">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
-                    <div class="space-y-1.5">
-                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Hộp ôn tập đã sạch bóng!</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Tuyệt vời! Bạn đã hoàn thành toàn bộ các câu sai trong phiên này. Không còn câu nào chờ ôn nữa.
-                        </p>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-                        <button type="button" onclick="document.getElementById('va-review-complete-modal')?.remove(); switchTab('review');"
-                            class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-xs transition-all">
-                            Về Hộp ôn tập
-                        </button>
-                        <button type="button" onclick="document.getElementById('va-review-complete-modal')?.remove(); switchTab('home');"
-                            class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-all">
-                            Về Trang chủ
-                        </button>
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(modal);
+function isReviewBoxItemDue(item, nowTs = Date.now()) {
+    if (!item) return false;
+    const rawDue = item.nextReviewDue ?? item.nextReview ?? item.dueDate ?? item.nextReviewDate ?? item.nextReviewAt ?? 0;
+    if (!rawDue) return true;
+    let ts = NaN;
+    if (typeof rawDue === 'number') {
+        ts = rawDue;
+    } else if (typeof rawDue === 'string') {
+        const trimmed = rawDue.trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+            const parts = trimmed.split('-').map(Number);
+            ts = new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0).getTime();
+        } else {
+            ts = new Date(trimmed).getTime();
         }
+    }
+    if (Number.isNaN(ts)) return true;
+    return ts <= nowTs;
+}
+
+function getReviewBoxDueStats() {
+    let list = [];
+    try {
+        const raw = JSON.parse(localStorage.getItem('va_review_box') || '[]');
+        if (Array.isArray(raw)) list = raw;
+    } catch (e) {}
+
+    const nowTs = Date.now();
+    let dueCount = 0;
+    let upcomingCount = 0;
+    list.forEach(item => {
+        if (isReviewBoxItemDue(item, nowTs)) dueCount += 1;
+        else upcomingCount += 1;
+    });
+
+    return {
+        list,
+        total: list.length,
+        dueCount,
+        upcomingCount
+    };
+}
+
+function getSrsVocabDueCountForReviewModal() {
+    try {
+        const bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
+        if (window.SrsVocabEngine && typeof window.SrsVocabEngine.getBoxStats === 'function') {
+            return window.SrsVocabEngine.getBoxStats(bank).dueTotal || 0;
+        }
+    } catch (e) {}
+    return 0;
+}
+
+function doesReviewListMatchQuestion(reviewItem, questionObj) {
+    if (!reviewItem || !questionObj) return false;
+    const qId = questionObj.id !== undefined && questionObj.id !== null ? String(questionObj.id).trim() : '';
+    const itemSid = String(reviewItem.situationId || reviewItem.id || reviewItem.sitId || '').trim();
+    if (qId && itemSid && itemSid === qId) return true;
+    const norm = (s) => (typeof normalizeReviewMatchVi === 'function')
+        ? normalizeReviewMatchVi(s)
+        : String(s || '').replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const qVi = norm(questionObj.vi);
+    const itemVi = norm(reviewItem.vi);
+    return Boolean(qVi && itemVi && qVi === itemVi);
+}
+
+function getCurrentQuestionReviewRecord(stats = null) {
+    const q = (typeof getActiveQuestionObject === 'function') ? getActiveQuestionObject() : null;
+    if (!q) return null;
+    const st = stats || getReviewBoxDueStats();
+    return st.list.find(rb => doesReviewListMatchQuestion(rb, q)) || null;
+}
+
+function renderReviewHintRuleNoticeInModal(activeLvl = 1) {
+    const modal = document.getElementById('hints-popup-modal');
+    if (!modal) return;
+
+    let noticeEl = document.getElementById('va-hints-review-rule-banner');
+    if (state.activeCheckpointStageId !== 'review_box') {
+        if (noticeEl) noticeEl.classList.add('hidden');
+        return;
+    }
+
+    if (!noticeEl) {
+        const tabBar = document.getElementById('hint-btn-1')?.parentElement;
+        if (!tabBar || !tabBar.parentElement) return;
+        noticeEl = document.createElement('div');
+        noticeEl.id = 'va-hints-review-rule-banner';
+        tabBar.parentElement.insertBefore(noticeEl, tabBar);
+    }
+
+    const rec = getCurrentQuestionReviewRecord();
+    const srsStage = Number(rec?.srsStage) || 1;
+    const isStage2 = srsStage >= 2;
+    const isLvl3 = Number(activeLvl) === 3;
+
+    noticeEl.classList.remove('hidden');
+    if (isStage2) {
+        noticeEl.className = 'mb-3 px-3.5 py-2.5 rounded-2xl bg-rose-50/90 border border-rose-200/90 text-[11px] sm:text-xs text-rose-900 leading-relaxed flex items-start gap-2';
+        noticeEl.innerHTML = `
+            <i class="fa-solid fa-shield-halved text-rose-500 mt-0.5 shrink-0"></i>
+            <span><strong>Vòng xóa sổ (Nấc 2/2):</strong> Dùng bất kỳ mức Gợi ý nào sẽ <strong>giữ nguyên Nấc 2/2 &amp; hẹn ôn lại ngày mai</strong> (hãy tự dịch không cần gợi ý để gỡ khỏi Hộp nhé!).</span>
+        `;
+    } else if (isLvl3) {
+        noticeEl.className = 'mb-3 px-3.5 py-2.5 rounded-2xl bg-amber-50/95 border border-amber-300/90 text-[11px] sm:text-xs text-amber-950 leading-relaxed flex items-start gap-2';
+        noticeEl.innerHTML = `
+            <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5 shrink-0"></i>
+            <span>Bạn đang mở <strong>Mức 3 (Tạo câu)</strong> ở Nấc 1/2 — câu này sẽ <strong>giữ nguyên Nấc 1/2 &amp; hẹn ôn lại ngày mai</strong> để tránh trí nhớ ảo nhé.</span>
+        `;
+    } else {
+        noticeEl.className = 'mb-3 px-3.5 py-2.5 rounded-2xl bg-indigo-50/80 border border-indigo-200/80 text-[11px] sm:text-xs text-indigo-950 leading-relaxed flex items-start gap-2';
+        noticeEl.innerHTML = `
+            <i class="fa-solid fa-circle-info text-indigo-500 mt-0.5 shrink-0"></i>
+            <span><strong>Phiên ôn câu sai (Nấc 1/2):</strong> Xem <strong>Mức 1–2</strong> vẫn được lên Nấc 2 bình thường. Riêng <strong>Mức 3 (Tạo câu)</strong> sẽ giữ Nấc 1 &amp; hẹn ôn lại ngày mai.</span>
+        `;
+    }
+}
+
+function resetReviewBoxSessionTracker() {
+    reviewBoxSessionTracker.active = false;
+    reviewBoxSessionTracker.listRef = null;
+    reviewBoxSessionTracker.initialDueCount = 0;
+    reviewBoxSessionTracker.prevDueCount = 0;
+    reviewBoxSessionTracker.dueDoneAnnounced = false;
+    reviewBoxSessionTracker.dueModalShown = false;
+    const banner = document.getElementById('va-review-due-status-banner');
+    if (banner) banner.classList.add('hidden');
+    document.getElementById('va-review-due-inline-notice')?.remove();
+}
+
+function ensureReviewDueStatusBannerElement() {
+    let banner = document.getElementById('va-review-due-status-banner');
+    if (!banner) {
+        const cpBanner = document.getElementById('checkpoint-mode-banner');
+        if (!cpBanner || !cpBanner.parentElement) return null;
+        banner = document.createElement('div');
+        banner.id = 'va-review-due-status-banner';
+        banner.className = 'hidden mx-3 sm:mx-0';
+        cpBanner.insertAdjacentElement('afterend', banner);
+    }
+    return banner;
+}
+
+function renderReviewDueStatusBanner(stats = null) {
+    const banner = ensureReviewDueStatusBannerElement();
+    if (!banner) return;
+
+    if (state.activeCheckpointStageId !== 'review_box') {
+        banner.classList.add('hidden');
+        return;
+    }
+
+    const st = stats || getReviewBoxDueStats();
+    banner.classList.remove('hidden');
+
+    const curRec = getCurrentQuestionReviewRecord(st);
+    const curStage = Number(curRec?.srsStage) || 1;
+    const curStagePill = curRec
+        ? (curStage >= 2
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-extrabold text-[11px]">Nấc 2/2 • Vòng xóa sổ</span>`
+            : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-extrabold text-[11px]">Nấc 1/2 • Cần sửa</span>`)
+        : '';
+
+    // Trường hợp 1: Vẫn còn câu đến hạn hôm nay -> hiển thị dải tiến độ gọn nhẹ + Nấc hiện tại của câu
+    if (st.dueCount > 0) {
+        const upcomingNote = st.upcomingCount > 0
+            ? `<span class="text-slate-400">•</span><span class="text-slate-500 font-semibold">${st.upcomingCount} câu chưa tới hạn</span>`
+            : '';
+        banner.innerHTML = `
+            <div class="bg-white rounded-2xl border border-amber-200/90 px-4 py-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-extrabold">
+                        <i class="fa-solid fa-bullseye text-[10px]"></i>
+                        <span>Đến hạn hôm nay: ${st.dueCount} câu</span>
+                    </span>
+                    ${curStagePill}
+                    ${upcomingNote}
+                </div>
+                <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">Hoàn thành hết câu đến hạn để hoàn tất nhiệm vụ hôm nay</span>
+            </div>
+        `;
+        return;
+    }
+
+    // Trường hợp 2: Vừa làm xong câu đến hạn cuối cùng trong phiên này (dueCount về 0) -> Banner xanh chúc mừng gọn, không lặp nút
+    if (reviewBoxSessionTracker.initialDueCount > 0 || reviewBoxSessionTracker.dueDoneAnnounced) {
+        const detailText = st.upcomingCount > 0
+            ? `Mục đến hạn hôm nay đã về <strong>0</strong>. Hiện chỉ còn <strong>${st.upcomingCount} câu chưa tới hạn</strong> — bạn có thể dừng ở đây hoặc ôn sớm thêm nhé!`
+            : `Mục đến hạn hôm nay đã về <strong>0</strong> và Hộp ôn tập mẫu câu của bạn đã sạch bóng!`;
+        banner.innerHTML = `
+            <div class="bg-emerald-50/90 rounded-2xl border-2 border-emerald-300 px-4 py-3 shadow-xs flex items-start sm:items-center gap-3 animate-fade-in">
+                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shrink-0 shadow-2xs">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-extrabold text-emerald-900 leading-snug">
+                        🎉 Đã hoàn thành toàn bộ câu đến hạn hôm nay!
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-emerald-800/90 leading-relaxed mt-0.5">${detailText}</p>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    // Trường hợp 3: Vào phòng khi vốn đã 0 câu đến hạn (đang ôn sớm các câu chưa tới hạn)
+    banner.innerHTML = `
+        <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 px-4 py-2.5 flex items-center gap-2 text-xs">
+            <i class="fa-solid fa-circle-check text-emerald-600 shrink-0"></i>
+            <span class="text-emerald-900 font-bold">
+                Đã xong câu đến hạn hôm nay (0)
+                ${st.upcomingCount > 0 ? `<span class="font-medium text-emerald-800/85"> • Bạn đang ôn sớm ${st.upcomingCount} câu chưa tới hạn (giữ nguyên lịch hẹn cũ)</span>` : ''}
+            </span>
+        </div>
+    `;
+}
+
+function ensureReviewDueNoticeStyles() {
+    if (document.getElementById('va-review-due-notice-style')) return;
+    const st = document.createElement('style');
+    st.id = 'va-review-due-notice-style';
+    st.textContent = `
+        #va-review-due-inline-notice {
+            background: linear-gradient(90deg, #059669 0%, #0d9488 100%) !important;
+            color: #ffffff !important;
+        }
+        #va-review-due-inline-notice .va-due-title {
+            color: #ffffff !important;
+        }
+        #va-review-due-inline-notice .va-due-sub {
+            color: rgba(236, 253, 245, 0.95) !important;
+        }
+        #va-review-due-inline-notice .va-due-btn-back {
+            background-color: #ffffff !important;
+            color: #065f46 !important;
+            border: 1px solid rgba(255, 255, 255, 0.9) !important;
+        }
+        #va-review-due-inline-notice .va-due-btn-back:hover {
+            background-color: #ecfdf5 !important;
+            color: #064e3b !important;
+        }
+        #va-review-due-inline-notice .va-due-btn-srs {
+            background-color: #fbbf24 !important;
+            color: #0f172a !important;
+            border: 1px solid #f59e0b !important;
+        }
+        #va-review-due-inline-notice .va-due-btn-srs:hover {
+            background-color: #fcd34d !important;
+            color: #0f172a !important;
+        }
+    `;
+    document.head.appendChild(st);
+}
+
+function renderInlineDueDoneNoticeInResultPanel(stats) {
+    const resultPanel = document.getElementById('result-panel');
+    const scoreHeader = document.getElementById('score-header');
+    if (!resultPanel || !scoreHeader) return;
+
+    ensureReviewDueNoticeStyles();
+    document.getElementById('va-review-due-inline-notice')?.remove();
+
+    const srsDue = getSrsVocabDueCountForReviewModal();
+    const notice = document.createElement('div');
+    notice.id = 'va-review-due-inline-notice';
+    notice.className = 'px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3';
+
+    const subLine = stats.upcomingCount > 0
+        ? `Mục đến hạn hôm nay đã về 0 (còn ${stats.upcomingCount} câu chưa tới hạn cho lịch hẹn sau).`
+        : 'Mục đến hạn hôm nay đã về 0 — Hộp ôn tập mẫu câu đã sạch bóng!';
+
+    notice.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-sm shrink-0">
+                <i class="fa-solid fa-trophy text-amber-200"></i>
+            </span>
+            <div class="min-w-0">
+                <p class="va-due-title text-xs sm:text-sm font-extrabold leading-snug">Bạn đã hoàn thành nhiệm vụ câu đến hạn hôm nay!</p>
+                <p class="va-due-sub text-[11px] leading-snug mt-0.5">${subLine}</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            ${srsDue > 0 && typeof window.vaOpenSrsVocabReview === 'function' ? `
+                <button type="button" onclick="window.vaOpenSrsVocabReview()"
+                    class="va-due-btn-srs inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-xs transition-all cursor-pointer">
+                    <i class="fa-solid fa-layer-group text-[11px]"></i>
+                    <span>Ôn từ SRS (${srsDue})</span>
+                </button>
+            ` : ''}
+            <button type="button" onclick="window.vaExitReviewSessionToBox()"
+                class="va-due-btn-back inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-xs transition-all cursor-pointer">
+                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                <span>Về Hộp ôn tập</span>
+            </button>
+        </div>
+    `;
+
+    scoreHeader.insertAdjacentElement('afterend', notice);
+}
+
+function syncReviewBoxSessionOnQuestionRender() {
+    if (state.activeCheckpointStageId !== 'review_box') {
+        if (reviewBoxSessionTracker.active) resetReviewBoxSessionTracker();
+        return;
+    }
+
+    const stats = getReviewBoxDueStats();
+    const isNewSession = !reviewBoxSessionTracker.active || reviewBoxSessionTracker.listRef !== state.filteredList;
+    if (isNewSession) {
+        reviewBoxSessionTracker.active = true;
+        reviewBoxSessionTracker.listRef = state.filteredList;
+        reviewBoxSessionTracker.initialDueCount = stats.dueCount;
+        reviewBoxSessionTracker.prevDueCount = stats.dueCount;
+        reviewBoxSessionTracker.dueDoneAnnounced = false;
+        reviewBoxSessionTracker.dueModalShown = false;
+    }
+
+    renderReviewDueStatusBanner(stats);
+}
+
+function handleReviewBoxAfterGrade() {
+    if (state.activeCheckpointStageId !== 'review_box') return;
+    if (!reviewBoxSessionTracker.active) {
+        syncReviewBoxSessionOnQuestionRender();
+    }
+
+    const stats = getReviewBoxDueStats();
+    const justFinishedDueToday = (
+        stats.dueCount === 0 &&
+        (reviewBoxSessionTracker.prevDueCount > 0 || (reviewBoxSessionTracker.initialDueCount > 0 && !reviewBoxSessionTracker.dueDoneAnnounced))
+    );
+
+    if (justFinishedDueToday) {
+        reviewBoxSessionTracker.dueDoneAnnounced = true;
+        if (typeof showToast === 'function') {
+            showToast('🎉 Tuyệt vời! Bạn đã hoàn thành toàn bộ câu mẫu đến hạn hôm nay!', 'success');
+        }
+    }
+
+    reviewBoxSessionTracker.prevDueCount = stats.dueCount;
+    renderReviewDueStatusBanner(stats);
+
+    // Nếu vừa hoàn thành câu đến hạn hôm nay trong phiên -> hiện dải chúc mừng ngay trong khung kết quả (#result-panel)
+    if (stats.dueCount === 0 && reviewBoxSessionTracker.dueDoneAnnounced && !document.getElementById('va-review-due-inline-notice')) {
+        renderInlineDueDoneNoticeInResultPanel(stats);
+    }
+}
+
+function handleNextQuestionInReviewBox() {
+    const stats = getReviewBoxDueStats();
+    const totalInList = Array.isArray(state.filteredList) ? state.filteredList.length : 0;
+
+    // 1. Hộp ôn tập đã trống 100% (không còn cả câu đến hạn lẫn chưa tới hạn)
+    if (stats.total === 0) {
+        showReviewBoxCompleteModal('all_clear', stats);
+        return true;
+    }
+
+    // 2. Mục "Đến hạn hôm nay" đã về 0 (chỉ còn câu chưa tới hạn)
+    if (stats.dueCount === 0) {
+        // 2A. Vừa hoàn thành các câu đến hạn trong phiên này -> bật Modal chúc mừng 1 lần
+        if ((reviewBoxSessionTracker.initialDueCount > 0 || reviewBoxSessionTracker.dueDoneAnnounced) && !reviewBoxSessionTracker.dueModalShown) {
+            reviewBoxSessionTracker.dueModalShown = true;
+            showReviewBoxCompleteModal('due_done', stats);
+            return true;
+        }
+        // 2B. Đang ôn sớm và vừa đi hết câu cuối trong lượt -> bật Modal tổng kết thay vì tự lặp lại âm thầm
+        if (totalInList === 0 || state.currentIndex + 1 >= totalInList) {
+            showReviewBoxCompleteModal('early_round_done', stats);
+            return true;
+        }
+        return false;
+    }
+
+    // 3. Vẫn còn câu đến hạn hôm nay (stats.dueCount > 0): ưu tiên nhảy tới câu đến hạn tiếp theo trong danh sách
+    if (totalInList > 0) {
+        const nowTs = Date.now();
+        for (let step = 1; step <= totalInList; step++) {
+            const candidateIdx = (state.currentIndex + step) % totalInList;
+            const candidateQ = state.filteredList[candidateIdx];
+            const matchedItem = stats.list.find(rb => doesReviewListMatchQuestion(rb, candidateQ));
+            if (matchedItem && isReviewBoxItemDue(matchedItem, nowTs)) {
+                // Nếu quay về đúng câu hiện tại (chỉ còn 1 câu trong list và câu đó vẫn chưa xong) -> cho làm lại bình thường
+                state.currentIndex = candidateIdx;
+                renderCurrentQuestion();
+                return true;
+            }
+        }
+        // Tất cả các câu trong phiên hiện tại đều đã không còn đến hạn, nhưng Hộp ôn tập vẫn còn câu đến hạn khác
+        showReviewBoxCompleteModal('single_done_more_due', stats);
+        return true;
+    }
+
+    return false;
+}
+
+window.vaReviewContinueEarly = function () {
+    document.getElementById('va-review-complete-modal')?.remove();
+    reviewBoxSessionTracker.dueModalShown = true;
+
+    const stats = getReviewBoxDueStats();
+    const list = Array.isArray(state.filteredList) ? state.filteredList : [];
+    if (list.length > 0) {
+        for (let step = 1; step <= list.length; step++) {
+            const idx = (state.currentIndex + step) % list.length;
+            const q = list[idx];
+            if (stats.list.some(rb => doesReviewListMatchQuestion(rb, q))) {
+                state.currentIndex = idx;
+                renderCurrentQuestion();
+                return;
+            }
+        }
+    }
+    if (typeof window.startReviewBoxSession === 'function' && stats.total > 0) {
+        window.startReviewBoxSession(null);
+    } else {
+        switchTab('review');
+    }
+};
+
+window.vaReviewRestartRound = function () {
+    document.getElementById('va-review-complete-modal')?.remove();
+    if (Array.isArray(state.filteredList) && state.filteredList.length > 0) {
+        state.currentIndex = 0;
+        renderCurrentQuestion();
+    } else {
+        switchTab('review');
+    }
+};
+
+window.vaReviewStartRemainingDue = function () {
+    document.getElementById('va-review-complete-modal')?.remove();
+    if (typeof window.startReviewBoxSession === 'function') {
+        window.startReviewBoxSession(null);
+    } else {
+        switchTab('review');
+    }
+};
+
+window.vaExitReviewSessionToBox = function () {
+    document.getElementById('va-review-complete-modal')?.remove();
+    state.activeCheckpointStageId = null;
+    resetReviewBoxSessionTracker();
+    switchTab('review');
+};
+
+function showReviewBoxCompleteModal(mode = 'all_clear', statsOverride = null) {
+    document.getElementById('va-review-complete-modal')?.remove();
+
+    const stats = statsOverride || getReviewBoxDueStats();
+    const srsDueCount = getSrsVocabDueCountForReviewModal();
+    const roundTotal = Array.isArray(state.filteredList) ? state.filteredList.length : 0;
+
+    let iconHtml = '<i class="fa-solid fa-trophy"></i>';
+    let iconBgCls = 'bg-emerald-100 text-emerald-600';
+    let titleText = 'Hộp ôn tập đã sạch bóng!';
+    let bodyHtml = 'Tuyệt vời! Bạn đã hoàn thành toàn bộ các câu sai. Không còn câu nào chờ ôn nữa nhé!';
+    let extraActionBtn = '';
+
+    if (mode === 'due_done') {
+        iconHtml = '<i class="fa-solid fa-circle-check"></i>';
+        iconBgCls = 'bg-emerald-100 text-emerald-600';
+        titleText = 'Đã hoàn thành câu đến hạn hôm nay!';
+        bodyHtml = `Tuyệt vời! Mục <strong>Đến hạn hôm nay</strong> đã về <strong>0</strong> — bạn đã hoàn thành trọn vẹn nhiệm vụ ôn mẫu câu hôm nay rồi! Hiện chỉ còn <strong>${stats.upcomingCount} câu chưa tới hạn</strong> đang chờ tới lịch hẹn tiếp theo.`;
+        if (stats.upcomingCount > 0) {
+            extraActionBtn = `
+                <button type="button" onclick="window.vaReviewContinueEarly()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-xs sm:text-sm font-extrabold transition-all cursor-pointer">
+                    <i class="fa-solid fa-forward-step mr-1.5"></i>Ôn sớm thêm (${stats.upcomingCount} câu chưa tới hạn)
+                </button>`;
+        }
+    } else if (mode === 'early_round_done') {
+        iconHtml = '<i class="fa-solid fa-flag-checkered"></i>';
+        iconBgCls = 'bg-indigo-100 text-indigo-600';
+        titleText = 'Hoàn thành lượt ôn sớm!';
+        bodyHtml = `Bạn đã ôn xong toàn bộ <strong>${roundTotal} câu</strong> trong lượt này. Hôm nay không còn câu nào đến hạn (<strong>0 câu</strong>) — lịch hẹn cũ của các câu ôn sớm vẫn được giữ nguyên nhé.`;
+        extraActionBtn = `
+            <button type="button" onclick="window.vaReviewRestartRound()"
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                <i class="fa-solid fa-rotate-right mr-1.5"></i>Ôn lại lượt này thêm lần nữa
+            </button>`;
+    } else if (mode === 'single_done_more_due') {
+        iconHtml = '<i class="fa-solid fa-circle-check"></i>';
+        iconBgCls = 'bg-amber-100 text-amber-600';
+        titleText = 'Bạn đã xử lý xong câu này!';
+        bodyHtml = `Hôm nay vẫn còn <strong>${stats.dueCount} câu đến hạn</strong> khác trong Hộp ôn tập đang chờ bạn hoàn thành nốt.`;
+        extraActionBtn = `
+            <button type="button" onclick="window.vaReviewStartRemainingDue()"
+                class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all cursor-pointer">
+                <i class="fa-solid fa-play mr-1.5"></i>Ôn tiếp ${stats.dueCount} câu đến hạn còn lại
+            </button>`;
+    }
+
+    const srsShortcutBtn = (mode !== 'single_done_more_due' && srsDueCount > 0 && typeof window.vaOpenSrsVocabReview === 'function')
+        ? `<button type="button" onclick="document.getElementById('va-review-complete-modal')?.remove(); window.vaOpenSrsVocabReview();"
+               class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-extrabold shadow-2xs transition-all cursor-pointer">
+               <i class="fa-solid fa-layer-group mr-1.5"></i>Sang ôn từ vựng SRS (${srsDueCount} từ đến hạn)
+           </button>`
+        : '';
+
+    const modal = document.createElement('div');
+    modal.id = 'va-review-complete-modal';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs';
+    modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+    };
+    modal.innerHTML = `
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7 text-center space-y-4 animate-fade-in">
+            <div class="w-16 h-16 mx-auto rounded-2xl ${iconBgCls} flex items-center justify-center text-3xl shadow-xs">
+                ${iconHtml}
+            </div>
+            <div class="space-y-1.5">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${titleText}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${bodyHtml}</p>
+            </div>
+            <div class="space-y-2 pt-1">
+                ${srsShortcutBtn}
+                ${extraActionBtn}
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <button type="button" onclick="window.vaExitReviewSessionToBox()"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-xs transition-all cursor-pointer">
+                        Về Hộp ôn tập
+                    </button>
+                    <button type="button" onclick="document.getElementById('va-review-complete-modal')?.remove(); switchTab('home');"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-all cursor-pointer">
+                        Về Trang chủ
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}

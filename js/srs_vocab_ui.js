@@ -17,6 +17,8 @@
         lastInput: '',
         hintStep: 0,
         usedHint: false,
+        showBox2Vi: false,
+        hideBox3Vi: localStorage.getItem('va_srs_box3_hide_vi') === '1',
         showBox4Vi: false,
         autoSpeakOnCorrect: localStorage.getItem('va_srs_auto_speak') !== '0',
         sessionXP: 0,
@@ -55,10 +57,61 @@
         return cached.collocations.filter(c => c && c.en).slice(0, 2);
     }
 
+    // CSS chế độ tập trung trên Mobile: ẩn banner đỏ cam & 2 tab khi đang ở trong phòng ôn SRS (giữ lại thanh Header trắng trên cùng)
+    function injectMobileFocusStyles() {
+        if (document.getElementById('va-srs-mobile-focus-style')) return;
+        const style = document.createElement('style');
+        style.id = 'va-srs-mobile-focus-style';
+        style.textContent = `
+            @media (max-width: 768px) {
+                body.va-in-srs-session #view-review [data-va-review-hero="1"],
+                body.va-in-srs-session #va-review-mode-switcher {
+                    display: none !important;
+                }
+                body.va-in-srs-session #view-review {
+                    margin-top: 0 !important;
+                }
+                body.va-in-srs-session main {
+                    padding-top: 0.75rem !important;
+                }
+                body.va-in-srs-session #va-srs-vocab-panel {
+                    margin-top: 0 !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function syncMobileSrsFocusClass() {
+        const viewReview = document.getElementById('view-review');
+        const isReviewVisible = Boolean(viewReview && !viewReview.classList.contains('hidden'));
+        const isFocusActive = isReviewVisible && uiState.activeSubTab === 'vocab_srs' && (uiState.inSession || uiState.sessionCompleted);
+        document.body.classList.toggle('va-in-srs-session', isFocusActive);
+    }
+
+    let reviewVisibilityObserverBound = false;
+    function bindReviewVisibilityObserver() {
+        if (reviewVisibilityObserverBound) return;
+        const viewReview = document.getElementById('view-review');
+        if (!viewReview) return;
+        reviewVisibilityObserverBound = true;
+        const obs = new MutationObserver(() => {
+            syncMobileSrsFocusClass();
+        });
+        obs.observe(viewReview, { attributes: true, attributeFilter: ['class'] });
+    }
+
     // Tự động chèn thanh chuyển đổi 2 tab + vùng chứa SRS vào #view-review
     function ensureSrsContainerInReview() {
+        injectMobileFocusStyles();
+        bindReviewVisibilityObserver();
         const viewReview = document.getElementById('view-review');
         if (!viewReview) return null;
+
+        const firstEl = viewReview.firstElementChild;
+        if (firstEl && firstEl.id !== 'va-review-mode-switcher' && firstEl.id !== 'va-srs-vocab-panel') {
+            firstEl.setAttribute('data-va-review-hero', '1');
+        }
 
         if (!document.getElementById('va-review-mode-switcher')) {
             const switcher = document.createElement('div');
@@ -152,6 +205,7 @@
             if (typeof window.renderReviewPage === 'function') window.renderReviewPage();
         }
         updateDuePill();
+        syncMobileSrsFocusClass();
     };
 
     window.syncSrsVocabTabInReview = function () {
@@ -263,6 +317,7 @@
         uiState.lastInput = '';
         uiState.hintStep = 0;
         uiState.usedHint = false;
+        uiState.showBox2Vi = false;
         uiState.showBox4Vi = false;
         uiState.sessionXP = 0;
         uiState.correctCount = 0;
@@ -320,6 +375,7 @@
             uiState.lastInput = '';
             uiState.hintStep = 0;
             uiState.usedHint = false;
+            uiState.showBox2Vi = false;
             uiState.showBox4Vi = false;
         }
         renderSrsPanel();
@@ -341,6 +397,7 @@
     function renderSrsPanel() {
         const panel = document.getElementById('va-srs-vocab-panel');
         if (!panel || !window.SrsVocabEngine) return;
+        syncMobileSrsFocusClass();
 
         const bank = readVocabBank();
         const stats = window.SrsVocabEngine.getBoxStats(bank);
@@ -476,7 +533,7 @@
                     <summary class="cursor-pointer outline-none font-extrabold text-slate-800 flex items-center justify-between select-none list-none">
                         <span class="inline-flex items-center gap-2">
                             <i class="fa-solid fa-circle-info text-indigo-500"></i>
-                            <span>Cách nhớ từ trong Sổ tay lâu dài &amp; Lộ trình 4 Hộp (1 → 90 ngày)</span>
+                            <span>Cách hoạt động của Hộp ôn từ SRS (1 → 90 ngày)</span>
                         </span>
                         <span class="text-[11px] font-bold text-indigo-600 shrink-0 ml-2">
                             <span class="group-open:hidden">Xem hướng dẫn</span>
@@ -484,27 +541,20 @@
                         </span>
                     </summary>
                     <div class="mt-3 pt-3 border-t border-slate-200/80 space-y-2.5 leading-relaxed">
-                        <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-slate-700 leading-relaxed space-y-1.5">
+                        <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-slate-700 leading-relaxed space-y-1">
                             <p class="font-extrabold text-indigo-800 flex items-center gap-1.5">
                                 <i class="fa-solid fa-lightbulb text-amber-500"></i>
                                 <span>Vì sao có Hộp Ôn Tập Thông Minh này?</span>
                             </p>
                             <p>
-                                Học trước quên sau, chép đầy vở nhưng vài hôm sau gặp lại vẫn thấy lạ hoắc là nỗi nản lớn nhất của người mới học vì chưa biết cách đưa từ vào trí nhớ dài hạn. Khi mới bắt đầu tự học, chính mình cũng từng loay hoay không nhớ nổi từ vựng và thử rất nhiều cách không hiệu quả.
-                            </p>
-                            <p>
-                                Sau khi tìm hiểu cơ chế ghi nhớ của não bộ, mình đã xây dựng lộ trình 4 Hộp này: <strong class="text-slate-900">toàn bộ từ vựng bạn lưu trong Sổ tay đều tự động đồng bộ về đây</strong> để luyện phản xạ đúng thời điểm, giúp bạn nhớ sâu và dùng được thực tế mà không cần nhồi nhét.
+                                Học trước quên sau là nỗi nản lớn nhất khi mới tự học — chính mình trước đây cũng từng loay hoay mãi. Mình làm lộ trình 4 Hộp này để nhắc bạn ôn đúng lúc sắp quên (<strong>1 → 3 → 7 → 14 → 30 → 90 ngày</strong>) và xoay vòng câu ví dụ mới để bạn dùng được thật thay vì học vẹt mặt thẻ.
                             </p>
                         </div>
 
-                        <p>
-                            <strong class="text-slate-800">Nguyên lý hoạt động:</strong> Hệ thống tự nhắc ôn đúng lúc bạn sắp quên (<strong>1 → 3 → 7 → 14 → 30 → 90 ngày</strong>) và xoay vòng câu ví dụ mới để hiểu bản chất thay vì học vẹt mặt thẻ.
-                        </p>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li><strong>4 Hộp tăng dần độ khó:</strong> Hộp 1 <em>(chọn nghĩa)</em> → Hộp 2 <em>(điền từ trắc nghiệm)</em> → Hộp 3 <em>(tự gõ theo câu dịch)</em> → Hộp 4 <em>(nghe &amp; gõ, ôn dài hạn)</em>.</li>
-                            <li><strong>Liên thông Sổ tay &amp; Tốt nghiệp:</strong> Lưu từ mới hoặc viết <em>"Câu của tôi"</em> (đã duyệt AI) bên <strong>Sổ tay</strong> là tự động vào hàng chờ ôn ở đây. Vượt mốc 90 ngày (hoặc bấm <em>✓ Đã thuộc</em> ở mặt sau thẻ Sổ tay) sẽ tốt nghiệp vĩnh viễn.</li>
-                            <li><strong>Lên / Lùi Hộp:</strong> Đúng sẽ lên Hộp &amp; giãn lịch ôn; có dùng <em>Gợi ý</em> sẽ giữ nguyên Hộp để ôn lại ngày mai. Sai ở Hộp 1–3 về Hộp 1; sai ở Hộp 4 lùi nhẹ về Hộp 2.</li>
-                            <li><strong>Chia phiên 15 thẻ:</strong> <em>Ôn ngay</em> chỉ ôn từ đến hạn (lên Hộp &amp; cộng XP); <em>Ôn tự do</em> bốc ngẫu nhiên từ Sổ tay để luyện thêm (từ chưa đến hạn vẫn giữ nguyên lịch cũ).</li>
+                        <ul class="list-disc pl-4 space-y-1.5">
+                            <li><strong>Đồng bộ từ Sổ tay &amp; Tốt nghiệp:</strong> Mọi từ bạn lưu và <em>"Câu của tôi"</em> (đã duyệt AI) bên <strong>Sổ tay</strong> đều tự chảy về đây. Vượt mốc 90 ngày (hoặc bấm <em>✓ Đã thuộc</em> ở mặt sau thẻ Sổ tay) từ sẽ tốt nghiệp vĩnh viễn.</li>
+                            <li><strong>Ẩn/hiện dịch theo từng Hộp:</strong> Hộp 1 tự hiện dịch câu sau khi chọn; Hộp 2 &amp; 4 mặc định ẩn dịch để bạn luyện đọc/nghe trước; Hộp 3 có nút bật/tắt dịch linh hoạt.</li>
+                            <li><strong>Quy tắc Lên / Lùi Hộp:</strong> Trả lời đúng sẽ lên Hộp &amp; giãn lịch; có bấm <em>Gợi ý</em> sẽ giữ nguyên Hộp để ôn lại ngày mai. Sai ở Hộp 1–3 về Hộp 1; sai ở Hộp 4 chỉ lùi nhẹ về Hộp 2.</li>
                         </ul>
                     </div>
                 </details>
@@ -548,9 +598,9 @@
                     <div class="px-4 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-800">
                         <span class="font-bold">
                             <i class="fa-solid fa-trophy text-emerald-600 mr-1.5"></i>
-                            Đã tốt nghiệp vĩnh viễn: <strong>${stats.foreverCount} từ</strong> (đã loại khỏi lịch ôn SRS)
+                            Đã tốt nghiệp vĩnh viễn: <strong>${stats.foreverCount} từ</strong>
                         </span>
-                        <span class="text-[11px] text-emerald-700/80">Muốn ôn lại? Lật mặt sau thẻ trong Sổ tay → bấm <strong>Học lại</strong>.</span>
+                        <span class="text-[11px] text-emerald-700/80">Muốn ôn lại? Mở mặt sau thẻ trong Sổ tay → bấm <strong>Học lại</strong>.</span>
                     </div>
                 ` : ''}
 
@@ -560,7 +610,9 @@
                             ${stats.dueTotal > 0 ? `Có ${stats.dueTotal} từ đến hạn ôn hôm nay` : 'Bạn đã hoàn thành hết từ đến hạn hôm nay!'}
                         </h3>
                         <p class="text-xs text-slate-500">
-                            Mỗi phiên ôn gọn tối đa <strong>15 thẻ</strong> để giữ tập trung. Câu ví dụ tự động xoay vòng ngữ cảnh mới; trả lời đúng sẽ nâng Hộp &amp; giãn lịch, sai ở Hộp 1–3 về Hộp 1, sai ở Hộp 4 lùi nhẹ về Hộp 2.
+                            ${stats.dueTotal > 0
+                                ? 'Mỗi lượt gọn tối đa <strong>15 thẻ</strong> (~2 phút). Bấm <strong>Ôn ngay</strong> để lên Hộp &amp; nhận XP, hoặc <strong>Ôn tự do</strong> để luyện thêm (giữ nguyên lịch ôn).'
+                                : 'Hôm nay bạn đã xử lý gọn lịch ôn rồi! Muốn giữ nhịp phản xạ, bấm <strong>Ôn tự do</strong> để luyện thêm 15 thẻ ngẫu nhiên nhé.'}
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
@@ -616,14 +668,21 @@
             ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200"><i class="fa-regular fa-clock mr-1 text-[9px]"></i>Ôn sớm • giữ lịch</span>`
             : '';
 
-        // Dựng câu hiển thị theo từng Hộp
+        // Dựng câu hiển thị theo từng Hộp (chuẩn 4 nấc tăng dần độ khó)
         let promptHtml = '';
         if (q.mode === 'meaning_quiz') {
+            // Hộp 1: Ẩn dịch trước khi trả lời (tránh lộ nghĩa) -> Tự hiện dịch cả câu sau khi trả lời xong
             if (q.hasValidBlank) {
                 const highlighted = escapeHtml(q.maskedSentence).replace('_____', `<span class="px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold">${escapeHtml(q.exactAnswer)}</span>`);
-                promptHtml = `<p class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">${highlighted}</p>`;
+                promptHtml = `
+                    <p class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">${highlighted}</p>
+                    ${(uiState.answered && q.sentenceVi) ? `<p class="text-sm text-slate-500 mt-1.5">“${escapeHtml(q.sentenceVi)}”</p>` : ''}
+                `;
             } else {
-                promptHtml = `<p class="text-2xl font-extrabold text-indigo-700">${escapeHtml(q.word)} <span class="text-sm font-mono text-slate-500">${escapeHtml(q.ipa)}</span></p>`;
+                promptHtml = `
+                    <p class="text-2xl font-extrabold text-indigo-700">${escapeHtml(q.word)} <span class="text-sm font-mono text-slate-500">${escapeHtml(q.ipa)}</span></p>
+                    ${(uiState.answered && q.sentenceVi) ? `<p class="text-sm text-slate-500 mt-1.5">“${escapeHtml(q.sentenceVi)}”</p>` : ''}
+                `;
             }
         } else {
             const blankEl = uiState.answered
@@ -633,9 +692,61 @@
                 ? escapeHtml(q.maskedSentence).replace('_____', blankEl)
                 : `Từ tiếng Anh nào có nghĩa là: <strong class="text-indigo-700">"${escapeHtml(q.vi)}"</strong>?`;
 
-            // Hộp 4: mặc định ẩn bản dịch Việt để ưu tiên Nghe (có nút mở khi học yên tĩnh, không tính là Gợi ý)
-            const isBox4HiddenVi = (q.box === 4 && q.hasValidBlank && Boolean(q.sentenceVi) && !uiState.answered && !uiState.showBox4Vi && !uiState.usedHint);
-            const showSentenceVi = Boolean(q.sentenceVi) && !isBox4HiddenVi;
+            const hasVi = q.hasValidBlank && Boolean(q.sentenceVi);
+            let showSentenceVi = false;
+            let viControlHtml = '';
+
+            if (uiState.answered) {
+                // Sau khi trả lời xong: luôn hiện đầy đủ câu dịch tiếng Việt để đối chiếu
+                showSentenceVi = Boolean(q.sentenceVi);
+            } else if (q.box === 2) {
+                // Hộp 2: Mặc định Ẩn + nút Hiện/Ẩn dịch câu (buộc đọc câu tiếng Anh trước)
+                showSentenceVi = hasVi && uiState.showBox2Vi;
+                if (hasVi) {
+                    viControlHtml = showSentenceVi
+                        ? `<div class="mt-1.5">
+                               <button type="button" onclick="window.vaSrsToggleBox2Vi()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition-all">
+                                   <i class="fa-regular fa-eye-slash text-[11px]"></i><span>Ẩn dịch câu</span>
+                               </button>
+                           </div>`
+                        : `<div class="mt-2">
+                               <button type="button" onclick="window.vaSrsToggleBox2Vi()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition-all">
+                                   <i class="fa-regular fa-eye text-[11px]"></i><span>Hiện dịch câu</span>
+                               </button>
+                           </div>`;
+                }
+            } else if (q.box === 3) {
+                // Hộp 3: Mặc định Hiện + nút Ẩn/Hiện dịch câu (giữ nguyên khi bấm Gợi ý)
+                const isBox3Hidden = hasVi && uiState.hideBox3Vi && !uiState.usedHint;
+                showSentenceVi = Boolean(q.sentenceVi) && !isBox3Hidden;
+                if (hasVi && !uiState.usedHint) {
+                    viControlHtml = isBox3Hidden
+                        ? `<div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+                               <span class="text-indigo-700 font-bold"><i class="fa-solid fa-headphones mr-1"></i>Đang ẩn dịch để tăng phản xạ</span>
+                               <button type="button" onclick="window.vaSrsToggleBox3Vi()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-all">
+                                   <i class="fa-regular fa-eye text-[11px]"></i><span>Hiện dịch câu</span>
+                               </button>
+                           </div>`
+                        : `<div class="mt-1.5">
+                               <button type="button" onclick="window.vaSrsToggleBox3Vi()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition-all">
+                                   <i class="fa-regular fa-eye-slash text-[11px]"></i><span>Ẩn dịch câu</span>
+                               </button>
+                           </div>`;
+                }
+            } else {
+                // Hộp 4: Mặc định Ẩn để ưu tiên Nghe + nút Hiện dịch câu (không bật loa)
+                const isBox4HiddenVi = hasVi && !uiState.showBox4Vi && !uiState.usedHint;
+                showSentenceVi = Boolean(q.sentenceVi) && !isBox4HiddenVi;
+                if (isBox4HiddenVi) {
+                    viControlHtml = `
+                        <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+                            <span class="text-emerald-700 font-bold"><i class="fa-solid fa-headphones mr-1"></i>Bấm nút <strong>Nghe</strong> để bắt từ trong câu</span>
+                            <button type="button" onclick="window.vaSrsRevealBox4Vi()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-all">
+                                Hiện dịch câu (không bật loa)
+                            </button>
+                        </div>`;
+                }
+            }
 
             // Ẩn dòng "Nghĩa từ cần điền" ở Hộp 2–4 nếu câu đã có bản dịch Việt (chỉ hiện nếu câu tự đặt chưa có dịch Việt)
             const showWordMeaningCue = q.hasValidBlank && !q.sentenceVi;
@@ -643,13 +754,7 @@
             promptHtml = `
                 <p class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">${sentStr}</p>
                 ${showSentenceVi ? `<p class="text-sm text-slate-500 mt-1.5">“${escapeHtml(q.sentenceVi)}”</p>` : ''}
-                ${isBox4HiddenVi ? `
-                    <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
-                        <span class="text-emerald-700 font-bold"><i class="fa-solid fa-headphones mr-1"></i>Bấm nút <strong>Nghe</strong> để bắt từ trong câu</span>
-                        <button type="button" onclick="window.vaSrsRevealBox4Vi()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-all">
-                            Hiện dịch câu (không bật loa)
-                        </button>
-                    </div>` : ''}
+                ${viControlHtml}
                 ${showWordMeaningCue ? `<p class="text-xs font-bold text-indigo-600 mt-1.5">Nghĩa từ cần điền: ${escapeHtml(q.vi)}</p>` : ''}
             `;
         }
@@ -806,7 +911,11 @@
         `;
 
         if (q.mode === 'cloze_typing' && !uiState.answered) {
-            document.getElementById('va-srs-typing-input')?.focus();
+            const inp = document.getElementById('va-srs-typing-input');
+            if (inp) {
+                inp.focus();
+                try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+            }
         }
     }
 
@@ -822,15 +931,34 @@
         const inp = document.getElementById('va-srs-typing-input');
         if (inp && inp.value.trim()) submitSrsAnswer(inp.value);
     };
+    function captureTypingDraft() {
+        const inp = document.getElementById('va-srs-typing-input');
+        if (inp) uiState.lastInput = inp.value;
+    }
+
     window.vaSrsHint = function () {
         const q = uiState.queue[uiState.idx];
         if (!q || uiState.answered) return;
+        captureTypingDraft();
         uiState.usedHint = true;
         uiState.hintStep = Math.min((q.exactAnswer || '').length, uiState.hintStep + 1);
         renderSrsPanel();
     };
+    window.vaSrsToggleBox2Vi = function () {
+        if (uiState.answered) return;
+        uiState.showBox2Vi = !uiState.showBox2Vi;
+        renderSrsPanel();
+    };
+    window.vaSrsToggleBox3Vi = function () {
+        if (uiState.answered) return;
+        captureTypingDraft();
+        uiState.hideBox3Vi = !uiState.hideBox3Vi;
+        try { localStorage.setItem('va_srs_box3_hide_vi', uiState.hideBox3Vi ? '1' : '0'); } catch (e) {}
+        renderSrsPanel();
+    };
     window.vaSrsRevealBox4Vi = function () {
         if (uiState.answered) return;
+        captureTypingDraft();
         uiState.showBox4Vi = true;
         renderSrsPanel();
     };

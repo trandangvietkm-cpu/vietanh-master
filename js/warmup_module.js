@@ -349,6 +349,75 @@
         renderWarmupPage();
     }
 
+    function syncWarmupSentenceToVocabSRS(item, verifiedSentenceEn, verifiedSentenceVi = '') {
+        const term = String(item?.term || '').trim();
+        const sentenceEn = String(verifiedSentenceEn || '').trim();
+        const sentenceVi = String(verifiedSentenceVi || '').trim();
+        if (!term || !sentenceEn) return { status: 'skipped', term };
+
+        try {
+            let bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
+            if (!Array.isArray(bank)) bank = [];
+
+            const existingIdx = bank.findIndex(
+                v => String(v?.en || '').trim().toLowerCase() === term.toLowerCase()
+            );
+
+            let status = 'created';
+            if (existingIdx !== -1) {
+                const existing = bank[existingIdx];
+                existing.userExampleEn = sentenceEn;
+                existing.userExampleVi = sentenceVi || existing.userExampleVi || '';
+                existing.userExampleVerified = true;
+                if (!existing.ipa && item.ipa) existing.ipa = item.ipa;
+                if (!existing.pos && item.pos) existing.pos = item.pos;
+                if (!existing.exampleEn && item.example) existing.exampleEn = item.example;
+                if (!existing.exampleVi && item.exampleVi) existing.exampleVi = item.exampleVi;
+                status = 'updated';
+            } else {
+                const isPv = item.type === 'pv';
+                const newEntry = {
+                    id: 'wu_v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    en: term,
+                    vi: item.vi || '',
+                    ipa: item.ipa || '',
+                    pos: item.pos || (isPv ? 'phr.v' : ''),
+                    emoji: isPv ? '🔥' : '📘',
+                    imageUrl: '',
+                    level: item.level || 'A1',
+                    topic: '1000 từ cốt lõi',
+                    exampleEn: item.example || '',
+                    exampleVi: item.exampleVi || '',
+                    userExampleEn: sentenceEn,
+                    userExampleVi: sentenceVi,
+                    userExampleVerified: true,
+                    note: item.note
+                        ? `${item.note} • Lưu tự động từ 1000 từ cốt lõi`
+                        : 'Đặt câu đạt chuẩn từ 1000 từ cốt lõi',
+                    source: 'warmup_1000',
+                    starred: false,
+                    mastered: false,
+                    foreverMastered: false,
+                    reviewStage: 0,
+                    nextReviewDue: null,
+                    addedAt: new Date().toISOString()
+                };
+                bank.unshift(newEntry);
+                status = 'created';
+            }
+
+            localStorage.setItem('va_vocab_bank', JSON.stringify(bank));
+
+            if (typeof global.updateNotebookBadge === 'function') global.updateNotebookBadge();
+            if (typeof global.syncSrsVocabTabInReview === 'function') global.syncSrsVocabTabInReview();
+            if (typeof global.updateSrsVocabBadges === 'function') global.updateSrsVocabBadges();
+
+            return { status, term };
+        } catch (e) {
+            return { status: 'error', term };
+        }
+    }
+
     function applyCorrectedSentence(term) {
         const key = String(term || '').toLowerCase();
         const fb = progress.aiFeedbackMap[key];
@@ -356,9 +425,23 @@
         progress.customSentences[key] = fb.corrected;
         fb.sentence = fb.corrected;
         fb.isCorrect = true;
+
+        const pack = getPackByDay(progress.activeDay);
+        const item = getDayItems(pack).find(it => it.term.toLowerCase() === key) || { term };
+        const syncRes = syncWarmupSentenceToVocabSRS(item, fb.corrected, fb.sentenceVi || '');
+        if (syncRes.status === 'created' || syncRes.status === 'updated') {
+            fb.srsSyncStatus = syncRes.status;
+        }
+
         saveProgress();
         if (typeof global.showToast === 'function') {
-            global.showToast('Đã áp dụng và lưu câu chuẩn!', 'success');
+            if (syncRes.status === 'created') {
+                global.showToast(`✅ Đã áp dụng câu chuẩn & tự động lưu "${term}" vào Sổ tay → SRS (Hộp 1) & Podcast!`, 'success');
+            } else if (syncRes.status === 'updated') {
+                global.showToast(`✅ Đã áp dụng câu chuẩn & cập nhật câu vào thẻ "${term}" trong Sổ tay → SRS!`, 'success');
+            } else {
+                global.showToast('Đã áp dụng và lưu câu chuẩn!', 'success');
+            }
         }
         renderWarmupPage();
     }
@@ -629,17 +712,19 @@
         renderWarmupPage();
 
         const prompt = [
-            'Bạn là giáo viên tiếng Anh thân thiện, dạy người Việt trình độ A1-A2.',
-            `Học viên được yêu cầu tự đặt 1 câu tiếng Anh với từ/cụm mục tiêu: "${term}" (nghĩa: ${meaningVi}).`,
-            `Câu học viên viết: "${sentence}"`,
-            'Hãy chấm câu ngắn gọn và CHỈ trả về JSON hợp lệ (không thêm markdown ```json) theo đúng cấu trúc:',
+            'Bạn là một người bạn học tiếng Anh thân thiện, đồng hành cùng người dùng Việt Nam trình độ A1–B1.',
+            'QUY TẮC XƯNG HÔ BẮT BUỘC: Luôn xưng "mình" và gọi người học là "bạn" (không xưng thầy/cô/em).',
+            `Bạn ấy đang tự đặt 1 câu tiếng Anh với từ/cụm mục tiêu: "${term}" (nghĩa: ${meaningVi}).`,
+            `Câu bạn ấy viết: "${sentence}"`,
+            'Hãy chấm câu ngắn gọn, thực tế và CHỈ trả về JSON hợp lệ (không thêm markdown ```json) theo đúng cấu trúc:',
             '{',
-            '  "isCorrect": true/false,',
+            '  "isCorrect": true/false (true nếu câu đúng ngữ pháp và dùng đúng nghĩa từ mục tiêu; false nếu sai ngữ pháp hoặc dùng sai nghĩa),',
             '  "usedTargetWord": true/false,',
             '  "score": 0-10,',
-            '  "corrected": "Câu tiếng Anh đã sửa chuẩn ngữ pháp (nếu đã đúng thì giữ nguyên)",',
+            '  "corrected": "Câu tiếng Anh đã sửa chuẩn ngữ pháp (nếu đã đúng thì giữ nguyên, chỉ chỉnh viết hoa/dấu câu cho gọn)",',
+            '  "sentenceVi": "Dịch nghĩa tiếng Việt ngắn gọn, tự nhiên của câu chuẩn",',
             '  "naturalSuggestion": "1 cách nói ngắn gọn, tự nhiên hơn như người bản xứ",',
-            '  "explanationVi": "Giải thích ngắn gọn 1-2 câu bằng tiếng Việt (khen điểm tốt và chỉ rõ lỗi nếu có)"',
+            '  "explanationVi": "Nhận xét 1-2 câu theo giọng bạn - mình (khen điểm làm tốt và chỉ rõ lỗi nếu có)"',
             '}'
         ].join('\n');
 
@@ -668,14 +753,38 @@
             const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
             const parsed = JSON.parse(cleaned);
 
+            const isCorrect = Boolean(parsed.isCorrect);
+            const usedTargetWord = parsed.usedTargetWord !== false;
+            const score = Number(parsed.score) || 0;
+            const corrected = String(parsed.corrected || sentence).trim();
+            const sentenceVi = String(parsed.sentenceVi || '').trim();
+            const isPass = isCorrect && usedTargetWord;
+
+            let srsSyncStatus = '';
+            if (isPass && item) {
+                const syncRes = syncWarmupSentenceToVocabSRS(item, corrected || sentence, sentenceVi);
+                if (syncRes.status === 'created' || syncRes.status === 'updated') {
+                    srsSyncStatus = syncRes.status;
+                    if (typeof global.showToast === 'function') {
+                        if (syncRes.status === 'created') {
+                            global.showToast(`🎉 Đạt ${score}/10! Đã tự động lưu "${term}" & câu của bạn vào Sổ tay → SRS (Hộp 1) & Podcast!`, 'success');
+                        } else {
+                            global.showToast(`🎉 Đạt ${score}/10! Đã tự động cập nhật câu đặt vào thẻ "${term}" trong Sổ tay → SRS & Podcast!`, 'success');
+                        }
+                    }
+                }
+            }
+
             progress.aiFeedbackMap[term.toLowerCase()] = {
                 sentence,
-                isCorrect: Boolean(parsed.isCorrect),
-                usedTargetWord: parsed.usedTargetWord !== false,
-                score: Number(parsed.score) || 0,
-                corrected: String(parsed.corrected || sentence).trim(),
+                isCorrect,
+                usedTargetWord,
+                score,
+                corrected,
+                sentenceVi,
                 naturalSuggestion: String(parsed.naturalSuggestion || '').trim(),
                 explanationVi: String(parsed.explanationVi || '').trim(),
+                srsSyncStatus,
                 error: ''
             };
             saveProgress();
@@ -861,16 +970,56 @@
         document.addEventListener('keydown', handleProModalEsc);
     }
 
-    // ==================== 1. THANH LỐI TẮT NHỎ GỌN TRÊN TRANG CHỦ ====================
+    // ==================== 1. DỮ LIỆU TÓM TẮT & LỐI TẮT TRÊN TRANG CHỦ ====================
+    function getHomeSummary() {
+        loadProgress();
+        const packs = getPacks();
+        if (packs.length === 0) {
+            return {
+                activeDay: 1,
+                availableDays: FREE_DAYS_LIMIT,
+                title: '10 từ + 2 Phrasal Verbs',
+                doneCount: 0,
+                totalItems: 12,
+                isDayDone: false,
+                completedDaysCount: 0
+            };
+        }
+        const currentPack = getPackByDay(progress.activeDay) || packs[0];
+        const items = getDayItems(currentPack);
+        const checkedSet = getCheckedSet(currentPack.day);
+        const doneCount = items.filter(it => checkedSet.has(it.key)).length;
+        const isDayDone = progress.completedDays.includes(currentPack.day);
+        return {
+            activeDay: currentPack.day,
+            availableDays: packs.length,
+            title: currentPack.title || '',
+            doneCount,
+            totalItems: items.length,
+            isDayDone,
+            completedDaysCount: progress.completedDays.length
+        };
+    }
+
     function renderHomeShortcut() {
         const slot = document.getElementById('va-home-warmup-slot');
         if (!slot) return;
 
-        const packs = getPacks();
-        if (packs.length === 0) {
+        // Nếu Trang chủ đã tích hợp 1000 từ cốt lõi vào Bước 2 của bảng dẫn đường thì ẩn slot rời để tránh lặp
+        const homeTop = document.getElementById('home-workspace-top');
+        if (homeTop && homeTop.innerHTML.includes("openQuickSkillMode('warmup')")) {
+            slot.classList.add('hidden');
             slot.innerHTML = '';
             return;
         }
+
+        const packs = getPacks();
+        if (packs.length === 0) {
+            slot.classList.add('hidden');
+            slot.innerHTML = '';
+            return;
+        }
+        slot.classList.remove('hidden');
 
         const currentPack = getPackByDay(progress.activeDay) || packs[0];
         const items = getDayItems(currentPack);
@@ -1373,14 +1522,29 @@
                                 ` : ''}
                             </div>
 
+                            ${(fb.srsSyncStatus === 'created' || fb.srsSyncStatus === 'updated') ? `
+                                <div class="p-3 rounded-xl bg-emerald-100/80 border border-emerald-300/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span class="font-extrabold text-emerald-900 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                        <span>${fb.srsSyncStatus === 'created'
+                                            ? `Đã tự động lưu "${esc(activeTerm)}" &amp; câu của bạn vào Sổ tay (Hộp 1 SRS &amp; Podcast)`
+                                            : `Đã tự động cập nhật câu đặt vào thẻ "${esc(activeTerm)}" trong Sổ tay (SRS &amp; Podcast)`}</span>
+                                    </span>
+                                    <button type="button" onclick="if(typeof switchTab==='function') switchTab('notebook');"
+                                        class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 text-[11px] font-extrabold transition-all cursor-pointer shrink-0">
+                                        Xem Sổ tay →
+                                    </button>
+                                </div>
+                            ` : ''}
+
                             <!-- 2 nút hành động nhanh sau khi AI chấm -->
                             <div class="pt-3 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
                                 ${(!fb.isCorrect && fb.corrected && fb.corrected !== fb.sentence) ? `
                                     <button type="button" onclick="window.VA_WARMUP.applyCorrectedSentence('${safeJsStr(activeTerm)}')"
                                         class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 text-xs font-extrabold transition-all cursor-pointer">
-                                        <i class="fa-solid fa-check-to-slot mr-1.5"></i>Áp dụng câu chuẩn
+                                        <i class="fa-solid fa-check-to-slot mr-1.5"></i>Áp dụng câu chuẩn &amp; Lưu SRS
                                     </button>
-                                ` : `<span class="text-[11px] font-bold text-emerald-700"><i class="fa-solid fa-bookmark mr-1"></i>Đã lưu kết quả chấm vào máy</span>`}
+                                ` : `<span class="text-[11px] font-bold text-emerald-700"><i class="fa-solid fa-bookmark mr-1"></i>${fb.srsSyncStatus ? 'Đã đồng bộ tự động sang Sổ tay SRS' : 'Đã lưu kết quả chấm vào máy'}</span>`}
                                 ${(() => {
                                     const curIdx = items.findIndex(it => it.term === activeTerm);
                                     const nextItem = (curIdx >= 0 && curIdx + 1 < items.length) ? items[curIdx + 1] : null;
@@ -1413,7 +1577,7 @@
                             class="w-full rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-3 text-sm text-slate-800"
                             placeholder="Thử đặt 1 câu với '${esc(activeItem.term)}' bằng tiếng Anh...">${esc(savedVal)}</textarea>
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs text-slate-400">Câu tự lưu trên máy • AI Chấm câu dùng cài đặt Gemini AI sẵn có.</span>
+                            <span class="text-xs text-slate-400">Khi AI chấm đạt, từ &amp; câu của bạn tự động lưu sang Sổ tay → SRS &amp; Podcast.</span>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="window.VA_WARMUP.saveCustomSentence('${safeJsStr(activeItem.term)}')"
                                     class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-extrabold border border-slate-200 transition-all cursor-pointer">
@@ -1573,6 +1737,10 @@
         loadProgress();
         renderHomeShortcut();
         renderWarmupPage();
+        const homeView = document.getElementById('view-home');
+        if (homeView && !homeView.classList.contains('hidden') && typeof global.renderHomeDashboard === 'function') {
+            global.renderHomeDashboard();
+        }
     }
 
     function injectWarmupStyles() {
@@ -1612,8 +1780,11 @@
         renderAll();
     });
 
+    loadProgress();
+
     global.VA_WARMUP = {
         renderAll,
+        getHomeSummary,
         renderHomeShortcut,
         renderWarmupPage,
         openWarmupPage,

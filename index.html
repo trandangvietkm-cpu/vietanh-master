@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ViệtAnh Master – Tự học chắc gốc A1–B1</title>
     <meta name="description" content="Ứng dụng tự học tiếng Anh giao tiếp thực chiến cho người Việt: Lộ trình 8 chặng A1–B1, Sổ tay SRS, Từ điển 3K và Phòng luyện phát âm IPA 44 âm.">
-
+    <link rel="canonical" href="https://vietanhmaster.com/">
     <!-- Cấu hình PWA cho Android & iOS -->
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#4F46E5">
@@ -17,15 +17,22 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png">
 
     <!-- Open Graph / Chia sẻ link Facebook, Zalo -->
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="vi_VN">
-    <meta property="og:site_name" content="ViệtAnh Master">
-    <meta property="og:title" content="ViệtAnh Master – Tự học chắc gốc A1–B1">
-    <meta property="og:description" content="Từ tư duy Việt đến phản xạ Anh. Luyện dịch thực chiến, Sổ tay SRS và Phát âm IPA 44 âm miễn phí.">
-    <meta property="og:image" content="https://vietanhmaster.com/icons/og-cover.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="ViệtAnh Master">
+<meta property="og:url" content="https://vietanhmaster.com/">
+<meta property="og:title" content="ViệtAnh Master – Tự học chắc gốc A1–B1">
+<meta property="og:description" content="Luyện dịch phản xạ, Nghe–Nói liên tục, Phát âm 44 âm IPA có video khẩu hình, Từ điển 3K và Sổ tay ôn tập SRS – hoàn toàn miễn phí.">
+<meta property="og:image" content="https://vietanhmaster.com/icons/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://vietanhmaster.com/icons/og-cover.jpg">
+<meta property="og:image:type" content="image/jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ViệtAnh Master – Tự học tiếng Anh chắc gốc A1–B1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ViệtAnh Master – Tự học chắc gốc A1–B1">
+<meta name="twitter:description" content="Luyện dịch phản xạ, Nghe–Nói liên tục, Phát âm 44 âm IPA có video khẩu hình, Từ điển 3K và Sổ tay SRS.">
+<meta name="twitter:image" content="https://vietanhmaster.com/icons/og-cover.jpg">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -333,6 +340,11 @@
         <!-- TAB RIÊNG: 100 NGÀY LÀM CHỦ 1000 TỪ CỐT LÕI -->
         <div id="view-warmup" class="hidden space-y-5">
             <div id="va-warmup-page-root" class="space-y-5"></div>
+        </div>
+
+        <!-- TAB RIÊNG: DIỄN ĐẠT TỰ NHIÊN (VIỆT -> ANH TỰ NHIÊN + AI CHẤM CÂU) -->
+        <div id="view-natural-expr" class="hidden space-y-5">
+            <div id="va-natural-expr-root" class="space-y-5"></div>
         </div>
 
         <!-- ==================== TAB 1: KHU VỰC LUYỆN TẬP ==================== -->
@@ -1669,6 +1681,7 @@
     <script src="./js/srs_vocab_ui.js?v=6"></script>
     <script src="./js/audio_drill.js?v=9"></script>
     <script src="./js/warmup_module.js?v=1"></script>
+    <script src="./js/natural_expr_module.js?v=1"></script>
     <script src="./js/checkpoint_exam.js?v=4"></script>
     <script src="./js/gemini_assistant.js?v=7"></script>
     <script src="./js/ipa_studio.js"></script>

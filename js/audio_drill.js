@@ -121,7 +121,7 @@ function buildAudioDrillCoreHTML(displayTitle, totalCount, isModal = false) {
     const headerPrefix = audioDrillState.isNotebookMode ? 'Podcast Sổ tay' : 'Luyện Nghe–Nói';
     const subtitleText = audioDrillState.isNotebookMode
         ? `Nghe & Shadowing thuần tiếng Anh qua ${totalCount} ${unit} (Hỗ trợ lặp liên tục)`
-        : `Tự động phát & đếm ngược qua ${totalCount} ${unit} (Hỗ trợ phát xuyên màn hình khóa)`;
+        : `Tự động phát & đếm ngược qua ${totalCount} ${unit} (Hỗ trợ phát liên tục)`;
 
     return `
         <div class="${isModal ? 'bg-slate-50 rounded-t-3xl sm:rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-fade-in' : 'bg-white rounded-3xl border border-slate-200/90 shadow-md overflow-hidden'}">

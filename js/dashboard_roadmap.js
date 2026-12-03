@@ -53,8 +53,75 @@
         ) || SENTENCE_STRUCTURES[0];
     }
 
+    function getWarmupHomeSummarySafe() {
+        if (window.VA_WARMUP && typeof window.VA_WARMUP.getHomeSummary === 'function') {
+            return window.VA_WARMUP.getHomeSummary();
+        }
+        try {
+            const raw = JSON.parse(localStorage.getItem('va_warmup_progress_v1') || 'null') || {};
+            const activeDay = Math.min(7, Math.max(1, Number(raw.activeDay) || 1));
+            const checkedList = (raw.checkedItems && Array.isArray(raw.checkedItems[String(activeDay)]))
+                ? raw.checkedItems[String(activeDay)]
+                : [];
+            const completedDays = Array.isArray(raw.completedDays) ? raw.completedDays : [];
+            const packs = Array.isArray(window.VA_WARMUP_PACKS) ? window.VA_WARMUP_PACKS : [];
+            const pack = packs.find(p => p.day === activeDay) || packs[0] || null;
+            return {
+                activeDay,
+                availableDays: Math.min(7, packs.length || 7),
+                title: pack ? (pack.title || '') : '10 từ + 2 Phrasal Verbs',
+                doneCount: checkedList.length,
+                totalItems: 12,
+                isDayDone: completedDays.includes(activeDay),
+                completedDaysCount: completedDays.length
+            };
+        } catch (e) {
+            return {
+                activeDay: 1,
+                availableDays: 7,
+                title: '10 từ + 2 Phrasal Verbs',
+                doneCount: 0,
+                totalItems: 12,
+                isDayDone: false,
+                completedDaysCount: 0
+            };
+        }
+    }
+
+    function getSrsVocabDueCountSafe(nowTs) {
+        try {
+            const vocabBank = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
+            if (window.SrsVocabEngine && typeof window.SrsVocabEngine.getBoxStats === 'function') {
+                return window.SrsVocabEngine.getBoxStats(vocabBank, nowTs).dueTotal || 0;
+            }
+            return vocabBank.filter(item => {
+                if (!item || item.foreverMastered) return false;
+                if (!item.nextReviewDue) return true;
+                return new Date(item.nextReviewDue).getTime() <= nowTs;
+            }).length;
+        } catch (e) {
+            return 0;
+        }
+    }
+
     window.openQuickSkillMode = function (skill) {
         const targetStruct = getNextRecommendedStation();
+        if (skill === 'natural-expr') {
+            if (window.VA_NATURAL_EXPR && typeof window.VA_NATURAL_EXPR.openPage === 'function') {
+                window.VA_NATURAL_EXPR.openPage();
+            } else {
+                switchTab('natural-expr');
+            }
+            return;
+        }
+        if (skill === 'warmup') {
+            if (window.VA_WARMUP && typeof window.VA_WARMUP.openWarmupPage === 'function') {
+                window.VA_WARMUP.openWarmupPage();
+            } else {
+                switchTab('warmup');
+            }
+            return;
+        }
         if (skill === 'translate') {
             continueLearningFromHome();
             return;
@@ -88,26 +155,36 @@
             }
         }
     };
+
     window.startTodayPlan = function () {
         const { todayCount } = syncTodayCompletedCounter();
         const reviewBox = JSON.parse(localStorage.getItem('va_review_box')) || [];
+        const srsDueCount = getSrsVocabDueCountSafe(Date.now());
 
         if (todayCount < 5) {
             continueLearningFromHome();
+        } else if (srsDueCount > 0 && typeof window.vaOpenSrsVocabReview === 'function') {
+            window.vaOpenSrsVocabReview();
         } else if (reviewBox.length > 0) {
             if (typeof window.startReviewBoxSession === 'function') window.startReviewBoxSession(null);
             else switchTab('review');
         } else {
-            window.openQuickSkillMode('quiz');
+            window.openQuickSkillMode('natural-expr');
         }
     };
-    
 
-    // ==================== RENDER TRANG CHỦ MỚI: 6 KHỐI "BÀN HỌC HÔM NAY" ====================
+    // ==================== RENDER TRANG CHỦ: BẢNG DẪN ĐƯỜNG 3 VIỆC ƯU TIÊN HÔM NAY ====================
     function renderHomeDashboard() {
         const topEl = document.getElementById('home-workspace-top');
         const bottomEl = document.getElementById('home-workspace-bottom');
         if (!topEl || !bottomEl) return;
+
+        // Ẩn slot warmup rời vì 1000 từ cốt lõi đã được đưa trực tiếp lên Bước 2 của Lộ trình hôm nay
+        const warmupSlot = document.getElementById('va-home-warmup-slot');
+        if (warmupSlot) {
+            warmupSlot.classList.add('hidden');
+            warmupSlot.innerHTML = '';
+        }
 
         const DAILY_GOAL = 5;
         const { todayCount, dailyMap } = syncTodayCompletedCounter();
@@ -125,10 +202,13 @@
             nextStructPct = nextStructTotal > 0 ? Math.round((nextStructDone / nextStructTotal) * 100) : 0;
         }
 
-        // Đồng bộ 1 nguồn duy nhất từ Hộp ôn tập (va_review_box) — khớp 100% với badge Sidebar
+        const warmupInfo = getWarmupHomeSummarySafe();
+
+        // Đồng bộ 1 nguồn duy nhất từ Hộp ôn tập (va_review_box) & SRS từ vựng (va_vocab_bank)
         const reviewBox = JSON.parse(localStorage.getItem('va_review_box')) || [];
         const totalReviewNeed = reviewBox.length;
         const nowTs = Date.now();
+        const srsDueCount = getSrsVocabDueCountSafe(nowTs);
 
         // Ưu tiên lấy câu đến hạn hôm nay (hoặc câu đầu tiên) trong Hộp ôn tập để hiện trên Thẻ hồng
         let firstFailedItem = null;
@@ -149,7 +229,7 @@
 
         const userName = (state.user && state.user.name) ? state.user.name : 'bạn';
         const goalMsg = remainingGoal > 0
-            ? `Còn <strong>${remainingGoal} câu</strong> nữa là đạt mục tiêu hôm nay!`
+            ? `Còn <strong>${remainingGoal} câu</strong> nữa là bạn đạt mục tiêu hôm nay rồi!`
             : `🎉 Tuyệt vời! Bạn đã hoàn thành mục tiêu <strong>${DAILY_GOAL} câu</strong> hôm nay!`;
 
         // --- KHỐI 1: THẺ "BÀN HỌC HÔM NAY" (HERO SÁNG, CHỮ ĐẬM DỄ ĐỌC) ---
@@ -218,52 +298,95 @@
             </div>
         `;
 
-        // --- KHỐI 3: THẺ "KẾ HOẠCH 10 PHÚT HÔM NAY" (3 BƯỚC NỐI TIẾP) ---
-        const step1Done = todayCount >= DAILY_GOAL;
-        const step2Done = totalReviewNeed === 0;
+        // --- KHỐI 3: BẢNG DẪN ĐƯỜNG "3 VIỆC ƯU TIÊN HÔM NAY" (RÕ RÀNG, KHÔNG LẶP) ---
+        const reviewAllClear = totalReviewNeed === 0 && srsDueCount === 0;
+        const mainStudyDone = todayCount >= DAILY_GOAL || warmupInfo.isDayDone;
+
+        const reviewSubtitleParts = [];
+        if (srsDueCount > 0) reviewSubtitleParts.push(`${srsDueCount} từ SRS đến hạn`);
+        if (totalReviewNeed > 0) reviewSubtitleParts.push(`${totalReviewNeed} câu sai chờ ôn`);
+        const reviewSubtitle = reviewAllClear
+            ? 'Không có từ hay câu tồn đọng — quá gọn ✓'
+            : reviewSubtitleParts.join(' • ');
+
+        const step1OnClick = (srsDueCount > 0 && totalReviewNeed === 0)
+            ? "(window.vaOpenSrsVocabReview ? window.vaOpenSrsVocabReview() : switchTab('review'))"
+            : "switchTab('review')";
+
         const planHTML = `
             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
                 <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-list-check text-indigo-600"></i>
-                        <span>Kế hoạch 10 phút hôm nay</span>
-                    </h3>
-                    <span class="text-xs font-bold text-slate-400">3 bước gọn</span>
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-indigo-600"></i>
+                            <span>3 việc ưu tiên hôm nay</span>
+                        </h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Đi theo đúng 3 bước gọn này để không bị ngợp menu nhé</p>
+                    </div>
+                    <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full shrink-0">~15 phút</span>
                 </div>
 
-                <div class="space-y-2.5">
-                    <button type="button" onclick="continueLearningFromHome()" class="w-full p-3.5 rounded-2xl border ${step1Done ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/80 border-slate-200/80 hover:border-indigo-300'} flex items-center justify-between gap-3 text-left transition-all">
+                <div class="space-y-3">
+                    <!-- BƯỚC 1: DỌN ÔN TẬP (SRS + CÂU SAI) -->
+                    <button type="button" onclick="${step1OnClick}" class="w-full p-3.5 rounded-2xl border ${reviewAllClear ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/80 border-slate-200/80 hover:border-rose-300'} flex items-center justify-between gap-3 text-left transition-all">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-7 h-7 rounded-full ${step1Done ? 'bg-emerald-600 text-white' : 'bg-indigo-600 text-white'} text-xs font-extrabold flex items-center justify-center shrink-0">
-                                ${step1Done ? '<i class="fa-solid fa-check"></i>' : '1'}
+                            <span class="w-7 h-7 rounded-full ${reviewAllClear ? 'bg-emerald-600 text-white' : 'bg-rose-500 text-white'} text-xs font-extrabold flex items-center justify-center shrink-0">
+                                ${reviewAllClear ? '<i class="fa-solid fa-check"></i>' : '1'}
                             </span>
                             <div class="min-w-0">
-                                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Luyện dịch bài đang học</div>
-                                <div class="text-[11px] text-slate-500">${Math.min(todayCount, DAILY_GOAL)}/${DAILY_GOAL} câu mới hôm nay</div>
+                                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Dọn ôn tập đầu buổi (SRS)</div>
+                                <div class="text-[11px] text-slate-500 truncate">${reviewSubtitle}</div>
                             </div>
                         </div>
                         <i class="fa-solid fa-chevron-right text-xs text-slate-400 shrink-0"></i>
                     </button>
 
-                    <button type="button" onclick="${totalReviewNeed > 0 ? 'window.startReviewBoxSession(null)' : "switchTab('review')"}" class="w-full p-3.5 rounded-2xl border ${step2Done ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/80 border-slate-200/80 hover:border-indigo-300'} flex items-center justify-between gap-3 text-left transition-all">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-7 h-7 rounded-full ${step2Done ? 'bg-emerald-600 text-white' : 'bg-rose-500 text-white'} text-xs font-extrabold flex items-center justify-center shrink-0">
-                                ${step2Done ? '<i class="fa-solid fa-check"></i>' : '2'}
-                            </span>
-                            <div class="min-w-0">
-                                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Ôn câu đến hạn / câu sai</div>
-                                <div class="text-[11px] text-slate-500">${totalReviewNeed > 0 ? `${totalReviewNeed} câu đang chờ ôn lại` : 'Không có câu tồn đọng ✓'}</div>
+                    <!-- BƯỚC 2: CHỌN 1 TRỤC HỌC CHÍNH (PHÂN VAI RÕ SƠ ĐỒ HỌC VS 1000 TỪ CỐT LÕI) -->
+                    <div class="p-3.5 rounded-2xl border ${mainStudyDone ? 'bg-emerald-50/40 border-emerald-200' : 'bg-indigo-50/40 border-indigo-200/80'} space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-7 h-7 rounded-full ${mainStudyDone ? 'bg-emerald-600 text-white' : 'bg-indigo-600 text-white'} text-xs font-extrabold flex items-center justify-center shrink-0">
+                                    ${mainStudyDone ? '<i class="fa-solid fa-check"></i>' : '2'}
+                                </span>
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Học trục chính hôm nay <span class="font-semibold text-slate-500">(chọn 1 trong 2)</span></div>
+                                </div>
                             </div>
                         </div>
-                        <i class="fa-solid fa-chevron-right text-xs text-slate-400 shrink-0"></i>
-                    </button>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button type="button" onclick="continueLearningFromHome()"
+                                class="p-3 rounded-xl bg-white hover:bg-indigo-50/60 border border-indigo-200/80 hover:border-indigo-400 text-left transition-all space-y-1 shadow-2xs">
+                                <div class="flex items-center justify-between gap-1.5">
+                                    <span class="text-xs font-extrabold text-indigo-800 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-map-location-dot text-indigo-600"></i>
+                                        <span>Sơ đồ học</span>
+                                    </span>
+                                    <span class="px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${Math.min(todayCount, DAILY_GOAL)}/${DAILY_GOAL} câu</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 leading-snug">Muốn luyện <strong>ghép câu &amp; ngữ pháp</strong> chắc gốc A1–B1</p>
+                            </button>
 
-                    <button type="button" onclick="openQuickSkillMode('quiz')" class="w-full p-3.5 rounded-2xl border bg-slate-50/80 border-slate-200/80 hover:border-indigo-300 flex items-center justify-between gap-3 text-left transition-all">
+                            <button type="button" onclick="openQuickSkillMode('warmup')"
+                                class="p-3 rounded-xl bg-white hover:bg-orange-50/60 border border-orange-200/80 hover:border-orange-400 text-left transition-all space-y-1 shadow-2xs">
+                                <div class="flex items-center justify-between gap-1.5">
+                                    <span class="text-xs font-extrabold text-orange-800 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-fire text-orange-500"></i>
+                                        <span>1000 từ cốt lõi</span>
+                                    </span>
+                                    <span class="px-1.5 py-0.5 rounded-md ${warmupInfo.isDayDone ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-50 text-orange-700'} text-[10px] font-extrabold">Ngày ${warmupInfo.activeDay}/${warmupInfo.availableDays}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 leading-snug">Mới bắt đầu / nạp nhanh <strong>10 từ + 2 Phrasal Verbs</strong></p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 3: THỰC CHIẾN DIỄN ĐẠT TỰ NHIÊN -->
+                    <button type="button" onclick="openQuickSkillMode('natural-expr')" class="w-full p-3.5 rounded-2xl border bg-slate-50/80 border-slate-200/80 hover:border-violet-300 flex items-center justify-between gap-3 text-left transition-all">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                            <span class="w-7 h-7 rounded-full bg-violet-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
                             <div class="min-w-0">
-                                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Luyện phản xạ Từ vựng / Nghe–Nói</div>
-                                <div class="text-[11px] text-slate-500">Chơi nhanh 60 giây hoặc Shadowing Trạm hiện tại</div>
+                                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Thực chiến 1 câu tại Diễn đạt tự nhiên</div>
+                                <div class="text-[11px] text-slate-500 truncate">Viết ý tiếng Việt muốn nói → rút câu bản xứ &amp; Collocations</div>
                             </div>
                         </div>
                         <i class="fa-solid fa-chevron-right text-xs text-slate-400 shrink-0"></i>
@@ -272,28 +395,19 @@
 
                 <button type="button" onclick="startTodayPlan()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition-all flex items-center justify-center gap-2">
                     <i class="fa-solid fa-play text-xs"></i>
-                    <span>Bắt đầu kế hoạch hôm nay</span>
+                    <span>Bắt đầu việc ưu tiên hôm nay</span>
                 </button>
             </div>
         `;
 
-        // Đếm số từ vựng đến hạn ôn SRS hôm nay (từ Sổ tay va_vocab_bank)
-        let srsDueCount = 0;
-        try {
-            const vocabBank = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-            if (window.SrsVocabEngine && typeof window.SrsVocabEngine.getBoxStats === 'function') {
-                srsDueCount = window.SrsVocabEngine.getBoxStats(vocabBank, nowTs).dueTotal || 0;
-            }
-        } catch (e) {}
-
-        // --- KHỐI 4: THẺ "ÔN CÂU ĐÃ SAI & TỪ VỰNG SRS" (TÔNG HỒNG NHẠT) ---
+        // --- KHỐI 4: CỘT PHẢI — THẺ HÀNH ĐỘNG NHANH (ÔN CÂU SAI + SRS, HOẶC GỢI Ý DIỄN ĐẠT TỰ NHIÊN) ---
         const hasSentenceReview = Boolean(firstFailedItem || reviewBox.length > 0);
-        const retryCardHTML = (hasSentenceReview || srsDueCount > 0) ? `
+        const rightCardHTML = (hasSentenceReview || srsDueCount > 0) ? `
             <div class="bg-rose-50/80 border border-rose-200 rounded-3xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-rose-900 flex items-center gap-2">
                         <i class="fa-solid fa-rotate-left text-rose-600"></i>
-                        <span>${hasSentenceReview ? `Ôn câu đã sai (${totalReviewNeed} câu chờ ôn)` : `Ôn từ vựng SRS (${srsDueCount} từ đến hạn)`}</span>
+                        <span>${hasSentenceReview ? `Câu sai chờ bạn sửa (${totalReviewNeed})` : `Từ vựng SRS đến hạn (${srsDueCount})`}</span>
                     </h3>
                 </div>
                 ${firstFailedItem ? `
@@ -310,7 +424,7 @@
                     ${hasSentenceReview ? `
                         <button type="button" onclick="${firstFailedItem ? `window.startReviewBoxSession(${firstFailedItem.reviewIdx})` : "switchTab('review')"}"
                             class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all">
-                            Ôn ngay
+                            Sửa câu ngay
                         </button>
                     ` : ''}
                     <button type="button" onclick="window.vaOpenSrsVocabReview ? window.vaOpenSrsVocabReview() : switchTab('review')"
@@ -324,24 +438,47 @@
                     </button>
                 </div>
             </div>
-        ` : '';
-
-        // Trên PC: xếp Khối 3 & Khối 4 (hoặc Khối 1 + 2) gọn gàng; trên Mobile: dọc mượt từ trên xuống
-        topEl.innerHTML = heroHTML + stats3HTML + `
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <div class="${retryCardHTML ? 'lg:col-span-7' : 'lg:col-span-12'}">${planHTML}</div>
-                ${retryCardHTML ? `<div class="lg:col-span-5">${retryCardHTML}</div>` : ''}
+        ` : `
+            <div class="bg-gradient-to-br from-violet-50 via-white to-indigo-50/70 border border-violet-200/80 rounded-3xl p-5 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-2xl bg-violet-600 text-white flex items-center justify-center text-sm shadow-xs shrink-0">
+                        <i class="fa-solid fa-comments"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Hộp ôn tập đã sạch bóng!</h3>
+                        <p class="text-[11px] font-semibold text-violet-700">Thử nói 1 câu đời thường ngay nhé</p>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Nghĩ xem hôm nay bạn muốn nói câu gì bằng tiếng Anh, vào <strong>Diễn đạt tự nhiên</strong> thử tự dịch rồi bỏ túi vài cụm Collocations bản xứ nhé!
+                </p>
+                <button type="button" onclick="openQuickSkillMode('natural-expr')"
+                    class="w-full py-2.5 px-4 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                    <span>Mở Diễn đạt tự nhiên</span>
+                </button>
             </div>
         `;
 
-        // --- KHỐI 5B: LỐI TẮT "LUYỆN TẬP NHANH" (NẰM NGAY DƯỚI KHỐI 5 TỪ GỢI Ý HÔM NAY) ---
-       const quickSkillsHTML = `
+        topEl.innerHTML = heroHTML + stats3HTML + `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-7">${planHTML}</div>
+                <div class="lg:col-span-5">${rightCardHTML}</div>
+            </div>
+        `;
+
+        // --- KHỐI 5: LỐI TẮT "LUYỆN TẬP NHANH" (6 Ô CÂN ĐỐI, THÊM DIỄN ĐẠT TỰ NHIÊN) ---
+        const quickSkillsHTML = `
             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-3.5">
                 <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-bolt text-amber-500"></i>
                     <span>Luyện tập nhanh</span>
                 </h3>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                    <button type="button" onclick="openQuickSkillMode('natural-expr')" class="p-3 rounded-2xl bg-violet-50/80 hover:bg-violet-100/80 border border-violet-200/80 flex flex-col items-center text-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-comments text-violet-600 text-lg"></i>
+                        <span class="text-xs font-extrabold text-slate-800">Diễn đạt tự nhiên</span>
+                    </button>
                     <button type="button" onclick="openQuickSkillMode('translate')" class="p-3 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/80 border border-indigo-200/70 flex flex-col items-center text-center gap-1.5 transition-all">
                         <i class="fa-solid fa-language text-indigo-600 text-lg"></i>
                         <span class="text-xs font-extrabold text-slate-800">Luyện dịch câu</span>
@@ -353,10 +490,6 @@
                     <button type="button" onclick="openQuickSkillMode('audiodrill')" class="p-3 rounded-2xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200/70 flex flex-col items-center text-center gap-1.5 transition-all">
                         <i class="fa-solid fa-headphones text-sky-600 text-lg"></i>
                         <span class="text-xs font-extrabold text-slate-800">Nghe–Nói</span>
-                    </button>
-                    <button type="button" onclick="openQuickSkillMode('dictionary')" class="p-3 rounded-2xl bg-purple-50/70 hover:bg-purple-100/80 border border-purple-200/70 flex flex-col items-center text-center gap-1.5 transition-all">
-                        <i class="fa-solid fa-book-atlas text-purple-600 text-lg"></i>
-                        <span class="text-xs font-extrabold text-slate-800">Từ điển & Thẻ</span>
                     </button>
                     <button type="button" onclick="openQuickSkillMode('quiz')" class="p-3 rounded-2xl bg-rose-50/70 hover:bg-rose-100/80 border border-rose-200/70 flex flex-col items-center text-center gap-1.5 transition-all">
                         <i class="fa-solid fa-stopwatch text-rose-600 text-lg"></i>

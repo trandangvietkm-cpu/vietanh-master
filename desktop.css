@@ -187,18 +187,33 @@ body.va-in-topic-practice #va-desktop-sidebar {
 .va-ds-title span { color: var(--va-accent); }
 .va-ds-sub { font-size: 10.5px; color: var(--va-text-muted); white-space: nowrap; }
 .va-ds-collapse-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
+  position: absolute;
+  top: 19px;
+  right: -13px;
+  z-index: 55;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--va-border);
+  background: var(--va-card);
   color: var(--va-text-muted);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 11px;
+  transition: all 0.18s ease;
 }
-.va-ds-collapse-btn:hover { background: var(--va-inner); color: var(--va-text); }
+.va-ds-collapse-btn:hover {
+  background: var(--va-accent-tint);
+  color: var(--va-accent);
+  border-color: var(--va-accent-border);
+  transform: scale(1.06);
+}
+.va-ds-collapse-btn i {
+  transition: transform 0.2s ease;
+}
 
 .va-ds-nav {
   flex: 1;
@@ -339,3 +354,6 @@ body.va-ds-collapsed .va-ds-author-btn span:last-child,
 body.va-ds-collapsed .va-ds-username { display: none !important; }
 body.va-ds-collapsed .va-ds-item { justify-content: center; padding: 10px; }
 body.va-ds-collapsed .va-ds-collapse-btn i { transform: rotate(180deg); }
+body.va-ds-collapsed .va-ds-header { justify-content: center; padding: 0; }
+body.va-ds-collapsed .va-ds-profile-row { flex-direction: column; gap: 8px; }
+body.va-ds-collapsed .va-ds-profile-btn { justify-content: center; padding: 4px; width: auto; flex: none; }

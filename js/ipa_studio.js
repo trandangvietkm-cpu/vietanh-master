@@ -697,6 +697,7 @@
         subTab: 'chart',              // 'chart' | 'pairs'
         chartFilter: 'all',           // 'all' | 'hard' | 'vowels' | 'consonants'
         selectedSoundId: 'th_unvoiced',
+        isModalOpen: false,
         practiced: loadIdSet(STORAGE_PRACTICED_KEY),
         rewardedXp: loadIdSet(STORAGE_REWARDED_KEY),
         videoRate: 1,
@@ -713,7 +714,7 @@
         quizFinished: false
     };
 
-    // ==================== 4. HÀM TIỆN ÍCH (AUDIO, SỔ TAY, ESCAPE) ====================
+    // ==================== 4. HÀM TIỆN ÍCH (AUDIO, VIDEO, SỔ TAY, ESCAPE) ====================
     let altSpeakTimer = null;
 
     function clearAltSpeakTimer() {
@@ -740,10 +741,32 @@
         }
     }
 
+    function getFilteredSoundsList() {
+        const f = ipaState.chartFilter;
+        return IPA_SOUNDS.filter(s => {
+            if (f === 'hard') return s.hardVN;
+            if (f === 'vowels') return s.group.startsWith('vowel') || s.group === 'diphthong';
+            if (f === 'consonants') return s.group.startsWith('consonant');
+            return true;
+        });
+    }
+
+    function getRelatedMinimalPairSets(sound) {
+        if (!sound || !sound.symbol) return [];
+        const token = `/${sound.symbol}/`;
+        return MINIMAL_PAIR_SETS.filter(set => set.label.includes(token));
+    }
+
+    function pauseActiveIpaVideo() {
+        const mouthVid = document.getElementById('va-ipa-mouth-video');
+        if (mouthVid && !mouthVid.paused) {
+            try { mouthVid.pause(); } catch (e) {}
+        }
+    }
+
     function speakWord(text, btnEl, rate = 0.9) {
         clearAltSpeakTimer();
-        const mouthVid = document.getElementById('va-ipa-mouth-video');
-        if (mouthVid && !mouthVid.paused) mouthVid.pause();
+        pauseActiveIpaVideo();
         const clean = String(text || '').trim();
         if (!clean) return;
         if (typeof window.speakText === 'function') {
@@ -784,64 +807,70 @@
         }, delayMs);
     };
 
+    window.vaIpaShowVideoBox = function (vidEl) {
+        if (vidEl) vidEl.playbackRate = ipaState.videoRate || 1;
+        const wrap = document.getElementById('va-ipa-video-wrap');
+        if (wrap) wrap.classList.remove('hidden');
+    };
+
     window.vaIpaHideVideoBox = function () {
-     const wrap = document.getElementById('va-ipa-video-wrap');
-     if (wrap) wrap.classList.add('hidden');
- };
+        const wrap = document.getElementById('va-ipa-video-wrap');
+        if (wrap) wrap.classList.add('hidden');
+    };
 
- window.vaIpaSyncVideoUI = function () {
-     const vid = document.getElementById('va-ipa-mouth-video');
-     const btn = document.getElementById('va-ipa-video-playbtn');
-     const overlay = document.getElementById('va-ipa-video-overlay');
-     if (!vid) return;
-     const isPlaying = !vid.paused && !vid.ended;
-     if (btn) {
-         btn.innerHTML = isPlaying
-             ? '<i class="fa-solid fa-pause text-[10px]"></i><span>Tạm dừng</span>'
-             : '<i class="fa-solid fa-play text-[10px]"></i><span>Xem khẩu hình</span>';
-     }
-     if (overlay) {
-         overlay.classList.toggle('opacity-0', isPlaying);
-         overlay.classList.toggle('pointer-events-none', isPlaying);
-     }
- };
+    window.vaIpaSyncVideoUI = function () {
+        const vid = document.getElementById('va-ipa-mouth-video');
+        const btn = document.getElementById('va-ipa-video-playbtn');
+        const overlay = document.getElementById('va-ipa-video-overlay');
+        if (!vid) return;
+        const isPlaying = !vid.paused && !vid.ended;
+        if (btn) {
+            btn.innerHTML = isPlaying
+                ? '<i class="fa-solid fa-pause text-[10px]"></i><span>Tạm dừng</span>'
+                : '<i class="fa-solid fa-play text-[10px]"></i><span>Xem khẩu hình</span>';
+        }
+        if (overlay) {
+            overlay.classList.toggle('opacity-0', isPlaying);
+            overlay.classList.toggle('pointer-events-none', isPlaying);
+        }
+    };
 
- window.vaIpaToggleVideo = function () {
-     const vid = document.getElementById('va-ipa-mouth-video');
-     if (!vid) return;
-     if (vid.paused || vid.ended) {
-         clearAltSpeakTimer();
-         if ('speechSynthesis' in window) {
-             try { window.speechSynthesis.cancel(); } catch (e) {}
-         }
-         vid.playbackRate = ipaState.videoRate || 1;
-         vid.loop = Boolean(ipaState.videoLoop);
-         if (vid.ended) vid.currentTime = 0;
-         vid.play().catch(() => {});
-     } else {
-         vid.pause();
-     }
- };
+    window.vaIpaToggleVideo = function () {
+        const vid = document.getElementById('va-ipa-mouth-video');
+        if (!vid) return;
+        if (vid.paused || vid.ended) {
+            clearAltSpeakTimer();
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            vid.playbackRate = ipaState.videoRate || 1;
+            vid.loop = Boolean(ipaState.videoLoop);
+            if (vid.ended) vid.currentTime = 0;
+            vid.play().catch(() => {});
+        } else {
+            vid.pause();
+        }
+    };
 
- window.vaIpaSetVideoRate = function (rate) {
-     ipaState.videoRate = Number(rate) || 1;
-     const vid = document.getElementById('va-ipa-mouth-video');
-     if (vid) vid.playbackRate = ipaState.videoRate;
-     document.querySelectorAll('[data-va-ipa-rate]').forEach(b => {
-         const active = Number(b.getAttribute('data-va-ipa-rate')) === ipaState.videoRate;
-         b.className = `px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${active ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}`;
-     });
- };
+    window.vaIpaSetVideoRate = function (rate) {
+        ipaState.videoRate = Number(rate) || 1;
+        const vid = document.getElementById('va-ipa-mouth-video');
+        if (vid) vid.playbackRate = ipaState.videoRate;
+        document.querySelectorAll('[data-va-ipa-rate]').forEach(b => {
+            const active = Number(b.getAttribute('data-va-ipa-rate')) === ipaState.videoRate;
+            b.className = `px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${active ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}`;
+        });
+    };
 
- window.vaIpaToggleVideoLoop = function () {
-     ipaState.videoLoop = !ipaState.videoLoop;
-     const vid = document.getElementById('va-ipa-mouth-video');
-     const btn = document.getElementById('va-ipa-video-loopbtn');
-     if (vid) vid.loop = ipaState.videoLoop;
-     if (btn) {
-         btn.className = `px-2 py-1 rounded-lg text-[10px] font-extrabold inline-flex items-center gap-1 transition-all cursor-pointer ${ipaState.videoLoop ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}`;
-     }
- };
+    window.vaIpaToggleVideoLoop = function () {
+        ipaState.videoLoop = !ipaState.videoLoop;
+        const vid = document.getElementById('va-ipa-mouth-video');
+        const btn = document.getElementById('va-ipa-video-loopbtn');
+        if (vid) vid.loop = ipaState.videoLoop;
+        if (btn) {
+            btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-extrabold inline-flex items-center gap-1 transition-all cursor-pointer ${ipaState.videoLoop ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}`;
+        }
+    };
 
     window.vaIpaSaveWord = function (encodedWord, encodedVi, encodedIpa, btnEl) {
         const word = decodeURIComponent(encodedWord || '').trim();
@@ -894,9 +923,326 @@
         }
     };
 
-    // ==================== 5. HÀM ĐIỀU KHIỂN TAB 1 & TAB 2 ====================
+    // ==================== 5. HÀM ĐIỀU KHIỂN POPUP CHI TIẾT & TAB 1 / TAB 2 ====================
+    function getOrCreateIpaModal() {
+        let modal = document.getElementById('va-ipa-sound-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'va-ipa-sound-modal';
+            modal.className = 'hidden fixed inset-0 z-[90] bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4 lg:p-6';
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) window.vaIpaCloseModal();
+            });
+            document.body.appendChild(modal);
+        }
+        return modal;
+    }
+
+    function renderIpaSoundModal() {
+        const modal = getOrCreateIpaModal();
+        if (!ipaState.isModalOpen) {
+            modal.classList.add('hidden');
+            modal.innerHTML = '';
+            document.body.style.overflow = '';
+            return;
+        }
+
+        const active = SOUND_BY_ID[ipaState.selectedSoundId] || IPA_SOUNDS[0];
+        const paired = active.pairId ? SOUND_BY_ID[active.pairId] : null;
+        const isPracticed = ipaState.practiced.has(active.id);
+        const savedSet = getSavedWordSet();
+        const firstWordEnc = encodeURIComponent(active.examples[0] ? active.examples[0].word : '');
+
+        const navList = getFilteredSoundsList();
+        const listForNav = navList.some(s => s.id === active.id) ? navList : IPA_SOUNDS;
+        const curPos = listForNav.findIndex(s => s.id === active.id) + 1;
+
+        let voicingBadge = '';
+        if (active.voicing === 'unvoiced') {
+            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-50 text-sky-700 border border-sky-200">🌬️ Vô thanh • Cổ không rung</span>`;
+        } else if (active.voicing === 'voiced') {
+            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">📳 Hữu thanh • Rung cổ họng</span>`;
+        } else if (active.voicing === 'vowel_long') {
+            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">🎵 Nguyên âm dài (2 nhịp)</span>`;
+        } else if (active.voicing === 'diphthong') {
+            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200">🎵 Nguyên âm đôi (Trượt âm)</span>`;
+        } else {
+            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">🎵 Nguyên âm ngắn (Gọn)</span>`;
+        }
+
+        const examplesHTML = active.examples.map(ex => {
+            const isSaved = savedSet.has(ex.word.toLowerCase());
+            const encW = encodeURIComponent(ex.word);
+            const encVi = encodeURIComponent(ex.vi);
+            const encIpa = encodeURIComponent(ex.ipa);
+
+            const saveBtn = isSaved
+                ? `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px] inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`
+                : `<button type="button" onclick="vaIpaSaveWord('${encW}', '${encVi}', '${encIpa}', this)" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 hover:border-indigo-600 font-bold text-[11px] inline-flex items-center gap-1 shrink-0 transition-all cursor-pointer"><i class="fa-solid fa-plus text-[10px]"></i>Lưu</button>`;
+
+            return `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-base font-extrabold text-indigo-950">${escHtml(ex.word)}</span>
+                            <span class="font-mono text-xs text-indigo-600">${escHtml(ex.ipa)}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-emerald-700 mt-0.5">${escHtml(ex.vi)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="vaIpaSpeak('${encW}', 0.9, this)"
+                            class="w-9 h-9 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+                            title="Nghe tốc độ chuẩn">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                        <button type="button" onclick="vaIpaSpeak('${encW}', 0.65, this)"
+                            class="px-2.5 h-9 rounded-full bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 text-[11px] font-extrabold transition-all cursor-pointer"
+                            title="Nghe chậm 0.65x để bắt chước khẩu hình">
+                            0.7x
+                        </button>
+                        ${saveBtn}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // Tự động hiển thị cặp từ tương phản (Minimal Pairs) liên quan đến âm đang mở
+        const relatedSets = getRelatedMinimalPairSets(active);
+        const minimalPairsBlockHTML = relatedSets.length > 0 ? (() => {
+            const firstSet = relatedSets[0];
+            const rowsHTML = firstSet.pairs.slice(0, 3).map(p => {
+                const encA = encodeURIComponent(p.a.word);
+                const encB = encodeURIComponent(p.b.word);
+                return `
+                    <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+                        <button type="button" onclick="vaIpaSpeak('${encA}', 0.88, this)"
+                            class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-center transition-all cursor-pointer">
+                            <div class="text-sm font-extrabold text-slate-900 truncate">${escHtml(p.a.word)}</div>
+                            <div class="font-mono text-[11px] text-indigo-600">${escHtml(p.a.ipa)}</div>
+                        </button>
+                        <button type="button" onclick="vaIpaSpeakAlternating('${encA}', '${encB}', 0.85)"
+                            class="shrink-0 w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200 flex items-center justify-center transition-all cursor-pointer"
+                            title="Nghe luân phiên ${escHtml(p.a.word)} ↔ ${escHtml(p.b.word)}">
+                            <i class="fa-solid fa-arrow-right-arrow-left text-[11px]"></i>
+                        </button>
+                        <button type="button" onclick="vaIpaSpeak('${encB}', 0.88, this)"
+                            class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-center transition-all cursor-pointer">
+                            <div class="text-sm font-extrabold text-slate-900 truncate">${escHtml(p.b.word)}</div>
+                            <div class="font-mono text-[11px] text-emerald-700">${escHtml(p.b.ipa)}</div>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="space-y-2.5 pt-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            <span>Cặp từ tương phản (${escHtml(firstSet.label)})</span>
+                        </span>
+                        <button type="button" onclick="vaIpaOpenRelatedPairsTab('${firstSet.id}')"
+                            class="text-[11px] font-extrabold text-indigo-600 hover:underline cursor-pointer">
+                            Luyện tai cặp này →
+                        </button>
+                    </div>
+                    <div class="space-y-2">${rowsHTML}</div>
+                </div>
+            `;
+        })() : '';
+
+        modal.innerHTML = `
+            <div class="bg-white w-full h-[100dvh] sm:h-auto sm:max-h-[92dvh] sm:max-w-5xl sm:rounded-3xl border-0 sm:border border-slate-200 shadow-2xl flex flex-col overflow-hidden animate-fade-in">
+                <!-- Thanh tiêu đề cố định -->
+                <div class="shrink-0 px-4 sm:px-6 py-3.5 sm:py-4 bg-white border-b border-slate-200 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button type="button" onclick="vaIpaSpeak('${firstWordEnc}', 0.88, this)"
+                            title="Bấm để nghe từ mẫu"
+                            class="relative min-w-[64px] h-14 px-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-mono text-2xl font-extrabold whitespace-nowrap flex items-center justify-center shadow-sm shrink-0 transition-all cursor-pointer">
+                            <span>/${escHtml(active.symbol)}/</span>
+                            <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white text-indigo-600 shadow-xs border border-indigo-100 flex items-center justify-center text-[9px]">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </span>
+                        </button>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-base sm:text-xl font-extrabold text-slate-900 leading-snug truncate">${escHtml(active.name)}</h3>
+                                <span class="text-[11px] font-bold text-slate-400">(${curPos}/${listForNav.length})</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                ${voicingBadge}
+                                ${active.hardVN ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">Lạ với người Việt</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="vaIpaStepModalSound(-1)"
+                            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 flex items-center justify-center transition-all cursor-pointer"
+                            title="Âm trước (←)">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button type="button" onclick="vaIpaStepModalSound(1)"
+                            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 flex items-center justify-center transition-all cursor-pointer"
+                            title="Âm tiếp theo (→)">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                        <button type="button" onclick="vaIpaCloseModal()"
+                            class="ml-1 w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center transition-all cursor-pointer"
+                            title="Đóng (Esc)">
+                            <i class="fa-solid fa-xmark text-base"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nội dung chi tiết 2 cột -->
+                <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+                        <!-- CỘT TRÁI: Video 16:9 + Khẩu hình + Bẫy Việt hóa + Mặt chữ -->
+                        <div class="lg:col-span-6 space-y-4">
+                            <!-- Video khẩu hình thực tế 16:9 (ẩn mặc định, chỉ hiện khi tải được file .mp4) -->
+                            <div id="va-ipa-video-wrap" class="hidden rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden shadow-2xs">
+                                <div class="relative w-full aspect-video bg-slate-950 cursor-pointer overflow-hidden" style="aspect-ratio: 16 / 9;" onclick="vaIpaToggleVideo()">
+                                    <video id="va-ipa-mouth-video"
+                                        src="./video/ipa/${escHtml(active.id)}.mp4"
+                                        playsinline preload="metadata"
+                                        ${ipaState.videoLoop ? 'loop' : ''}
+                                        onloadedmetadata="vaIpaShowVideoBox(this)"
+                                        onplay="vaIpaSyncVideoUI()"
+                                        onpause="vaIpaSyncVideoUI()"
+                                        onended="vaIpaSyncVideoUI()"
+                                        onerror="vaIpaHideVideoBox()"
+                                        class="w-full h-full object-cover block">
+                                    </video>
+                                    <div id="va-ipa-video-overlay" class="absolute inset-0 bg-slate-950/25 flex items-center justify-center transition-opacity">
+                                        <span class="w-14 h-14 rounded-full bg-indigo-600/90 text-white shadow-lg flex items-center justify-center text-lg">
+                                            <i class="fa-solid fa-play ml-0.5"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border-t border-slate-200">
+                                    <button id="va-ipa-video-playbtn" type="button" onclick="vaIpaToggleVideo()"
+                                        class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                                        <i class="fa-solid fa-play text-[10px]"></i><span>Xem khẩu hình</span>
+                                    </button>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" data-va-ipa-rate="1" onclick="vaIpaSetVideoRate(1)"
+                                            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 1 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">1x</button>
+                                        <button type="button" data-va-ipa-rate="0.7" onclick="vaIpaSetVideoRate(0.7)"
+                                            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 0.7 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">0.7x</button>
+                                        <button type="button" data-va-ipa-rate="0.5" onclick="vaIpaSetVideoRate(0.5)"
+                                            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 0.5 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">0.5x</button>
+                                        <button id="va-ipa-video-loopbtn" type="button" onclick="vaIpaToggleVideoLoop()"
+                                            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold inline-flex items-center gap-1 transition-all cursor-pointer ${ipaState.videoLoop ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}"
+                                            title="Phát lặp liên tục">
+                                            <i class="fa-solid fa-repeat text-[10px]"></i><span>Lặp</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hướng dẫn Khẩu hình -->
+                            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+                                <div class="text-xs font-extrabold text-indigo-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
+                                    <span>Khẩu hình (Môi – Lưỡi – Răng)</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escHtml(active.mouth)}</p>
+                            </div>
+
+                            <!-- Bẫy Việt hóa -->
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+                                <div class="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                                    <span>Bẫy người Việt hay mắc</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">${escHtml(active.trap)}</p>
+                            </div>
+
+                            <!-- Mặt chữ hay gặp -->
+                            <div class="text-xs sm:text-sm text-slate-600 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200">
+                                <strong class="text-slate-800">Mặt chữ thường gặp:</strong> ${escHtml(active.spelling)}
+                            </div>
+                        </div>
+
+                        <!-- CỘT PHẢI: Từ mẫu thực hành + Cặp từ tương phản -->
+                        <div class="lg:col-span-6 space-y-5">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                        <span>Từ vựng ứng dụng (Bấm loa bắt chước)</span>
+                                    </span>
+                                </div>
+                                <div class="space-y-2.5">${examplesHTML}</div>
+                            </div>
+
+                            ${minimalPairsBlockHTML}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh thao tác đáy cố định -->
+                <div class="shrink-0 px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        ${paired ? `
+                            <button type="button" onclick="vaIpaSelectSound('${paired.id}', true)"
+                                class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                                <i class="fa-solid fa-arrow-right-arrow-left text-[11px]"></i>
+                                <span>So sánh với /${escHtml(paired.symbol)}/</span>
+                            </button>
+                        ` : ''}
+                        <span class="hidden md:inline text-[11px] font-semibold text-slate-400">
+                            <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono">←</kbd>
+                            <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono">→</kbd> chuyển âm •
+                            <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono">Esc</kbd> đóng
+                        </span>
+                    </div>
+
+                    <button id="va-ipa-modal-practice-btn" type="button" onclick="vaIpaTogglePracticed('${active.id}')"
+                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${isPracticed ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs' : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'}">
+                        <i class="fa-solid ${isPracticed ? 'fa-circle-check' : 'fa-check'}"></i>
+                        <span>${isPracticed ? 'Đã luyện âm này' : 'Đánh dấu đã luyện'}</span>
+                    </button>
+                </div>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    window.vaIpaCloseModal = function () {
+        if (!ipaState.isModalOpen) return;
+        clearAltSpeakTimer();
+        pauseActiveIpaVideo();
+        if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        ipaState.isModalOpen = false;
+        renderIpaSoundModal();
+    };
+
+    window.vaIpaStepModalSound = function (delta) {
+        const navList = getFilteredSoundsList();
+        const list = navList.some(s => s.id === ipaState.selectedSoundId) ? navList : IPA_SOUNDS;
+        if (!list.length) return;
+        const curIdx = list.findIndex(s => s.id === ipaState.selectedSoundId);
+        const nextIdx = (curIdx + delta + list.length) % list.length;
+        window.vaIpaSelectSound(list[nextIdx].id, true);
+    };
+
+    window.vaIpaOpenRelatedPairsTab = function (setId) {
+        window.vaIpaCloseModal();
+        ipaState.selectedPairSetId = setId;
+        ipaState.subTab = 'pairs';
+        ipaState.pairMode = 'compare';
+        renderIpaStudioPage();
+    };
+
     window.vaIpaSwitchSubTab = function (tab) {
         clearAltSpeakTimer();
+        window.vaIpaCloseModal();
         ipaState.subTab = tab === 'pairs' ? 'pairs' : 'chart';
         renderIpaStudioPage();
     };
@@ -908,10 +1254,18 @@
 
     window.vaIpaSelectSound = function (soundId, shouldSpeak = true) {
         if (!SOUND_BY_ID[soundId]) return;
-        ipaState.selectedSoundId = soundId;
-        renderIpaStudioPage();
+        clearAltSpeakTimer();
+        pauseActiveIpaVideo();
 
+        ipaState.selectedSoundId = soundId;
+        ipaState.isModalOpen = true;
+        renderIpaStudioPage();
+        renderIpaSoundModal();
+
+        let fallbackTriggered = false;
         const fallbackSpeak = () => {
+            if (fallbackTriggered || !ipaState.isModalOpen || ipaState.selectedSoundId !== soundId) return;
+            fallbackTriggered = true;
             if (shouldSpeak && SOUND_BY_ID[soundId].examples[0]) {
                 speakWord(SOUND_BY_ID[soundId].examples[0].word, null, 0.88);
             }
@@ -919,7 +1273,6 @@
 
         const vid = document.getElementById('va-ipa-mouth-video');
         if (shouldSpeak && vid) {
-            clearAltSpeakTimer();
             if ('speechSynthesis' in window) {
                 try { window.speechSynthesis.cancel(); } catch (e) {}
             }
@@ -929,21 +1282,11 @@
             if (playPromise && typeof playPromise.catch === 'function') {
                 playPromise.catch((err) => {
                     if (err && err.name === 'AbortError') return;
-                    if (ipaState.selectedSoundId === soundId) {
-                        fallbackSpeak();
-                    }
+                    fallbackSpeak();
                 });
             }
         } else {
             fallbackSpeak();
-        }
-
-        // Trên mobile, cuộn mượt tới thẻ khẩu hình để xem ngay
-        if (window.innerWidth < 1024) {
-            setTimeout(() => {
-                const detailEl = document.getElementById('va-ipa-detail-card');
-                if (detailEl) detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 40);
         }
     };
 
@@ -966,6 +1309,14 @@
         }
         saveIdSet(STORAGE_PRACTICED_KEY, ipaState.practiced);
         renderIpaStudioPage();
+
+        // Cập nhật trực tiếp nút trong popup để không làm ngắt video đang phát
+        const modalBtn = document.getElementById('va-ipa-modal-practice-btn');
+        if (modalBtn && ipaState.isModalOpen && ipaState.selectedSoundId === soundId) {
+            const done = ipaState.practiced.has(soundId);
+            modalBtn.className = `w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${done ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs' : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'}`;
+            modalBtn.innerHTML = `<i class="fa-solid ${done ? 'fa-circle-check' : 'fa-check'}"></i><span>${done ? 'Đã luyện âm này' : 'Đánh dấu đã luyện'}</span>`;
+        }
     };
 
     window.vaIpaSelectPairSet = function (setId) {
@@ -1079,14 +1430,28 @@
         }
     };
 
-    // Phím tắt cho Mini-game Tai tinh: R (Nghe lại), 1/2 (Chọn đáp án), Space/Enter (Câu tiếp theo)
+    // Phím tắt cho Popup Chi tiết IPA (Esc / ← / →) và Mini-game Tai tinh (R / 1 / 2 / Enter)
     document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+
+        if (ipaState.isModalOpen) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                window.vaIpaCloseModal();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.vaIpaStepModalSound(-1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                window.vaIpaStepModalSound(1);
+            }
+            return;
+        }
+
         const viewEl = document.getElementById('view-ipa');
         if (!viewEl || viewEl.classList.contains('hidden')) return;
         if (ipaState.subTab !== 'pairs' || ipaState.pairMode !== 'quiz' || ipaState.quizFinished) return;
-
-        const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
-        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
 
         const q = ipaState.quizQuestions[ipaState.quizIndex];
         if (!q) return;
@@ -1106,41 +1471,41 @@
         }
     });
 
-    // ==================== 6. VẼ GIAO DIỆN TAB 1: BẢNG 44 ÂM + THẺ KHẨU HÌNH ====================
+    // ==================== 6. VẼ GIAO DIỆN TAB 1: BẢNG 44 ÂM TOÀN CHIỀU NGANG ====================
     function renderSoundTile(sound) {
-        const isSelected = ipaState.selectedSoundId === sound.id;
+        const isSelected = ipaState.isModalOpen && ipaState.selectedSoundId === sound.id;
         const isPracticed = ipaState.practiced.has(sound.id);
         const sampleWord = sound.examples[0] ? sound.examples[0].word : '';
 
-        let toneCls = 'bg-slate-50/90 border-slate-200/90 text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/50';
+        let toneCls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50';
         if (isSelected) {
             toneCls = 'bg-indigo-600 border-indigo-600 text-white shadow-md ring-2 ring-indigo-200';
         } else if (isPracticed) {
-            toneCls = 'bg-emerald-50/70 border-emerald-200 text-emerald-950 hover:border-emerald-400';
+            toneCls = 'bg-emerald-50 border-emerald-200 text-emerald-950 hover:border-emerald-400';
         } else if (sound.voicing === 'unvoiced') {
-            toneCls = 'bg-sky-50/60 border-sky-200/80 text-slate-800 hover:border-sky-400';
+            toneCls = 'bg-sky-50 border-sky-200 text-slate-800 hover:border-sky-400';
         } else if (sound.voicing === 'voiced') {
-            toneCls = 'bg-amber-50/55 border-amber-200/80 text-slate-800 hover:border-amber-400';
+            toneCls = 'bg-amber-50 border-amber-200 text-slate-800 hover:border-amber-400';
         }
 
         const hardDot = sound.hardVN
-            ? `<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-rose-500'}" title="Âm không có trong tiếng Việt"></span>`
+            ? `<span class="absolute top-2 right-2 w-2 h-2 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-rose-500'}" title="Âm không có trong tiếng Việt"></span>`
             : '';
         const doneMark = isPracticed && !isSelected
-            ? `<span class="absolute top-1 left-1.5 text-[9px] text-emerald-600"><i class="fa-solid fa-check"></i></span>`
+            ? `<span class="absolute top-1.5 left-2 text-[10px] text-emerald-600"><i class="fa-solid fa-check"></i></span>`
             : '';
 
         return `
             <button type="button" onclick="vaIpaSelectSound('${sound.id}', true)"
-                class="relative p-2 sm:p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center min-h-[66px] cursor-pointer ${toneCls}">
+                class="relative p-3 rounded-2xl border text-center transition-all hover:-translate-y-0.5 hover:shadow-xs flex flex-col items-center justify-center min-h-[76px] cursor-pointer ${toneCls}">
                 ${doneMark}${hardDot}
-                <span class="font-mono text-base sm:text-lg font-extrabold leading-tight">${escHtml(sound.symbol)}</span>
-                <span class="text-[10px] font-semibold mt-0.5 truncate max-w-full ${isSelected ? 'text-indigo-100' : 'text-slate-500'}">${escHtml(sampleWord)}</span>
+                <span class="font-mono text-lg sm:text-xl font-extrabold leading-tight">${escHtml(sound.symbol)}</span>
+                <span class="text-[11px] font-semibold mt-1 truncate max-w-full ${isSelected ? 'text-indigo-100' : 'text-slate-500'}">${escHtml(sampleWord)}</span>
             </button>
         `;
     }
 
-    function buildChartTabHTML(savedSet) {
+    function buildChartTabHTML() {
         const f = ipaState.chartFilter;
         const filterSound = (s) => {
             if (f === 'hard') return s.hardVN;
@@ -1163,241 +1528,9 @@
 
         const hardCount = IPA_SOUNDS.filter(s => s.hardVN).length;
 
-        // Cột trái: Bảng 44 âm phân nhóm trực quan
-        const chartGroupsHTML = `
-            <div class="space-y-4">
-                ${monophthongs.length > 0 ? `
-                    <div class="bg-white p-4 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-                                <span>Nguyên âm đơn (Xếp theo cặp Ngắn – Dài)</span>
-                            </h3>
-                            <span class="text-[11px] font-bold text-slate-400">${monophthongs.length} âm</span>
-                        </div>
-                        <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                            ${monophthongs.map(renderSoundTile).join('')}
-                        </div>
-                    </div>
-                ` : ''}
-
-                ${diphthongs.length > 0 ? `
-                    <div class="bg-white p-4 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
-                                <span>Nguyên âm đôi (Trượt mềm 2 âm)</span>
-                            </h3>
-                            <span class="text-[11px] font-bold text-slate-400">${diphthongs.length} âm</span>
-                        </div>
-                        <div class="grid grid-cols-4 gap-2">
-                            ${diphthongs.map(renderSoundTile).join('')}
-                        </div>
-                    </div>
-                ` : ''}
-
-                ${consPairs.length > 0 ? `
-                    <div class="bg-white p-4 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
-                                <span>Phụ âm theo cặp (Vô thanh 🌬️ – Hữu thanh 📳)</span>
-                            </h3>
-                            <span class="text-[11px] font-bold text-slate-400">${consPairs.length} âm</span>
-                        </div>
-                        <div class="grid grid-cols-4 gap-2">
-                            ${consPairs.map(renderSoundTile).join('')}
-                        </div>
-                    </div>
-                ` : ''}
-
-                ${consSingles.length > 0 ? `
-                    <div class="bg-white p-4 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                <span>Phụ âm mũi, bên &amp; bán nguyên âm</span>
-                            </h3>
-                            <span class="text-[11px] font-bold text-slate-400">${consSingles.length} âm</span>
-                        </div>
-                        <div class="grid grid-cols-4 gap-2">
-                            ${consSingles.map(renderSoundTile).join('')}
-                        </div>
-                    </div>
-                ` : ''}
-            </div>
-        `;
-
-        // Cột phải: Thẻ Khẩu Hình chi tiết cho âm đang chọn
-        const active = SOUND_BY_ID[ipaState.selectedSoundId] || IPA_SOUNDS[0];
-        const paired = active.pairId ? SOUND_BY_ID[active.pairId] : null;
-        const isPracticed = ipaState.practiced.has(active.id);
-        const firstWordEnc = encodeURIComponent(active.examples[0] ? active.examples[0].word : '');
-
-        let voicingBadge = '';
-        if (active.voicing === 'unvoiced') {
-            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-sky-50 text-sky-700 border border-sky-200">🌬️ Vô thanh • Cổ không rung</span>`;
-        } else if (active.voicing === 'voiced') {
-            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">📳 Hữu thanh • Rung cổ họng</span>`;
-        } else if (active.voicing === 'vowel_long') {
-            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">🎵 Nguyên âm dài (2 nhịp)</span>`;
-        } else if (active.voicing === 'diphthong') {
-            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200">🎵 Nguyên âm đôi (Trượt âm)</span>`;
-        } else {
-            voicingBadge = `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">🎵 Nguyên âm ngắn (Gọn)</span>`;
-        }
-
-        const examplesHTML = active.examples.map(ex => {
-            const isSaved = savedSet.has(ex.word.toLowerCase());
-            const encW = encodeURIComponent(ex.word);
-            const encVi = encodeURIComponent(ex.vi);
-            const encIpa = encodeURIComponent(ex.ipa);
-
-            const saveBtn = isSaved
-                ? `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px] inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`
-                : `<button type="button" onclick="vaIpaSaveWord('${encW}', '${encVi}', '${encIpa}', this)" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 hover:border-indigo-600 font-bold text-[11px] inline-flex items-center gap-1 shrink-0 transition-all cursor-pointer"><i class="fa-solid fa-plus text-[10px]"></i>Lưu</button>`;
-
-            return `
-                <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-sm sm:text-base font-extrabold text-indigo-950">${escHtml(ex.word)}</span>
-                            <span class="font-mono text-xs text-indigo-600">${escHtml(ex.ipa)}</span>
-                        </div>
-                        <p class="text-xs font-semibold text-emerald-700 mt-0.5">${escHtml(ex.vi)}</p>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="vaIpaSpeak('${encW}', 0.9, this)"
-                            class="w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-2xs transition-all cursor-pointer"
-                            title="Nghe tốc độ chuẩn">
-                            <i class="fa-solid fa-volume-high text-xs"></i>
-                        </button>
-                        <button type="button" onclick="vaIpaSpeak('${encW}', 0.65, this)"
-                            class="px-2 h-8 rounded-full bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 text-[10px] font-extrabold transition-all cursor-pointer"
-                            title="Nghe chậm 0.65x để bắt chước khẩu hình">
-                            0.7x
-                        </button>
-                        ${saveBtn}
-                    </div>
-                </div>
-            `;
-        }).join('');
-
-        const detailCardHTML = `
-            <div id="va-ipa-detail-card" class="bg-white rounded-3xl border-2 border-indigo-200/90 shadow-md p-5 space-y-4 lg:sticky lg:top-20">
-                <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <button type="button" onclick="vaIpaSpeak('${firstWordEnc}', 0.88, this)"
-                            title="Bấm để nghe từ mẫu"
-                            class="relative w-16 h-16 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-mono text-3xl font-extrabold flex items-center justify-center shadow-sm shrink-0 transition-all cursor-pointer">
-                            <span>/${escHtml(active.symbol)}/</span>
-                            <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white text-indigo-600 shadow-xs border border-indigo-100 flex items-center justify-center text-[9px]">
-                                <i class="fa-solid fa-volume-high"></i>
-                            </span>
-                        </button>
-                        <div class="min-w-0">
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${escHtml(active.name)}</h3>
-                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                                ${voicingBadge}
-                                ${active.hardVN ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">Lạ với người Việt</span>` : ''}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-<!-- Video khẩu hình thực tế (tự ẩn nếu chưa có file .mp4) -->
-             <div id="va-ipa-video-wrap" class="rounded-2xl bg-slate-50 border border-slate-200/80 overflow-hidden">
-               <div class="relative w-full aspect-video bg-slate-950 cursor-pointer overflow-hidden" style="aspect-ratio: 16 / 9;" onclick="vaIpaToggleVideo()">
-                     <video id="va-ipa-mouth-video"
-                         src="./video/ipa/${escHtml(active.id)}.mp4"
-                         playsinline preload="metadata"
-                         ${ipaState.videoLoop ? 'loop' : ''}
-                         onloadedmetadata="this.playbackRate = ${ipaState.videoRate || 1};"
-                         onplay="vaIpaSyncVideoUI()"
-                         onpause="vaIpaSyncVideoUI()"
-                         onended="vaIpaSyncVideoUI()"
-                         onerror="vaIpaHideVideoBox()"
-                         class="w-full h-full object-cover block">
-                     </video>
-                     <div id="va-ipa-video-overlay" class="absolute inset-0 bg-slate-950/25 flex items-center justify-center transition-opacity">
-                         <span class="w-12 h-12 rounded-full bg-indigo-600/90 text-white shadow-lg flex items-center justify-center text-base">
-                             <i class="fa-solid fa-play ml-0.5"></i>
-                         </span>
-                     </div>
-                 </div>
-                 <div class="px-3 py-2 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border-t border-slate-200/70">
-                     <button id="va-ipa-video-playbtn" type="button" onclick="vaIpaToggleVideo()"
-                         class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer">
-                         <i class="fa-solid fa-play text-[10px]"></i><span>Xem khẩu hình</span>
-                     </button>
-                     <div class="flex items-center gap-1">
-                         <button type="button" data-va-ipa-rate="1" onclick="vaIpaSetVideoRate(1)"
-                             class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 1 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">1x</button>
-                         <button type="button" data-va-ipa-rate="0.7" onclick="vaIpaSetVideoRate(0.7)"
-                             class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 0.7 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">0.7x</button>
-                         <button type="button" data-va-ipa-rate="0.5" onclick="vaIpaSetVideoRate(0.5)"
-                             class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${ipaState.videoRate === 0.5 ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}">0.5x</button>
-                         <button id="va-ipa-video-loopbtn" type="button" onclick="vaIpaToggleVideoLoop()"
-                             class="px-2 py-1 rounded-lg text-[10px] font-extrabold inline-flex items-center gap-1 transition-all cursor-pointer ${ipaState.videoLoop ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:bg-indigo-50 border border-slate-200'}"
-                             title="Phát lặp liên tục">
-                             <i class="fa-solid fa-repeat text-[9px]"></i><span>Lặp</span>
-                         </button>
-                     </div>
-                 </div>
-             </div>
-
-                <!-- Hướng dẫn Khẩu hình -->
-                <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/70 space-y-1.5">
-                    <div class="text-xs font-extrabold text-indigo-800 flex items-center gap-1.5">
-                        <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
-                        <span>Khẩu hình (Môi – Lưỡi – Răng)</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escHtml(active.mouth)}</p>
-                </div>
-
-                <!-- Bẫy Việt hóa -->
-                <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-1.5">
-                    <div class="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
-                        <span>Bẫy người Việt hay mắc</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">${escHtml(active.trap)}</p>
-                </div>
-
-                <!-- Mặt chữ hay gặp -->
-                <div class="text-xs text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/70">
-                    <strong class="text-slate-800">Mặt chữ thường gặp:</strong> ${escHtml(active.spelling)}
-                </div>
-
-                <!-- 3 từ mẫu thực hành -->
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Từ mẫu thực hành (Bấm loa bắt chước)</span>
-                    </div>
-                    <div class="space-y-2">${examplesHTML}</div>
-                </div>
-
-                <!-- Hàng nút đối chiếu âm cặp & đánh dấu đã luyện -->
-                <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                    ${paired ? `
-                        <button type="button" onclick="vaIpaSelectSound('${paired.id}', true)"
-                            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer">
-                            <i class="fa-solid fa-arrow-right-arrow-left text-[11px]"></i>
-                            <span>So sánh với /${escHtml(paired.symbol)}/</span>
-                        </button>
-                    ` : '<span></span>'}
-
-                    <button type="button" onclick="vaIpaTogglePracticed('${active.id}')"
-                        class="px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${isPracticed ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs' : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'}">
-                        <i class="fa-solid ${isPracticed ? 'fa-circle-check' : 'fa-check'}"></i>
-                        <span>${isPracticed ? 'Đã luyện âm này' : 'Đánh dấu đã luyện'}</span>
-                    </button>
-                </div>
-            </div>
-        `;
-
         return `
             <!-- Thanh lọc nhanh & Chú giải màu -->
-            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2.5">
+            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex flex-wrap items-center gap-1.5">
                     ${filterBtn('all', 'Tất cả 44 âm', 44)}
                     ${filterBtn('hard', 'Âm lạ hay sai', hardCount)}
@@ -1411,9 +1544,67 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <div class="lg:col-span-7">${chartGroupsHTML}</div>
-                <div class="lg:col-span-5">${detailCardHTML}</div>
+            <!-- Bảng 44 âm mở rộng toàn chiều ngang -->
+            <div class="space-y-4">
+                ${monophthongs.length > 0 ? `
+                    <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-2xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                <span>Nguyên âm đơn (Xếp theo cặp Ngắn – Dài)</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-slate-400">Chạm âm bất kỳ để xem chi tiết • ${monophthongs.length} âm</span>
+                        </div>
+                        <div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+                            ${monophthongs.map(renderSoundTile).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${diphthongs.length > 0 ? `
+                    <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-2xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                                <span>Nguyên âm đôi (Trượt mềm 2 âm)</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-slate-400">${diphthongs.length} âm</span>
+                        </div>
+                        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+                            ${diphthongs.map(renderSoundTile).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${consPairs.length > 0 ? `
+                    <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-2xs space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                                <span>Phụ âm theo cặp (Vô thanh 🌬️ – Hữu thanh 📳)</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-slate-400">${consPairs.length} âm</span>
+                        </div>
+                        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+                            ${consPairs.map(renderSoundTile).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${consSingles.length > 0 ? `
+                    <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-2xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                <span>Phụ âm mũi, bên &amp; bán nguyên âm</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-slate-400">${consSingles.length} âm</span>
+                        </div>
+                        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+                            ${consSingles.map(renderSoundTile).join('')}
+                        </div>
+                    </div>
+                ` : ''}
             </div>
         `;
     }
@@ -1433,7 +1624,7 @@
         }).join('');
 
         const modeSwitchBar = `
-            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
+            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
                         <button type="button" onclick="vaIpaSetPairMode('compare')"
@@ -1465,10 +1656,10 @@
                 const encA = encodeURIComponent(p.a.word);
                 const encB = encodeURIComponent(p.b.word);
                 return `
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
                         <div class="grid grid-cols-2 gap-2.5">
                             <div onclick="vaIpaSpeak('${encA}', 0.88, this)"
-                                class="p-3.5 rounded-2xl bg-indigo-50/60 hover:bg-indigo-100/70 border border-indigo-200/80 cursor-pointer transition-all text-center space-y-1">
+                                class="p-3.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 cursor-pointer transition-all text-center space-y-1">
                                 <div class="inline-flex items-center gap-1.5 text-base sm:text-lg font-extrabold text-indigo-950">
                                     <span>${escHtml(p.a.word)}</span>
                                     <i class="fa-solid fa-volume-high text-xs text-indigo-600"></i>
@@ -1478,7 +1669,7 @@
                             </div>
 
                             <div onclick="vaIpaSpeak('${encB}', 0.88, this)"
-                                class="p-3.5 rounded-2xl bg-emerald-50/60 hover:bg-emerald-100/70 border border-emerald-200/80 cursor-pointer transition-all text-center space-y-1">
+                                class="p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 cursor-pointer transition-all text-center space-y-1">
                                 <div class="inline-flex items-center gap-1.5 text-base sm:text-lg font-extrabold text-emerald-950">
                                     <span>${escHtml(p.b.word)}</span>
                                     <i class="fa-solid fa-volume-high text-xs text-emerald-600"></i>
@@ -1505,10 +1696,10 @@
             }).join('');
 
             return modeSwitchBar + `
-                <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="space-y-1">
                         <h3 class="text-sm sm:text-base font-extrabold text-indigo-950">${escHtml(curSet.title)}</h3>
-                        <p class="text-xs sm:text-sm text-indigo-900/90 leading-relaxed">${escHtml(curSet.tip)}</p>
+                        <p class="text-xs sm:text-sm text-indigo-900 leading-relaxed">${escHtml(curSet.tip)}</p>
                     </div>
                     <button type="button" onclick="vaIpaStartEarQuiz('current')"
                         class="shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition-all cursor-pointer inline-flex items-center justify-center gap-1.5">
@@ -1572,7 +1763,7 @@
             const isRightAns = key === q.answerKey;
             const isPicked = ipaState.quizAnswered === key;
 
-            let cardCls = 'bg-slate-50 hover:bg-indigo-50/70 border-slate-200 hover:border-indigo-400 text-slate-900';
+            let cardCls = 'bg-slate-50 hover:bg-indigo-50 border-slate-200 hover:border-indigo-400 text-slate-900';
             let badgeHtml = `<span class="text-[10px] font-extrabold text-slate-400 uppercase">Phím ${key === 'a' ? '1' : '2'}</span>`;
 
             if (answered) {
@@ -1604,7 +1795,7 @@
         };
 
         return modeSwitchBar + `
-            <div class="bg-white rounded-3xl border-2 border-indigo-200/80 shadow-md p-6 sm:p-8 max-w-xl mx-auto space-y-5 text-center">
+            <div class="bg-white rounded-3xl border-2 border-indigo-200 shadow-md p-6 sm:p-8 max-w-xl mx-auto space-y-5 text-center">
                 <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-slate-400">
                     <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
                         ${ipaState.quizScope === 'mixed' ? `Trộn 10 cặp • ${escHtml(q.pair.setLabel)}` : escHtml(q.pair.setTitle)}
@@ -1659,11 +1850,10 @@
         const viewEl = ensureIpaViewElement();
         if (!viewEl) return;
 
-        const savedSet = getSavedWordSet();
         const practicedCount = ipaState.practiced.size;
         const bodyHTML = ipaState.subTab === 'pairs'
             ? buildMinimalPairsTabHTML()
-            : buildChartTabHTML(savedSet);
+            : buildChartTabHTML();
 
         viewEl.innerHTML = `
             <!-- Hero Banner trang Phát âm IPA -->
@@ -1702,7 +1892,7 @@
             </div>
 
             <!-- Thanh 2 Tab chính -->
-            <div class="bg-white p-2 rounded-2xl border border-slate-200/90 shadow-2xs">
+            <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-2xs">
                 <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
                     <button type="button" onclick="vaIpaSwitchSubTab('chart')"
                         class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 cursor-pointer ${ipaState.subTab === 'chart' ? 'bg-white text-indigo-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">
@@ -1720,8 +1910,8 @@
             ${bodyHTML}
 
             <!-- Thanh hướng dẫn thu gọn đồng bộ hệ thống -->
-            <details class="group bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
-                <summary class="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none list-none hover:bg-slate-50/80 transition-colors">
+            <details class="group bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                <summary class="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none list-none hover:bg-slate-50 transition-colors">
                     <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-800">
                         <i class="fa-solid fa-circle-info text-indigo-600"></i>
                         <span>Lộ trình tự luyện IPA 5 phút/ngày cho người mới bắt đầu</span>
@@ -1776,8 +1966,46 @@
         });
     }
 
+    function closeMobileMenuSheet(triggerEl) {
+        // 1. Thử gọi hàm đóng menu nếu mobile_shell.js có khai báo toàn cục
+        const knownFns = [
+            'closeMobileDrawer', 'closeMobileMenu', 'closeMobileSheet',
+            'vaCloseMobileMenu', 'vaCloseMobileSheet', 'closeMenuDrawer'
+        ];
+        for (const fn of knownFns) {
+            if (typeof window[fn] === 'function') {
+                try { window[fn](); return; } catch (e) {}
+            }
+        }
+
+        // 2. Nếu không, tự tìm nút đóng (×) ngay trong hộp "Menu hệ thống" chứa nút vừa bấm
+        if (!triggerEl || triggerEl.closest('#va-desktop-sidebar')) return;
+
+        let node = triggerEl.parentElement;
+        while (node && node !== document.body && node !== document.documentElement) {
+            const closeCandidates = node.querySelectorAll('button, [role="button"], [id*="close" i], [class*="close" i]');
+            for (const el of closeCandidates) {
+                if (el === triggerEl) continue;
+                const hasXIcon = Boolean(el.matches('.fa-xmark, .fa-times, .fa-close') || el.querySelector('.fa-xmark, .fa-times, .fa-close'));
+                const txt = (el.textContent || '').trim();
+                const meta = `${el.id || ''} ${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''}`.toLowerCase();
+                if (hasXIcon || txt === '×' || txt === '✕' || meta.includes('close') || meta.includes('đóng')) {
+                    el.click();
+                    return;
+                }
+            }
+            node = node.parentElement;
+        }
+    }
+
+    window.vaIpaOpenFromNav = function (btnEl) {
+        closeMobileMenuSheet(btnEl);
+        if (typeof window.switchTab === 'function') {
+            window.switchTab('ipa');
+        }
+    };
+
     function injectIpaNavButtons() {
-        // Tự động tìm nút "Từ điển 3K" (hoặc "Từ điển") trong Sidebar / Mobile Drawer (bỏ qua các nút trong <main>)
         const candidates = Array.from(document.querySelectorAll('button, a')).filter(el => {
             if (el.closest('main')) return false;
             if (el.getAttribute('data-va-ipa-nav') === '1') return false;
@@ -1793,11 +2021,10 @@
             const ipaBtn = refBtn.cloneNode(true);
             ipaBtn.removeAttribute('id');
             ipaBtn.setAttribute('data-va-ipa-nav', '1');
-            ipaBtn.setAttribute('onclick', "switchTab('ipa')");
+            ipaBtn.setAttribute('onclick', "vaIpaOpenFromNav(this)");
             ipaBtn.setAttribute('title', 'Chuẩn hóa Phát âm IPA (44 âm & Luyện tai)');
-            ipaBtn.classList.remove('active', 'bg-indigo-50', 'bg-sky-50', 'text-indigo-700', 'text-sky-700');
+            ipaBtn.classList.remove('active', 'bg-indigo-50', 'bg-sky-50', 'text-indigo-700', 'text-indigo-700', 'text-sky-700');
 
-            // Giữ nguyên cấu trúc icon + text của sidebar
             const iconEl = ipaBtn.querySelector('i');
             if (iconEl) {
                 iconEl.className = 'fa-solid fa-microphone-lines text-indigo-500 w-5 text-center';
@@ -1821,13 +2048,12 @@
         window.__vaIpaSwitchHooked = true;
         window.switchTab = function (tabName, ...args) {
             clearAltSpeakTimer();
+            window.vaIpaCloseModal();
             const ipaView = ensureIpaViewElement();
             if (tabName === 'ipa') {
-                // Ẩn toàn bộ các trang khác trong <main>
                 document.querySelectorAll('main > section, main > div[id^="view-"]').forEach(el => {
                     if (el.id !== 'view-ipa') el.classList.add('hidden');
                 });
-                // Xóa trạng thái active của các nút menu khác trong sidebar
                 document.querySelectorAll('aside button, nav button').forEach(b => {
                     if (b.getAttribute('data-va-ipa-nav') !== '1') {
                         b.classList.remove('active', 'bg-sky-50', 'bg-indigo-50', 'text-sky-700', 'text-indigo-700');
@@ -1850,9 +2076,10 @@
     window.onEnterIpaTab = renderIpaStudioPage;
     window.renderIpaStudioPage = renderIpaStudioPage;
     window.renderIpaStudio = function () {
-     ipaState.practiced = loadIdSet(STORAGE_PRACTICED_KEY);
-     ipaState.rewardedXp = loadIdSet(STORAGE_REWARDED_KEY);
-     renderIpaStudioPage();
+        ipaState.practiced = loadIdSet(STORAGE_PRACTICED_KEY);
+        ipaState.rewardedXp = loadIdSet(STORAGE_REWARDED_KEY);
+        renderIpaStudioPage();
+        if (ipaState.isModalOpen) renderIpaSoundModal();
     };
     window.addEventListener('va-progress-restored', window.renderIpaStudio);
 
@@ -1860,7 +2087,6 @@
         ensureIpaViewElement();
         hookSwitchTabForIpa();
         injectIpaNavButtons();
-        // Chạy bồi sau 450ms phòng trường hợp desktop_shell.js / mobile_shell.js render sidebar muộn hơn
         setTimeout(() => {
             hookSwitchTabForIpa();
             injectIpaNavButtons();

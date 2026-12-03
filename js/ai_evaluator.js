@@ -1020,6 +1020,232 @@
             };
         };
 
+        // ==================== CHỐNG TRÍ NHỚ ẢO (PHƯƠNG ÁN 2: XEM ĐÁP ÁN + GỢI Ý PHÂN TẦNG THEO NẤC) & CHỐNG DÁN TRONG PHIÊN ÔN ====================
+        const vaReviewAnswerPeekedSet = new Set();
+        const vaReviewHintsUsedMap = new Map(); // key -> Set<number> (1 | 2 | 3)
+        const VA_REVIEW_DUE_KEYS = ['nextReviewDue', 'nextReview', 'dueDate', 'nextReviewDate', 'nextReviewAt'];
+
+        function getReviewPeekKey(question) {
+            if (!question) return '';
+            if (question.id) return `id:${String(question.id)}`;
+            if (question.vi) return `vi:${String(question.vi).trim().toLowerCase()}`;
+            return '';
+        }
+
+        function markReviewDirectAnswerPeeked(question) {
+            const key = getReviewPeekKey(question);
+            if (key) vaReviewAnswerPeekedSet.add(key);
+        }
+
+        window.vaMarkReviewHintUsed = function (question, level) {
+            const lvl = Number(level);
+            if (![1, 2, 3].includes(lvl)) return;
+            const key = getReviewPeekKey(question);
+            if (!key) return;
+            if (!vaReviewHintsUsedMap.has(key)) vaReviewHintsUsedMap.set(key, new Set());
+            vaReviewHintsUsedMap.get(key).add(lvl);
+        };
+
+        function hasPeekedDirectAnswer(question) {
+            const key = getReviewPeekKey(question);
+            if (key && vaReviewAnswerPeekedSet.has(key)) return true;
+            if (question && typeof getSessionAttemptMeta === 'function') {
+                const meta = getSessionAttemptMeta(question.id);
+                if (meta && (meta.directAnswerViewed || meta.viewedDirectAnswer)) return true;
+            }
+            return false;
+        }
+
+        function getUsedHintLevelsForQuestion(question) {
+            const levels = new Set();
+            const key = getReviewPeekKey(question);
+            if (key && vaReviewHintsUsedMap.has(key)) {
+                vaReviewHintsUsedMap.get(key).forEach(l => levels.add(l));
+            }
+            if (question && typeof getSessionAttemptMeta === 'function') {
+                const meta = getSessionAttemptMeta(question.id);
+                if (meta && Array.isArray(meta.usedHints)) {
+                    meta.usedHints.forEach(l => levels.add(Number(l)));
+                }
+            }
+            if (typeof state !== 'undefined' && state.activeHints) {
+                [1, 2, 3].forEach(l => {
+                    if (state.activeHints[l]) levels.add(l);
+                });
+            }
+            return levels;
+        }
+
+        function parseReviewBoxDueTs(rawDue) {
+            if (!rawDue) return 0;
+            if (typeof rawDue === 'number') return rawDue;
+            if (typeof rawDue === 'string') {
+                const trimmed = rawDue.trim();
+                if (!trimmed) return 0;
+                if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+                    const p = trimmed.split('-').map(Number);
+                    return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime();
+                }
+                if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(trimmed)) {
+                    const p = trimmed.split('/').map(Number);
+                    return new Date(p[2], p[1] - 1, p[0], 0, 0, 0, 0).getTime();
+                }
+                const ts = new Date(trimmed).getTime();
+                return Number.isNaN(ts) ? 0 : ts;
+            }
+            return 0;
+        }
+
+        function buildTomorrowDueMatchingType(sampleVal) {
+            const tomorrowMs = Date.now() + 86400000;
+            const d = new Date(tomorrowMs);
+            if (typeof sampleVal === 'number') return tomorrowMs;
+            if (typeof sampleVal === 'string') {
+                const trimmed = sampleVal.trim();
+                if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+                    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                }
+                if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(trimmed)) {
+                    return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+                }
+            }
+            return d.toISOString();
+        }
+
+        function normalizeReviewViSafe(str) {
+            if (typeof normalizeReviewMatchVi === 'function') return normalizeReviewMatchVi(str);
+            return String(str || '').replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+        }
+
+        function matchesReviewBoxRecord(item, question) {
+            if (!item || !question) return false;
+            const qId = question.id !== undefined && question.id !== null ? String(question.id).trim() : '';
+            const itemSid = String(item.situationId || item.id || item.sitId || '').trim();
+            if (qId && itemSid && itemSid === qId) return true;
+            const qVi = normalizeReviewViSafe(question.vi);
+            const itemVi = normalizeReviewViSafe(item.vi);
+            return Boolean(qVi && itemVi && qVi === itemVi);
+        }
+
+        /**
+         * Phương án 2 (phân tầng theo Nấc & Mức gợi ý) + Xem đáp án:
+         * - Xem đáp án (mọi Nấc) -> Giữ nguyên Nấc, hẹn ngày mai (+0 XP)
+         * - Nấc 2/2 (vòng xóa sổ) + mở bất kỳ Gợi ý nào (1, 2, 3) -> Giữ nguyên Nấc 2/2, hẹn ngày mai (+2 XP khích lệ)
+         * - Nấc 1/2 + mở Gợi ý Mức 3 (Tạo câu) -> Giữ nguyên Nấc 1/2, hẹn ngày mai (+2 XP khích lệ)
+         * - Nấc 1/2 + chỉ mở Gợi ý Mức 1 hoặc Mức 2 -> Vẫn cho lên Nấc 2/2 bình thường!
+         */
+        function evaluateAndApplyReviewBoxHold(question) {
+            const none = { held: false, reason: '', srsStage: 1, wasDue: false, tomorrowStr: '', usedLevels: [] };
+            if (!question) return none;
+
+            try {
+                const list = JSON.parse(localStorage.getItem('va_review_box') || '[]');
+                if (!Array.isArray(list) || list.length === 0) return none;
+
+                const idx = list.findIndex(item => matchesReviewBoxRecord(item, question));
+                if (idx === -1) return none;
+
+                const target = list[idx];
+                const srsStage = Number(target.srsStage) || 1;
+                const peekedAnswer = hasPeekedDirectAnswer(question);
+                const usedSet = getUsedHintLevelsForQuestion(question);
+                const usedLevels = Array.from(usedSet).sort((a, b) => a - b);
+
+                let holdReason = '';
+                if (peekedAnswer) {
+                    holdReason = 'direct_answer';
+                } else if (srsStage >= 2 && usedLevels.length > 0) {
+                    holdReason = 'stage2_hint';
+                } else if (srsStage < 2 && usedSet.has(3)) {
+                    holdReason = 'stage1_hint3';
+                }
+
+                if (!holdReason) return none;
+
+                const nowTs = Date.now();
+                const presentKeys = VA_REVIEW_DUE_KEYS.filter(k => k in target);
+                const firstRawDue = presentKeys.map(k => target[k]).find(v => v !== null && v !== undefined && v !== 0 && v !== '');
+                const curDueTs = parseReviewBoxDueTs(firstRawDue);
+                const wasDue = !curDueTs || curDueTs <= nowTs;
+
+                if (wasDue) {
+                    if (presentKeys.length > 0) {
+                        presentKeys.forEach(k => {
+                            let sampleVal = target[k];
+                            if (sampleVal === null || sampleVal === undefined || sampleVal === 0 || sampleVal === '') {
+                                const peer = list.find(it => it && it[k] !== null && it[k] !== undefined && it[k] !== 0 && it[k] !== '');
+                                sampleVal = peer ? peer[k] : '';
+                            }
+                            target[k] = buildTomorrowDueMatchingType(sampleVal);
+                        });
+                    } else {
+                        target.nextReviewDue = new Date(nowTs + 86400000).toISOString();
+                    }
+                    target.lastReviewedAt = new Date(nowTs).toISOString();
+
+                    localStorage.setItem('va_review_box', JSON.stringify(list));
+                    if (typeof updateReviewBadgeCount === 'function') updateReviewBadgeCount();
+                    if (typeof renderReviewPage === 'function' && typeof state !== 'undefined' && state.activeTab === 'review') {
+                        renderReviewPage();
+                    }
+                }
+
+                const tDate = new Date(nowTs + 86400000);
+                const tomorrowStr = `${tDate.getDate()}/${tDate.getMonth() + 1}/${tDate.getFullYear()}`;
+                return { held: true, reason: holdReason, srsStage, wasDue, tomorrowStr, usedLevels };
+            } catch (e) {
+                return none;
+            }
+        }
+
+        function syncReviewBoxCopyGuardUI(isInReviewBox) {
+            const ids = ['standard-target-sentence', 'casual-sentence', 'formal-sentence', 'alternative-sentences-list'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('select-none', Boolean(isInReviewBox));
+            });
+
+            const resultPanel = document.getElementById('result-panel');
+            if (resultPanel) {
+                resultPanel.querySelectorAll('button[onclick*="copySentence"]').forEach(btn => {
+                    btn.classList.toggle('hidden', Boolean(isInReviewBox));
+                });
+            }
+        }
+
+        function initReviewBoxPasteGuard() {
+            const textarea = document.getElementById('user-translation');
+            if (textarea && !textarea._vaReviewPasteGuarded) {
+                textarea._vaReviewPasteGuarded = true;
+                textarea.addEventListener('paste', (e) => {
+                    if (typeof state !== 'undefined' && state.activeCheckpointStageId === 'review_box') {
+                        e.preventDefault();
+                        if (typeof showToast === 'function') {
+                            showToast('Đừng dán nhé — tự gõ lại từng chữ sẽ giúp tay và não nhớ cấu trúc lâu hơn đấy!', 'warning');
+                        }
+                    }
+                });
+            }
+            const resultPanel = document.getElementById('result-panel');
+            if (resultPanel && !resultPanel._vaReviewCopyGuarded) {
+                resultPanel._vaReviewCopyGuarded = true;
+                resultPanel.addEventListener('copy', (e) => {
+                    if (typeof state !== 'undefined' && state.activeCheckpointStageId === 'review_box') {
+                        e.preventDefault();
+                        if (typeof showToast === 'function') {
+                            showToast('Trong Phiên ôn câu sai, hãy đọc hiểu rồi tự gõ lại thay vì sao chép nhé!', 'info');
+                        }
+                    }
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initReviewBoxPasteGuard);
+        } else {
+            initReviewBoxPasteGuard();
+        }
+
         // Hiển thị kết quả theo MÔ HÌNH 3 TRẠNG THÁI (Chuẩn xác / Đạt chuẩn / Chưa chính xác)
         function displayEvaluationResult(result, question, userText, isReEvaluation = false) {
             const resultPanel = document.getElementById('result-panel');
@@ -1029,24 +1255,47 @@
             const scoreTitle = document.getElementById('score-title');
             const xpEarnedBadge = document.getElementById('xp-earned-badge');
 
+            initReviewBoxPasteGuard();
+            const isInReviewBox = typeof state !== 'undefined' && state.activeCheckpointStageId === 'review_box';
             const isAnswerView = Boolean(result.isDirectAnswerView);
             const parsedScore = Number(result.score);
             const score = Number.isFinite(parsedScore) ? parsedScore : 0;
             const isPassed = !isAnswerView && score >= 7.0 && (!question.isStructureMode || Boolean(result.used_target_structure));
             const verdict = isAnswerView ? 'answer' : (result.verdict || resolveVerdictTier(score, isPassed));
 
+            if (isAnswerView && question) {
+                markReviewDirectAnswerPeeked(question);
+            }
+
+            const prevCtxResult = (isReEvaluation && state.lastEvaluationContext) ? state.lastEvaluationContext.result : null;
+            const prevWasAlreadyPassed = Boolean(prevCtxResult && (prevCtxResult.verdict === 'excellent' || prevCtxResult.verdict === 'passed'));
+
             result.verdict = verdict;
             state.lastEvaluationContext = { question, userText, result };
 
+            let peekHoldInfo = { held: false, reason: '', srsStage: 1, wasDue: false, tomorrowStr: '', usedLevels: [] };
             if (!isAnswerView && question) {
-                const sId = question.isStructureMode ? question.structureInfo.id : (question.topic || 'topic');
-                checkAndAddToReviewBox(sId, question.id, isPassed ? score : Math.min(score, 6.0), userText, question.vi);
-                if (typeof window.recordErrorLogAttempt === 'function') {
-                window.recordErrorLogAttempt(question, userText, result, isReEvaluation);
-}
+                if (isPassed) {
+                    if (isReEvaluation && prevWasAlreadyPassed && prevCtxResult._peekHoldInfo) {
+                        peekHoldInfo = prevCtxResult._peekHoldInfo;
+                    } else {
+                        peekHoldInfo = evaluateAndApplyReviewBoxHold(question);
+                    }
+                }
+                result._peekHoldInfo = peekHoldInfo;
+
+                if (!peekHoldInfo.held) {
+                    const sId = question.isStructureMode ? question.structureInfo.id : (question.topic || 'topic');
+                    checkAndAddToReviewBox(sId, question.id, isPassed ? score : Math.min(score, 6.0), userText, question.vi);
+                }
+
+                if (!peekHoldInfo.held && typeof window.recordErrorLogAttempt === 'function') {
+                    window.recordErrorLogAttempt(question, userText, result, isReEvaluation);
+                }
             }
 
             let xpAwardInfo = { xp: 0, bonusStructXp: 0, totalXp: 0, badgeText: '', reason: '' };
+            let effectiveFeedbackText = result.feedback;
 
             if (isAnswerView) {
                 scoreCircle.innerHTML = `<i class="fa-solid fa-book-open-reader text-xl"></i><span class="text-[10px] font-semibold opacity-90 mt-0.5">Đáp án</span>`;
@@ -1057,6 +1306,97 @@
                 scoreBar.className = "h-full bg-indigo-500 rounded-full transition-all duration-500";
                 xpEarnedBadge.innerText = "";
                 xpEarnedBadge.className = "hidden";
+                if (isInReviewBox) {
+                    effectiveFeedbackText = `${result.feedback} Lưu ý: Trong Phiên ôn câu sai, khi bạn mở Xem đáp án rồi gõ lại, hệ thống sẽ giữ nguyên Nấc và hẹn ôn lại vào ngày mai để tránh trí nhớ ảo nhé!`;
+                }
+            } else if (peekHoldInfo.held) {
+                const stageLabel = `Nấc ${peekHoldInfo.srsStage}/2`;
+                const isDirectHold = peekHoldInfo.reason === 'direct_answer';
+                const isStage2Hint = peekHoldInfo.reason === 'stage2_hint';
+
+                // Khích lệ +2 XP cho trường hợp dùng Gợi ý (không áp dụng cho Xem đáp án; chống cộng đúp trong cùng lượt)
+                let bonusHintXp = 0;
+                if (!isDirectHold && peekHoldInfo.wasDue && question && question.id) {
+                    const meta = (typeof getSessionAttemptMeta === 'function') ? getSessionAttemptMeta(question.id) : null;
+                    if (!meta || !meta.xpAwardedThisVisit) {
+                        bonusHintXp = 2;
+                        if (typeof addXP === 'function') addXP(bonusHintXp);
+                        if (typeof recordDailyPracticeActivity === 'function') recordDailyPracticeActivity();
+                        if (meta) meta.xpAwardedThisVisit = bonusHintXp;
+                    }
+                }
+
+                const holdTitle = isDirectHold
+                    ? (peekHoldInfo.wasDue
+                        ? `Gõ lại chuẩn rồi — Giữ ${stageLabel}, hẹn ôn lại ngày mai`
+                        : `Gõ lại chuẩn rồi — Giữ ${stageLabel} & lịch hẹn cũ`)
+                    : (peekHoldInfo.wasDue
+                        ? `Dịch đúng rồi — Giữ ${stageLabel}, hẹn ôn lại ngày mai`
+                        : `Dịch đúng rồi — Giữ ${stageLabel} & lịch hẹn cũ`);
+
+                scoreTitle.innerText = holdTitle;
+                scoreCircle.innerHTML = isDirectHold
+                    ? `<i class="fa-solid fa-eye text-xl"></i><span class="text-[10px] font-extrabold tracking-tight mt-0.5">Giữ Nấc</span>`
+                    : `<i class="fa-solid fa-lightbulb text-xl"></i><span class="text-[10px] font-extrabold tracking-tight mt-0.5">Giữ Nấc</span>`;
+                scoreBar.style.width = `82%`;
+                scoreHeader.className = "p-5 sm:p-6 border-b border-slate-100 bg-gradient-to-r from-amber-50/90 to-yellow-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+                scoreCircle.className = "w-16 h-16 rounded-2xl bg-amber-500 text-white flex flex-col items-center justify-center shadow-md shrink-0";
+                scoreBar.className = "h-full bg-amber-500 rounded-full transition-all duration-500";
+
+                let badgeLabel = '';
+                if (isDirectHold) {
+                    badgeLabel = peekHoldInfo.wasDue
+                        ? `+0 XP • Đã xem đáp án (Giữ ${stageLabel}, hẹn ngày mai)`
+                        : `+0 XP • Đã xem đáp án (Giữ lịch cũ)`;
+                } else if (isStage2Hint) {
+                    badgeLabel = peekHoldInfo.wasDue
+                        ? `+${bonusHintXp} XP • Dùng Gợi ý ở Nấc 2/2 (Giữ Nấc, hẹn ngày mai)`
+                        : `+0 XP • Dùng Gợi ý ở Nấc 2/2 (Giữ lịch cũ)`;
+                } else {
+                    badgeLabel = peekHoldInfo.wasDue
+                        ? `+${bonusHintXp} XP • Dùng Gợi ý Mức 3 (Giữ Nấc 1/2, hẹn ngày mai)`
+                        : `+0 XP • Dùng Gợi ý Mức 3 (Giữ lịch cũ)`;
+                }
+
+                xpAwardInfo = {
+                    xp: bonusHintXp,
+                    bonusStructXp: 0,
+                    totalXp: bonusHintXp,
+                    badgeText: badgeLabel,
+                    reason: peekHoldInfo.reason
+                };
+                xpEarnedBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+                xpEarnedBadge.innerText = badgeLabel;
+
+                if (isDirectHold) {
+                    effectiveFeedbackText = peekHoldInfo.wasDue
+                        ? `Câu bạn gõ lại khớp chuẩn rồi! Tuy nhiên vì mình vừa mở Xem đáp án ở câu này nên hệ thống giữ nguyên ${stageLabel} và hẹn ôn lại vào ngày mai (${peekHoldInfo.tomorrowStr}) để chắc chắn bạn tự nhớ được (tránh trí nhớ ảo) nhé.`
+                        : `Câu bạn gõ lại khớp chuẩn rồi! Vì mình vừa mở Xem đáp án ở câu này nên hệ thống vẫn giữ nguyên ${stageLabel} và lịch hẹn cũ để lần tới bạn thử tự dịch không cần nhìn đáp án nhé.`;
+                } else if (isStage2Hint) {
+                    const lvlText = peekHoldInfo.usedLevels.map(l => `Mức ${l}`).join(', ');
+                    effectiveFeedbackText = peekHoldInfo.wasDue
+                        ? `Bạn ghép câu đúng rồi! Vì câu này đang ở Nấc 2/2 (vòng xóa sổ) và mình vừa mở Gợi ý (${lvlText}) nên hệ thống giữ nguyên Nấc 2/2 và hẹn ôn lại ngày mai (${peekHoldInfo.tomorrowStr}) — lần tới tự dịch không cần gợi ý là tốt nghiệp ngay nhé!`
+                        : `Bạn ghép câu đúng rồi! Vì câu này đang ở Nấc 2/2 và mình vừa mở Gợi ý (${lvlText}) nên hệ thống vẫn giữ nguyên Nấc 2/2 & lịch hẹn cũ nhé.`;
+                } else {
+                    effectiveFeedbackText = peekHoldInfo.wasDue
+                        ? `Bạn ghép câu đúng rồi! Tuy nhiên vì mình vừa mở Gợi ý Mức 3 (Tạo câu) ở Nấc 1/2 nên hệ thống giữ nguyên Nấc 1/2 và hẹn ôn lại vào ngày mai (${peekHoldInfo.tomorrowStr}) để đảm bảo bạn tự nhớ khung câu nhé.`
+                        : `Bạn ghép câu đúng rồi! Vì mình vừa mở Gợi ý Mức 3 (Tạo câu) nên hệ thống vẫn giữ nguyên Nấc 1/2 & lịch hẹn cũ nhé.`;
+                }
+
+                if (!isReEvaluation && typeof showToast === 'function') {
+                    const toastMsg = isDirectHold
+                        ? (peekHoldInfo.wasDue
+                            ? `💡 Gõ lại chuẩn rồi! Vì bạn vừa xem đáp án nên giữ ${stageLabel} & hẹn ôn lại ngày mai nhé.`
+                            : `💡 Gõ lại chuẩn rồi! Giữ nguyên ${stageLabel} & lịch hẹn cũ vì bạn vừa xem đáp án.`)
+                        : (isStage2Hint
+                            ? (peekHoldInfo.wasDue
+                                ? `💡 Dịch đúng rồi! Vòng xóa sổ (Nấc 2/2) có dùng Gợi ý nên giữ Nấc 2/2 & hẹn ôn lại ngày mai nhé.`
+                                : `💡 Dịch đúng rồi! Câu giữ nguyên Nấc 2/2 & lịch hẹn cũ vì có dùng Gợi ý.`)
+                            : (peekHoldInfo.wasDue
+                                ? `💡 Dịch đúng rồi! Có mở Gợi ý Mức 3 nên giữ Nấc 1/2 & hẹn ôn lại ngày mai nhé.`
+                                : `💡 Dịch đúng rồi! Câu giữ nguyên Nấc 1/2 & lịch hẹn cũ vì có mở Gợi ý Mức 3.`));
+                    showToast(toastMsg, 'info');
+                }
             } else {
                 scoreTitle.innerText = result.title;
                 xpEarnedBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
@@ -1169,14 +1509,14 @@
 
             const localFeedbackBox = document.getElementById('local-feedback-box');
             if (localFeedbackBox) {
-                if (result.source === 'gemini' && !isAnswerView) {
+                if (result.source === 'gemini' && !isAnswerView && !peekHoldInfo.held) {
                     localFeedbackBox.classList.add('hidden');
                 } else {
                     localFeedbackBox.classList.remove('hidden');
                 }
             }
 
-            document.getElementById('feedback-text').innerText = result.feedback;
+            document.getElementById('feedback-text').innerText = effectiveFeedbackText;
             document.getElementById('casual-sentence').innerText = result.casual_native;
             document.getElementById('formal-sentence').innerText = result.formal_native;
 
@@ -1265,6 +1605,7 @@
 
             toggleResultBodyCollapse(true);
             updateShowAnswerButtonUI(isAnswerView);
+            syncReviewBoxCopyGuardUI(isInReviewBox);
 
             resultPanel.classList.remove('hidden');
             if (!isReEvaluation) {

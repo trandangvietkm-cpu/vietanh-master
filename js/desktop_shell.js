@@ -14,24 +14,24 @@
         const sidebar = document.createElement('aside');
         sidebar.id = 'va-desktop-sidebar';
         sidebar.innerHTML = `
-            <!-- Đầu Sidebar: Logo + Nút thu gọn -->
+            <!-- Đầu Sidebar: Logo -->
             <div class="va-ds-header">
                 <div class="va-ds-brand" onclick="switchTab('home')">
                     <div class="va-ds-logo" style="background:transparent; box-shadow:none; padding:0; overflow:visible;"><img src="./icons/logo-va.svg" alt="ViệtAnh Master" style="width:100%; height:100%; object-fit:contain; display:block;"></div>
-                        <div class="va-ds-brand-text">
-                            <div class="va-ds-title"><span class="va-brand-vietanh">ViệtAnh</span> <span class="va-brand-master">Master</span></div>
-                            <div class="va-ds-sub va-brand-slogan">Tự học chắc gốc A1–B1</div>
-                        </div>
+                    <div class="va-ds-brand-text">
+                        <div class="va-ds-title"><span class="va-brand-vietanh">ViệtAnh</span> <span class="va-brand-master">Master</span></div>
+                        <div class="va-ds-sub va-brand-slogan">Tự học chắc gốc A1–B1</div>
                     </div>
                 </div>
-                <button type="button" id="va-ds-collapse-btn" class="va-ds-collapse-btn" title="Thu gọn / Mở rộng thanh bên">
-                    <i class="fa-solid fa-angles-left"></i>
-                </button>
             </div>
+
+            <!-- Nút thu gọn tròn nổi bám viền phải Sidebar -->
+            <button type="button" id="va-ds-collapse-btn" class="va-ds-collapse-btn" title="Thu gọn / Mở rộng thanh bên">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
 
             <!-- Danh mục điều hướng cuộn mượt -->
             <nav class="va-ds-nav">
-                <div class="va-ds-group-label">CHÍNH</div>
                 <button type="button" class="va-ds-item" data-ds-key="home" onclick="vaDesktopNav('home')">
                     <i class="fa-solid fa-house"></i><span>Trang chủ</span>
                 </button>

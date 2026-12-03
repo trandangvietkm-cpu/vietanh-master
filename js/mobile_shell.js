@@ -79,9 +79,32 @@
     }
 
     window.openDictionaryFromShell = function () {
-    closeSystemMenuSheet();
-    if (typeof switchTab === 'function') switchTab('dictionary');
-};
+        closeSystemMenuSheet();
+        if (typeof switchTab === 'function') switchTab('dictionary');
+    };
+
+    window.openGeminiFromShell = function () {
+        closeSystemMenuSheet();
+        if (typeof window.openGeminiSettingsPage === 'function') {
+            window.openGeminiSettingsPage();
+            return;
+        }
+        if (typeof window.openAiSettingsPage === 'function') {
+            window.openAiSettingsPage();
+            return;
+        }
+        const aiView = document.getElementById('view-ai-settings');
+        if (aiView) {
+            const mainEl = document.querySelector('main');
+            if (mainEl) {
+                Array.from(mainEl.children).forEach(el => {
+                    if (el.id && el.id.startsWith('view-')) el.classList.add('hidden');
+                });
+            }
+            aiView.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+    };
 
     // ==================== 3. THANH ĐIỀU HƯỚNG ĐÁY (BOTTOM NAV 5 NÚT) ====================
     function setBottomNavActive(key) {
@@ -180,68 +203,96 @@
                     <span>Tra nhanh từ Anh – Việt (3.293 từ)...</span>
                 </button>
 
-                <!-- Lưới 2 cột các tính năng -->
-                <div class="grid grid-cols-2 gap-2.5 pb-2">
-                    <button type="button" onclick="closeSystemMenuSheet(); switchTab('home');" class="va-sheet-tile">
-                        <i class="fa-solid fa-house text-indigo-500"></i>
-                        <span>Trang chủ</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); switchTab('practice'); switchPracticeMode('structure'); backToStructureLibrary();" class="va-sheet-tile">
-                        <i class="fa-solid fa-map-location-dot text-blue-500"></i>
-                        <span>Sơ đồ học</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); switchTab('practice'); switchPracticeMode('topic');" class="va-sheet-tile">
-                        <i class="fa-solid fa-layer-group text-purple-500"></i>
-                        <span>Chủ đề tự do</span>
-                    </button>
-                    <button type="button" onclick="openDictionaryFromShell()" class="va-sheet-tile">
-                        <i class="fa-solid fa-book text-emerald-600"></i>
-                        <span>Từ điển 3K</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); if(window.VA_WARMUP && typeof window.VA_WARMUP.openWarmupPage==='function') window.VA_WARMUP.openWarmupPage(); else switchTab('warmup');" class="va-sheet-tile">
-                        <i class="fa-solid fa-fire text-orange-500"></i>
-                        <span>1000 từ cốt lõi</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof openVocabQuizModal==='function') openVocabQuizModal();" class="va-sheet-tile">
-                        <i class="fa-solid fa-bolt text-amber-500"></i>
-                        <span>Phản xạ 60s</span>
-                        </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); switchTab('cloze');" class="va-sheet-tile">
-                        <i class="fa-solid fa-puzzle-piece text-indigo-600"></i>
-                        <span>Điền từ ngữ cảnh</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); switchTab('notebook');" class="va-sheet-tile justify-between">
-                        <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-bookmark text-indigo-500"></i><span class="truncate">Sổ tay</span></span>
-                        <span id="va-sheet-nb-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-700">0</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); switchTab('review');" class="va-sheet-tile justify-between">
-                        <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-brain text-rose-500"></i><span class="truncate">Hộp ôn tập</span></span>
-                        <span id="va-sheet-rv-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-rose-600 text-white" style="display:none;">0</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof openGlobalSearchModal==='function') openGlobalSearchModal();" class="va-sheet-tile">
-                        <i class="fa-solid fa-magnifying-glass text-sky-500"></i>
-                        <span>Tìm bài học</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof openBackupRestoreSection==='function') openBackupRestoreSection(); else if(typeof switchTab==='function') switchTab('profile');" class="va-sheet-tile">
-                    <i class="fa-solid fa-download text-teal-600"></i>
-                    <span>Sao lưu & Khôi phục</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof toggleAuthorModal==='function') toggleAuthorModal(true);" class="va-sheet-tile">
-                        <i class="fa-solid fa-envelope-open-text text-rose-500"></i>
-                        <span>Tâm sự tác giả</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof openOnboardingGuide==='function') openOnboardingGuide();" class="va-sheet-tile">
-                        <i class="fa-solid fa-compass text-blue-600"></i>
-                    <span>Hướng dẫn học</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); if(typeof openFeedbackModal==='function') openFeedbackModal();" class="va-sheet-tile">
-                        <i class="fa-solid fa-comment-dots text-sky-600"></i>
-                    <span>Góp ý & Đóng góp</span>
-                    </button>
-                    <button type="button" onclick="closeSystemMenuSheet(); switchTab('profile');" class="va-sheet-tile">
-                        <i class="fa-regular fa-circle-user text-amber-500"></i>
-                        <span>Hồ sơ học viên</span>
-                    </button>
+                <!-- Chia 3 nhóm rõ ràng giúp người mới dễ tìm, đỡ ngợp -->
+                <div class="space-y-4 pb-2 max-h-[65vh] overflow-y-auto pr-0.5">
+                    <!-- Nhóm 1: Học hằng ngày (4 ô cân đối) -->
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Học hằng ngày</div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="closeSystemMenuSheet(); switchTab('home');" class="va-sheet-tile">
+                                <i class="fa-solid fa-house text-indigo-500"></i>
+                                <span>Trang chủ</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); switchTab('practice'); switchPracticeMode('structure'); backToStructureLibrary();" class="va-sheet-tile">
+                                <i class="fa-solid fa-map-location-dot text-blue-500"></i>
+                                <span>Sơ đồ học</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); if(window.VA_WARMUP && typeof window.VA_WARMUP.openWarmupPage==='function') window.VA_WARMUP.openWarmupPage(); else switchTab('warmup');" class="va-sheet-tile">
+                                <i class="fa-solid fa-fire text-orange-500"></i>
+                                <span>1000 từ cốt lõi</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); switchTab('review');" class="va-sheet-tile justify-between">
+                                <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-brain text-rose-500"></i><span class="truncate">Hộp ôn tập</span></span>
+                                <span id="va-sheet-rv-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-rose-600 text-white" style="display:none;">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 2: Luyện tập & Tra cứu (Cặp Chủ đề tự do + Diễn đạt tự nhiên, Từ điển 3K + IPA) -->
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Luyện tập &amp; Tra cứu</div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="closeSystemMenuSheet(); switchTab('practice'); switchPracticeMode('topic');" class="va-sheet-tile">
+                                <i class="fa-solid fa-layer-group text-purple-500"></i>
+                                <span>Chủ đề tự do</span>
+                            </button>
+                            <button type="button" data-va-natural-expr-nav="1" onclick="closeSystemMenuSheet(); if(window.VA_NATURAL_EXPR && typeof window.VA_NATURAL_EXPR.openPage==='function') window.VA_NATURAL_EXPR.openPage(); else switchTab('natural-expr');" class="va-sheet-tile">
+                                <i class="fa-solid fa-comments text-violet-600"></i>
+                                <span>Diễn đạt tự nhiên</span>
+                            </button>
+                            <button type="button" onclick="openDictionaryFromShell()" class="va-sheet-tile">
+                                <i class="fa-solid fa-book text-emerald-600"></i>
+                                <span>Từ điển 3K</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); switchTab('notebook');" class="va-sheet-tile justify-between">
+                                <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-bookmark text-indigo-500"></i><span class="truncate">Sổ tay</span></span>
+                                <span id="va-sheet-nb-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-700">0</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); if(typeof openVocabQuizModal==='function') openVocabQuizModal();" class="va-sheet-tile">
+                                <i class="fa-solid fa-bolt text-amber-500"></i>
+                                <span>Phản xạ 60s</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); switchTab('cloze');" class="va-sheet-tile">
+                                <i class="fa-solid fa-puzzle-piece text-indigo-600"></i>
+                                <span>Điền từ ngữ cảnh</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); if(typeof openGlobalSearchModal==='function') openGlobalSearchModal();" class="va-sheet-tile">
+                                <i class="fa-solid fa-magnifying-glass text-sky-500"></i>
+                                <span>Tìm bài học</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 3: Cá nhân & Hỗ trợ (6 ô cân đối) -->
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Cá nhân &amp; Hỗ trợ</div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="closeSystemMenuSheet(); switchTab('profile');" class="va-sheet-tile">
+                                <i class="fa-regular fa-circle-user text-amber-500"></i>
+                                <span>Hồ sơ học viên</span>
+                            </button>
+                            <button type="button" onclick="openGeminiFromShell()" class="va-sheet-tile">
+                                <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
+                                <span>Cài đặt Gemini AI</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); if(typeof openBackupRestoreSection==='function') openBackupRestoreSection(); else if(typeof switchTab==='function') switchTab('profile');" class="va-sheet-tile">
+                                <i class="fa-solid fa-download text-teal-600"></i>
+                                <span>Sao lưu &amp; Khôi phục</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); if(typeof openOnboardingGuide==='function') openOnboardingGuide();" class="va-sheet-tile">
+                                <i class="fa-solid fa-compass text-blue-600"></i>
+                                <span>Hướng dẫn học</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); if(typeof openFeedbackModal==='function') openFeedbackModal();" class="va-sheet-tile">
+                                <i class="fa-solid fa-comment-dots text-sky-600"></i>
+                                <span>Góp ý &amp; Đóng góp</span>
+                            </button>
+                            <button type="button" onclick="closeSystemMenuSheet(); if(typeof toggleAuthorModal==='function') toggleAuthorModal(true);" class="va-sheet-tile">
+                                <i class="fa-solid fa-envelope-open-text text-rose-500"></i>
+                                <span>Tâm sự tác giả</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         `;
