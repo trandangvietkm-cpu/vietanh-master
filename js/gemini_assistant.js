@@ -851,11 +851,19 @@
         const reevalKey = getReevalCacheKey(question, userText);
         const cachedReeval = reevalCache[reevalKey] || null;
 
-        let cachedExplain = null;
-        try {
-            const rawExp = sessionStorage.getItem(getExplainCacheKey(question));
-            if (rawExp) cachedExplain = JSON.parse(rawExp);
-        } catch (e) {}
+        let cachedExplain = (question.aiExplanation && typeof question.aiExplanation === 'object')
+            ? question.aiExplanation
+            : null;
+        if (!cachedExplain) {
+            try {
+                const rawExp = sessionStorage.getItem(getExplainCacheKey(question));
+                if (rawExp) cachedExplain = JSON.parse(rawExp);
+            } catch (e) {}
+        }
+        // Tự động mở khung Giải thích chi tiết nếu câu đã có sẵn dữ liệu (biên soạn sẵn hoặc đã cache), trừ khi người dùng chủ động bấm Đóng
+        if (cachedExplain && explanationOpenMap[question.id] === undefined) {
+            explanationOpenMap[question.id] = true;
+        }
         const isExplainOpen = Boolean(explanationOpenMap[question.id] && cachedExplain);
 
         const currentVerdict = result?.verdict || ((result?.score >= 7 && result?.used_target_structure !== false) ? 'passed' : 'retry');

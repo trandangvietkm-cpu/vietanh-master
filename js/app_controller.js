@@ -606,6 +606,9 @@ function syncTopicSubTabButtonsUI(target) {
 
             // Dọn thông báo kết quả cũ & cập nhật thanh trạng thái câu đến hạn trong Phiên ôn tập câu sai
             document.getElementById('va-review-due-inline-notice')?.remove();
+            if (typeof syncAiGenerateButtonVisibility === 'function') {
+                syncAiGenerateButtonVisibility();
+            }
             if (typeof syncReviewBoxSessionOnQuestionRender === 'function') {
                 syncReviewBoxSessionOnQuestionRender();
             }
@@ -1010,6 +1013,11 @@ function syncTopicSubTabButtonsUI(target) {
                 showDirectAnswer();
             } else if (e.key === 'Escape') {
                 e.preventDefault();
+                const aiVarKeyModal = document.getElementById('va-ai-variation-key-modal');
+                if (aiVarKeyModal) {
+                    aiVarKeyModal.remove();
+                    return;
+                }
                 const reviewCompleteModal = document.getElementById('va-review-complete-modal');
                 if (reviewCompleteModal) {
                     reviewCompleteModal.remove();
@@ -1238,6 +1246,14 @@ function renderReviewHintRuleNoticeInModal(activeLvl = 1) {
     }
 }
 
+function syncAiGenerateButtonVisibility() {
+    const aiGenBtn = document.getElementById('ai-generate-btn');
+    if (!aiGenBtn) return;
+    const isReviewOrSpecialSession = state.activeCheckpointStageId === 'review_box'
+        || (state.practiceMode !== 'structure' && Boolean(state.activeCheckpointStageId));
+    aiGenBtn.classList.toggle('hidden', isReviewOrSpecialSession);
+}
+
 function resetReviewBoxSessionTracker() {
     reviewBoxSessionTracker.active = false;
     reviewBoxSessionTracker.listRef = null;
@@ -1248,6 +1264,7 @@ function resetReviewBoxSessionTracker() {
     const banner = document.getElementById('va-review-due-status-banner');
     if (banner) banner.classList.add('hidden');
     document.getElementById('va-review-due-inline-notice')?.remove();
+    syncAiGenerateButtonVisibility();
 }
 
 function ensureReviewDueStatusBannerElement() {

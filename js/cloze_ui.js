@@ -342,8 +342,13 @@
                             </button>
                         </div>
                         <div class="text-xs text-slate-700 flex flex-wrap items-center gap-2">
-                            <span class="font-extrabold text-slate-900">${escapeHtml(q.word)}</span>
-                            <span class="text-slate-500 font-mono">${escapeHtml(q.ipa)}</span>
+                            <span class="font-extrabold text-sm text-slate-900">${escapeHtml(q.word)}</span>
+                            ${q.ipa ? `<span class="text-slate-500 font-mono">${escapeHtml(q.ipa)}</span>` : ''}
+                            <button type="button" onclick="event.stopPropagation(); window.vaClozeSpeakCurrentWord(this)"
+                                class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 transition-all cursor-pointer shrink-0"
+                                title="Nghe phát âm từ &quot;${escapeHtml(q.word)}&quot;">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
                             <span>•</span>
                             <span>${escapeHtml(q.vi)}</span>
                         </div>
@@ -389,6 +394,22 @@
         if (!q || clozeState.answered) return;
         clozeState.hintStep = Math.min((q.answer || '').length, clozeState.hintStep + 1);
         renderClozeView();
+    };
+    window.vaClozeSpeakCurrentWord = function (btnEl = null) {
+        const q = clozeState.questions[clozeState.idx];
+        const word = String(q?.word || q?.answer || '').trim();
+        if (!word) return;
+        if (typeof speakText === 'function') {
+            speakText(word, btnEl, 0.92);
+            return;
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(word);
+            utter.lang = 'en-US';
+            utter.rate = 0.92;
+            window.speechSynthesis.speak(utter);
+        }
     };
     window.vaClozeNext = nextClozeQuestion;
     window.vaClozeRestart = function () { startNewSession(); };

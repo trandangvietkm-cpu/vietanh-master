@@ -1009,13 +1009,15 @@
             };
 
             const xpInfo = displayEvaluationResult(updatedResult, question, userText, true);
+            const syncedScore = Number.isFinite(Number(updatedResult.score)) ? Number(updatedResult.score) : finalScore;
+            const syncedVerdict = updatedResult.verdict || finalVerdict;
             return {
                 synced: true,
-                changed: finalVerdict !== prevVerdict,
-                upgraded: (prevVerdict === 'retry' && finalVerdict !== 'retry') || (prevVerdict === 'passed' && finalVerdict === 'excellent'),
-                downgraded: prevVerdict !== 'retry' && finalVerdict === 'retry',
-                verdict: finalVerdict,
-                finalScore,
+                changed: syncedVerdict !== prevVerdict,
+                upgraded: (prevVerdict === 'retry' && syncedVerdict !== 'retry') || (prevVerdict === 'passed' && syncedVerdict === 'excellent'),
+                downgraded: prevVerdict !== 'retry' && syncedVerdict === 'retry',
+                verdict: syncedVerdict,
+                finalScore: syncedScore,
                 xpAdded: xpInfo ? xpInfo.totalXp : 0
             };
         };
@@ -1259,9 +1261,10 @@
             const isInReviewBox = typeof state !== 'undefined' && state.activeCheckpointStageId === 'review_box';
             const isAnswerView = Boolean(result.isDirectAnswerView);
             const parsedScore = Number(result.score);
-            const score = Number.isFinite(parsedScore) ? parsedScore : 0;
+            const rawScore = Number.isFinite(parsedScore) ? parsedScore : 0;
+            let score = rawScore;
             const isPassed = !isAnswerView && score >= 7.0 && (!question.isStructureMode || Boolean(result.used_target_structure));
-            const verdict = isAnswerView ? 'answer' : (result.verdict || resolveVerdictTier(score, isPassed));
+            let verdict = isAnswerView ? 'answer' : (result.verdict || resolveVerdictTier(score, isPassed));
 
             if (isAnswerView && question) {
                 markReviewDirectAnswerPeeked(question);
@@ -1269,9 +1272,6 @@
 
             const prevCtxResult = (isReEvaluation && state.lastEvaluationContext) ? state.lastEvaluationContext.result : null;
             const prevWasAlreadyPassed = Boolean(prevCtxResult && (prevCtxResult.verdict === 'excellent' || prevCtxResult.verdict === 'passed'));
-
-            result.verdict = verdict;
-            state.lastEvaluationContext = { question, userText, result };
 
             let peekHoldInfo = { held: false, reason: '', srsStage: 1, wasDue: false, tomorrowStr: '', usedLevels: [] };
             if (!isAnswerView && question) {
@@ -1294,6 +1294,18 @@
                 }
             }
 
+            // Phòng luyện mới (không ở Phiên ôn câu sai): nếu đã mở Xem đáp án rồi gõ lại đúng -> giới hạn ở mức Đạt chuẩn (8.0)
+            const isReviewBoxHoldUI = Boolean(isInReviewBox && peekHoldInfo.held);
+            const isPracticePeekCap = Boolean(!isAnswerView && !isInReviewBox && isPassed && hasPeekedDirectAnswer(question));
+            if (isPracticePeekCap) {
+                score = Math.min(score, 8.0);
+                verdict = 'passed';
+                result.score = score;
+            }
+
+            result.verdict = verdict;
+            state.lastEvaluationContext = { question, userText, result };
+
             let xpAwardInfo = { xp: 0, bonusStructXp: 0, totalXp: 0, badgeText: '', reason: '' };
             let effectiveFeedbackText = result.feedback;
 
@@ -1308,8 +1320,10 @@
                 xpEarnedBadge.className = "hidden";
                 if (isInReviewBox) {
                     effectiveFeedbackText = `${result.feedback} Lưu ý: Trong Phiên ôn câu sai, khi bạn mở Xem đáp án rồi gõ lại, hệ thống sẽ giữ nguyên Nấc và hẹn ôn lại vào ngày mai để tránh trí nhớ ảo nhé!`;
+                } else {
+                    effectiveFeedbackText = `${result.feedback} Lưu ý nhỏ: Sau khi mở Xem đáp án, khi bạn gõ lại đúng câu này sẽ được ghi nhận tối đa ở mức Đạt chuẩn (8.0) để đi tiếp (danh hiệu Chuẩn xác 10/10 dành cho lần tự dịch không nhìn đáp án nhé!).`;
                 }
-            } else if (peekHoldInfo.held) {
+            } else if (isReviewBoxHoldUI) {
                 const stageLabel = `Nấc ${peekHoldInfo.srsStage}/2`;
                 const isDirectHold = peekHoldInfo.reason === 'direct_answer';
                 const isStage2Hint = peekHoldInfo.reason === 'stage2_hint';
@@ -1398,7 +1412,18 @@
                     showToast(toastMsg, 'info');
                 }
             } else {
-                scoreTitle.innerText = result.title;
+                if (isPracticePeekCap) {
+                    scoreTitle.innerText = result.source === 'gemini'
+                        ? 'Gemini AI: Đạt chuẩn (8.0) — Gõ lại sau khi xem đáp án'
+                        : 'Đạt chuẩn (8.0) — Gõ lại sau khi xem đáp án';
+                    if (rawScore >= 9.0) {
+                        effectiveFeedbackText = 'Câu bạn gõ lại khớp chuẩn rồi! Tuy nhiên vì mình vừa mở Xem đáp án ở câu này nên kết quả được giới hạn ở mức Đạt chuẩn (8.0) thay vì Chuẩn xác (10/10) — giữ danh hiệu Chuẩn xác cho những lần bạn tự dịch mà không cần nhìn đáp án nhé. Tình huống này vẫn được tích xanh để bạn học tiếp mạch bài!';
+                    } else {
+                        effectiveFeedbackText = `${result.feedback} Ngoài ra, vì mình vừa mở Xem đáp án ở câu này nên kết quả được giới hạn tối đa ở mức Đạt chuẩn (8.0) — lần ôn sau bạn thử tự dịch không nhìn đáp án để chạm mức Chuẩn xác (10/10) nhé!`;
+                    }
+                } else {
+                    scoreTitle.innerText = result.title;
+                }
                 xpEarnedBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
 
                 if (verdict === 'excellent') {
@@ -1441,7 +1466,9 @@
                     bannerTitle.innerText = `Đã hoàn thành tình huống! Đúng cấu trúc: ${question.structureInfo.shortName}`;
                     bannerSub.innerText = verdict === 'excellent'
                         ? "Tình huống đã đạt mức Chuẩn xác và được tích xanh vào tiến độ học tập."
-                        : "Tình huống đã đạt yêu cầu và được tích xanh. Bạn có thể sửa nhẹ để lên mức Chuẩn xác nếu muốn.";
+                        : (isPracticePeekCap
+                            ? "Tình huống đã đạt mức Đạt chuẩn (8.0) và được tích xanh để bạn đi tiếp. Lần ôn sau hãy thử tự dịch không cần xem đáp án để lên Chuẩn xác (10/10) nhé!"
+                            : "Tình huống đã đạt yêu cầu và được tích xanh. Bạn có thể sửa nhẹ để lên mức Chuẩn xác nếu muốn.");
                 } else {
                     structBanner.className = "flex items-center gap-3 p-3.5 rounded-2xl border bg-rose-50/70 border-rose-200 text-rose-900";
                     iconBox.className = "w-8 h-8 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0";
@@ -1509,7 +1536,7 @@
 
             const localFeedbackBox = document.getElementById('local-feedback-box');
             if (localFeedbackBox) {
-                if (result.source === 'gemini' && !isAnswerView && !peekHoldInfo.held) {
+                if (result.source === 'gemini' && !isAnswerView && !isReviewBoxHoldUI && !isPracticePeekCap) {
                     localFeedbackBox.classList.add('hidden');
                 } else {
                     localFeedbackBox.classList.remove('hidden');
@@ -1614,8 +1641,9 @@
             return xpAwardInfo;
         }
 
-        // Bộ sinh biến thể thông minh cục bộ
+        // Bộ sinh biến thể dự phòng cục bộ (chỉ trả về câu biên soạn riêng chưa dùng, KHÔNG nhân bản câu cũ)
         function buildLocalSmartVariation(struct) {
+            if (!struct || !struct.id) return null;
             const variationPool = {
                 struct_1: [
                     {
@@ -1645,40 +1673,158 @@
             };
 
             const pool = variationPool[struct.id] || [];
-            const existingVi = new Set(struct.situations.map(s => s.vi));
-            const available = pool.filter(item => !existingVi.has(item.vi));
-            if (available.length > 0) return available[0];
-
-            const baseSituations = struct.situations;
-            const randomBase = baseSituations[Math.floor(Math.random() * baseSituations.length)] || struct.situations[0];
-            const cleanVi = randomBase.vi.replace(/(\[Biến thể mở rộng\]\s*|Trong công việc hàng ngày:\s*)+/gi, '').trim();
-
-            return {
-                vi: cleanVi,
-                hints: randomBase.hints,
-                sampleCasual: randomBase.sampleCasual,
-                sampleFormal: randomBase.sampleFormal || randomBase.sampleCasual,
-                keywords: randomBase.keywords
-            };
+            const existingVi = new Set((struct.situations || []).map(s => String(s?.vi || '').trim().toLowerCase()));
+            const available = pool.filter(item => !existingVi.has(String(item.vi || '').trim().toLowerCase()));
+            return available.length > 0 ? available[0] : null;
         }
 
-        // 5. TÍNH NĂNG TẠO CÂU MỚI BẰNG AI
+        function openGeminiKeySettingsForVariation() {
+            document.getElementById('va-ai-variation-key-modal')?.remove();
+            if (typeof window.openGeminiSettingsPage === 'function') {
+                window.openGeminiSettingsPage();
+                return;
+            }
+            if (typeof window.openAiSettingsPage === 'function') {
+                window.openAiSettingsPage();
+                return;
+            }
+            if (typeof window.openAiSettingsModal === 'function') {
+                window.openAiSettingsModal();
+                return;
+            }
+            const triggers = Array.from(document.querySelectorAll('button, a, [role="button"]'));
+            const geminiBtn = document.querySelector('[onclick*="openGeminiSettingsPage"], [onclick*="ai-settings"], [onclick*="AiSettings"], #nav-ai-btn')
+                || triggers.find(el => /gemini ai/i.test((el.textContent || '').trim()));
+            if (geminiBtn) {
+                geminiBtn.click();
+                return;
+            }
+            if (typeof showToast === 'function') {
+                showToast('Bạn hãy bấm mục "Gemini AI" ở thanh trên cùng để gắn khóa API miễn phí nhé!', 'info');
+            }
+        }
+
+        function showAiVariationKeyPromptModal() {
+            document.getElementById('va-ai-variation-key-modal')?.remove();
+            const modal = document.createElement('div');
+            modal.id = 'va-ai-variation-key-modal';
+            modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs';
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.remove();
+            };
+            modal.innerHTML = `
+                <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7 text-center space-y-4 animate-fade-in">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-200/80 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-lg font-extrabold text-slate-900">Gắn khóa Gemini AI để tạo câu biến thể mới</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Tính năng <strong>Tạo biến thể (AI)</strong> dùng Gemini AI để sinh thêm tình huống mới đúng trình độ &amp; cấu trúc bạn đang luyện (không lặp lại câu cũ). Bạn chỉ cần gắn khóa Gemini AI miễn phí 1 lần là dùng được ngay nhé!
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                        <button type="button" onclick="openGeminiKeySettingsForVariation()"
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all cursor-pointer">
+                            <i class="fa-solid fa-key mr-1.5"></i>Gắn Gemini AI (Miễn phí)
+                        </button>
+                        <button type="button" onclick="document.getElementById('va-ai-variation-key-modal')?.remove()"
+                            class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                            Để sau
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function resolveTargetCefrForVariation(struct = null) {
+            const norm = (lvl) => (typeof normalizeCEFRLevel === 'function') ? normalizeCEFRLevel(lvl) : String(lvl || 'A1').toUpperCase();
+            if (struct) {
+                if (state.structLevelFilter && state.structLevelFilter !== 'all') return norm(state.structLevelFilter);
+                const curSit = (struct.situations || [])[state.currentSituationIndex] || (struct.situations || [])[0];
+                if (curSit && curSit.level) return norm(curSit.level);
+                if (struct.level) return norm(struct.level);
+                if (struct.stageId && typeof getStageInfoById === 'function') {
+                    const stInfo = getStageInfoById(struct.stageId);
+                    const m = String(stInfo?.levelRange || '').match(/\b(A1|A2|B1|B2|C1|C2)\b/i);
+                    if (m) return m[1].toUpperCase();
+                }
+                return 'A1';
+            }
+            if (state.currentLevel && state.currentLevel !== 'all') return norm(state.currentLevel);
+            const curQ = (Array.isArray(state.filteredList) && state.filteredList[state.currentIndex]) ? state.filteredList[state.currentIndex] : null;
+            if (curQ && curQ.level) return norm(curQ.level);
+            return 'A2';
+        }
+
+        function buildCefrConstraintInstruction(cefr) {
+            const guides = {
+                A1: 'Trình độ A1 (người mới bắt đầu): chỉ dùng từ vựng cực kỳ cơ bản, câu ngắn gọn khoảng 5–10 từ, ngữ cảnh đời sống hằng ngày quen thuộc; TUYỆT ĐỐI KHÔNG dùng từ vựng học thuật hoặc cấu trúc phức tạp mức B2/C1.',
+                A2: 'Trình độ A2 (sơ cấp): dùng từ vựng giao tiếp phổ thông, câu rõ ràng khoảng 7–13 từ, ngữ cảnh sinh hoạt, du lịch hoặc công việc đơn giản; tránh từ vựng hiếm hoặc học thuật.',
+                B1: 'Trình độ B1 (trung cấp thực chiến): dùng từ vựng và cụm diễn đạt tự nhiên trong giao tiếp hằng ngày/công sở, câu khoảng 9–16 từ, tránh từ vựng quá hàn lâm C1/C2.',
+                B2: 'Trình độ B2 (trung cao cấp): câu tự nhiên, linh hoạt và giàu sắc thái hơn trong công việc/giao tiếp.'
+            };
+            return guides[cefr] || guides.B1;
+        }
+
+        // 5. TÍNH NĂNG TẠO CÂU MỚI BẰNG AI (Khóa đúng trình độ CEFR, chống lặp câu cũ & không nhân bản câu cũ khi thiếu API Key)
         async function generateNewQuestionWithAI() {
+            if (typeof state !== 'undefined' && (state.activeCheckpointStageId === 'review_box' || (state.practiceMode !== 'structure' && Boolean(state.activeCheckpointStageId)))) {
+                if (typeof showToast === 'function') {
+                    showToast('Trong phiên ôn tập đặc biệt, bạn hãy hoàn thành các câu trong danh sách hiện tại nhé!', 'info');
+                }
+                return;
+            }
+
             const btn = document.getElementById('ai-generate-btn');
+            if (!btn) return;
             const originalHTML = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-indigo-600"></i><span>Đang tạo...</span>`;
+
+            const activeKey = (typeof window.getUserGeminiApiKey === "function") ? window.getUserGeminiApiKey() : apiKey;
 
             if (state.practiceMode === 'structure') {
                 const struct = SENTENCE_STRUCTURES.find(s => s.id === state.selectedStructureId);
-                try {
-                    const activeKey = (typeof window.getUserGeminiApiKey === "function") ? window.getUserGeminiApiKey() : apiKey;
-                    if (!activeKey) throw new Error("Offline Mode");
+                if (!struct) return;
 
+                const targetCefr = resolveTargetCefrForVariation(struct);
+
+                // Nếu chưa gắn API Key -> chỉ dùng biến thể biên soạn riêng (nếu còn), tuyệt đối không nhân bản câu cũ
+                if (!activeKey) {
+                    const localGen = buildLocalSmartVariation(struct);
+                    if (localGen) {
+                        const newSit = {
+                            id: `${struct.id}_var_${Date.now()}`,
+                            context: `Tình huống ${struct.situations.length + 1} • Biến thể mở rộng (${struct.shortName})`,
+                            level: targetCefr,
+                            ...localGen
+                        };
+                        struct.situations.push(newSit);
+                        state.currentSituationIndex = struct.situations.length - 1;
+                        renderSituationStepper();
+                        renderCurrentQuestion();
+                        showToast(`✨ Đã tạo Tình huống biến thể mới (#${struct.situations.length}) cho cấu trúc này!`, "success");
+                    } else {
+                        showAiVariationKeyPromptModal();
+                    }
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-indigo-600"></i><span>Đang tạo...</span>`;
+
+                try {
                     const activeModel = localStorage.getItem("va_gemini_model") || "gemini-flash-lite-latest";
                     const url = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${encodeURIComponent(activeKey)}`;
-                    const prompt = `Hãy tạo 1 tình huống luyện dịch mới từ tiếng Việt sang tiếng Anh áp dụng chính xác cấu trúc: "${struct.title}" (${struct.formula}).
-Tình huống phải thực tế, tự nhiên cho người Việt, khác với các câu phổ thông. Trả về JSON gồm câu tiếng Việt, 3 từ khóa gợi ý, và 2 câu mẫu tiếng Anh (casual & formal) áp dụng cấu trúc này.`;
+                    const existingSamples = (struct.situations || []).slice(-8).map(s => `- ${s.vi}`).join('\n');
+                    const cefrGuide = buildCefrConstraintInstruction(targetCefr);
+
+                    const prompt = `Hãy tạo 1 tình huống luyện dịch MỚI từ tiếng Việt sang tiếng Anh áp dụng chính xác cấu trúc: "${struct.title}" (${struct.formula}).
+Yêu cầu trình độ: ${cefrGuide}
+Tình huống phải thực tế, tự nhiên cho người Việt và KHÔNG được trùng lặp hay na ná các câu đã có dưới đây:
+${existingSamples || '(chưa có)'}
+
+Trả về JSON gồm: câu tiếng Việt (vi), 3 từ khóa/cụm từ gợi ý (hints), 2 câu mẫu tiếng Anh (sampleCasual & sampleFormal) đều áp dụng đúng cấu trúc trên và đúng trình độ ${targetCefr}, cùng danh sách từ khóa chính (keywords).`;
 
                     const payload = {
                         contents: [{ parts: [{ text: prompt }] }],
@@ -1718,7 +1864,7 @@ Tình huống phải thực tế, tự nhiên cho người Việt, khác với c
                     const newSit = {
                         id: `${struct.id}_ai_${Date.now()}`,
                         context: `Tình huống ${struct.situations.length + 1} • Biến thể AI (${struct.shortName})`,
-                        level: state.structLevelFilter === "all" ? "B1" : state.structLevelFilter,
+                        level: targetCefr,
                         ...generated
                     };
 
@@ -1726,21 +1872,24 @@ Tình huống phải thực tế, tự nhiên cho người Việt, khác với c
                     state.currentSituationIndex = struct.situations.length - 1;
                     renderSituationStepper();
                     renderCurrentQuestion();
-                    showToast("Đã tạo thêm tình huống mở rộng mới bằng AI!", "success");
+                    showToast(`✨ Đã tạo tình huống biến thể mới chuẩn ${targetCefr} bằng AI!`, "success");
                 } catch (e) {
                     const localGen = buildLocalSmartVariation(struct);
-                    const newSit = {
-                        id: `${struct.id}_var_${Date.now()}`,
-                        context: `Tình huống ${struct.situations.length + 1} • Biến thể mở rộng (${struct.shortName})`,
-                        level: state.structLevelFilter === "all" ? "B1" : state.structLevelFilter,
-                        ...localGen
-                    };
-
-                    struct.situations.push(newSit);
-                    state.currentSituationIndex = struct.situations.length - 1;
-                    renderSituationStepper();
-                    renderCurrentQuestion();
-                    showToast(`✨ Đã tạo Tình huống biến thể mới (#${struct.situations.length}) cho cấu trúc này!`, "success");
+                    if (localGen) {
+                        const newSit = {
+                            id: `${struct.id}_var_${Date.now()}`,
+                            context: `Tình huống ${struct.situations.length + 1} • Biến thể mở rộng (${struct.shortName})`,
+                            level: targetCefr,
+                            ...localGen
+                        };
+                        struct.situations.push(newSit);
+                        state.currentSituationIndex = struct.situations.length - 1;
+                        renderSituationStepper();
+                        renderCurrentQuestion();
+                        showToast(`✨ Đã tạo Tình huống biến thể mới (#${struct.situations.length}) cho cấu trúc này!`, "success");
+                    } else {
+                        showToast("Không kết nối được Gemini AI để tạo biến thể mới. Bạn kiểm tra lại mạng hoặc khóa API trong mục Gemini AI nhé!", "warning");
+                    }
                 } finally {
                     btn.disabled = false;
                     btn.innerHTML = originalHTML;
@@ -1748,24 +1897,36 @@ Tình huống phải thực tế, tự nhiên cho người Việt, khác với c
                 return;
             }
 
-            const topicKey = state.currentTopic === 'all' 
-                ? ['daily', 'office', 'travel', 'interview'][Math.floor(Math.random() * 4)] 
-                : state.currentTopic;
-            const levelKey = state.currentLevel === 'all' ? 'B1' : state.currentLevel;
+            // Chế độ Chủ đề tự do
+            if (!activeKey) {
+                showAiVariationKeyPromptModal();
+                return;
+            }
 
-            const topicName = TOPIC_LABELS[topicKey];
-            const levelName = LEVEL_LABELS[levelKey].text;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-indigo-600"></i><span>Đang tạo...</span>`;
+
+            const topicKey = state.currentTopic === 'all'
+                ? ['daily', 'food_shop', 'travel', 'office', 'interview'][Math.floor(Math.random() * 5)]
+                : state.currentTopic;
+            const levelKey = resolveTargetCefrForVariation(null);
+
+            const topicName = TOPIC_LABELS[topicKey] || "Hàng ngày";
+            const levelName = (LEVEL_LABELS[levelKey] && LEVEL_LABELS[levelKey].text) ? LEVEL_LABELS[levelKey].text : levelKey;
+            const cefrGuide = buildCefrConstraintInstruction(levelKey);
+            const recentTopicVi = (state.filteredList || []).slice(0, 6).map(q => `- ${q.vi}`).join('\n');
 
             try {
-                const activeKey = (typeof window.getUserGeminiApiKey === "function") ? window.getUserGeminiApiKey() : apiKey;
-                if (!activeKey) throw new Error("Offline Mode");
-
                 const activeModel = localStorage.getItem("va_gemini_model") || "gemini-flash-lite-latest";
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${encodeURIComponent(activeKey)}`;
-                const prompt = `Hãy tạo 1 bài tập luyện dịch câu từ tiếng Việt sang tiếng Anh thực tế, tự nhiên cho người Việt.
+                const prompt = `Hãy tạo 1 bài tập luyện dịch câu MỚI từ tiếng Việt sang tiếng Anh thực tế, tự nhiên cho người Việt.
 Chủ đề: ${topicName}
-Cấp độ: ${levelName}
-Yêu cầu trả về JSON gồm câu tiếng Việt tự nhiên (không sáo rỗng), 3 từ khóa/cụm từ gợi ý tiếng Anh đắt giá kèm nghĩa tiếng Việt, và 2 câu dịch mẫu (casual & formal).`;
+Cấp độ mục tiêu: ${levelName}
+${cefrGuide}
+KHÔNG trùng lặp với các câu gần đây:
+${recentTopicVi || '(chưa có)'}
+
+Yêu cầu trả về JSON gồm câu tiếng Việt tự nhiên (không sáo rỗng), 3 từ khóa/cụm từ gợi ý tiếng Anh đắt giá kèm nghĩa tiếng Việt, và 2 câu dịch mẫu (casual & formal) đúng trình độ ${levelKey}.`;
 
                 const payload = {
                     contents: [{ parts: [{ text: prompt }] }],
@@ -1813,24 +1974,10 @@ Yêu cầu trả về JSON gồm câu tiếng Việt tự nhiên (không sáo r�
                 state.filteredList.unshift(newQuestion);
                 state.currentIndex = 0;
                 renderCurrentQuestion();
-                showToast("Đã tạo câu luyện dịch mới bằng AI!", "success");
+                showToast(`✨ Đã tạo câu luyện dịch mới chuẩn ${levelKey} bằng AI!`, "success");
 
             } catch (err) {
-                const newQuestion = {
-                    id: 'var_' + Date.now(),
-                    topic: topicKey,
-                    level: levelKey,
-                    vi: "Bạn có thể gửi cho tôi bản tóm tắt nội dung cuộc họp sáng nay trước 5 giờ chiều được không?",
-                    hints: [{ en: "meeting summary", vi: "bản tóm tắt cuộc họp" }, { en: "by 5 PM", vi: "trước 5 giờ chiều" }],
-                    sampleCasual: "Could you send me a quick summary of this morning's meeting by 5 PM?",
-                    sampleFormal: "Would you please send me the summary of this morning's meeting prior to 5:00 PM?",
-                    keywords: ["send", "summary", "meeting", "morning"]
-                };
-                EXERCISE_BANK.unshift(newQuestion);
-                state.filteredList.unshift(newQuestion);
-                state.currentIndex = 0;
-                renderCurrentQuestion();
-                showToast("✨ Đã tạo câu biến thể luyện dịch mới!", "success");
+                showToast("Không kết nối được Gemini AI để tạo biến thể mới. Bạn kiểm tra lại mạng hoặc khóa API trong mục Gemini AI nhé!", "warning");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = originalHTML;
