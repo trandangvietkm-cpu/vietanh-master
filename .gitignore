@@ -1,15 +1,7 @@
-build_dictionary.py
-clean_oxford.py
+*.py
 raw_words.txt
-translate_dict_examples.py
 data/dictionary_core.js.bak
 admin.html
 js/admin_studio.js
 docs/
-generate_audio_warmup_vi.py
-fill_phrasal_verbs_ipa.py
 .ministory_audio_cache/
-build_ministory_audio.py
-sync_dict_from_warmup.py
-generate_audio_stage1.py
-generate_audio_vi.py
