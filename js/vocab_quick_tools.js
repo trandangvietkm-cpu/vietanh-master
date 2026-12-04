@@ -68,7 +68,7 @@
         const includes = [];
         const seen = new Set();
 
-        // 1. Tìm trong kho 3.293 từ đơn
+        // 1. Tìm trong kho 3.299 từ đơn
         for (const [word, info] of Object.entries(dict)) {
             if (!info || typeof info !== 'object') continue;
             const wLower = word.toLowerCase();
@@ -214,7 +214,7 @@
                 </div>
                 <div id="va-mini-lookup-results" class="max-h-80 overflow-y-auto p-2.5 space-y-2">
                     <p class="text-xs text-slate-400 text-center py-6">
-                        Tra nhanh 2 chiều offline (3.293 từ) — bấm <b>Chèn</b> để điền thẳng vào ô dịch.
+                        Tra nhanh 2 chiều offline (3.299 từ) — bấm <b>Chèn</b> để điền thẳng vào ô dịch.
                     </p>
                 </div>
             </div>
@@ -239,7 +239,7 @@
         if (!box) return;
         const q = String(query || '').trim();
         if (!q) {
-            box.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Tra nhanh 2 chiều offline (3.293 từ) — bấm <b>Chèn</b> để điền thẳng vào ô dịch.</p>`;
+            box.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Tra nhanh 2 chiều offline (3.299 từ) — bấm <b>Chèn</b> để điền thẳng vào ô dịch.</p>`;
             return;
         }
         const results = searchDictTwoWay(q, 25);
@@ -247,7 +247,7 @@
             const encodedQ = encodeURIComponent(q);
             box.innerHTML = `
                 <div class="text-center py-5 px-3 space-y-2.5">
-                    <p class="text-xs text-slate-500">Không tìm thấy "<b>${escHtml(q)}</b>" trong kho 3.293 từ.</p>
+                    <p class="text-xs text-slate-500">Không tìm thấy "<b>${escHtml(q)}</b>" trong kho 3.299 từ.</p>
                     <button type="button" onclick="window.__vaQuickAddOutsideDict('${encodedQ}')"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition-all">
                         <i class="fa-solid fa-plus text-[10px]"></i>
@@ -425,7 +425,7 @@
                     <span class="font-extrabold text-sm text-indigo-950">${escHtml(clean)}</span>
                     <button type="button" onclick="window.__vaClosePopover()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xs"></i></button>
                 </div>
-                <p class="text-xs text-slate-500">Chưa có trong kho 3.293 từ offline.</p>
+                <p class="text-xs text-slate-500">Chưa có trong kho 3.299 từ offline.</p>
                 <div class="flex items-center gap-2 pt-1">
                     <button type="button" onclick="window.__vaQuickSpeak('${encoded}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs"><i class="fa-solid fa-volume-high mr-1"></i>Nghe</button>
                     ${typeof fallbackOpenFormFn === 'function'
