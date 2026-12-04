@@ -1,0 +1,658 @@
+/**
+ * DỮ LIỆU CHUYỆN NGẮN PHẢN XẠ — MINI-STORY (data/ministories_data.js)
+ * - Gắn vào cuối mỗi tuần của 1000 từ cốt lõi (warmup_week_1, warmup_week_2, ...) và cuối mỗi Chặng Sơ đồ học.
+ * - Lưu ý: Không xóa 2 dòng đánh dấu VA_MINISTORIES_JSON_START / END vì script build_ministory_audio.py
+ *   sẽ tự đọc kịch bản và ghi ngược timestamp chính xác (start / end / pauseEnd) vào đây sau khi xuất MP3.
+ */
+window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
+[
+    {
+        "id": "ms_warmup_week_1",
+        "attachTo": "warmup_week_1",
+        "week": 1,
+        "title": "Minh's Lazy Morning & Café Plan",
+        "titleVi": "Buổi sáng lười biếng & Kế hoạch quán cà phê của Minh",
+        "subtitle": "Tổng ôn phản xạ Ngày 1–7 • 27 từ cốt lõi & 12 Phrasal Verbs",
+        "level": "A1",
+        "isPro": false,
+        "audioReady": true,
+        "audioMainStory": "./audio/ministories/w1_story.mp3",
+        "audioListenAnswer": "./audio/ministories/w1_qa.mp3",
+        "pauseAfterQuestionSec": 2.5,
+        "targetWords": [
+            {
+                "term": "morning",
+                "vi": "buổi sáng",
+                "ipa": "/ˈmɔːrnɪŋ/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "wake up",
+                "vi": "tỉnh giấc, mở mắt",
+                "ipa": "/weɪk ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "early",
+                "vi": "sớm",
+                "ipa": "/ˈɜːrli/",
+                "pos": "adv",
+                "type": "word"
+            },
+            {
+                "term": "get up",
+                "vi": "ra khỏi giường",
+                "ipa": "/ɡet ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "turn off",
+                "vi": "tắt (đèn/thiết bị)",
+                "ipa": "/tɜːrn ɔːf/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "kitchen",
+                "vi": "nhà bếp",
+                "ipa": "/ˈkɪtʃɪn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "light",
+                "vi": "đèn, ánh sáng",
+                "ipa": "/laɪt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "phone",
+                "vi": "điện thoại",
+                "ipa": "/foʊn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "bag",
+                "vi": "túi xách",
+                "ipa": "/bæɡ/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "home",
+                "vi": "nhà",
+                "ipa": "/hoʊm/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "get on",
+                "vi": "lên (xe buýt/tàu)",
+                "ipa": "/ɡet ɑːn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "near",
+                "vi": "gần",
+                "ipa": "/nɪr/",
+                "pos": "prep",
+                "type": "word"
+            },
+            {
+                "term": "street",
+                "vi": "đường phố",
+                "ipa": "/striːt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "get off",
+                "vi": "xuống (xe buýt/tàu)",
+                "ipa": "/ɡet ɔːf/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "quiet",
+                "vi": "yên tĩnh",
+                "ipa": "/ˈkwaɪət/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "hungry",
+                "vi": "đói bụng",
+                "ipa": "/ˈhʌŋɡri/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "eat out",
+                "vi": "đi ăn ngoài",
+                "ipa": "/iːt aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "check",
+                "vi": "kiểm tra, xem",
+                "ipa": "/tʃek/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "menu",
+                "vi": "thực đơn",
+                "ipa": "/ˈmenjuː/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "order",
+                "vi": "gọi món",
+                "ipa": "/ˈɔːrdər/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "cheap",
+                "vi": "rẻ",
+                "ipa": "/tʃiːp/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "coffee",
+                "vi": "cà phê",
+                "ipa": "/ˈkɔːfi/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "breakfast",
+                "vi": "bữa sáng",
+                "ipa": "/ˈbrekfəst/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "table",
+                "vi": "cái bàn",
+                "ipa": "/ˈteɪbl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "practice",
+                "vi": "luyện tập",
+                "ipa": "/ˈpræktɪs/",
+                "pos": "v/n",
+                "type": "word"
+            },
+            {
+                "term": "look up",
+                "vi": "tra cứu",
+                "ipa": "/lʊk ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "write down",
+                "vi": "ghi chép lại",
+                "ipa": "/raɪt daʊn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "note",
+                "vi": "ghi chú",
+                "ipa": "/noʊt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "later",
+                "vi": "sau đó, lát nữa",
+                "ipa": "/ˈleɪtər/",
+                "pos": "adv",
+                "type": "word"
+            },
+            {
+                "term": "friend",
+                "vi": "người bạn",
+                "ipa": "/frend/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "hang out",
+                "vi": "đi chơi, tụ tập",
+                "ipa": "/hæŋ aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "pay for",
+                "vi": "trả tiền cho",
+                "ipa": "/peɪ fɔːr/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "bill",
+                "vi": "hóa đơn",
+                "ipa": "/bɪl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "card",
+                "vi": "thẻ ngân hàng",
+                "ipa": "/kɑːrd/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "feel",
+                "vi": "cảm thấy",
+                "ipa": "/fiːl/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "tired",
+                "vi": "mệt mỏi",
+                "ipa": "/ˈtaɪərd/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "calm down",
+                "vi": "bình tĩnh lại",
+                "ipa": "/kɑːm daʊn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "smile",
+                "vi": "mỉm cười",
+                "ipa": "/smaɪl/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "give up",
+                "vi": "bỏ cuộc",
+                "ipa": "/ɡɪv ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            }
+        ],
+        "storySegments": [
+            {
+                "id": "s1",
+                "role": "story",
+                "en": "Every morning, Minh wakes up early at six a.m., but he gets up at nine a.m.!",
+                "vi": "Mỗi buổi sáng, Minh tỉnh giấc sớm lúc 6 giờ, nhưng tận 9 giờ anh ấy mới ra khỏi giường!",
+                "start": 0.0,
+                "end": 6.27
+            },
+            {
+                "id": "s2",
+                "role": "story",
+                "en": "He turns off the kitchen light, takes his phone and bag, and leaves home.",
+                "vi": "Anh ấy tắt đèn nhà bếp, cầm điện thoại và túi xách, rồi rời khỏi nhà.",
+                "start": 7.02,
+                "end": 11.99
+            },
+            {
+                "id": "s3",
+                "role": "story",
+                "en": "He gets on a bus near his street, and gets off at a quiet café.",
+                "vi": "Anh ấy lên một chuyến xe buýt gần phố nhà mình, và xuống xe ở một quán cà phê yên tĩnh.",
+                "start": 12.74,
+                "end": 17.71
+            },
+            {
+                "id": "s4",
+                "role": "story",
+                "en": "Minh is hungry, so he eats out. He checks the menu and orders cheap coffee and breakfast.",
+                "vi": "Minh thấy đói nên anh ấy đi ăn ngoài. Anh ấy xem thực đơn rồi gọi cà phê giá rẻ và bữa sáng.",
+                "start": 18.46,
+                "end": 24.68
+            },
+            {
+                "id": "s5",
+                "role": "story",
+                "en": "At a small table, he practices English. He looks up new words and writes down short notes.",
+                "vi": "Tại một chiếc bàn nhỏ, anh ấy luyện tiếng Anh. Anh ấy tra cứu từ mới và ghi chép những ghi chú ngắn.",
+                "start": 25.43,
+                "end": 33.23
+            },
+            {
+                "id": "s6",
+                "role": "story",
+                "en": "Later, his friend Lan comes to hang out, and Minh pays for the bill by card.",
+                "vi": "Sau đó, bạn anh ấy là Lan đến đi chơi cùng, và Minh thanh toán hóa đơn bằng thẻ.",
+                "start": 33.98,
+                "end": 40.53
+            },
+            {
+                "id": "s7",
+                "role": "story",
+                "en": "Minh feels a bit tired today, but he calms down, smiles, and never gives up!",
+                "vi": "Hôm nay Minh cảm thấy hơi mệt một chút, nhưng anh ấy bình tĩnh lại, mỉm cười và không bao giờ bỏ cuộc!",
+                "start": 41.28,
+                "end": 47.69
+            }
+        ],
+        "qaSegments": [
+            {
+                "id": "qa_01",
+                "role": "story",
+                "en": "Every morning, Minh wakes up early at six a.m., but he gets up at nine a.m.!",
+                "vi": "Mỗi buổi sáng, Minh tỉnh giấc sớm lúc 6 giờ, nhưng tận 9 giờ anh ấy mới ra khỏi giường!",
+                "start": 0.0,
+                "end": 6.27
+            },
+            {
+                "id": "qa_02",
+                "role": "question",
+                "en": "Does Minh wake up early at six a.m.?",
+                "vi": "Minh có tỉnh giấc sớm lúc 6 giờ sáng không?",
+                "pauseAfter": 2.5,
+                "start": 7.02,
+                "end": 9.95,
+                "pauseEnd": 12.45
+            },
+            {
+                "id": "qa_03",
+                "role": "answer",
+                "en": "Yes! He wakes up early at six a.m. every morning.",
+                "vi": "Đúng rồi! Anh ấy tỉnh giấc sớm lúc 6 giờ mỗi sáng.",
+                "start": 12.45,
+                "end": 16.21
+            },
+            {
+                "id": "qa_04",
+                "role": "question",
+                "en": "Does he get up at six a.m. too?",
+                "vi": "Anh ấy có ra khỏi giường lúc 6 giờ luôn không?",
+                "pauseAfter": 2.5,
+                "start": 16.96,
+                "end": 19.42,
+                "pauseEnd": 21.92
+            },
+            {
+                "id": "qa_05",
+                "role": "answer",
+                "en": "No! He wakes up at six, but he gets up at nine a.m.!",
+                "vi": "Không! Anh ấy tỉnh lúc 6 giờ, nhưng tận 9 giờ sáng mới ra khỏi giường!",
+                "start": 21.92,
+                "end": 27.49
+            },
+            {
+                "id": "qa_06",
+                "role": "story",
+                "en": "He turns off the kitchen light, takes his phone and bag, and leaves home.",
+                "vi": "Anh ấy tắt đèn nhà bếp, cầm điện thoại và túi xách, rồi rời khỏi nhà.",
+                "start": 28.49,
+                "end": 33.46
+            },
+            {
+                "id": "qa_07",
+                "role": "question",
+                "en": "Does Minh turn on the kitchen light?",
+                "vi": "Minh có bật đèn nhà bếp lên không?",
+                "pauseAfter": 2.5,
+                "start": 34.21,
+                "end": 36.53,
+                "pauseEnd": 39.03
+            },
+            {
+                "id": "qa_08",
+                "role": "answer",
+                "en": "No, he doesn't turn it on! He turns off the kitchen light.",
+                "vi": "Không, anh ấy không bật đèn! Anh ấy tắt đèn nhà bếp.",
+                "start": 39.03,
+                "end": 43.21
+            },
+            {
+                "id": "qa_09",
+                "role": "question",
+                "en": "What does he take before he leaves home?",
+                "vi": "Anh ấy cầm theo gì trước khi rời khỏi nhà?",
+                "pauseAfter": 2.5,
+                "start": 43.96,
+                "end": 46.47,
+                "pauseEnd": 48.97
+            },
+            {
+                "id": "qa_10",
+                "role": "answer",
+                "en": "His phone and his bag! He takes his phone and bag.",
+                "vi": "Điện thoại và túi xách của anh ấy! Anh ấy cầm điện thoại và túi xách.",
+                "start": 48.97,
+                "end": 53.24
+            },
+            {
+                "id": "qa_11",
+                "role": "story",
+                "en": "He gets on a bus near his street, and gets off at a quiet café.",
+                "vi": "Anh ấy lên một chuyến xe buýt gần phố nhà mình, và xuống xe ở một quán cà phê yên tĩnh.",
+                "start": 54.24,
+                "end": 59.21
+            },
+            {
+                "id": "qa_12",
+                "role": "question",
+                "en": "Does Minh get on an airplane?",
+                "vi": "Minh có lên một chiếc máy bay không?",
+                "pauseAfter": 2.5,
+                "start": 59.96,
+                "end": 61.86,
+                "pauseEnd": 64.36
+            },
+            {
+                "id": "qa_13",
+                "role": "answer",
+                "en": "Haha, no! Not an airplane! He gets on a bus near his street.",
+                "vi": "Haha, không! Đâu phải máy bay! Anh ấy lên một chuyến xe buýt gần phố nhà mình.",
+                "start": 64.36,
+                "end": 69.93
+            },
+            {
+                "id": "qa_14",
+                "role": "question",
+                "en": "Where does he get off?",
+                "vi": "Anh ấy xuống xe ở đâu?",
+                "pauseAfter": 2.5,
+                "start": 70.68,
+                "end": 72.17,
+                "pauseEnd": 74.67
+            },
+            {
+                "id": "qa_15",
+                "role": "answer",
+                "en": "At a quiet café! He gets off at a quiet café.",
+                "vi": "Ở một quán cà phê yên tĩnh! Anh ấy xuống xe ở một quán cà phê yên tĩnh.",
+                "start": 74.67,
+                "end": 78.71
+            },
+            {
+                "id": "qa_16",
+                "role": "story",
+                "en": "Minh is hungry, so he eats out. He checks the menu and orders cheap coffee and breakfast.",
+                "vi": "Minh thấy đói nên anh ấy đi ăn ngoài. Anh ấy xem thực đơn rồi gọi cà phê giá rẻ và bữa sáng.",
+                "start": 79.71,
+                "end": 85.93
+            },
+            {
+                "id": "qa_17",
+                "role": "question",
+                "en": "Is Minh hungry?",
+                "vi": "Minh có đang đói bụng không?",
+                "pauseAfter": 2.5,
+                "start": 86.68,
+                "end": 88.12,
+                "pauseEnd": 90.62
+            },
+            {
+                "id": "qa_18",
+                "role": "answer",
+                "en": "Yes, he is very hungry! So he eats out.",
+                "vi": "Có, anh ấy rất đói! Nên anh ấy đi ăn ngoài.",
+                "start": 90.62,
+                "end": 93.78
+            },
+            {
+                "id": "qa_19",
+                "role": "question",
+                "en": "Does he order fifty cups of coffee?",
+                "vi": "Anh ấy có gọi năm mươi ly cà phê không?",
+                "pauseAfter": 2.5,
+                "start": 94.53,
+                "end": 97.08,
+                "pauseEnd": 99.58
+            },
+            {
+                "id": "qa_20",
+                "role": "answer",
+                "en": "No, not fifty cups! He orders cheap coffee and breakfast.",
+                "vi": "Không, đâu phải năm mươi ly! Anh ấy gọi cà phê giá rẻ và bữa sáng.",
+                "start": 99.58,
+                "end": 104.08
+            },
+            {
+                "id": "qa_21",
+                "role": "story",
+                "en": "At a small table, he practices English. He looks up new words and writes down short notes.",
+                "vi": "Tại một chiếc bàn nhỏ, anh ấy luyện tiếng Anh. Anh ấy tra cứu từ mới và ghi chép những ghi chú ngắn.",
+                "start": 105.08,
+                "end": 112.88
+            },
+            {
+                "id": "qa_22",
+                "role": "question",
+                "en": "What does Minh practice at the table?",
+                "vi": "Minh luyện tập gì tại bàn?",
+                "pauseAfter": 2.5,
+                "start": 113.63,
+                "end": 116.0,
+                "pauseEnd": 118.5
+            },
+            {
+                "id": "qa_23",
+                "role": "answer",
+                "en": "English! He practices English at a small table.",
+                "vi": "Tiếng Anh! Anh ấy luyện tiếng Anh tại một chiếc bàn nhỏ.",
+                "start": 118.5,
+                "end": 122.26
+            },
+            {
+                "id": "qa_24",
+                "role": "question",
+                "en": "Does he look up new words and write down notes?",
+                "vi": "Anh ấy có tra cứu từ mới và ghi chép ghi chú không?",
+                "pauseAfter": 2.5,
+                "start": 123.01,
+                "end": 126.26,
+                "pauseEnd": 128.76
+            },
+            {
+                "id": "qa_25",
+                "role": "answer",
+                "en": "Yes! He looks up new words and writes down short notes.",
+                "vi": "Đúng rồi! Anh ấy tra cứu từ mới và ghi chép những ghi chú ngắn.",
+                "start": 128.76,
+                "end": 132.89
+            },
+            {
+                "id": "qa_26",
+                "role": "story",
+                "en": "Later, his friend Lan comes to hang out, and Minh pays for the bill by card.",
+                "vi": "Sau đó, bạn anh ấy là Lan đến đi chơi cùng, và Minh thanh toán hóa đơn bằng thẻ.",
+                "start": 133.89,
+                "end": 140.44
+            },
+            {
+                "id": "qa_27",
+                "role": "question",
+                "en": "Who comes to hang out with Minh?",
+                "vi": "Ai đến đi chơi cùng Minh?",
+                "pauseAfter": 2.5,
+                "start": 141.19,
+                "end": 143.14,
+                "pauseEnd": 145.64
+            },
+            {
+                "id": "qa_28",
+                "role": "answer",
+                "en": "His friend Lan! Lan comes to hang out with him.",
+                "vi": "Bạn anh ấy là Lan! Lan đến đi chơi cùng anh ấy.",
+                "start": 145.64,
+                "end": 149.22
+            },
+            {
+                "id": "qa_29",
+                "role": "question",
+                "en": "Does Minh pay for the bill with bananas?",
+                "vi": "Minh có thanh toán hóa đơn bằng chuối không?",
+                "pauseAfter": 2.5,
+                "start": 149.97,
+                "end": 152.62,
+                "pauseEnd": 155.12
+            },
+            {
+                "id": "qa_30",
+                "role": "answer",
+                "en": "Haha, no! Not with bananas! He pays for the bill by card.",
+                "vi": "Haha, không! Đâu phải bằng chuối! Anh ấy thanh toán hóa đơn bằng thẻ.",
+                "start": 155.12,
+                "end": 160.83
+            },
+            {
+                "id": "qa_31",
+                "role": "story",
+                "en": "Minh feels a bit tired today, but he calms down, smiles, and never gives up!",
+                "vi": "Hôm nay Minh cảm thấy hơi mệt một chút, nhưng anh ấy bình tĩnh lại, mỉm cười và không bao giờ bỏ cuộc!",
+                "start": 161.83,
+                "end": 168.24
+            },
+            {
+                "id": "qa_32",
+                "role": "question",
+                "en": "Does Minh give up because he feels tired?",
+                "vi": "Minh có bỏ cuộc vì cảm thấy mệt không?",
+                "pauseAfter": 2.5,
+                "start": 168.99,
+                "end": 171.64,
+                "pauseEnd": 174.14
+            },
+            {
+                "id": "qa_33",
+                "role": "answer",
+                "en": "No! He calms down, smiles, and never gives up! Great job!",
+                "vi": "Không! Anh ấy bình tĩnh lại, mỉm cười và không bao giờ bỏ cuộc! Làm tốt lắm!",
+                "start": 174.14,
+                "end": 179.9
+            }
+        ],
+        "storyDurationSec": 47.69,
+        "qaDurationSec": 179.91
+    }
+]
+/* VA_MINISTORIES_JSON_END */;
+
+window.VA_MINISTORY_BY_ID = {};
+window.VA_MINISTORY_BY_ATTACH = {};
+(window.VA_MINISTORIES || []).forEach(ms => {
+    window.VA_MINISTORY_BY_ID[ms.id] = ms;
+    if (ms.attachTo) window.VA_MINISTORY_BY_ATTACH[ms.attachTo] = ms;
+});

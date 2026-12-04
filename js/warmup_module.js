@@ -1172,6 +1172,53 @@
             `;
         }).join('');
 
+        const week1Ms = (global.VA_MINISTORY_BY_ATTACH && global.VA_MINISTORY_BY_ATTACH['warmup_week_1']) || null;
+        const week1MsDone = week1Ms && global.VA_MINISTORY && typeof global.VA_MINISTORY.isCompleted === 'function'
+            ? global.VA_MINISTORY.isCompleted(week1Ms.id)
+            : false;
+        const week1MsListenCount = week1Ms && global.VA_MINISTORY && typeof global.VA_MINISTORY.getListenCount === 'function'
+            ? global.VA_MINISTORY.getListenCount(week1Ms.id)
+            : 0;
+
+        const miniStoryPillHtml = week1Ms ? `
+            <button type="button" onclick="window.VA_MINISTORY && window.VA_MINISTORY.open('${safeJsStr(week1Ms.id)}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${week1MsDone ? 'bg-emerald-500 text-white border-emerald-400 shadow-xs' : 'bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-600 hover:to-fuchsia-600 text-white border-violet-300/60 shadow-xs'}"
+                title="Chuyện ngắn Phản xạ (Hỏi–Đáp) tổng ôn Tuần 1">
+                <i class="fa-solid ${week1MsDone ? 'fa-circle-check' : 'fa-headphones'} text-[10px]"></i>
+                <span>Mini-Story Tuần 1</span>
+            </button>
+        ` : '';
+
+        const miniStoryBannerHtml = week1Ms ? `
+            <!-- Thẻ Chuyện ngắn Phản xạ (Mini-Story) tổng ôn Tuần 1 -->
+            <div class="bg-gradient-to-r from-violet-50 via-white to-indigo-50 rounded-3xl border border-violet-200/90 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm text-lg">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div class="min-w-0 space-y-0.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-violet-100 text-violet-800 text-[10px] font-extrabold uppercase tracking-wider">Tổng ôn Tuần 1 • Miễn phí</span>
+                            ${week1MsDone
+                                ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-extrabold"><i class="fa-solid fa-check mr-0.5"></i>Đã nghe ${week1MsListenCount} lượt</span>`
+                                : `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold">+20 XP</span>`}
+                        </div>
+                        <h4 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">
+                            Chuyện ngắn Phản xạ: ${esc(week1Ms.titleVi)}
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Nghe – đáp tốc độ (ẩn chữ) &amp; Truyện gốc đồng bộ phụ đề xâu chuỗi <strong>27 từ cốt lõi + 12 Phrasal Verbs</strong> của Ngày 1–7.
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.VA_MINISTORY && window.VA_MINISTORY.open('${safeJsStr(week1Ms.id)}')"
+                    class="w-full sm:w-auto px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-play text-xs"></i>
+                    <span>${week1MsDone ? 'Nghe &amp; Đáp lại' : 'Nghe &amp; Đáp ngay'}</span>
+                </button>
+            </div>
+        ` : '';
+
         const lockedPillHtml = !IS_PRO_USER ? `
             <button type="button" onclick="window.VA_WARMUP.showProUnlockInfo('locked_day')"
                 class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-dashed border-amber-300 bg-amber-50/80 text-amber-800 hover:bg-amber-100 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
@@ -1638,6 +1685,7 @@
                     <div class="relative">
                         <div id="va-wu-day-pills" class="va-wu-days-scroll flex items-center gap-1.5 overflow-x-auto pb-2 pr-8 scroll-smooth">
                             ${dayPillsHtml}
+                            ${miniStoryPillHtml}
                             ${lockedPillHtml}
                         </div>
                         <div class="pointer-events-none absolute top-0 right-0 bottom-2 w-8 bg-gradient-to-l from-blue-800 to-transparent rounded-r-xl"></div>
@@ -1703,6 +1751,8 @@
                     ${bodyHtml}
                 </div>
             </div>
+
+            ${miniStoryBannerHtml}
 
             ${!IS_PRO_USER ? `
             <!-- Banner định hướng mở khóa 100 ngày (chuẩn bị cho bản Next.js) -->

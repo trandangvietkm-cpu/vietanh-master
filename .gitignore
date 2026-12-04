@@ -8,3 +8,5 @@ js/admin_studio.js
 docs/
 generate_audio_warmup_vi.py
 fill_phrasal_verbs_ipa.py
+.ministory_audio_cache/
+build_ministory_audio.py
