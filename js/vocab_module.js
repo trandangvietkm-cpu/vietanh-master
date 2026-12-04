@@ -254,7 +254,7 @@
         return candidates;
     }
 
-    // Tra cứu đầy đủ (IPA, nghĩa, trình độ, ví dụ) trong kho lõi 3.293 từ (data/dictionary_core.js)
+    // Tra cứu đầy đủ (IPA, nghĩa, trình độ, ví dụ) trong kho lõi 3.299 từ (data/dictionary_core.js)
     function lookupCoreDictionary(wordOrPhrase) {
         if (typeof window.VA_DICTIONARY_CORE !== 'object' || !window.VA_DICTIONARY_CORE) return null;
         const cleanW = (wordOrPhrase || '').trim().toLowerCase().replace(/^[^a-zA-Z0-9'\-]+|[^a-zA-Z0-9'\-]+$/g, '');
@@ -269,7 +269,7 @@
         return null;
     }
 
-    // Tra cứu tức thì trong Cache -> Hints -> Kho 3.293 từ -> Từ điển Cốt lõi
+    // Tra cứu tức thì trong Cache -> Hints -> Kho 3.299 từ -> Từ điển Cốt lõi
     function lookupOfflineVietnameseMeaning(wordOrPhrase) {
         const cleanW = (wordOrPhrase || '').trim().toLowerCase().replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
         if (!cleanW) return '';
@@ -285,7 +285,7 @@
             if (exact && exact.vi) return exact.vi;
         }
 
-        // 3. Tra trong Kho Từ điển Lõi 3.293 từ (window.VA_DICTIONARY_CORE)
+        // 3. Tra trong Kho Từ điển Lõi 3.299 từ (window.VA_DICTIONARY_CORE)
         const coreEntry = lookupCoreDictionary(cleanW);
         if (coreEntry && coreEntry.vi) return coreEntry.vi;
 
@@ -436,7 +436,7 @@
         const clean = phrase.replace(/^["']|["']$/g, '').trim();
         const lower = clean.toLowerCase();
 
-        // Ưu tiên 1: Kho Từ điển Lõi 3.293 từ
+        // Ưu tiên 1: Kho Từ điển Lõi 3.299 từ
         const coreEntry = lookupCoreDictionary(lower);
         if (coreEntry && coreEntry.ipa) return coreEntry.ipa;
 
@@ -608,32 +608,98 @@
         if (!hintsList) return;
 
         const currentQ = (typeof getActiveQuestionObject === 'function') ? getActiveQuestionObject() : null;
-        if (!currentQ || !Array.isArray(currentQ.hints)) return;
+        if (!currentQ) return;
+
+        // Dùng chung bộ lọc từ vựng sạch từ app_controller.js (loại bỏ I'm, is, are, do, a/an...)
+        const rawHints = Array.isArray(currentQ.hints) ? currentQ.hints : [];
+        const cleanHints = (typeof filterCleanVocabHints === 'function')
+            ? filterCleanVocabHints(currentQ)
+            : rawHints;
+
+        hintsList.innerHTML = '';
+
+        // Nếu câu chỉ có từ cơ bản sau khi lọc -> giữ nguyên thông báo chuyển sang Mức 2
+        if (cleanHints.length === 0) {
+            const emptyBox = document.createElement('div');
+            emptyBox.dataset.vaHintsEnhanced = '1';
+            emptyBox.className = 'text-xs text-amber-800/90 bg-white/80 border border-amber-200/70 px-3 py-2 rounded-xl leading-relaxed';
+            emptyBox.innerHTML = 'Câu này dùng toàn từ vựng cơ bản — bạn có thể chuyển sang <strong>Mức 2 (Ngữ pháp)</strong> để xem công thức nhé.';
+            hintsList.appendChild(emptyBox);
+            return;
+        }
 
         const vocabList = getVocabBank();
-        const savedSet = new Set(vocabList.map(v => (v.en || "").toLowerCase()));
+        const savedSet = new Set(vocabList.map(v => (v.en || '').trim().toLowerCase()));
 
-        hintsList.innerHTML = currentQ.hints.map((h, idx) => {
-            const isSaved = savedSet.has((h.en || "").trim().toLowerCase());
+        cleanHints.forEach((h) => {
+            const enText = String(h.en || '').trim();
+            const viText = String(h.vi || '').trim();
+            const isSaved = savedSet.has(enText.toLowerCase());
 
-            const saveBtnHTML = isSaved
-                ? `<span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-bold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-check"></i>Đã lưu</span>`
-                : `<button type="button" onclick="saveHintByIndex(${idx}, this)" class="ml-1 px-2 py-0.5 rounded-md bg-amber-100/80 hover:bg-indigo-600 text-amber-800 hover:text-white font-bold text-[10px] inline-flex items-center gap-1 transition-all">
-                       <i class="fa-solid fa-plus text-[9px]"></i><span>Lưu từ</span>
-                   </button>`;
+            const chip = document.createElement('div');
+            chip.dataset.vaHintsEnhanced = '1';
+            chip.className = 'inline-flex items-center gap-1.5 bg-white border border-amber-200 px-3 py-1.5 rounded-xl text-xs shadow-xs';
 
-            return `
-                <div class="inline-flex items-center gap-1.5 bg-white border border-amber-200 px-3 py-1.5 rounded-xl text-xs shadow-xs">
-                    <span class="font-bold text-indigo-700">${h.en || ''}</span>
-                    <span class="text-slate-400">•</span>
-                    <span class="text-slate-600">${h.vi || ''}</span>
-                    <button type="button" onclick="speakHintByIndex(${idx}, this)" class="ml-1 w-6 h-6 rounded-full hover:bg-indigo-50 text-slate-400 hover:text-indigo-600 inline-flex items-center justify-center transition-all">
-                        <i class="fa-solid fa-volume-low"></i>
-                    </button>
-                    ${saveBtnHTML}
-                </div>
-            `;
-        }).join('');
+            const enSpan = document.createElement('span');
+            enSpan.className = 'font-bold text-indigo-700';
+            enSpan.textContent = enText;
+
+            const dotSpan = document.createElement('span');
+            dotSpan.className = 'text-slate-400';
+            dotSpan.textContent = '•';
+
+            const viSpan = document.createElement('span');
+            viSpan.className = 'text-slate-600';
+            viSpan.textContent = viText;
+
+            // Nút loa: gán sự kiện trực tiếp (không bị lỗi phạm vi IIFE hay dấu nháy đơn)
+            const speakBtn = document.createElement('button');
+            speakBtn.type = 'button';
+            speakBtn.className = 'ml-1 w-6 h-6 rounded-full text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 inline-flex items-center justify-center transition-all';
+            speakBtn.title = 'Nghe từ này';
+            speakBtn.innerHTML = '<i class="fa-solid fa-volume-low"></i>';
+            speakBtn.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!enText) return;
+                if (typeof speakText === 'function') {
+                    speakText(enText, speakBtn);
+                } else if (typeof window.speakText === 'function') {
+                    window.speakText(enText, speakBtn);
+                } else if ('speechSynthesis' in window) {
+                    const u = new SpeechSynthesisUtterance(enText);
+                    u.lang = 'en-US';
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.speak(u);
+                }
+            };
+
+            chip.append(enSpan, dotSpan, viSpan, speakBtn);
+
+            // Nút Lưu từ / Huy hiệu Đã lưu
+            if (isSaved) {
+                const savedBadge = document.createElement('span');
+                savedBadge.className = 'ml-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-bold text-[10px] inline-flex items-center gap-1';
+                savedBadge.innerHTML = '<i class="fa-solid fa-check"></i><span>Đã lưu</span>';
+                chip.appendChild(savedBadge);
+            } else {
+                const saveBtn = document.createElement('button');
+                saveBtn.type = 'button';
+                saveBtn.className = 'ml-1 px-2 py-0.5 rounded-md bg-amber-100/80 hover:bg-indigo-600 text-amber-800 hover:text-white font-bold text-[10px] inline-flex items-center gap-1 transition-all';
+                saveBtn.title = 'Lưu từ này vào Sổ tay';
+                saveBtn.innerHTML = '<i class="fa-solid fa-plus text-[9px]"></i><span>Lưu từ</span>';
+                saveBtn.onclick = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (typeof window.saveWordToVocabBank === 'function') {
+                        window.saveWordToVocabBank(enText, viText, saveBtn);
+                    }
+                };
+                chip.appendChild(saveBtn);
+            }
+
+            hintsList.appendChild(chip);
+        });
     }
 
     window.speakNotebookSentenceById = function (sentId, type, btnEl) {
@@ -3140,7 +3206,7 @@ const masterPillHTML = !isAlreadyMastered ? `
         if (isEnhancingHints) return;
         const hintsList = document.getElementById('hints-list');
         if (!hintsList) return;
-        if (!hintsList.innerHTML.includes('saveHintByIndex') && !hintsList.innerHTML.includes('Đã lưu')) {
+        if (!hintsList.querySelector('[data-va-hints-enhanced="1"]')) {
             isEnhancingHints = true;
             enhanceHintsListWithSaveButtons();
             setTimeout(() => { isEnhancingHints = false; }, 30);

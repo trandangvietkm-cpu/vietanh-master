@@ -565,6 +565,8 @@ function syncTopicSubTabButtonsUI(target) {
 
             // Câu tiếng Việt
             document.getElementById('vietnamese-sentence').innerText = `"${question.vi}"`;
+            const modalViEl = document.getElementById('hint-modal-vi-sentence');
+            if (modalViEl) modalViEl.innerText = `"${question.vi}"`;
 
             // Reset 3 mức Gợi ý & đóng popup nếu đang mở
             state.activeHints = { 1: false, 2: false, 3: false };
@@ -577,22 +579,37 @@ function syncTopicSubTabButtonsUI(target) {
             });
             updateHintButtonsUI();
 
-            // Render Mức 1: Từ vựng
+            // Render Mức 1: Chỉ hiển thị từ vựng/cụm thực từ (lọc mảnh ngữ pháp tránh rác Sổ tay)
             const hintsList = document.getElementById('hints-list');
-            hintsList.innerHTML = (question.hints || []).map(h => `
-                <div class="inline-flex items-center gap-1.5 bg-white border border-amber-200 px-3 py-1.5 rounded-xl text-xs shadow-xs">
-                    <span class="font-bold text-indigo-700">${h.en}</span>
-                    <span class="text-slate-400">•</span>
-                    <span class="text-slate-600">${h.vi}</span>
-                    <button onclick="speakText('${h.en.replace(/'/g, "\\'")}', this)" class="ml-1 text-slate-400 hover:text-indigo-600" title="Nghe từ này">
-                        <i class="fa-solid fa-volume-low"></i>
-                    </button>
-                </div>
-            `).join('');
+            const cleanVocabHints = filterCleanVocabHints(question);
+            if (cleanVocabHints.length > 0) {
+                hintsList.innerHTML = cleanVocabHints.map(h => `
+                    <div class="inline-flex items-center gap-1.5 bg-white border border-amber-200 px-3 py-1.5 rounded-xl text-xs shadow-xs">
+                        <span class="font-bold text-indigo-700">${h.en}</span>
+                        <span class="text-slate-400">•</span>
+                        <span class="text-slate-600">${h.vi}</span>
+                        <button onclick="speakText('${String(h.en || '').replace(/'/g, "\\'")}', this)" class="ml-1 text-slate-400 hover:text-indigo-600" title="Nghe từ này">
+                            <i class="fa-solid fa-volume-low"></i>
+                        </button>
+                    </div>
+                `).join('');
+            } else {
+                hintsList.innerHTML = `
+                    <div class="text-xs text-amber-800/90 bg-white/80 border border-amber-200/70 px-3 py-2 rounded-xl leading-relaxed">
+                        Câu này dùng toàn từ vựng cơ bản — bạn có thể chuyển sang <strong>Mức 2 (Ngữ pháp)</strong> để xem công thức nhé.
+                    </div>
+                `;
+            }
 
-            // Render Mức 2 (Ngữ pháp) & Mức 3 (Khung ghép câu có che từ khóa bằng ____)
+            // Render Mức 2 (Ngữ pháp: gắn thêm công thức Trạm nếu chưa có) & Mức 3 (Khung ghép câu chuẩn)
             const pedagogy = buildRichPedagogyData(question);
-            document.getElementById('hint-grammar-text').innerHTML = pedagogy.grammarHint;
+            const stFormula = (question.isStructureMode && question.structureInfo && question.structureInfo.formula)
+                ? question.structureInfo.formula
+                : '';
+            const formulaBanner = (stFormula && !String(pedagogy.grammarHint || '').includes(stFormula))
+                ? `<div class="mb-2 px-3 py-1.5 rounded-lg bg-white border border-blue-200/80 text-[11px] font-mono font-semibold text-blue-800">${stFormula}</div>`
+                : '';
+            document.getElementById('hint-grammar-text').innerHTML = `${formulaBanner}<div>${pedagogy.grammarHint}</div>`;
             document.getElementById('hint-construction-text').innerHTML = buildMaskedConstructionHint(question);
 
             // Reset ô nhập liệu & khung kết quả
@@ -654,98 +671,202 @@ function syncTopicSubTabButtonsUI(target) {
             document.getElementById('user-translation').focus();
         }
 
-        // Tạo khung gợi ý Mức 3: Che bớt từ khóa trọng tâm bằng ô trống (____), KHÔNG lộ nguyên câu đáp án
-        function buildMaskedConstructionHint(question) {
-            const sample = (question && question.sampleCasual ? question.sampleCasual : '').trim();
-            if (!sample) return 'Hãy ghép câu theo công thức của cấu trúc mục tiêu.';
+        // Tập mảnh ngữ pháp đơn lẻ không nên đưa vào Mức 1 (Từ vựng) làm rác Sổ tay
+        const VA_GRAMMAR_ONLY_HINTS = new Set([
+            'am', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
+            "i'm", "you're", "he's", "she's", "it's", "we're", "they're",
+            "isn't", "aren't", "wasn't", "weren't",
+            'do', 'does', 'did', "don't", "doesn't", "didn't",
+            'have', 'has', 'had', "haven't", "hasn't", "hadn't",
+            "i've", "you've", "we've", "they've",
+            'will', "won't", 'would', 'can', "can't", 'could', 'should', 'must',
+            'a', 'an', 'the',
+            'i', 'you', 'he', 'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them',
+            'my', 'your', 'his', 'its', 'our', 'their',
+            'this', 'that', 'these', 'those',
+            'and', 'but', 'or', 'so', 'not', 'no', 'yes'
+        ]);
 
-            const tokens = sample.split(/\s+/).filter(Boolean);
-            const cleanWord = (w) => w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '');
+        function normalizeHintToken(text) {
+            return String(text || '').toLowerCase().trim().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '');
+        }
 
-            // Gom tập từ khóa mục tiêu cần ưu tiên che (từ keywords & hints của câu)
-            const prioritySet = new Set();
-            (question.keywords || []).forEach(kw => {
-                String(kw || '').split(/\s+/).forEach(part => {
-                    const c = cleanWord(part);
-                    if (c.length >= 2) prioritySet.add(c);
-                });
-            });
-            (question.hints || []).forEach(h => {
-                String(h?.en || '').split(/\s+/).forEach(part => {
-                    const c = cleanWord(part);
-                    if (c.length >= 3) prioritySet.add(c);
-                });
-            });
-
-            const basicFunctionWords = new Set([
-                'a', 'an', 'the', 'to', 'in', 'on', 'at', 'of', 'for', 'with', 'by', 'from',
-                'and', 'or', 'but', 'so', 'as', 'if', 'my', 'your', 'his', 'her', 'our', 'their',
-                'this', 'that', 'these', 'those', 'i', 'you', 'he', 'she', 'it', 'we', 'they', 'me', 'us', 'them'
+        // Lọc từ vựng sạch cho Mức 1 (chỉ giữ thực từ / cụm từ đáng lưu Sổ tay)
+       function filterCleanVocabHints(question) {
+            const rawHints = Array.isArray(question && question.hints) ? question.hints : [];
+            const extraGrammarPhrases = new Set([
+                'i am', 'you are', 'he is', 'she is', 'it is', 'we are', 'they are',
+                'am not', 'is not', 'are not', 'was not', 'were not',
+                'do not', 'does not', 'did not', 'do you', 'does he', 'does she',
+                'are you', 'is he', 'is she', 'is it', 'have got', 'has got',
+                'this is', 'that is', "that's", 'these are', 'those are',
+                'there is', "there's", 'there are', "there isn't", "there aren't",
+                'is there', 'are there', 'a/an', 'a / an', 'am/is/are', 'do/does'
             ]);
 
-            // Xác định số lượng từ cần che (~40-50% số từ, tối thiểu 2 từ cho câu >= 4 từ, không che hết 100%)
-            const totalWords = tokens.length;
-            const targetMaskCount = totalWords <= 3
-                ? 1
-                : Math.min(Math.max(2, Math.round(totalWords * 0.45)), Math.max(2, totalWords - 2));
+            return rawHints.filter(h => {
+                if (!h || !h.en) return false;
+                const cleanFull = String(h.en)
+                    .toLowerCase()
+                    .replace(/[’`]/g, "'")
+                    .replace(/[.?!,]+$/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
 
-            const maskIndices = new Set();
+                if (!cleanFull) return false;
+                if (VA_GRAMMAR_ONLY_HINTS.has(cleanFull)) return false;
+                if (extraGrammarPhrases.has(cleanFull)) return false;
+                if (/^(v-?ing|v-?ed|v-?s\/es|to be|s\s*\+)/i.test(cleanFull)) return false;
+                return true;
+            });
+        }
 
-            // Vòng 1: Ưu tiên che các từ thuộc prioritySet (nhưng bỏ qua mạo từ/giới từ siêu ngắn nếu câu đủ dài)
-            tokens.forEach((tok, idx) => {
-                if (maskIndices.size >= targetMaskCount) return;
-                const c = cleanWord(tok);
-                if (!c) return;
-                if (prioritySet.has(c) && !(totalWords >= 5 && basicFunctionWords.has(c) && c.length <= 2)) {
-                    maskIndices.add(idx);
+        // Tạo khung gợi ý Mức 3: Đúng thứ tự trái -> phải & chỉ che đúng ngữ pháp + từ vựng trọng tâm
+        function buildMaskedConstructionHint(question) {
+            const sample = (question && question.sampleCasual ? question.sampleCasual : '').trim();
+            if (!sample) return 'Hãy ghép câu theo đúng công thức của cấu trúc mục tiêu.';
+
+            // 1) Mạch ý (Bước 1 -> Bước 2 -> ...)
+            let stepsHtml = '';
+            if (Array.isArray(question.buildSteps) && question.buildSteps.length > 0) {
+                stepsHtml = `
+                    <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                        ${question.buildSteps.map((step, idx) => `
+                            <span class="inline-flex items-center gap-1 bg-purple-100/90 text-purple-800 px-2.5 py-1 rounded-lg text-xs font-semibold">
+                                <span class="font-extrabold">Bước ${idx + 1}:</span> ${step}
+                            </span>
+                            ${idx < question.buildSteps.length - 1 ? '<span class="text-purple-400 text-xs font-bold">→</span>' : ''}
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                // Fallback cho 195 câu cũ: sắp xếp hints theo vị trí xuất hiện thực tế từ trái -> phải trong câu đáp án
+                const lowerSample = sample.toLowerCase();
+                const orderedHints = (question.hints || [])
+                    .filter(h => h && h.en && h.vi)
+                    .map(h => {
+                        const needle = String(h.en).toLowerCase().trim();
+                        const pos = lowerSample.indexOf(needle);
+                        return { ...h, _pos: pos >= 0 ? pos : 9999 };
+                    })
+                    .sort((a, b) => a._pos - b._pos);
+
+                if (orderedHints.length >= 2) {
+                    stepsHtml = `
+                        <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                            ${orderedHints.map((h, idx) => `
+                                <span class="inline-flex items-center gap-1 bg-purple-100/90 text-purple-800 px-2.5 py-1 rounded-lg text-xs font-semibold">
+                                    <span class="font-extrabold">Ý ${idx + 1}:</span> ${h.vi}
+                                </span>
+                                ${idx < orderedHints.length - 1 ? '<span class="text-purple-400 text-xs font-bold">→</span>' : ''}
+                            `).join('')}
+                        </div>
+                    `;
                 }
+            }
+
+            // 2) Nếu câu đã có sentenceFrame chuẩn (Chặng 4-8 hoặc câu đã biên tập): render trực tiếp nhãn [gợi ý]
+            if (question.sentenceFrame && String(question.sentenceFrame).trim()) {
+                const frameRendered = String(question.sentenceFrame)
+                    .replace(/\[([^\]]+)\]/g, (_, label) =>
+                        `<span class="inline-block px-2 py-0.5 mx-0.5 rounded-md bg-purple-100 text-purple-800 border border-purple-300/80 text-xs font-bold">${label.trim()}</span>`
+                    );
+                return `
+                    ${stepsHtml}
+                    <div class="text-xs text-slate-500 mb-1.5">Khung câu gợi ý (điền các phần trong ô tím):</div>
+                    <div class="font-semibold text-slate-900 text-sm sm:text-base leading-loose">${frameRendered}</div>
+                `;
+            }
+
+            // 3) Fallback thông minh cho 195 câu cũ: KHÔNG lấy keywords (tránh che hi/and),
+            //    ưu tiên che cân bằng giữa Ngữ pháp mục tiêu (requiredPatterns) + Từ vựng thực (cleanVocabHints)
+            const tokens = sample.split(/\s+/).filter(Boolean);
+            const reqPatterns = ((question.structureInfo && question.structureInfo.requiredPatterns) || [])
+                .map(p => String(p || '').toLowerCase().trim())
+                .filter(Boolean);
+
+            const vocabWordSet = new Set();
+            filterCleanVocabHints(question).forEach(h => {
+                String(h.en || '').split(/\s+/).forEach(part => {
+                    const c = normalizeHintToken(part);
+                    if (c.length >= 2 && !VA_GRAMMAR_ONLY_HINTS.has(c)) vocabWordSet.add(c);
+                });
             });
 
-            // Vòng 2: Nếu chưa đủ số từ cần che, che thêm các từ mang nghĩa chính (độ dài >= 3, không thuộc nhóm từ chức năng cơ bản)
-            if (maskIndices.size < targetMaskCount) {
-                tokens.forEach((tok, idx) => {
-                    if (maskIndices.size >= targetMaskCount || maskIndices.has(idx)) return;
-                    const c = cleanWord(tok);
-                    if (c.length >= 3 && !basicFunctionWords.has(c)) {
-                        maskIndices.add(idx);
-                    }
+            const neverMaskSet = new Set([
+                'hi', 'hello', 'hey', 'please', 'thanks', 'thank',
+                'and', 'but', 'or', 'so', 'too', 'also', 'well'
+            ]);
+
+            const isProperNounMidSentence = (token, idx) => {
+                if (idx === 0) return false;
+                const core = token.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '');
+                if (!core || /^I($|')/.test(core)) return false;
+                return /^[A-Z][a-z]+$/.test(core);
+            };
+
+            const matchesRequiredGrammar = (clean) => {
+                if (!clean) return false;
+                return reqPatterns.some(pat => {
+                    if (pat.startsWith("'")) return clean.endsWith(pat); // khớp 'm, 's, 're với I'm, she's...
+                    if (pat === 'ing' || pat === '-ing') return clean.length > 4 && clean.endsWith('ing');
+                    return clean === pat;
                 });
+            };
+
+            const vocabIndices = [];
+            const grammarIndices = [];
+            const fallbackIndices = [];
+
+            tokens.forEach((tok, idx) => {
+                const clean = normalizeHintToken(tok);
+                if (!clean || neverMaskSet.has(clean) || isProperNounMidSentence(tok, idx)) return;
+
+                const isVocab = vocabWordSet.has(clean);
+                const isGrammar = matchesRequiredGrammar(clean);
+
+                if (isVocab) vocabIndices.push(idx);
+                else if (isGrammar) grammarIndices.push(idx);
+                else if (clean.length >= 4 && !VA_GRAMMAR_ONLY_HINTS.has(clean)) fallbackIndices.push(idx);
+            });
+
+            // Giới hạn che ~40-45% số từ (tối thiểu 2, tối đa 4 ô trống)
+            const maxBlanks = tokens.length <= 3
+                ? 1
+                : Math.min(4, Math.max(2, Math.round(tokens.length * 0.45)));
+
+            const maskedSet = new Set();
+
+            // Chia đều suất che: ưu tiên lấy ít nhất 1-2 từ vựng mục tiêu + 1-2 điểm ngữ pháp mục tiêu
+            const vocabQuota = Math.min(vocabIndices.length, Math.ceil(maxBlanks / 2));
+            for (let i = 0; i < vocabQuota && maskedSet.size < maxBlanks; i++) {
+                maskedSet.add(vocabIndices[i]);
+            }
+            for (const idx of grammarIndices) {
+                if (maskedSet.size >= maxBlanks) break;
+                maskedSet.add(idx);
+            }
+            for (const idx of vocabIndices) {
+                if (maskedSet.size >= maxBlanks) break;
+                maskedSet.add(idx);
+            }
+            for (const idx of fallbackIndices) {
+                if (maskedSet.size >= maxBlanks) break;
+                maskedSet.add(idx);
             }
 
-            // Vòng 3: Dự phòng cho câu rất ngắn toàn từ ngắn -> che các vị trí xen kẽ
-            if (maskIndices.size < targetMaskCount) {
-                for (let idx = 1; idx < totalWords && maskIndices.size < targetMaskCount; idx += 2) {
-                    maskIndices.add(idx);
-                }
-            }
-
-            const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            const blankPill = `<span class="inline-block px-2 py-0.2 mx-0.5 rounded-md bg-purple-100 border border-purple-300 text-purple-700 font-mono text-xs font-extrabold tracking-widest align-baseline">____</span>`;
-
-            const maskedSentenceHtml = tokens.map((tok, idx) => {
-                if (!maskIndices.has(idx)) return escapeHtml(tok);
-                const m = tok.match(/^([^a-zA-Z0-9']*)([a-zA-Z0-9']+)([^a-zA-Z0-9']*)$/);
-                if (!m) return blankPill;
-                return `${escapeHtml(m[1])}${blankPill}${escapeHtml(m[3])}`;
+            const maskedSentence = tokens.map((tok, idx) => {
+                if (!maskedSet.has(idx)) return tok;
+                const m = tok.match(/^([^a-zA-Z0-9']*)([a-zA-Z0-9'-]+)([^a-zA-Z0-9']*)$/);
+                const lead = m ? m[1] : '';
+                const trail = m ? m[3] : '';
+                return `${lead}<span class="inline-block px-1 mx-0.5 text-purple-600 font-extrabold tracking-widest border-b-2 border-purple-400">_____</span>${trail}`;
             }).join(' ');
-
-            // Hiển thị sơ đồ các bước ghép ý ngắn gọn từ nghĩa tiếng Việt của hints (không lộ đáp án tiếng Anh)
-            const steps = (question.hints || []).slice(0, 3);
-            const stepsHtml = steps.length > 0
-                ? `<div class="flex flex-wrap items-center gap-1.5 mb-3">
-                    ${steps.map((h, i) => `
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 border border-purple-200/80 text-[11px] font-bold text-purple-800">
-                            <span class="text-purple-500">Bước ${i + 1}:</span> ${escapeHtml(h.vi || h.en)}
-                        </span>
-                        ${i < steps.length - 1 ? '<i class="fa-solid fa-arrow-right text-[10px] text-purple-300"></i>' : ''}
-                    `).join('')}
-                   </div>`
-                : '';
 
             return `
                 ${stepsHtml}
-                <p class="text-[11px] font-semibold text-slate-500 mb-1.5">Khung câu gợi ý (tự điền ${maskIndices.size} từ khóa còn thiếu):</p>
-                <p class="text-sm sm:text-base font-bold text-slate-900 leading-loose">${maskedSentenceHtml}</p>
+                <div class="text-xs text-slate-500 mb-1.5">Khung câu gợi ý (tự điền ${maskedSet.size} chỗ trống trọng tâm):</div>
+                <div class="font-semibold text-slate-900 text-sm sm:text-base leading-relaxed">${maskedSentence}</div>
             `;
         }
 

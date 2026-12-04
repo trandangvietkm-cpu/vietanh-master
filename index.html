@@ -1098,7 +1098,7 @@
             <i class="fa-solid fa-book-bookmark text-xs"></i>
             <span>Tab Từ vựng</span>
         </div>
-        <p><strong class="text-slate-800">1. Thêm từ có sẵn (Kho 3.293 từ & 200 Phrasal Verbs):</strong> Tra từ tại mục <strong>Từ điển 3K</strong> hoặc ô <strong>Tra nhanh</strong> ở thanh trên cùng rồi bấm <strong>+ Lưu</strong>. Hệ thống tự nạp đủ IPA, từ loại, nghĩa và ví dụ song ngữ.</p>
+        <p><strong class="text-slate-800">1. Thêm từ có sẵn (Kho 3.299 từ & 200 Phrasal Verbs):</strong> Tra từ tại mục <strong>Từ điển 3K</strong> hoặc ô <strong>Tra nhanh</strong> ở thanh trên cùng rồi bấm <strong>+ Lưu</strong>. Hệ thống tự nạp đủ IPA, từ loại, nghĩa và ví dụ song ngữ.</p>
         <p><strong class="text-slate-800">2. Tự thêm từ ngoài từ điển:</strong> Bấm nút <strong>+ Tự thêm</strong> ngay bên dưới, hoặc khi tra từ không có trong kho hãy bấm <strong>+ Thêm nhanh vào Sổ tay</strong> để hệ thống tự gợi ý IPA và nghĩa.</p>
         <p><strong class="text-slate-800">3. Chỉnh sửa câu ví dụ cá nhân hóa:</strong> Bấm biểu tượng cây bút <strong>(Sửa)</strong> trên từng thẻ từ để tự viết lại câu ví dụ gần gũi với ngữ cảnh thực tế của riêng bạn, giúp ghi nhớ từ vựng tự nhiên và lâu hơn.</p>
     </div>
@@ -1500,7 +1500,13 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
+            <!-- Nhắc lại câu tiếng Việt gốc để không bị popup che mất đề -->
+            <div class="px-5 pt-3">
+                <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded shrink-0 mt-0.5">Đề bài</span>
+                    <p id="hint-modal-vi-sentence" class="text-xs sm:text-sm font-bold text-slate-800 leading-snug"></p>
+                </div>
+            </div>
             <!-- 3 Tab chọn mức gợi ý -->
             <div class="px-5 pt-4">
                 <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl">
@@ -1804,7 +1810,7 @@
                     </div>
                     <div class="p-3 flex flex-col sm:flex-row sm:gap-3">
                         <span class="font-bold text-slate-800 sm:w-40 shrink-0">Từ điển 3K & Tra nhanh</span>
-                        <span>Tra cứu 2 chiều offline <strong>3.293 từ cốt lõi + 200 Phrasal Verbs</strong>, bấm lưu 1 chạm vào Sổ tay.</span>
+                        <span>Tra cứu 2 chiều offline <strong>3.299 từ cốt lõi + 200 Phrasal Verbs</strong>, bấm lưu 1 chạm vào Sổ tay.</span>
                     </div>
                     <div class="p-3 flex flex-col sm:flex-row sm:gap-3">
                         <span class="font-bold text-slate-800 sm:w-40 shrink-0">Sổ tay</span>

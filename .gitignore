@@ -5,3 +5,4 @@ admin.html
 js/admin_studio.js
 docs/
 .ministory_audio_cache/
+*.bak

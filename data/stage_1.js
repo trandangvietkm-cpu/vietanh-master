@@ -64,10 +64,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     {
                         "en": "teacher",
                         "vi": "giáo viên"
-                    },
-                    {
-                        "en": "I'm",
-                        "vi": "mình là"
                     }
                 ],
                 "alternatives": [
@@ -446,10 +442,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     {
                         "en": "managers",
                         "vi": "những người quản lý"
-                    },
-                    {
-                        "en": "they aren't",
-                        "vi": "họ không phải"
                     }
                 ],
                 "alternatives": [
@@ -556,10 +548,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 ],
                 "hints": [
                     {
-                        "en": "He isn't",
-                        "vi": "Anh ấy không phải là"
-                    },
-                    {
                         "en": "the chef",
                         "vi": "đầu bếp"
                     }
@@ -598,12 +586,18 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "topic": "food_shop",
                 "tense": "present",
                 "form": "affirmative",
-                "cefrReason": "Câu ghép đơn giản giới thiệu tên và quốc tịch.",
+                "cefrReason": "Câu ghép đơn giản giới thiệu tên, quốc tịch và mối quan hệ.",
                 "vi": "Đây là Mary, cô ấy là người Anh và là bạn tôi.",
                 "sampleCasual": "This is Mary, she's British and my friend.",
                 "sampleFormal": "This is Mary, she is British and my friend.",
-                "ipa": "/ðɪs ɪz ˈmeəri, ʃiːz ˈbrɪtɪʃ ænd maɪ frend/",
-                "grammarHint": "Kết hợp hai mệnh đề với 'and'.",
+                "ipa": "/ðɪs ɪz ˈmeri, ʃiːz ˈbrɪtɪʃ ænd maɪ frend/",
+                "grammarHint": "Dùng 'This is + [tên]' để giới thiệu ai đó. Chủ ngữ 'she' đi với 'is' (rút gọn 'she's'). Lưu ý: không thêm 'a' trước tính từ quốc tịch 'British', và viết hoa chữ 'B'.",
+                "buildSteps": [
+                    "Đây là Mary",
+                    "cô ấy là người Anh",
+                    "và là bạn tôi"
+                ],
+                "sentenceFrame": "This [to be] Mary, [cô ấy + to be] [người Anh] and my [bạn].",
                 "keywords": [
                     "this",
                     "she",
@@ -612,15 +606,25 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 ],
                 "hints": [
                     {
-                        "en": "This is...",
-                        "vi": "Đây là..."
+                        "en": "British",
+                        "vi": "người Anh (quốc tịch)"
                     },
                     {
-                        "en": "she's British",
-                        "vi": "cô ấy là người Anh"
+                        "en": "friend",
+                        "vi": "bạn"
                     }
                 ],
                 "alternatives": [
+                    {
+                        "label": "Đầy đủ (tách 2 câu)",
+                        "en": "This is Mary. She is British and my friend.",
+                        "speakable": "This is Mary. She is British and my friend."
+                    },
+                    {
+                        "label": "Tự nhiên",
+                        "en": "This is Mary. She's British and she's my friend.",
+                        "speakable": "This is Mary. She's British and she's my friend."
+                    },
                     {
                         "label": "Cách khác",
                         "en": "Meet Mary, she is British and my friend.",
@@ -632,7 +636,7 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     "context_summary": "Dùng để giới thiệu bạn mới kèm tên và quốc tịch trong buổi gặp gỡ thân mật.",
                     "grammar_points": [
                         "Dùng 'This is + [tên]' để giới thiệu người đứng cạnh mình.",
-                        "Chủ ngữ 'she' đi với 'is' (rút gọn 'she's') nối với quốc tịch 'British' và mối quan hệ 'my friend'."
+                        "Chủ ngữ 'she' đi với 'is' (rút gọn 'she's') nối với tính từ quốc tịch 'British' (luôn viết hoa, không dùng 'a') và cụm 'my friend'."
                     ],
                     "native_alternatives": [
                         {
@@ -644,22 +648,28 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                             "note_vi": "Cách giới thiệu thân thiện, tự nhiên của người bản xứ."
                         }
                     ],
-                    "pro_tip": "Quốc tịch của người nước Anh (UK) là 'British' (bao gồm cả Anh, Scotland, Wales) hoặc 'English' (riêng xứ England)."
+                    "pro_tip": "Quốc tịch của người nước Anh (UK) là 'British' (bao gồm cả Anh, Scotland, Wales) hoặc 'English' (riêng xứ England). Nhớ luôn viết hoa chữ cái đầu của quốc tịch."
                 }
             },
             {
-                "context": "Tình huống 12/15 • Hỏi thăm về đồng nghiệp tại văn phòng",
+               "context": "Tình huống 12/15 • Hỏi thăm về đồng nghiệp tại văn phòng",
                 "stageTag": "Chặng 3: Ứng dụng A1",
                 "level": "A1",
                 "topic": "office",
                 "tense": "present",
                 "form": "question",
-                "cefrReason": "Câu hỏi Yes/No về nghề nghiệp với số nhiều.",
+                "cefrReason": "Câu hỏi Yes/No về con người/nhân sự với chủ ngữ số nhiều.",
                 "vi": "Họ có phải là nhân viên mới trong văn phòng không?",
                 "sampleCasual": "Are they the new staff in the office?",
                 "sampleFormal": "Are they the new staff in the office?",
-                "ipa": "/ɑːr ðeɪ ðə njuː stɑːf ɪn ði ˈɒfɪs/",
-                "grammarHint": "Dùng 'Are they' cho chủ ngữ số nhiều.",
+                "ipa": "/ɑːr ðeɪ ðə nuː stæf ɪn ði ˈɔːfɪs/",
+                "grammarHint": "Với câu hỏi Yes/No dùng chủ ngữ số nhiều 'they', đảo 'Are' lên đầu câu: 'Are they + ...?'. Lưu ý: 'staff' là danh từ tập hợp chỉ đội ngũ nhân viên nên không thêm '-s'.",
+                "buildSteps": [
+                    "Đảo 'Are' lên trước 'they'",
+                    "nhân viên mới",
+                    "trong văn phòng"
+                ],
+                "sentenceFrame": "[To be] [họ] the [nhân viên mới] in the [văn phòng]?",
                 "keywords": [
                     "are",
                     "they",
@@ -669,17 +679,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 ],
                 "hints": [
                     {
-                        "en": "Are they...",
-                        "vi": "Họ có phải là..."
-                    },
-                    {
                         "en": "new staff",
                         "vi": "nhân viên mới"
+                    },
+                    {
+                        "en": "office",
+                        "vi": "văn phòng"
                     }
                 ],
                 "alternatives": [
                     {
                         "label": "Cách khác",
+                        "en": "Are they the new employees in the office?",
+                        "speakable": "Are they the new employees in the office?"
+                    },
+                    {
+                        "label": "Ngắn gọn",
                         "en": "Are they new employees here?",
                         "speakable": "Are they new employees here?"
                     }
@@ -927,10 +942,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 ],
                 "hints": [
                     {
-                        "en": "My",
-                        "vi": "Của tôi"
-                    },
-                    {
                         "en": "name",
                         "vi": "tên"
                     }
@@ -975,10 +986,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     "doctor"
                 ],
                 "hints": [
-                    {
-                        "en": "His",
-                        "vi": "Của anh ấy"
-                    },
                     {
                         "en": "job",
                         "vi": "công việc"
@@ -1025,10 +1032,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 ],
                 "hints": [
                     {
-                        "en": "Her",
-                        "vi": "Của cô ấy"
-                    },
-                    {
                         "en": "hobby",
                         "vi": "sở thích"
                     }
@@ -1074,10 +1077,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 ],
                 "hints": [
                     {
-                        "en": "Our",
-                        "vi": "Của chúng tôi"
-                    },
-                    {
                         "en": "family",
                         "vi": "gia đình"
                     }
@@ -1122,10 +1121,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     "nice"
                 ],
                 "hints": [
-                    {
-                        "en": "Their",
-                        "vi": "Của họ"
-                    },
                     {
                         "en": "friend",
                         "vi": "bạn"
@@ -1174,10 +1169,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     {
                         "en": "What",
                         "vi": "Cái gì"
-                    },
-                    {
-                        "en": "your",
-                        "vi": "của bạn"
                     }
                 ],
                 "alternatives": [],
@@ -1202,48 +1193,74 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 }
             },
             {
-                "context": "Tình huống 7/15 • Phủ định về nghề nghiệp của cô ấy",
+                "context": "Tình huống 7/15 • Phủ định về công việc của cô ấy",
                 "stageTag": "Chặng 2: Phản xạ",
                 "level": "A1",
                 "topic": "interview",
                 "tense": "present",
                 "form": "negative",
-                "cefrReason": "Kết hợp phủ định và tính từ sở hữu cơ bản.",
-                "vi": "Nghề của cô ấy không phải là giáo viên.",
-                "sampleCasual": "Her job isn't a teacher.",
-                "sampleFormal": "Her occupation is not a teacher.",
-                "ipa": "/hɜːr dʒɑːb ˈɪzənt ə ˈtiːtʃər/",
-                "grammarHint": "Dùng 'isn't' để phủ định.",
+                "cefrReason": "Kết hợp phủ định với 'to be' và tính từ sở hữu cơ bản.",
+                "vi": "Công việc của cô ấy không dễ dàng.",
+                "sampleCasual": "Her job isn't easy.",
+                "sampleFormal": "Her job is not easy.",
+                "ipa": "/hɜːr dʒɑːb ˈɪzənt ˈiːzi/",
+                "grammarHint": "Dùng tính từ sở hữu 'Her' trước danh từ số ít 'job', sau đó dùng 'isn't' (hoặc 'is not') trước tính từ 'easy' (không bỏ quên động từ to be).",
+                "buildSteps": [
+                    "Công việc của cô ấy",
+                    "không (to be phủ định)",
+                    "dễ dàng"
+                ],
+                "sentenceFrame": "[của cô ấy] job [to be phủ định] [dễ dàng].",
                 "keywords": [
                     "her",
                     "job",
-                    "teacher"
+                    "easy"
                 ],
                 "hints": [
                     {
-                        "en": "isn't",
-                        "vi": "không phải là"
+                        "en": "job",
+                        "vi": "công việc"
+                    },
+                    {
+                        "en": "easy",
+                        "vi": "dễ dàng"
                     }
                 ],
-                "alternatives": [],
+                "alternatives": [
+                    {
+                        "label": "Đầy đủ",
+                        "en": "Her job is not easy.",
+                        "speakable": "Her job is not easy."
+                    },
+                    {
+                        "label": "Tương đương tự nhiên",
+                        "en": "Her work isn't easy.",
+                        "speakable": "Her work isn't easy."
+                    },
+                    {
+                        "label": "Trang trọng",
+                        "en": "Her work is not easy.",
+                        "speakable": "Her work is not easy."
+                    }
+                ],
                 "id": "sit_possessive_adjectives_a1_07",
                 "aiExplanation": {
-                    "context_summary": "Câu luyện tập phủ định với tính từ sở hữu 'Her' và 'isn't'.",
+                    "context_summary": "Câu luyện tập phủ định với tính từ sở hữu 'Her', động từ to be 'isn't' và tính từ 'easy'.",
                     "grammar_points": [
-                        "Dùng tính từ sở hữu 'Her' trước danh từ và dùng 'isn't' (is not) để phủ định.",
-                        "Lưu ý tự nhiên: Tương tự câu 2, trong tiếng Anh chuẩn, chủ ngữ chỉ vật ('Her job') không đồng nhất với danh từ chỉ người ('a teacher')."
+                        "Dùng tính từ sở hữu 'Her' (của cô ấy) đứng ngay trước danh từ số ít 'job'.",
+                        "Vì 'easy' là tính từ nên bắt buộc có động từ to be phủ định 'isn't' (is not) đứng trước, không dùng 'doesn't'."
                     ],
                     "native_alternatives": [
                         {
-                            "en": "She isn't a teacher.",
-                            "note_vi": "Cách nói tự nhiên và chuẩn xác nhất của người bản xứ."
+                            "en": "Her work isn't easy.",
+                            "note_vi": "Dùng 'work' khi nói chung về khối lượng và tính chất công việc hằng ngày."
                         },
                         {
-                            "en": "Her profession is not teaching.",
-                            "note_vi": "Trang trọng, dùng danh động từ 'teaching' (việc giảng dạy) để khớp với 'profession'."
+                            "en": "She has a tough job.",
+                            "note_vi": "Cách diễn đạt tự nhiên hơn trong giao tiếp (tough = vất vả, không dễ)."
                         }
                     ],
-                    "pro_tip": "Khi giao tiếp thực tế, tránh dịch word-by-word 'Nghề của cô ấy không phải giáo viên' thành 'Her job isn't a teacher'. Hãy nói thẳng 'She isn't a teacher'."
+                    "pro_tip": "Người Việt hay dịch sát thành 'Her job not easy' (thiếu động từ to be) hoặc 'Her job doesn't easy' (nhầm trợ động từ). Cứ thấy tính từ như easy, busy, hard thì luôn ghép với am/is/are."
                 }
             },
             {
@@ -1265,10 +1282,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     "small"
                 ],
                 "hints": [
-                    {
-                        "en": "Is",
-                        "vi": "Có phải là"
-                    },
                     {
                         "en": "small",
                         "vi": "nhỏ"
@@ -1376,10 +1389,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     {
                         "en": "His car",
                         "vi": "Xe của anh ấy"
-                    },
-                    {
-                        "en": "is not",
-                        "vi": "thì không phải"
                     }
                 ],
                 "alternatives": [
@@ -1871,10 +1880,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     "manager"
                 ],
                 "hints": [
-                    {
-                        "en": "our",
-                        "vi": "của chúng tôi"
-                    },
                     {
                         "en": "manager",
                         "vi": "quản lý"
