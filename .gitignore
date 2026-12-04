@@ -10,3 +10,6 @@ generate_audio_warmup_vi.py
 fill_phrasal_verbs_ipa.py
 .ministory_audio_cache/
 build_ministory_audio.py
+sync_dict_from_warmup.py
+generate_audio_stage1.py
+generate_audio_vi.py

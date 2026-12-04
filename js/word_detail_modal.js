@@ -1,7 +1,7 @@
 /**
  * MODULE CHI TIẾT TỪ VỰNG ĐA NGHĨA (js/word_detail_modal.js)
  * Kiến trúc 2 lớp:
- *  1. WordDetailService: Đọc Offline + Quét bài học (chống lộ đáp án) + Gọi Gemini AI (JSON chuẩn) + Cache localStorage
+ *  1. WordDetailService: Đọc Offline (Từ điển 3K + 200 Phrasal Verbs + Warmup) + Quét bài học (chống lộ đáp án) + Gọi Gemini AI (JSON chuẩn) + Cache localStorage
  *  2. WordDetailUI: Popup dùng chung cho cả Desktop (Modal) & Mobile (Bottom Sheet)
  */
 
@@ -17,7 +17,20 @@
     }
 
     function normalizeWord(word) {
-        return String(word || '').trim().toLowerCase();
+        return String(word || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function buildWordRegex(word, flags = 'i') {
+        const key = normalizeWord(word);
+        if (!key || key.length < 2) return null;
+        const parts = key.split(' ');
+        if (parts.length >= 2) {
+            const first = parts[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const rest = parts.slice(1).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+            return new RegExp(`(\\b${first}(?:s|es|ed|ing)?\\s+${rest}\\b)`, flags);
+        }
+        const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(\\b${escapedKey}(?:s|es|ed|ing)?\\b)`, flags);
     }
 
     function getAppState() {
@@ -44,11 +57,9 @@
 
     function highlightTargetWord(sentence, word) {
         const raw = String(sentence || '');
-        const key = normalizeWord(word);
-        if (!raw || !key || key.length < 2) return escHtml(raw);
+        const regex = buildWordRegex(word, 'gi');
+        if (!raw || !regex) return escHtml(raw);
 
-        const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp(`(\\b${escapedKey}(?:s|es|ed|ing)?\\b)`, 'gi');
         let result = '';
         let lastIndex = 0;
         let match;
@@ -69,6 +80,78 @@
             global.speakText(text, btnEl || null, rate);
         } else if (typeof speakText === 'function') {
             speakText(text, btnEl || null, rate);
+        }
+    }
+
+    function vaWdSaveWord(encodedWord, btnEl) {
+        const word = decodeURIComponent(encodedWord || '').trim();
+        if (!word) return;
+        const entry = WordDetailService.getOfflineEntry(word);
+
+        // Từ đơn trong Từ điển 3K: giữ nguyên luồng lưu chuẩn của hệ thống
+        if (entry && !entry.isPhrasalVerb && !entry.isWarmupFallback) {
+            if (typeof global.saveDictSearchWord === 'function') {
+                global.saveDictSearchWord(encodedWord, btnEl);
+                return;
+            }
+            if (typeof saveDictSearchWord === 'function') {
+                saveDictSearchWord(encodedWord, btnEl);
+                return;
+            }
+        }
+
+        // Phrasal Verb hoặc từ dự phòng: lưu trực tiếp đầy đủ nghĩa, IPA, ví dụ & ghi chú vào Sổ tay SRS
+        try {
+            let bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
+            if (!Array.isArray(bank)) bank = [];
+            const target = normalizeWord(word);
+            const already = bank.some(v => normalizeWord(v && v.en) === target);
+
+            if (!already) {
+                const isPv = Boolean(entry && entry.isPhrasalVerb);
+                bank.unshift({
+                    id: (isPv ? 'pv_v_' : 'wd_v_') + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    en: (entry && entry.term) ? entry.term : word,
+                    vi: (entry && entry.vi) ? entry.vi : '',
+                    ipa: (entry && entry.ipa) ? entry.ipa : '',
+                    pos: (entry && entry.pos) ? entry.pos : (isPv ? 'phr.v' : ''),
+                    emoji: isPv ? '🔥' : '📘',
+                    imageUrl: '',
+                    level: (entry && entry.level) ? entry.level : 'A1',
+                    topic: (entry && entry.topic) ? entry.topic : (isPv ? 'Phrasal Verbs' : (entry && entry.isWarmupFallback ? '1000 từ cốt lõi' : 'Từ điển')),
+                    exampleEn: (entry && entry.example) ? entry.example : '',
+                    exampleVi: (entry && entry.exampleVi) ? entry.exampleVi : '',
+                    note: (entry && entry.note) ? entry.note : '',
+                    source: isPv ? 'phrasal_verbs' : 'word_detail',
+                    starred: false,
+                    mastered: false,
+                    foreverMastered: false,
+                    reviewStage: 0,
+                    nextReviewDue: null,
+                    addedAt: new Date().toISOString()
+                });
+                localStorage.setItem('va_vocab_bank', JSON.stringify(bank));
+
+                if (typeof global.updateNotebookBadge === 'function') global.updateNotebookBadge();
+                if (typeof global.syncSrsVocabTabInReview === 'function') global.syncSrsVocabTabInReview();
+                if (typeof global.updateSrsVocabBadges === 'function') global.updateSrsVocabBadges();
+                if (typeof global.showToast === 'function') {
+                    global.showToast(`✨ Đã lưu "${(entry && entry.term) || word}" vào Sổ tay!`, 'success');
+                }
+            } else if (typeof global.showToast === 'function') {
+                global.showToast(`"${word}" đã có sẵn trong Sổ tay rồi nhé!`, 'info');
+            }
+
+            if (btnEl) {
+                const badge = document.createElement('span');
+                badge.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1';
+                badge.innerHTML = '<i class="fa-solid fa-check text-[10px]"></i>Đã lưu';
+                btnEl.replaceWith(badge);
+            }
+        } catch (e) {
+            if (typeof global.saveWordToVocabBank === 'function') {
+                global.saveWordToVocabBank(word, entry ? entry.vi : '', btnEl);
+            }
         }
     }
 
@@ -149,14 +232,60 @@
 
         getOfflineEntry(word) {
             const key = normalizeWord(word);
+            if (!key) return null;
+
+            // 1. Tra trong kho Từ điển Oxford 3.000+
             const dict = (typeof global.VA_DICTIONARY_CORE === 'object' && global.VA_DICTIONARY_CORE) ? global.VA_DICTIONARY_CORE : {};
-            return dict[key] || null;
+            if (dict[key]) return dict[key];
+
+            // 2. Tra trong kho 200 Phrasal Verbs của hệ thống
+            const pvList = Array.isArray(global.VA_PHRASAL_VERBS) ? global.VA_PHRASAL_VERBS : [];
+            const pvMatch = pvList.find(pv => pv && normalizeWord(pv.term) === key);
+            if (pvMatch) {
+                return {
+                    term: pvMatch.term,
+                    pos: pvMatch.pos || 'phr.v',
+                    level: pvMatch.level || 'A1',
+                    ipa: pvMatch.ipa || '',
+                    vi: pvMatch.vi || '',
+                    example: pvMatch.example || '',
+                    exampleIpa: pvMatch.exampleIpa || '',
+                    exampleVi: pvMatch.exampleVi || '',
+                    note: pvMatch.note || '',
+                    topic: pvMatch.topic || pvMatch.category || '',
+                    separable: typeof pvMatch.separable === 'boolean' ? pvMatch.separable : null,
+                    isPhrasalVerb: true
+                };
+            }
+
+            // 3. Dự phòng tra trong lộ trình 1000 từ cốt lõi (VA_WARMUP_PACKS)
+            const packs = Array.isArray(global.VA_WARMUP_PACKS) ? global.VA_WARMUP_PACKS : [];
+            for (const pack of packs) {
+                const words = Array.isArray(pack && pack.words) ? pack.words : [];
+                const found = words.find(w => w && normalizeWord(w.term) === key);
+                if (found) {
+                    return {
+                        term: found.term,
+                        pos: found.pos || '',
+                        level: found.level || 'A1',
+                        ipa: found.ipa || '',
+                        vi: found.vi || '',
+                        example: found.example || '',
+                        exampleIpa: found.exampleIpa || '',
+                        exampleVi: found.exampleVi || '',
+                        note: '',
+                        isWarmupFallback: true
+                    };
+                }
+            }
+
+            return null;
         },
 
         // Quét câu ví dụ trong lộ trình bài học (có chống lộ đáp án khi đang ở phòng Luyện dịch)
         findLessonExamples(word, limit = 12) {
-            const key = normalizeWord(word);
-            if (!key || key.length < 2) return [];
+            const wordRegex = buildWordRegex(word, 'i');
+            if (!wordRegex) return [];
 
             const structs = (typeof SENTENCE_STRUCTURES !== 'undefined' && Array.isArray(SENTENCE_STRUCTURES))
                 ? SENTENCE_STRUCTURES
@@ -170,8 +299,6 @@
             const activeStructId = (inPractice && appState && appState.practiceMode === 'structure') ? appState.selectedStructureId : null;
             const activeSitIndex = (inPractice && appState && appState.practiceMode === 'structure') ? Number(appState.currentSituationIndex) : -1;
 
-            const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const wordRegex = new RegExp(`\\b${escaped}(s|es|ed|ing)?\\b`, 'i');
             const matches = [];
 
             for (const st of structs) {
@@ -247,12 +374,12 @@
 
             const baseMeaning = offlineEntry ? `${offlineEntry.pos || ''} - ${offlineEntry.vi || ''}` : '';
             const prompt = `Bạn là từ điển Anh-Việt chuẩn sư phạm cho người Việt học trình độ A1-B1.
-Hãy phân tích từ tiếng Anh: "${word}" ${baseMeaning ? `(nghĩa cơ bản: ${baseMeaning})` : ''}.
+Hãy phân tích từ/cụm tiếng Anh: "${word}" ${baseMeaning ? `(nghĩa cơ bản: ${baseMeaning})` : ''}.
 Trả về DUY NHẤT một JSON hợp lệ (không thêm markdown) theo đúng cấu trúc:
 {
   "word": "${word}",
   "senses": [
-    { "pos": "n/v/adj/adv...", "vi": "nghĩa tiếng Việt ngắn gọn", "enEx": "câu ví dụ tiếng Anh ngắn tự nhiên", "viEx": "dịch tiếng Việt" }
+    { "pos": "n/v/adj/adv/phr.v...", "vi": "nghĩa tiếng Việt ngắn gọn", "enEx": "câu ví dụ tiếng Anh ngắn tự nhiên", "viEx": "dịch tiếng Việt" }
   ],
   "collocations": [
     { "en": "cụm từ hay đi kèm", "vi": "nghĩa tiếng Việt" }
@@ -315,7 +442,7 @@ QUY TẮC BẮT BUỘC:
         try {
             const bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
             const target = normalizeWord(word);
-            return bank.some(v => normalizeWord(v.en) === target);
+            return bank.some(v => normalizeWord(v && v.en) === target);
         } catch (e) {
             return false;
         }
@@ -431,7 +558,8 @@ QUY TẮC BẮT BUỘC:
         return `<div class="space-y-4">${sensesHtml}${collocationsHtml}${synAntHtml}${noteHtml}</div>`;
     }
 
-    function renderRelatedPhrasalVerbsHTML(word) {
+    function renderRelatedPhrasalVerbsHTML(word, entry) {
+        if (entry && entry.isPhrasalVerb) return '';
         const key = normalizeWord(word);
         const list = (global.VA_PHRASAL_VERBS_BY_BASE && global.VA_PHRASAL_VERBS_BY_BASE[key]) || [];
         if (list.length === 0) return '';
@@ -575,6 +703,7 @@ QUY TẮC BẮT BUỘC:
         closeWordDetailModal();
 
         const encoded = encodeURIComponent(word);
+        const externalSlug = encodeURIComponent(word.toLowerCase().replace(/\s+/g, '-'));
         const entry = WordDetailService.getOfflineEntry(word);
         const lessonMatches = WordDetailService.findLessonExamples(word, 12);
         const cachedAI = await WordDetailService.getCached(word);
@@ -582,10 +711,39 @@ QUY TẮC BẮT BUỘC:
 
         const saveBtnHtml = isSaved
             ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`
-            : `<button type="button" onclick="if(typeof saveDictSearchWord==='function'){saveDictSearchWord('${encoded}', this);}else if(typeof window.saveWordToVocabBank==='function'){window.saveWordToVocabBank('${escHtml(word).replace(/'/g, "\\'")}', '${escHtml(entry ? entry.vi : '').replace(/'/g, "\\'")}', this);}"
+            : `<button type="button" onclick="vaWdSaveWord('${encoded}', this)"
                 class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 font-bold text-xs inline-flex items-center gap-1 transition-all cursor-pointer">
                 <i class="fa-solid fa-plus text-[10px]"></i>Lưu từ
                </button>`;
+
+        const separableBadgeHtml = (entry && typeof entry.separable === 'boolean')
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">${entry.separable ? 'Tách được' : 'Không tách'}</span>`
+            : '';
+
+        const encEntryExample = entry && entry.example ? encodeURIComponent(entry.example) : '';
+        const offlineCardHtml = entry ? `
+            <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/70 space-y-2">
+                <p class="text-sm sm:text-base font-extrabold text-emerald-700">${escHtml(entry.vi)}</p>
+                ${entry.example ? `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="space-y-0.5 min-w-0">
+                            <p class="text-xs sm:text-sm font-semibold text-slate-800 italic">"${escHtml(entry.example)}"</p>
+                            ${entry.exampleIpa ? `<p class="font-mono text-[11px] text-indigo-600/90 break-words">${escHtml(entry.exampleIpa)}</p>` : ''}
+                            ${entry.exampleVi ? `<p class="text-xs text-slate-500">${escHtml(entry.exampleVi)}</p>` : ''}
+                        </div>
+                        <button type="button" onclick="vaWdSpeak('${encEntryExample}', this, 0.85)"
+                            class="w-7 h-7 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200 flex items-center justify-center shrink-0 transition-all cursor-pointer" title="Nghe câu ví dụ">
+                            <i class="fa-solid fa-volume-low text-[11px]"></i>
+                        </button>
+                    </div>
+                ` : ''}
+                ${entry.note ? `
+                    <p class="text-[11px] text-amber-900 bg-amber-50/90 border border-amber-200/80 rounded-xl px-2.5 py-1.5 leading-relaxed">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>${escHtml(entry.note)}
+                    </p>
+                ` : ''}
+            </div>
+        ` : '';
 
         const INITIAL_SHOW = 3;
         const primaryMatches = lessonMatches.slice(0, INITIAL_SHOW);
@@ -640,6 +798,7 @@ QUY TẮC BẮT BUỘC:
                             <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">${escHtml(word)}</h3>
                             ${entry && entry.pos ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600">${escHtml(entry.pos)}</span>` : ''}
                             ${entry && entry.level ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-50 text-indigo-700">${escHtml(entry.level)}</span>` : ''}
+                            ${separableBadgeHtml}
                         </div>
                         ${entry && entry.ipa ? `<p class="font-mono text-xs text-indigo-600">${escHtml(entry.ipa)}</p>` : ''}
                     </div>
@@ -659,13 +818,8 @@ QUY TẮC BẮT BUỘC:
                 <!-- NỘI DUNG CUỘN -->
                 <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
                     <!-- Nghĩa cốt lõi Offline -->
-                    ${entry ? `
-                        <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/70 space-y-1.5">
-                            <p class="text-sm sm:text-base font-extrabold text-emerald-700">${escHtml(entry.vi)}</p>
-                            ${entry.example ? `<p class="text-xs text-slate-600 italic">"${escHtml(entry.example)}"</p>` : ''}
-                        </div>
-                    ` : ''}
-                    ${renderRelatedPhrasalVerbsHTML(word)}
+                    ${offlineCardHtml}
+                    ${renderRelatedPhrasalVerbsHTML(word, entry)}
 
                     <!-- TẦNG 2: PHÂN TÍCH CHUYÊN SÂU AI + CACHE -->
                     <div id="va-wd-ai-section">${aiSectionHtml}</div>
@@ -678,10 +832,10 @@ QUY TẮC BẮT BUỘC:
                 <div class="px-5 py-3 border-t border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500 shrink-0">
                     <span>Tra cứu mở rộng:</span>
                     <div class="flex items-center gap-3">
-                        <a href="https://www.oxfordlearnersdictionaries.com/definition/english/${encoded}" target="_blank" rel="noopener" class="text-indigo-600 hover:underline inline-flex items-center gap-1">
+                        <a href="https://www.oxfordlearnersdictionaries.com/definition/english/${externalSlug}" target="_blank" rel="noopener" class="text-indigo-600 hover:underline inline-flex items-center gap-1">
                             Oxford <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                         </a>
-                        <a href="https://dictionary.cambridge.org/dictionary/english/${encoded}" target="_blank" rel="noopener" class="text-indigo-600 hover:underline inline-flex items-center gap-1">
+                        <a href="https://dictionary.cambridge.org/dictionary/english/${externalSlug}" target="_blank" rel="noopener" class="text-indigo-600 hover:underline inline-flex items-center gap-1">
                             Cambridge <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                         </a>
                     </div>
@@ -702,6 +856,7 @@ QUY TẮC BẮT BUỘC:
     global.closeWordDetailModal = closeWordDetailModal;
     global.triggerDeepWordAI = triggerDeepWordAI;
     global.vaWdSpeak = vaWdSpeak;
+    global.vaWdSaveWord = vaWdSaveWord;
     global.vaWdRevealSpoiler = vaWdRevealSpoiler;
     global.vaWdToggleExtraLessons = vaWdToggleExtraLessons;
     global.openGeminiSettingsFromModal = openGeminiSettingsFromModal;

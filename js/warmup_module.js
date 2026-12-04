@@ -1089,8 +1089,8 @@
         const speakWord = safeJsStr(it.term);
         const speakEx = safeJsStr(it.example);
         const audioIdSafe = safeJsStr(it.audioId || '');
-        const detailBtn = !isPv && typeof global.openWordDetailModal === 'function'
-            ? `<button type="button" onclick="event.stopPropagation(); openWordDetailModal('${speakWord}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 text-[11px] font-bold transition-all cursor-pointer" title="Mở Từ điển 3K">Chi tiết</button>`
+        const detailBtn = typeof global.openWordDetailModal === 'function'
+            ? `<button type="button" onclick="event.stopPropagation(); openWordDetailModal('${speakWord}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 text-[11px] font-bold transition-all cursor-pointer" title="${isPv ? 'Xem chi tiết cụm động từ' : 'Mở Từ điển 3K'}">Chi tiết</button>`
             : '';
 
         return `
@@ -1101,7 +1101,6 @@
                             <span class="font-extrabold text-base ${isPv ? 'text-indigo-900' : 'text-slate-900'}">${esc(it.term)}</span>
                             ${it.pos ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-bold text-slate-600">${esc(it.pos)}</span>` : ''}
                             ${it.ipa ? `<span class="font-mono text-xs text-indigo-600">${esc(it.ipa)}</span>` : ''}
-                            ${isPv ? `<span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-extrabold">Phrasal Verb</span>` : ''}
                         </div>
                         <p class="text-xs sm:text-sm font-bold text-emerald-700">${esc(it.vi)}</p>
                     </div>

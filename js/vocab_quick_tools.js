@@ -86,7 +86,7 @@
             }
         }
 
-        // 2. Gộp thêm kho 153 Phrasal Verbs (window.VA_PHRASAL_VERBS)
+        // 2. Gộp thêm kho 200 Phrasal Verbs (window.VA_PHRASAL_VERBS)
         const pvList = Array.isArray(window.VA_PHRASAL_VERBS) ? window.VA_PHRASAL_VERBS : [];
         for (const pv of pvList) {
             if (!pv || !pv.term) continue;

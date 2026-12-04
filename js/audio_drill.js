@@ -126,14 +126,14 @@ function buildAudioDrillCoreHTML(displayTitle, totalCount, isModal = false) {
     return `
         <div class="${isModal ? 'bg-slate-50 rounded-t-3xl sm:rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-fade-in' : 'bg-white rounded-3xl border border-slate-200/90 shadow-md overflow-hidden'}">
             <!-- Header -->
-            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-700 px-5 py-4 text-white flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-2xl bg-white/15 flex items-center justify-center text-base shrink-0">
+            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-700 px-4 sm:px-5 py-4 text-white flex items-start justify-between gap-2.5">
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                    <div class="w-9 h-9 rounded-2xl bg-white/15 flex items-center justify-center text-base shrink-0 mt-0.5">
                         <i class="fa-solid fa-headphones text-amber-300"></i>
                     </div>
-                    <div class="min-w-0">
-                        <h3 class="font-extrabold text-sm sm:text-base leading-tight truncate">${headerPrefix} • ${esc(displayTitle)}</h3>
-                        <p id="ad-subtitle-text" class="text-[11px] text-indigo-200 truncate">${subtitleText}</p>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-extrabold text-sm sm:text-base leading-snug break-words">${headerPrefix} • ${esc(displayTitle)}</h3>
+                        <p id="ad-subtitle-text" class="text-[11px] text-indigo-200 leading-snug break-words mt-0.5">${subtitleText}</p>
                     </div>
                 </div>
                 ${isModal ? `

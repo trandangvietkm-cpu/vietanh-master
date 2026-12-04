@@ -4,11 +4,14 @@
  * - Chế độ 1 (Mặc định): Nghe & Đáp tốc độ — mặc định ẩn chữ để luyện tai, đồng hồ đếm ngược 2.5s trả lời to,
  *   công tắc "Tự dừng ở câu hỏi" cho người mới A1.
  * - Chế độ 2: Truyện gốc đồng bộ phụ đề — chạy sáng từng câu theo timestamp MP3, chạm câu để Shadowing,
- *   lặp 1 câu, tô sáng từ vựng trọng tâm & lưu 1 chạm sang Sổ tay SRS.
- * - Tốc độ 0.85x / 1.0x / 1.15x, nút lặp lại liên tục toàn bài ở cả 2 tab, hiển thị full màn hình trên điện thoại.
+ *   lặp 1 câu, tô sáng từ vựng trọng tâm & thẻ tra từ ghim nổi ngay trên thanh điều khiển đáy (tra im lặng khi đang phát).
+ * - Lặp xuyên màn hình khóa (audio.loop + Media Session API), nút Câu trước / Câu sau, nút Tốc độ 1 chạm,
+ *   Header tách dòng không cắt chữ & full màn hình trên điện thoại.
  */
 (function (global) {
     const PROGRESS_KEY = 'va_ministory_progress_v1';
+    const SPEED_KEY = 'va_ministory_speed_v1';
+    const SPEED_OPTIONS = [0.75, 0.85, 1.0, 1.15];
 
     let msProgress = {
         completedIds: [], // ['ms_warmup_week_1', ...]
@@ -21,8 +24,8 @@
         showEn: false,            // Trong chế độ qa mặc định ẩn EN; story luôn hiện EN
         showVi: false,            // Mặc định ẩn VI để luyện nghe trước
         autoPauseQuestion: false, // Tự dừng ngay sau khi kết thúc câu hỏi
-        speed: 1.0,               // 0.85 | 1.0 | 1.15
-        loopAll: false,           // Phát lặp lại liên tục toàn bài (áp dụng cả 2 tab)
+        speed: 1.0,               // 0.75 | 0.85 | 1.0 | 1.15
+        loopAll: false,           // Phát lặp lại liên tục toàn bài xuyên màn hình khóa (cả 2 tab)
         loopSegIdx: -1,           // >= 0 nếu đang lặp 1 câu cụ thể (Shadowing)
         activeSegIdx: -1,
         inPauseWindow: false,
@@ -33,6 +36,7 @@
         engine: 'mp3',            // 'mp3' | 'tts'
         isPlaying: false,
         audio: null,
+        prevAudioTime: 0,
         rafId: null,
         ttsTimer: null,
         ttsCountdownInterval: null,
@@ -94,6 +98,21 @@
         } catch (e) {}
     }
 
+    function loadSavedSpeed() {
+        try {
+            const saved = Number(localStorage.getItem(SPEED_KEY));
+            if (SPEED_OPTIONS.some(s => Math.abs(s - saved) < 0.01)) {
+                return saved;
+            }
+        } catch (e) {}
+        return 1.0;
+    }
+
+    function formatSpeedLabel(spd) {
+        const n = Number(spd) || 1.0;
+        return (Math.abs(n - Math.round(n)) < 0.001 ? String(Math.round(n)) : String(n)) + 'x';
+    }
+
     function isCompleted(id) {
         loadProgress();
         return msProgress.completedIds.includes(id);
@@ -149,6 +168,19 @@
         return `${m}:${String(r).padStart(2, '0')}`;
     }
 
+    function extractHeaderPills(ms) {
+        if (!ms) return [];
+        if (Array.isArray(ms.tags) && ms.tags.length > 0) {
+            return ms.tags.map(t => String(t || '').trim()).filter(Boolean);
+        }
+        const raw = String(ms.subtitle || '').trim();
+        if (!raw) return [];
+        return raw
+            .split(/[•·|&]+/)
+            .map(part => part.replace(/^tổng\s*ôn(\s*phản\s*xạ)?\s*/i, '').trim())
+            .filter(Boolean);
+    }
+
     function getSegments() {
         if (!player.activeStory) return [];
         return player.mode === 'story'
@@ -163,23 +195,111 @@
             : (player.activeStory.audioListenAnswer || '');
     }
 
-    // Tô sáng các từ vựng & Phrasal Verbs mục tiêu trong câu tiếng Anh (bấm vào để nghe & lưu SRS)
+    function getCurrentSegmentIndex() {
+        const segs = getSegments();
+        if (!segs.length) return -1;
+        if (player.activeSegIdx >= 0 && player.activeSegIdx < segs.length) {
+            return player.activeSegIdx;
+        }
+        if (player.engine === 'mp3' && player.audio) {
+            const t = player.audio.currentTime || 0;
+            for (let i = segs.length - 1; i >= 0; i--) {
+                if (t >= (segs[i].start || 0) - 0.05) return i;
+            }
+        }
+        return -1;
+    }
+
+    // ==================== MEDIA SESSION API (ĐIỀU KHIỂN NGOÀI MÀN HÌNH KHÓA) ====================
+    function setupMediaSession() {
+        if (!('mediaSession' in navigator) || !player.activeStory) return;
+        const ms = player.activeStory;
+        const modeLabel = player.mode === 'story' ? 'Truyện gốc (Shadowing)' : 'Nghe & Đáp tốc độ';
+
+        try {
+            if (typeof global.MediaMetadata === 'function') {
+                navigator.mediaSession.metadata = new global.MediaMetadata({
+                    title: ms.title || 'Mini-Story',
+                    artist: 'ViệtAnh Master • Mini-Story',
+                    album: `${modeLabel}${ms.titleVi ? ' • ' + ms.titleVi : ''}`
+                });
+            }
+        } catch (e) {}
+
+        const bindHandler = (action, fn) => {
+            try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {}
+        };
+
+        bindHandler('play', () => {
+            if (!player.isPlaying) togglePlay();
+        });
+        bindHandler('pause', () => {
+            if (player.isPlaying) pausePlayback();
+        });
+        bindHandler('previoustrack', () => prevSegment());
+        bindHandler('nexttrack', () => nextSegment());
+        bindHandler('seekbackward', () => prevSegment());
+        bindHandler('seekforward', () => nextSegment());
+        bindHandler('seekto', (details) => {
+            if (player.engine === 'mp3' && player.audio && details && typeof details.seekTime === 'number') {
+                const dur = player.audio.duration || 0;
+                const clamped = Math.max(0, Math.min(dur, details.seekTime));
+                player.audio.currentTime = clamped;
+                player.prevAudioTime = clamped;
+                player.lastTriggeredPauseSeg = -1;
+                player.waitingAfterQuestion = false;
+                updateProgressBarUI();
+                updateMediaSessionPositionState();
+            }
+        });
+
+        updateMediaSessionState();
+        updateMediaSessionPositionState();
+    }
+
+    function updateMediaSessionState() {
+        if (!('mediaSession' in navigator)) return;
+        try {
+            navigator.mediaSession.playbackState = player.isPlaying ? 'playing' : 'paused';
+        } catch (e) {}
+    }
+
+    function updateMediaSessionPositionState() {
+        if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') return;
+        if (player.engine !== 'mp3' || !player.audio || !Number.isFinite(player.audio.duration) || player.audio.duration <= 0) return;
+        try {
+            navigator.mediaSession.setPositionState({
+                duration: player.audio.duration,
+                playbackRate: player.audio.playbackRate || player.speed || 1.0,
+                position: Math.min(player.audio.duration, Math.max(0, player.audio.currentTime || 0))
+            });
+        } catch (e) {}
+    }
+
+    function clearMediaSession() {
+        if (!('mediaSession' in navigator)) return;
+        try {
+            navigator.mediaSession.playbackState = 'none';
+            ['play', 'pause', 'previoustrack', 'nexttrack', 'seekbackward', 'seekforward', 'seekto'].forEach(act => {
+                try { navigator.mediaSession.setActionHandler(act, null); } catch (e) {}
+            });
+        } catch (e) {}
+    }
+
+    // Tô sáng các từ vựng & Phrasal Verbs mục tiêu trong câu tiếng Anh (bấm vào để tra & lưu SRS)
     function highlightTargetWordsHTML(sentence, targetWords) {
         if (!sentence) return '';
         if (!Array.isArray(targetWords) || targetWords.length === 0) return esc(sentence);
 
-        // Sắp xếp cụm dài trước (vd: "wake up", "pay for") rồi mới đến từ đơn
         const sorted = [...targetWords]
             .filter(w => w && w.term)
             .sort((a, b) => b.term.length - a.term.length);
 
         const patterns = [];
-        const termLookup = new Map();
 
         sorted.forEach(w => {
             const base = w.term.trim();
             const lower = base.toLowerCase();
-            // Hỗ trợ nhận diện thêm dạng chia s/es/ed/ing đơn giản cho động từ & phrasal verb
             const parts = lower.split(/\s+/);
             let regexPart = '';
             if (parts.length === 2) {
@@ -191,7 +311,6 @@
                 regexPart = `${wEsc}(?:s|es|ed|d|ing)?`;
             }
             patterns.push(regexPart);
-            termLookup.set(lower, w);
         });
 
         if (patterns.length === 0) return esc(sentence);
@@ -205,7 +324,6 @@
             const matchedText = match[0];
             const matchedLower = matchedText.toLowerCase();
 
-            // Tìm đúng targetWord gốc
             let matchedObj = null;
             for (const w of sorted) {
                 const tLow = w.term.toLowerCase();
@@ -227,7 +345,7 @@
                 const pillCls = isPv
                     ? 'bg-indigo-100/90 hover:bg-indigo-200 text-indigo-800 border-b-2 border-indigo-400'
                     : 'bg-amber-100/75 hover:bg-amber-200 text-slate-900 border-b-2 border-amber-400/80';
-                result += `<span onclick="event.stopPropagation(); window.VA_MINISTORY.inspectWord('${safeJs(matchedObj.term)}')" class="px-1 rounded-md cursor-pointer transition-all font-extrabold ${pillCls}" title="Chạm để nghe &amp; lưu từ '${esc(matchedObj.term)}'">${esc(matchedText)}</span>`;
+                result += `<span onclick="event.stopPropagation(); window.VA_MINISTORY.inspectWord('${safeJs(matchedObj.term)}')" class="px-1 rounded-md cursor-pointer transition-all font-extrabold ${pillCls}" title="Chạm để tra &amp; lưu từ '${esc(matchedObj.term)}'">${esc(matchedText)}</span>`;
             } else {
                 result += esc(matchedText);
             }
@@ -265,7 +383,6 @@
                 return;
             }
 
-            // Tìm câu ví dụ trong truyện chứa từ này
             const seg = (ms.storySegments || []).find(s => s.en.toLowerCase().includes(low.split(' ')[0])) || ms.storySegments?.[0];
             bank.unshift({
                 id: 'ms_v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -303,6 +420,10 @@
 
     function speakSingleWord(term, btnEl = null) {
         if (!term) return;
+        // Nếu người dùng chủ động bấm nút loa trên thẻ tra từ khi bài nghe đang phát -> tạm dừng bài để không đọc chen giọng
+        if (player.isPlaying) {
+            pausePlayback();
+        }
         if (typeof global.speakText === 'function') {
             global.speakText(term, btnEl, 0.9, { forceTTS: true });
         } else if ('speechSynthesis' in window) {
@@ -345,6 +466,7 @@
             } catch (e) {}
         }
         updatePlayButtonUI();
+        updateMediaSessionState();
     }
 
     function initAudioForCurrentMode() {
@@ -353,11 +475,11 @@
         player.loopSegIdx = -1;
         player.lastTriggeredPauseSeg = -1;
         player.ttsSegIdx = 0;
+        player.prevAudioTime = 0;
 
         const ms = player.activeStory;
         if (!ms) return;
 
-        // Nếu audioReady = true thì ưu tiên phát MP3 ElevenLabs; nếu chưa có MP3 thì dùng chế độ TTS Preview
         const shouldTryMp3 = Boolean(ms.audioReady && getAudioUrl());
         player.engine = shouldTryMp3 ? 'mp3' : 'tts';
 
@@ -366,6 +488,7 @@
             player.audio = null;
             try {
                 oldAudio.pause();
+                oldAudio.loop = false;
                 oldAudio.removeAttribute('src');
                 oldAudio.load();
             } catch (e) {}
@@ -376,27 +499,66 @@
             audio.preload = 'metadata';
             audio.playbackRate = player.speed;
             audio.playsInline = true;
+            // Bật loop gốc của trình duyệt để phát lặp liên tục xuyên màn hình khóa
+            audio.loop = Boolean(player.loopAll);
 
             audio.addEventListener('loadedmetadata', () => {
                 if (player.audio !== audio) return;
                 updateProgressBarUI();
+                updateMediaSessionPositionState();
             });
+
+            audio.addEventListener('play', () => {
+                if (player.audio !== audio) return;
+                player.isPlaying = true;
+                updatePlayButtonUI();
+                updateMediaSessionState();
+                updateMediaSessionPositionState();
+                startMp3SyncLoop();
+            });
+
+            audio.addEventListener('pause', () => {
+                if (player.audio !== audio) return;
+                player.isPlaying = false;
+                if (player.rafId) {
+                    cancelAnimationFrame(player.rafId);
+                    player.rafId = null;
+                }
+                updatePlayButtonUI();
+                updateMediaSessionState();
+                updateMediaSessionPositionState();
+            });
+
+            audio.addEventListener('timeupdate', () => {
+                if (player.audio !== audio) return;
+                const t = audio.currentTime || 0;
+                const dur = audio.duration || 0;
+                // Phát hiện vòng lặp mới khi audio.loop = true để ghi nhận thêm 1 lượt & đặt lại nhịp câu hỏi
+                if (player.loopAll && audio.loop && dur > 3 && player.prevAudioTime > dur - 2.5 && t < 1.5) {
+                    player.lastTriggeredPauseSeg = -1;
+                    player.waitingAfterQuestion = false;
+                    player.inPauseWindow = false;
+                    player.pauseRemaining = 0;
+                    player.activeSegIdx = -1;
+                    markCompleted(player.activeStory, !document.hidden);
+                }
+                player.prevAudioTime = t;
+            });
+
             audio.addEventListener('ended', () => {
                 if (player.audio !== audio) return;
-                markCompleted(player.activeStory, true);
+                markCompleted(player.activeStory, !document.hidden);
                 if (player.loopAll && player.activeStory) {
                     player.lastTriggeredPauseSeg = -1;
                     player.waitingAfterQuestion = false;
                     player.inPauseWindow = false;
                     player.pauseRemaining = 0;
                     player.activeSegIdx = -1;
+                    player.prevAudioTime = 0;
+                    audio.loop = true;
                     audio.currentTime = 0;
                     audio.playbackRate = player.speed;
                     const p = audio.play();
-                    player.isPlaying = true;
-                    updatePlayButtonUI();
-                    updateProgressBarUI();
-                    startMp3SyncLoop();
                     if (p && typeof p.catch === 'function') {
                         p.catch(() => {
                             if (player.audio !== audio) return;
@@ -412,11 +574,11 @@
                     player.rafId = null;
                 }
                 updatePlayButtonUI();
+                updateMediaSessionState();
             });
+
             audio.addEventListener('error', () => {
-                // Bỏ qua sự kiện error từ đối tượng audio cũ đã bị gỡ khi chuyển tab
                 if (player.audio !== audio) return;
-                // Nếu file MP3 thực sự chưa tồn tại trên đĩa/server -> tự hạ mượt về giọng máy TTS
                 player.engine = 'tts';
                 player.isPlaying = false;
                 renderEngineBanner();
@@ -426,6 +588,8 @@
 
             player.audio = audio;
         }
+
+        setupMediaSession();
     }
 
     function startMp3SyncLoop() {
@@ -442,6 +606,7 @@
                 const endLimit = lSeg.pauseEnd || lSeg.end;
                 if (t >= endLimit - 0.04) {
                     player.audio.currentTime = lSeg.start;
+                    player.prevAudioTime = lSeg.start;
                 }
             }
 
@@ -463,7 +628,7 @@
                 }
             }
 
-            // 3. Công tắc "Tự dừng ở câu hỏi" (cho người mới A1 có thêm thời gian bật miệng trả lời)
+            // 3. Công tắc "Tự dừng ở câu hỏi"
             if (
                 player.mode === 'qa' &&
                 player.autoPauseQuestion &&
@@ -474,13 +639,12 @@
                 player.lastTriggeredPauseSeg !== foundIdx
             ) {
                 player.lastTriggeredPauseSeg = foundIdx;
-                player.audio.pause();
-                player.isPlaying = false;
                 player.waitingAfterQuestion = true;
                 player.pausedQuestionSegIdx = foundIdx;
                 player.activeSegIdx = foundIdx;
                 player.inPauseWindow = true;
                 player.pauseRemaining = 0;
+                player.audio.pause();
                 updatePlayButtonUI();
                 updateStageAndTranscriptUI();
                 updateProgressBarUI();
@@ -499,12 +663,26 @@
             }
             updateProgressBarUI();
 
-            if (player.isPlaying) {
+            if (player.isPlaying && !document.hidden) {
                 player.rafId = requestAnimationFrame(tick);
+            } else {
+                player.rafId = null;
             }
         };
 
         player.rafId = requestAnimationFrame(tick);
+    }
+
+    function handleVisibilityChange() {
+        if (!document.hidden && player.engine === 'mp3' && player.audio) {
+            if (!player.audio.paused) {
+                player.isPlaying = true;
+                updatePlayButtonUI();
+                startMp3SyncLoop();
+            } else {
+                updateProgressBarUI();
+            }
+        }
     }
 
     // ==================== CHẾ ĐỘ PHÁT THỬ GIỌNG MÁY (TTS PREVIEW KHI CHƯA CÓ MP3) ====================
@@ -571,7 +749,6 @@
                     return;
                 }
 
-                // Đếm ngược 2.5 giây trả lời
                 const pauseMs = Math.round((Number(seg.pauseAfter) || 2.5) * 1000);
                 const startedAt = Date.now();
                 player.inPauseWindow = true;
@@ -614,7 +791,7 @@
         window.speechSynthesis.speak(utter);
     }
 
-    // ==================== ĐIỀU KHIỂN PHÁT / TẠM DỪNG / TUA ====================
+    // ==================== ĐIỀU KHIỂN PHÁT / TẠM DỪNG / CHUYỂN CÂU ====================
     function togglePlay() {
         if (player.waitingAfterQuestion) {
             continueAfterQuestion();
@@ -628,9 +805,11 @@
         if (player.engine === 'mp3' && player.audio) {
             const audioRef = player.audio;
             audioRef.playbackRate = player.speed;
+            audioRef.loop = Boolean(player.loopAll);
             const p = audioRef.play();
             player.isPlaying = true;
             updatePlayButtonUI();
+            updateMediaSessionState();
             startMp3SyncLoop();
             if (p && typeof p.catch === 'function') {
                 p.catch((err) => {
@@ -672,6 +851,7 @@
             try { window.speechSynthesis.cancel(); } catch (e) {}
         }
         updatePlayButtonUI();
+        updateMediaSessionState();
     }
 
     function continueAfterQuestion() {
@@ -685,15 +865,42 @@
             const nextSeg = segs[qIdx + 1];
             if (nextSeg) {
                 player.audio.currentTime = nextSeg.start;
+                player.prevAudioTime = nextSeg.start;
             }
             player.audio.playbackRate = player.speed;
-            player.audio.play();
+            player.audio.loop = Boolean(player.loopAll);
+            const p = player.audio.play();
             player.isPlaying = true;
             updatePlayButtonUI();
             startMp3SyncLoop();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
         } else {
             playTtsFromIndex(qIdx + 1);
         }
+    }
+
+    function prevSegment() {
+        const segs = getSegments();
+        if (!segs.length) return;
+        const curIdx = getCurrentSegmentIndex();
+        if (curIdx < 0) {
+            jumpToSegment(0);
+            return;
+        }
+        // Nếu đang ở khoảng nghỉ hoặc tự dừng sau câu hỏi -> nghe lại trọn vẹn chính câu hỏi đó
+        if (player.inPauseWindow || player.waitingAfterQuestion) {
+            jumpToSegment(curIdx);
+            return;
+        }
+        jumpToSegment(Math.max(0, curIdx - 1));
+    }
+
+    function nextSegment() {
+        const segs = getSegments();
+        if (!segs.length) return;
+        const curIdx = getCurrentSegmentIndex();
+        const targetIdx = curIdx < 0 ? 0 : Math.min(segs.length - 1, curIdx + 1);
+        jumpToSegment(targetIdx);
     }
 
     function seekRelative(deltaSec) {
@@ -701,24 +908,27 @@
             const dur = player.audio.duration || 0;
             const next = Math.max(0, Math.min(dur, (player.audio.currentTime || 0) + deltaSec));
             player.audio.currentTime = next;
+            player.prevAudioTime = next;
             player.lastTriggeredPauseSeg = -1;
             player.waitingAfterQuestion = false;
             updateProgressBarUI();
+            updateMediaSessionPositionState();
         } else {
-            const segs = getSegments();
-            const step = deltaSec < 0 ? -1 : 1;
-            const nextIdx = Math.max(0, Math.min(segs.length - 1, Math.max(0, player.activeSegIdx) + step));
-            playTtsFromIndex(nextIdx);
+            if (deltaSec < 0) prevSegment();
+            else nextSegment();
         }
     }
 
     function seekByPercent(pct) {
         const segs = getSegments();
         if (player.engine === 'mp3' && player.audio && player.audio.duration) {
-            player.audio.currentTime = (Number(pct) / 100) * player.audio.duration;
+            const next = (Number(pct) / 100) * player.audio.duration;
+            player.audio.currentTime = next;
+            player.prevAudioTime = next;
             player.lastTriggeredPauseSeg = -1;
             player.waitingAfterQuestion = false;
             updateProgressBarUI();
+            updateMediaSessionPositionState();
         } else if (segs.length > 0) {
             const idx = Math.min(segs.length - 1, Math.floor((Number(pct) / 100) * segs.length));
             playTtsFromIndex(idx);
@@ -730,18 +940,40 @@
         const seg = segs[idx];
         if (!seg) return;
 
+        if (player.loopSegIdx >= 0 && player.loopSegIdx !== idx) {
+            player.loopSegIdx = -1;
+            renderTranscriptList();
+        }
+
         player.waitingAfterQuestion = false;
+        player.inPauseWindow = false;
+        player.pauseRemaining = 0;
         player.lastTriggeredPauseSeg = -1;
         player.activeSegIdx = idx;
 
         if (player.engine === 'mp3' && player.audio) {
-            player.audio.currentTime = seg.start;
-            player.audio.playbackRate = player.speed;
-            player.audio.play();
+            const audioRef = player.audio;
+            const startTime = Number(seg.start) || 0;
+            audioRef.currentTime = startTime;
+            player.prevAudioTime = startTime;
+            audioRef.playbackRate = player.speed;
+            audioRef.loop = Boolean(player.loopAll);
+            const p = audioRef.play();
             player.isPlaying = true;
             updatePlayButtonUI();
             updateStageAndTranscriptUI();
+            updateProgressBarUI();
+            updateMediaSessionPositionState();
             startMp3SyncLoop();
+            if (p && typeof p.catch === 'function') {
+                p.catch((err) => {
+                    if (player.audio !== audioRef) return;
+                    if (err && err.name === 'AbortError') return;
+                    player.engine = 'tts';
+                    renderEngineBanner();
+                    playTtsFromIndex(idx);
+                });
+            }
         } else {
             playTtsFromIndex(idx);
         }
@@ -753,11 +985,14 @@
             player.loopSegIdx = -1;
             renderTranscriptList();
         }
+        if (player.audio) {
+            player.audio.loop = Boolean(player.loopAll);
+        }
         renderLoopAllButton();
         if (typeof global.showToast === 'function') {
             global.showToast(
                 player.loopAll
-                    ? '🔁 Đã bật phát lặp lại liên tục toàn bài!'
+                    ? '🔁 Đã bật phát lặp liên tục (hỗ trợ phát nền khi khóa màn hình)!'
                     : 'Đã tắt phát lặp lại liên tục.',
                 'info'
             );
@@ -771,6 +1006,7 @@
         } else {
             if (player.loopAll) {
                 player.loopAll = false;
+                if (player.audio) player.audio.loop = false;
                 renderLoopAllButton();
             }
             player.loopSegIdx = idx;
@@ -780,10 +1016,21 @@
         renderTranscriptList();
     }
 
+    function cycleSpeed() {
+        const idx = SPEED_OPTIONS.findIndex(s => Math.abs(s - player.speed) < 0.01);
+        const nextSpd = SPEED_OPTIONS[(idx + 1) % SPEED_OPTIONS.length];
+        setSpeed(nextSpd);
+    }
+
     function setSpeed(spd) {
-        player.speed = Number(spd) || 1.0;
-        if (player.audio) player.audio.playbackRate = player.speed;
-        renderSpeedButtons();
+        const num = Number(spd) || 1.0;
+        player.speed = num;
+        try { localStorage.setItem(SPEED_KEY, String(num)); } catch (e) {}
+        if (player.audio) {
+            player.audio.playbackRate = player.speed;
+            updateMediaSessionPositionState();
+        }
+        renderSpeedButton();
     }
 
     function setMode(mode) {
@@ -812,7 +1059,10 @@
 
     function inspectWord(term) {
         player.selectedWordTerm = term;
-        speakSingleWord(term);
+        // Kiểu 1: Nếu bài nghe đang chạy -> chỉ mở thẻ tra từ trong im lặng để giữ mạch nghe
+        if (!player.isPlaying) {
+            speakSingleWord(term);
+        }
         renderWordInspector();
     }
 
@@ -847,15 +1097,15 @@
         }
     }
 
-    function renderSpeedButtons() {
-        [0.85, 1.0, 1.15].forEach(spd => {
-            const btn = document.getElementById(`va-ms-spd-${String(spd).replace('.', '_')}`);
-            if (!btn) return;
-            const active = Math.abs(player.speed - spd) < 0.01;
-            btn.className = active
-                ? 'px-2 sm:px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold shadow-2xs cursor-pointer transition-all'
-                : 'px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 text-[11px] font-bold cursor-pointer transition-all';
-        });
+    function renderSpeedButton() {
+        const btn = document.getElementById('va-ms-speed-btn');
+        if (!btn) return;
+        const isDefault = Math.abs(player.speed - 1.0) < 0.01;
+        btn.className = isDefault
+            ? 'inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap'
+            : 'inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap';
+        btn.title = 'Bấm để đổi tốc độ phát (0.75x / 0.85x / 1x / 1.15x)';
+        btn.innerHTML = `<span class="font-bold opacity-80">Tốc độ:</span><span>${formatSpeedLabel(player.speed)}</span>`;
     }
 
     function renderLoopAllButton() {
@@ -863,9 +1113,9 @@
         if (!btn) return;
         const on = Boolean(player.loopAll);
         btn.className = on
-            ? 'inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600 shadow-xs text-xs font-extrabold transition-all cursor-pointer ring-2 ring-indigo-200'
-            : 'inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition-all cursor-pointer';
-        btn.title = on ? 'Đang lặp lại liên tục toàn bài (bấm để tắt)' : 'Bật phát lặp lại liên tục toàn bài';
+            ? 'inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600 shadow-xs text-xs font-extrabold transition-all cursor-pointer ring-2 ring-indigo-200 whitespace-nowrap'
+            : 'inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap';
+        btn.title = on ? 'Đang lặp liên tục toàn bài xuyên màn hình khóa (bấm để tắt)' : 'Bật phát lặp liên tục toàn bài';
         btn.innerHTML = `<i class="fa-solid fa-repeat text-xs"></i><span class="text-[11px] sm:hidden">Lặp</span><span class="hidden sm:inline text-xs">${on ? 'Đang lặp' : 'Lặp bài'}</span>`;
     }
 
@@ -1038,6 +1288,7 @@
         `;
     }
 
+    // Thẻ tra từ ghim nổi (Floating Bar) ngay phía trên thanh điều khiển đáy
     function renderWordInspector() {
         const slot = document.getElementById('va-ms-word-inspector');
         if (!slot) return;
@@ -1050,42 +1301,46 @@
         const wordObj = (ms.targetWords || []).find(w => w.term.toLowerCase() === player.selectedWordTerm.toLowerCase());
         if (!wordObj) {
             slot.classList.add('hidden');
+            slot.innerHTML = '';
             return;
         }
 
         const saved = isWordSavedInBank(wordObj.term);
         slot.classList.remove('hidden');
         slot.innerHTML = `
-            <div class="p-3.5 rounded-2xl bg-indigo-50/90 border border-indigo-200 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <button type="button" onclick="window.VA_MINISTORY.speakWord('${safeJs(wordObj.term)}', this)"
-                        class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 cursor-pointer transition-all" title="Nghe lại từ này">
-                        <i class="fa-solid fa-volume-high text-xs"></i>
-                    </button>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-extrabold text-sm text-indigo-950">${esc(wordObj.term)}</span>
-                            ${wordObj.pos ? `<span class="px-1.5 py-0.5 rounded bg-white text-[10px] font-bold text-slate-600 border border-slate-200">${esc(wordObj.pos)}</span>` : ''}
-                            ${wordObj.ipa ? `<span class="font-mono text-xs text-indigo-600">${esc(wordObj.ipa)}</span>` : ''}
-                        </div>
-                        <p class="text-xs font-bold text-emerald-700">${esc(wordObj.vi)}</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    ${saved ? `
-                        <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
-                            <i class="fa-solid fa-check mr-1"></i>Đã lưu SRS
-                        </span>
-                    ` : `
-                        <button type="button" onclick="window.VA_MINISTORY.saveWord('${safeJs(wordObj.term)}')"
-                            class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-300 text-xs font-extrabold transition-all cursor-pointer">
-                            <i class="fa-solid fa-bookmark mr-1"></i>Lưu vào Sổ tay (+2 XP)
+            <div class="px-3 sm:px-5 pt-2.5 pb-2 bg-indigo-50/95 border-t border-indigo-200/90 shadow-[0_-6px_18px_-6px_rgba(79,70,229,0.18)]">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <button type="button" onclick="window.VA_MINISTORY.speakWord('${safeJs(wordObj.term)}', this)"
+                            class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 cursor-pointer transition-all shadow-2xs"
+                            title="Nghe phát âm từ này (sẽ tạm dừng bài đang phát)">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
                         </button>
-                    `}
-                    <button type="button" onclick="window.VA_MINISTORY.closeWordInspector()"
-                        class="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white flex items-center justify-center cursor-pointer" title="Đóng">
-                        <i class="fa-solid fa-xmark text-xs"></i>
-                    </button>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="font-extrabold text-sm text-indigo-950">${esc(wordObj.term)}</span>
+                                ${wordObj.pos ? `<span class="px-1.5 py-0.5 rounded bg-white text-[10px] font-bold text-slate-600 border border-slate-200">${esc(wordObj.pos)}</span>` : ''}
+                                ${wordObj.ipa ? `<span class="font-mono text-xs text-indigo-600">${esc(wordObj.ipa)}</span>` : ''}
+                            </div>
+                            <p class="text-xs font-bold text-emerald-700 leading-snug">${esc(wordObj.vi)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${saved ? `
+                            <span class="px-2.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] sm:text-xs font-extrabold whitespace-nowrap">
+                                <i class="fa-solid fa-check mr-1"></i>Đã lưu
+                            </span>
+                        ` : `
+                            <button type="button" onclick="window.VA_MINISTORY.saveWord('${safeJs(wordObj.term)}')"
+                                class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-300 text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-bookmark mr-1"></i>Lưu SRS
+                            </button>
+                        `}
+                        <button type="button" onclick="window.VA_MINISTORY.closeWordInspector()"
+                            class="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white flex items-center justify-center cursor-pointer" title="Đóng thẻ từ">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
@@ -1217,9 +1472,6 @@
                 `}
             </div>
 
-            <!-- Thanh tra cứu & lưu 1 chạm khi chạm vào từ tô sáng -->
-            <div id="va-ms-word-inspector" class="hidden"></div>
-
             <!-- Danh sách lời thoại đồng bộ -->
             <div id="va-ms-transcript-list" class="space-y-2"></div>
         `;
@@ -1228,7 +1480,7 @@
         renderQaStageCard();
         renderWordInspector();
         renderTranscriptList();
-        renderSpeedButtons();
+        renderSpeedButton();
         renderLoopAllButton();
         updatePlayButtonUI();
         updateProgressBarUI();
@@ -1247,10 +1499,10 @@
             togglePlay();
         } else if (e.key === 'ArrowLeft') {
             e.preventDefault();
-            seekRelative(-3);
+            prevSegment();
         } else if (e.key === 'ArrowRight') {
             e.preventDefault();
-            seekRelative(3);
+            nextSegment();
         }
     }
 
@@ -1273,9 +1525,11 @@
         player.autoPauseQuestion = false;
         player.loopAll = false;
         player.selectedWordTerm = '';
-        player.speed = 1.0;
+        player.speed = loadSavedSpeed();
 
         initAudioForCurrentMode();
+
+        const headerPills = extractHeaderPills(ms);
 
         const modal = document.createElement('div');
         modal.id = 'va-ministory-modal';
@@ -1286,18 +1540,25 @@
 
         modal.innerHTML = `
             <div class="va-ms-dialog w-full h-[100dvh] sm:h-auto sm:max-h-[92vh] sm:max-w-2xl bg-white rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border sm:border-slate-200/90 flex flex-col overflow-hidden animate-fade-in">
-                <!-- Header -->
-                <div class="va-ms-header bg-gradient-to-r from-indigo-900 via-indigo-800 to-violet-800 px-4 sm:px-5 py-4 text-white shrink-0">
+                <!-- Header (Hướng 2: Tách dòng đầy đủ + nhãn tổng ôn gọn) -->
+                <div class="va-ms-header bg-gradient-to-r from-indigo-900 via-indigo-800 to-violet-800 px-4 sm:px-5 py-3.5 sm:py-4 text-white shrink-0">
                     <div class="flex items-start justify-between gap-3">
-                        <div class="space-y-1 min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
+                        <div class="space-y-1.5 min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[10px] font-extrabold uppercase tracking-wider">
                                     Mini-Story • ${esc(ms.level || 'A1')}
                                 </span>
                                 <span id="va-ms-done-badge"></span>
                             </div>
-                            <h3 class="text-base sm:text-lg font-extrabold leading-snug truncate">${esc(ms.title)}</h3>
-                            <p class="text-xs text-indigo-100/90 truncate">${esc(ms.titleVi)} • ${esc(ms.subtitle || '')}</p>
+                            <div class="space-y-0.5">
+                                <h3 class="text-base sm:text-lg font-extrabold leading-snug break-words">${esc(ms.title)}</h3>
+                                ${ms.titleVi ? `<p class="text-xs sm:text-[13px] text-indigo-100/95 leading-snug break-words">${esc(ms.titleVi)}</p>` : ''}
+                            </div>
+                            ${headerPills.length ? `
+                                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                    ${headerPills.map(p => `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white/15 text-indigo-100 border border-white/15 text-[10px] sm:text-[11px] font-bold">${esc(p)}</span>`).join('')}
+                                </div>
+                            ` : ''}
                         </div>
                         <button type="button" onclick="window.VA_MINISTORY.close()"
                             class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 cursor-pointer transition-all"
@@ -1310,6 +1571,9 @@
                 <!-- Nội dung cuộn -->
                 <div id="va-ms-modal-body" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-slate-50/40"></div>
 
+                <!-- Thẻ tra từ ghim nổi (Floating Bar) ngay phía trên thanh điều khiển đáy -->
+                <div id="va-ms-word-inspector" class="hidden shrink-0"></div>
+
                 <!-- Thanh điều khiển phát Audio dính đáy -->
                 <div class="va-ms-footer px-3 sm:px-5 py-3.5 bg-white border-t border-slate-200/90 shrink-0 space-y-2.5">
                     <div class="flex items-center gap-2.5">
@@ -1320,24 +1584,22 @@
                         <span id="va-ms-tot-time" class="text-[11px] font-mono font-bold text-slate-500 min-w-[38px] text-right">0:00</span>
                     </div>
 
-                    <div class="flex items-center justify-between gap-1.5 sm:gap-2">
-                        <!-- Tốc độ -->
-                        <div class="flex items-center gap-1">
-                            <button id="va-ms-spd-0_85" type="button" onclick="window.VA_MINISTORY.setSpeed(0.85)">0.85x</button>
-                            <button id="va-ms-spd-1" type="button" onclick="window.VA_MINISTORY.setSpeed(1.0)">1.0x</button>
-                            <button id="va-ms-spd-1_15" type="button" onclick="window.VA_MINISTORY.setSpeed(1.15)">1.15x</button>
-                        </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <!-- Tốc độ 1 chạm (đồng bộ kiểu trình phát ngày thường) -->
+                        <button id="va-ms-speed-btn" type="button" onclick="window.VA_MINISTORY.cycleSpeed()"></button>
 
-                        <!-- Tua & Play -->
-                        <div class="flex items-center gap-1.5 sm:gap-2">
-                            <button type="button" onclick="window.VA_MINISTORY.seekRelative(-3)"
-                                class="w-8 h-9 sm:w-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 flex items-center justify-center text-xs font-extrabold transition-all cursor-pointer" title="Lùi 3 giây">
-                                -3s
+                        <!-- Câu trước / Play / Câu sau -->
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="window.VA_MINISTORY.prevSegment()"
+                                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 flex items-center justify-center text-sm transition-all cursor-pointer"
+                                title="Câu trước (Mũi tên trái)">
+                                <i class="fa-solid fa-backward-step"></i>
                             </button>
                             <button id="va-ms-play-btn" type="button" onclick="window.VA_MINISTORY.togglePlay()"></button>
-                            <button type="button" onclick="window.VA_MINISTORY.seekRelative(3)"
-                                class="w-8 h-9 sm:w-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 flex items-center justify-center text-xs font-extrabold transition-all cursor-pointer" title="Tua 3 giây">
-                                +3s
+                            <button type="button" onclick="window.VA_MINISTORY.nextSegment()"
+                                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 flex items-center justify-center text-sm transition-all cursor-pointer"
+                                title="Câu sau (Mũi tên phải)">
+                                <i class="fa-solid fa-forward-step"></i>
                             </button>
                         </div>
 
@@ -1345,7 +1607,7 @@
                         <div class="flex items-center gap-1.5">
                             <button id="va-ms-loop-all-btn" type="button" onclick="window.VA_MINISTORY.toggleLoopAll()"></button>
                             <button type="button" onclick="window.VA_MINISTORY.completeCurrent()"
-                                class="hidden sm:inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold transition-all cursor-pointer"
+                                class="hidden sm:inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap"
                                 title="Đánh dấu hoàn thành lượt nghe">
                                 <i class="fa-solid fa-check"></i><span>Xong lượt</span>
                             </button>
@@ -1358,6 +1620,7 @@
         document.body.appendChild(modal);
         document.body.style.overflow = 'hidden';
         document.addEventListener('keydown', handleModalKeydown);
+        document.addEventListener('visibilitychange', handleVisibilityChange);
 
         renderModalHeaderMeta();
         renderModalBody();
@@ -1365,11 +1628,13 @@
 
     function closePlayer() {
         stopAllPlayback();
+        clearMediaSession();
         if (player.audio) {
             const oldAudio = player.audio;
             player.audio = null;
             try {
                 oldAudio.pause();
+                oldAudio.loop = false;
                 oldAudio.removeAttribute('src');
                 oldAudio.load();
             } catch (e) {}
@@ -1378,6 +1643,7 @@
         if (modal) modal.remove();
         document.body.style.overflow = '';
         document.removeEventListener('keydown', handleModalKeydown);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
         player.activeStory = null;
     }
 
@@ -1391,11 +1657,14 @@
         setMode,
         togglePlay,
         continueAfterQuestion,
+        prevSegment,
+        nextSegment,
         seekRelative,
         seekByPercent,
         jumpToSegment,
         toggleLoopAll,
         toggleLoopSegment,
+        cycleSpeed,
         setSpeed,
         toggleShowEn,
         toggleShowVi,
