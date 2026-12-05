@@ -18,7 +18,7 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
         "audioReady": true,
         "audioMainStory": "./audio/ministories/w1_story.mp3",
         "audioListenAnswer": "./audio/ministories/w1_qa.mp3",
-        "pauseAfterQuestionSec": 2.5,
+        "pauseAfterQuestionSec": 3.0,
         "targetWords": [
             {
                 "term": "morning",
@@ -366,286 +366,286 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "role": "question",
                 "en": "Does Minh wake up early at six a.m.?",
                 "vi": "Minh có tỉnh giấc sớm lúc 6 giờ sáng không?",
-                "pauseAfter": 2.5,
+                "pauseAfter": 3.0,
                 "start": 7.02,
                 "end": 9.95,
-                "pauseEnd": 12.45
+                "pauseEnd": 12.95
             },
             {
                 "id": "qa_03",
                 "role": "answer",
                 "en": "Yes! He wakes up early at six a.m. every morning.",
                 "vi": "Đúng rồi! Anh ấy tỉnh giấc sớm lúc 6 giờ mỗi sáng.",
-                "start": 12.45,
-                "end": 16.21
+                "start": 12.95,
+                "end": 16.71
             },
             {
                 "id": "qa_04",
                 "role": "question",
                 "en": "Does he get up at six a.m. too?",
                 "vi": "Anh ấy có ra khỏi giường lúc 6 giờ luôn không?",
-                "pauseAfter": 2.5,
-                "start": 16.96,
-                "end": 19.42,
-                "pauseEnd": 21.92
+                "pauseAfter": 3.0,
+                "start": 17.46,
+                "end": 19.92,
+                "pauseEnd": 22.92
             },
             {
                 "id": "qa_05",
                 "role": "answer",
                 "en": "No! He wakes up at six, but he gets up at nine a.m.!",
                 "vi": "Không! Anh ấy tỉnh lúc 6 giờ, nhưng tận 9 giờ sáng mới ra khỏi giường!",
-                "start": 21.92,
-                "end": 27.49
+                "start": 22.92,
+                "end": 28.49
             },
             {
                 "id": "qa_06",
                 "role": "story",
                 "en": "He turns off the kitchen light, takes his phone and bag, and leaves home.",
                 "vi": "Anh ấy tắt đèn nhà bếp, cầm điện thoại và túi xách, rồi rời khỏi nhà.",
-                "start": 28.49,
-                "end": 33.46
+                "start": 29.49,
+                "end": 34.46
             },
             {
                 "id": "qa_07",
                 "role": "question",
                 "en": "Does Minh turn on the kitchen light?",
                 "vi": "Minh có bật đèn nhà bếp lên không?",
-                "pauseAfter": 2.5,
-                "start": 34.21,
-                "end": 36.53,
-                "pauseEnd": 39.03
+                "pauseAfter": 3.0,
+                "start": 35.21,
+                "end": 37.53,
+                "pauseEnd": 40.53
             },
             {
                 "id": "qa_08",
                 "role": "answer",
                 "en": "No, he doesn't turn it on! He turns off the kitchen light.",
                 "vi": "Không, anh ấy không bật đèn! Anh ấy tắt đèn nhà bếp.",
-                "start": 39.03,
-                "end": 43.21
+                "start": 40.53,
+                "end": 44.71
             },
             {
                 "id": "qa_09",
                 "role": "question",
                 "en": "What does he take before he leaves home?",
                 "vi": "Anh ấy cầm theo gì trước khi rời khỏi nhà?",
-                "pauseAfter": 2.5,
-                "start": 43.96,
-                "end": 46.47,
-                "pauseEnd": 48.97
+                "pauseAfter": 3.0,
+                "start": 45.46,
+                "end": 47.97,
+                "pauseEnd": 50.97
             },
             {
                 "id": "qa_10",
                 "role": "answer",
                 "en": "His phone and his bag! He takes his phone and bag.",
                 "vi": "Điện thoại và túi xách của anh ấy! Anh ấy cầm điện thoại và túi xách.",
-                "start": 48.97,
-                "end": 53.24
+                "start": 50.97,
+                "end": 55.24
             },
             {
                 "id": "qa_11",
                 "role": "story",
                 "en": "He gets on a bus near his street, and gets off at a quiet café.",
                 "vi": "Anh ấy lên một chuyến xe buýt gần phố nhà mình, và xuống xe ở một quán cà phê yên tĩnh.",
-                "start": 54.24,
-                "end": 59.21
+                "start": 56.24,
+                "end": 61.21
             },
             {
                 "id": "qa_12",
                 "role": "question",
                 "en": "Does Minh get on an airplane?",
                 "vi": "Minh có lên một chiếc máy bay không?",
-                "pauseAfter": 2.5,
-                "start": 59.96,
-                "end": 61.86,
-                "pauseEnd": 64.36
+                "pauseAfter": 3.0,
+                "start": 61.96,
+                "end": 63.86,
+                "pauseEnd": 66.86
             },
             {
                 "id": "qa_13",
                 "role": "answer",
                 "en": "Haha, no! Not an airplane! He gets on a bus near his street.",
                 "vi": "Haha, không! Đâu phải máy bay! Anh ấy lên một chuyến xe buýt gần phố nhà mình.",
-                "start": 64.36,
-                "end": 69.93
+                "start": 66.86,
+                "end": 72.43
             },
             {
                 "id": "qa_14",
                 "role": "question",
                 "en": "Where does he get off?",
                 "vi": "Anh ấy xuống xe ở đâu?",
-                "pauseAfter": 2.5,
-                "start": 70.68,
-                "end": 72.17,
-                "pauseEnd": 74.67
+                "pauseAfter": 3.0,
+                "start": 73.18,
+                "end": 74.67,
+                "pauseEnd": 77.67
             },
             {
                 "id": "qa_15",
                 "role": "answer",
                 "en": "At a quiet café! He gets off at a quiet café.",
                 "vi": "Ở một quán cà phê yên tĩnh! Anh ấy xuống xe ở một quán cà phê yên tĩnh.",
-                "start": 74.67,
-                "end": 78.71
+                "start": 77.67,
+                "end": 81.71
             },
             {
                 "id": "qa_16",
                 "role": "story",
                 "en": "Minh is hungry, so he eats out. He checks the menu and orders cheap coffee and breakfast.",
                 "vi": "Minh thấy đói nên anh ấy đi ăn ngoài. Anh ấy xem thực đơn rồi gọi cà phê giá rẻ và bữa sáng.",
-                "start": 79.71,
-                "end": 85.93
+                "start": 82.71,
+                "end": 88.93
             },
             {
                 "id": "qa_17",
                 "role": "question",
                 "en": "Is Minh hungry?",
                 "vi": "Minh có đang đói bụng không?",
-                "pauseAfter": 2.5,
-                "start": 86.68,
-                "end": 88.12,
-                "pauseEnd": 90.62
+                "pauseAfter": 3.0,
+                "start": 89.68,
+                "end": 91.12,
+                "pauseEnd": 94.12
             },
             {
                 "id": "qa_18",
                 "role": "answer",
                 "en": "Yes, he is very hungry! So he eats out.",
                 "vi": "Có, anh ấy rất đói! Nên anh ấy đi ăn ngoài.",
-                "start": 90.62,
-                "end": 93.78
+                "start": 94.12,
+                "end": 97.28
             },
             {
                 "id": "qa_19",
                 "role": "question",
                 "en": "Does he order fifty cups of coffee?",
                 "vi": "Anh ấy có gọi năm mươi ly cà phê không?",
-                "pauseAfter": 2.5,
-                "start": 94.53,
-                "end": 97.08,
-                "pauseEnd": 99.58
+                "pauseAfter": 3.0,
+                "start": 98.03,
+                "end": 100.58,
+                "pauseEnd": 103.58
             },
             {
                 "id": "qa_20",
                 "role": "answer",
                 "en": "No, not fifty cups! He orders cheap coffee and breakfast.",
                 "vi": "Không, đâu phải năm mươi ly! Anh ấy gọi cà phê giá rẻ và bữa sáng.",
-                "start": 99.58,
-                "end": 104.08
+                "start": 103.58,
+                "end": 108.08
             },
             {
                 "id": "qa_21",
                 "role": "story",
                 "en": "At a small table, he practices English. He looks up new words and writes down short notes.",
                 "vi": "Tại một chiếc bàn nhỏ, anh ấy luyện tiếng Anh. Anh ấy tra cứu từ mới và ghi chép những ghi chú ngắn.",
-                "start": 105.08,
-                "end": 112.88
+                "start": 109.08,
+                "end": 116.88
             },
             {
                 "id": "qa_22",
                 "role": "question",
                 "en": "What does Minh practice at the table?",
                 "vi": "Minh luyện tập gì tại bàn?",
-                "pauseAfter": 2.5,
-                "start": 113.63,
-                "end": 116.0,
-                "pauseEnd": 118.5
+                "pauseAfter": 3.0,
+                "start": 117.63,
+                "end": 120.0,
+                "pauseEnd": 123.0
             },
             {
                 "id": "qa_23",
                 "role": "answer",
                 "en": "English! He practices English at a small table.",
                 "vi": "Tiếng Anh! Anh ấy luyện tiếng Anh tại một chiếc bàn nhỏ.",
-                "start": 118.5,
-                "end": 122.26
+                "start": 123.0,
+                "end": 126.76
             },
             {
                 "id": "qa_24",
                 "role": "question",
                 "en": "Does he look up new words and write down notes?",
                 "vi": "Anh ấy có tra cứu từ mới và ghi chép ghi chú không?",
-                "pauseAfter": 2.5,
-                "start": 123.01,
-                "end": 126.26,
-                "pauseEnd": 128.76
+                "pauseAfter": 3.0,
+                "start": 127.51,
+                "end": 130.76,
+                "pauseEnd": 133.76
             },
             {
                 "id": "qa_25",
                 "role": "answer",
                 "en": "Yes! He looks up new words and writes down short notes.",
                 "vi": "Đúng rồi! Anh ấy tra cứu từ mới và ghi chép những ghi chú ngắn.",
-                "start": 128.76,
-                "end": 132.89
+                "start": 133.76,
+                "end": 137.89
             },
             {
                 "id": "qa_26",
                 "role": "story",
                 "en": "Later, his friend Lan comes to hang out, and Minh pays for the bill by card.",
                 "vi": "Sau đó, bạn anh ấy là Lan đến đi chơi cùng, và Minh thanh toán hóa đơn bằng thẻ.",
-                "start": 133.89,
-                "end": 140.44
+                "start": 138.89,
+                "end": 145.44
             },
             {
                 "id": "qa_27",
                 "role": "question",
                 "en": "Who comes to hang out with Minh?",
                 "vi": "Ai đến đi chơi cùng Minh?",
-                "pauseAfter": 2.5,
-                "start": 141.19,
-                "end": 143.14,
-                "pauseEnd": 145.64
+                "pauseAfter": 3.0,
+                "start": 146.19,
+                "end": 148.14,
+                "pauseEnd": 151.14
             },
             {
                 "id": "qa_28",
                 "role": "answer",
                 "en": "His friend Lan! Lan comes to hang out with him.",
                 "vi": "Bạn anh ấy là Lan! Lan đến đi chơi cùng anh ấy.",
-                "start": 145.64,
-                "end": 149.22
+                "start": 151.14,
+                "end": 154.72
             },
             {
                 "id": "qa_29",
                 "role": "question",
                 "en": "Does Minh pay for the bill with bananas?",
                 "vi": "Minh có thanh toán hóa đơn bằng chuối không?",
-                "pauseAfter": 2.5,
-                "start": 149.97,
-                "end": 152.62,
-                "pauseEnd": 155.12
+                "pauseAfter": 3.0,
+                "start": 155.47,
+                "end": 158.12,
+                "pauseEnd": 161.12
             },
             {
                 "id": "qa_30",
                 "role": "answer",
                 "en": "Haha, no! Not with bananas! He pays for the bill by card.",
                 "vi": "Haha, không! Đâu phải bằng chuối! Anh ấy thanh toán hóa đơn bằng thẻ.",
-                "start": 155.12,
-                "end": 160.83
+                "start": 161.12,
+                "end": 166.83
             },
             {
                 "id": "qa_31",
                 "role": "story",
                 "en": "Minh feels a bit tired today, but he calms down, smiles, and never gives up!",
                 "vi": "Hôm nay Minh cảm thấy hơi mệt một chút, nhưng anh ấy bình tĩnh lại, mỉm cười và không bao giờ bỏ cuộc!",
-                "start": 161.83,
-                "end": 168.24
+                "start": 167.83,
+                "end": 174.24
             },
             {
                 "id": "qa_32",
                 "role": "question",
                 "en": "Does Minh give up because he feels tired?",
                 "vi": "Minh có bỏ cuộc vì cảm thấy mệt không?",
-                "pauseAfter": 2.5,
-                "start": 168.99,
-                "end": 171.64,
-                "pauseEnd": 174.14
+                "pauseAfter": 3.0,
+                "start": 174.99,
+                "end": 177.64,
+                "pauseEnd": 180.64
             },
             {
                 "id": "qa_33",
                 "role": "answer",
                 "en": "No! He calms down, smiles, and never gives up! Great job!",
                 "vi": "Không! Anh ấy bình tĩnh lại, mỉm cười và không bao giờ bỏ cuộc! Làm tốt lắm!",
-                "start": 174.14,
-                "end": 179.9
+                "start": 180.64,
+                "end": 186.4
             }
         ],
-        "storyDurationSec": 47.69,
-        "qaDurationSec": 179.91
+        "storyDurationSec": 50.69,
+        "qaDurationSec": 189.41
     }
 ]
 /* VA_MINISTORIES_JSON_END */;

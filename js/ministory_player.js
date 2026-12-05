@@ -1,16 +1,18 @@
 /**
  * MODULE: TRÌNH PHÁT CHUYỆN NGẮN PHẢN XẠ — MINI-STORY PLAYER (js/ministory_player.js)
- * Tích hợp 4 chế độ luyện tập khép kín trên cùng một bài Mini-Story:
- * 1. Nghe & Đáp tốc độ (Effortless English Listen & Answer + đếm ngược 2.5s + Tự dừng ở câu hỏi).
- * 2. Truyện gốc (Shadowing đồng bộ từng câu, lặp 1 câu, tra từ & lưu SRS ghim nổi).
- * 3. Điền từ (Cloze ưu tiên từ vựng trọng tâm / Phrasal Verbs, chấm từng chỗ trống).
- * 4. Chính tả (Dictation so khớp từ thông minh LCS, báo rõ từng từ Đúng / Sai / Thiếu).
- * Hỗ trợ phát xuyên màn hình khóa (audio.loop + Media Session API kèm logo ứng dụng) & giữ sáng màn hình (Wake Lock API).
+ * 4 chế độ luyện tập theo thứ tự: Truyện gốc > Nghe & Đáp > Điền từ > Chính tả.
+ * - Header hỗ trợ thu gọn xuống 1 dòng (Mini-Story + lượt nghe).
+ * - Thanh 4 tab trượt ngang 1 hàng gọn gàng trên điện thoại.
+ * - Nút bánh xe cài đặt (⚙️) góc dưới trái gom: Tốc độ phát, Lời thoại (EN), Dịch (VI),
+ *   Tự dừng ở câu hỏi và chế độ Ghim cố định phần trên (chỉ cuộn danh sách câu bên dưới).
+ * - Hỗ trợ phát lặp xuyên màn hình khóa (Media Session API kèm logo) & giữ sáng màn hình (Wake Lock API).
  */
 (function (global) {
     const PROGRESS_KEY = 'va_ministory_progress_v1';
     const SPEED_KEY = 'va_ministory_speed_v1';
+    const UI_PREFS_KEY = 'va_ministory_ui_prefs_v1';
     const SPEED_OPTIONS = [0.75, 0.85, 1.0, 1.15];
+    const PAUSE_OPTIONS = [2.5, 3, 4, 5];
     const CLOZE_STOPWORDS = new Set([
         'a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'is', 'am', 'are',
         'was', 'were', 'be', 'and', 'or', 'but', 'it', 'he', 'she', 'they',
@@ -29,8 +31,16 @@
         showEn: false,            // Trong chế độ qa mặc định ẩn EN; story luôn hiện EN
         showVi: false,            // Mặc định ẩn VI để luyện nghe trước
         autoPauseQuestion: false, // Tự dừng ngay sau khi kết thúc câu hỏi
+        questionPauseSec: 2.5,       // 2.5 | 3 | 4 | 5 (giây nghỉ trả lời câu hỏi)
+        inExtraPause: false,         // Đang giữ tạm dừng MP3 để đếm nốt giây cộng thêm
+        extraPauseTimer: null,
+        extraPauseInterval: null,
+        lastExtendedPauseSeg: -1,
+        pinTop: true,             // Ghim cố định phần trên, chỉ cuộn danh sách câu bên dưới
+        headerCollapsed: false,   // Thu gọn Header chỉ còn 1 dòng Mini-Story & lượt nghe
+        settingsOpen: false,      // Đang mở bảng cài đặt bánh xe (⚙️)
         speed: 1.0,               // 0.75 | 0.85 | 1.0 | 1.15
-        loopAll: false,           // Phát lặp lại liên tục toàn bài xuyên màn hình khóa (qa/story)
+        loopAll: false,           // Phát lặp lại liên tục toàn bài xuyên màn hình khóa (story/qa)
         loopSegIdx: -1,           // >= 0 nếu đang lặp 1 câu cụ thể (Shadowing)
         activeSegIdx: -1,
         inPauseWindow: false,
@@ -53,9 +63,9 @@
         drillIdx: 0,
         drillLoop: false,
         drillPeek: false,
-        clozePlans: {},           // { [segIdx]: { tokens: [...], blanks: [...] } }
-        clozeState: {},           // { [segIdx]: { inputs: [], checked: false, score: 0, correctCount: 0, total: 0, results: [] } }
-        dictationState: {},       // { [segIdx]: { text: '', checked: false, score: 0, correctCount: 0, wrongCount: 0, missingCount: 0, total: 0, diff: [] } }
+        clozePlans: {},
+        clozeState: {},
+        dictationState: {},
         drillRewarded: { cloze: false, dictation: false }
     };
 
@@ -95,10 +105,28 @@
             #va-ministory-modal {
                 z-index: 9999;
             }
-            #va-ms-modal-body {
+            #va-ms-modal-body,
+            #va-ms-scroll-zone {
                 -webkit-overflow-scrolling: touch;
                 overscroll-behavior: contain;
             }
+            .va-ms-tabs-scroll {
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+            .va-ms-tabs-scroll::-webkit-scrollbar {
+                display: none;
+            }
+            
+            @keyframes vaMsSlideUp {
+                from { transform: translateY(100%); opacity: 0.75; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+            .va-ms-sheet-slide-up {
+                animation: vaMsSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
             .va-ms-cloze-input {
                 display: inline-block;
                 vertical-align: baseline;
@@ -134,7 +162,7 @@
                     border: none !important;
                 }
                 #va-ministory-modal .va-ms-header {
-                    padding-top: max(1rem, env(safe-area-inset-top)) !important;
+                    padding-top: max(0.75rem, env(safe-area-inset-top)) !important;
                 }
                 #va-ministory-modal .va-ms-footer {
                     padding-bottom: max(0.875rem, env(safe-area-inset-bottom)) !important;
@@ -160,6 +188,29 @@
         } catch (e) {}
     }
 
+    function loadUiPrefs() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(UI_PREFS_KEY));
+            if (raw && typeof raw === 'object') {
+                if (typeof raw.pinTop === 'boolean') player.pinTop = raw.pinTop;
+                if (typeof raw.headerCollapsed === 'boolean') player.headerCollapsed = raw.headerCollapsed;
+                if (PAUSE_OPTIONS.some(p => Math.abs(p - Number(raw.questionPauseSec)) < 0.01)) {
+                    player.questionPauseSec = Number(raw.questionPauseSec);
+                }
+            }
+        } catch (e) {}
+    }
+
+    function saveUiPrefs() {
+        try {
+            localStorage.setItem(UI_PREFS_KEY, JSON.stringify({
+                pinTop: Boolean(player.pinTop),
+                headerCollapsed: Boolean(player.headerCollapsed),
+                questionPauseSec: Number(player.questionPauseSec) || 2.5
+            }));
+        } catch (e) {}
+    }
+
     function loadSavedSpeed() {
         try {
             const saved = Number(localStorage.getItem(SPEED_KEY));
@@ -173,6 +224,73 @@
     function formatSpeedLabel(spd) {
         const n = Number(spd) || 1.0;
         return (Math.abs(n - Math.round(n)) < 0.001 ? String(Math.round(n)) : String(n)) + 'x';
+    }
+    function formatPauseLabel(sec) {
+        const n = Number(sec) || 2.5;
+        return (Math.abs(n - Math.round(n)) < 0.001 ? String(Math.round(n)) : String(n)) + 's';
+    }
+
+    function getEffectivePauseSec(seg) {
+        return Number(seg?.pauseAfter) || Number(player.activeStory?.pauseAfterQuestionSec) || 3;
+    }
+
+    function clearExtraPauseTimers() {
+        player.inExtraPause = false;
+        if (player.extraPauseTimer) {
+            clearTimeout(player.extraPauseTimer);
+            player.extraPauseTimer = null;
+        }
+        if (player.extraPauseInterval) {
+            clearInterval(player.extraPauseInterval);
+            player.extraPauseInterval = null;
+        }
+    }
+
+    function startExtraQuestionPause(segIdx, extraSec) {
+        clearExtraPauseTimers();
+        const audioRef = player.audio;
+        if (!audioRef) return;
+
+        player.inExtraPause = true;
+        player.activeSegIdx = segIdx;
+        player.inPauseWindow = true;
+        player.pauseRemaining = extraSec;
+        audioRef.pause();
+
+        const totalExtraMs = Math.round(extraSec * 1000);
+        const startedAt = Date.now();
+        updateStageAndTranscriptUI();
+        updatePauseCountdownUI();
+
+        player.extraPauseInterval = setInterval(() => {
+            if (!player.inExtraPause || player.audio !== audioRef) {
+                clearExtraPauseTimers();
+                return;
+            }
+            const left = Math.max(0, (totalExtraMs - (Date.now() - startedAt)) / 1000);
+            player.pauseRemaining = left;
+            updatePauseCountdownUI();
+        }, 80);
+
+        player.extraPauseTimer = setTimeout(() => {
+            if (!player.inExtraPause || player.audio !== audioRef) return;
+            clearExtraPauseTimers();
+            player.inPauseWindow = false;
+            player.pauseRemaining = 0;
+            audioRef.playbackRate = player.speed;
+            const p = audioRef.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+        }, totalExtraMs);
+    }
+
+    function setQuestionPause(sec) {
+        const num = Number(sec) || 2.5;
+        player.questionPauseSec = num;
+        saveUiPrefs();
+        renderQaStageCard();
+        renderTranscriptList();
+        renderSpeedButton();
+        if (player.settingsOpen) renderSettingsSheet();
     }
 
     function isCompleted(id) {
@@ -289,7 +407,6 @@
         const b = normalizeWord(expected);
         if (!a || !b) return false;
         if (a === b) return true;
-        // Cho phép thiếu dấu nháy đơn trên bàn phím điện thoại (vd: dont ~ don't, were ~ we're)
         return a.replace(/'/g, '') === b.replace(/'/g, '');
     }
 
@@ -328,7 +445,6 @@
         const totalWords = wordTokenIndices.length;
         const desiredBlanks = totalWords <= 4 ? 1 : (totalWords <= 8 ? 2 : (totalWords <= 13 ? 3 : 4));
 
-        // 1. Ưu tiên nhận diện từ vựng mục tiêu & Phrasal Verbs của tuần
         const targetTerms = Array.isArray(ms?.targetWords)
             ? ms.targetWords.map(w => String(w?.term || '').trim().toLowerCase()).filter(Boolean)
             : [];
@@ -371,10 +487,8 @@
             chosen.push(tokIdx);
         };
 
-        // Ưu tiên chọn các từ mục tiêu (tránh dính sát nhau trước)
         Array.from(targetMatchedIndices).forEach(tokIdx => addCandidate(tokIdx, false));
 
-        // Nếu chưa đủ số ô trống, chọn các từ có nghĩa trải đều trong câu
         const contentPool = wordTokenIndices.filter(tokIdx => {
             if (chosen.includes(tokIdx)) return false;
             const low = normalizeWord(tokens[tokIdx].text);
@@ -388,11 +502,9 @@
                 const pickIdx = (k * step + (segIdx % contentPool.length)) % contentPool.length;
                 addCandidate(contentPool[pickIdx], false);
             }
-            // Nếu vẫn thiếu vì ràng buộc không liền kề -> cho phép chọn bổ sung
             contentPool.forEach(tokIdx => addCandidate(tokIdx, true));
         }
 
-        // Trường hợp câu cực ngắn toàn stopword
         if (chosen.length === 0 && wordTokenIndices.length > 0) {
             chosen.push(wordTokenIndices[Math.floor(wordTokenIndices.length / 2)]);
         }
@@ -414,7 +526,6 @@
         const m = expectedWords.length;
         const n = typedWords.length;
 
-        // Bảng LCS (Longest Common Subsequence) để căn chỉnh chính xác từng từ
         const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
         for (let i = m - 1; i >= 0; i--) {
             for (let j = n - 1; j >= 0; j--) {
@@ -426,7 +537,6 @@
             }
         }
 
-        // Truy vết thành chuỗi thao tác
         const rawOps = [];
         let i = 0;
         let j = 0;
@@ -452,7 +562,6 @@
             j++;
         }
 
-        // Ghép các cụm del/ins liền kề thành "Sai" (gạch ngang chữ gõ sai cạnh đáp án đúng) hoặc "Thiếu"
         const diff = [];
         let correctCount = 0;
         let wrongCount = 0;
@@ -498,8 +607,8 @@
         if (!('mediaSession' in navigator) || !player.activeStory) return;
         const ms = player.activeStory;
         const modeMap = {
-            qa: 'Nghe & Đáp tốc độ',
             story: 'Truyện gốc (Shadowing)',
+            qa: 'Nghe & Đáp tốc độ',
             cloze: 'Điền từ theo âm thanh',
             dictation: 'Chép chính tả'
         };
@@ -830,6 +939,13 @@
 
             audio.addEventListener('pause', () => {
                 if (player.audio !== audio) return;
+                if (player.inExtraPause) {
+                    if (player.rafId) {
+                        cancelAnimationFrame(player.rafId);
+                        player.rafId = null;
+                    }
+                    return;
+                }
                 player.isPlaying = false;
                 if (player.rafId) {
                     cancelAnimationFrame(player.rafId);
@@ -861,7 +977,6 @@
             audio.addEventListener('ended', () => {
                 if (player.audio !== audio) return;
 
-                // Trong chế độ Điền từ / Chính tả: khi chạm hết file ở câu cuối cùng
                 if (isDrillMode()) {
                     const seg = getSegments()[player.drillIdx];
                     if (player.drillLoop && seg) {
@@ -937,7 +1052,6 @@
             const t = player.audio.currentTime || 0;
             const segs = getSegments();
 
-            // Chế độ Điền từ / Chính tả: chỉ phát trong khoảng [start, end] của câu đang làm
             if (isDrillMode()) {
                 const dSeg = segs[player.drillIdx];
                 if (dSeg && Number(dSeg.end) > Number(dSeg.start) && t >= Number(dSeg.end) - 0.03) {
@@ -964,7 +1078,6 @@
                 return;
             }
 
-            // 1. Chế độ lặp 1 câu (Shadowing)
             if (player.loopSegIdx >= 0 && segs[player.loopSegIdx]) {
                 const lSeg = segs[player.loopSegIdx];
                 const endLimit = lSeg.pauseEnd || lSeg.end;
@@ -974,7 +1087,6 @@
                 }
             }
 
-            // 2. Xác định segment hiện tại + cửa sổ 2.5s trả lời
             let foundIdx = -1;
             let isPauseWin = false;
             let remSec = 0;
@@ -986,13 +1098,14 @@
                     foundIdx = i;
                     if (seg.role === 'question' && seg.pauseEnd && t >= seg.end) {
                         isPauseWin = true;
-                        remSec = Math.max(0, seg.pauseEnd - t);
+                       remSec = Math.max(0, seg.pauseEnd - t);
                     }
                     break;
                 }
             }
 
-            // 3. Công tắc "Tự dừng ở câu hỏi"
+            
+
             if (
                 player.mode === 'qa' &&
                 player.autoPauseQuestion &&
@@ -1014,6 +1127,8 @@
                 updateProgressBarUI();
                 return;
             }
+
+        
 
             const changed = (foundIdx !== player.activeSegIdx) || (isPauseWin !== player.inPauseWindow);
             player.activeSegIdx = foundIdx;
@@ -1167,7 +1282,7 @@
                     return;
                 }
 
-                const pauseMs = Math.round((Number(seg.pauseAfter) || 2.5) * 1000);
+                const pauseMs = Math.round(getEffectivePauseSec(seg) * 1000);
                 const startedAt = Date.now();
                 player.inPauseWindow = true;
                 player.pauseRemaining = pauseMs / 1000;
@@ -1558,13 +1673,23 @@
     }
 
     function seekRelative(deltaSec) {
+        clearExtraPauseTimers();
         if (player.engine === 'mp3' && player.audio) {
             const dur = player.audio.duration || 0;
             const next = Math.max(0, Math.min(dur, (player.audio.currentTime || 0) + deltaSec));
             player.audio.currentTime = next;
             player.prevAudioTime = next;
             player.lastTriggeredPauseSeg = -1;
+            player.lastExtendedPauseSeg = -1;
             player.waitingAfterQuestion = false;
+            player.inPauseWindow = false;
+            player.pauseRemaining = 0;
+            if (player.isPlaying && player.audio.paused) {
+                player.audio.playbackRate = player.speed;
+                const p = player.audio.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            }
+            updateStageAndTranscriptUI();
             updateProgressBarUI();
             updateMediaSessionPositionState();
         } else {
@@ -1685,36 +1810,66 @@
             updateMediaSessionPositionState();
         }
         renderSpeedButton();
+        if (player.settingsOpen) renderSettingsSheet();
     }
 
     function setMode(mode) {
-        const allowed = ['qa', 'story', 'cloze', 'dictation'];
-        const nextMode = allowed.includes(mode) ? mode : 'qa';
+        const allowed = ['story', 'qa', 'cloze', 'dictation'];
+        const nextMode = allowed.includes(mode) ? mode : 'story';
         if (player.mode === nextMode) return;
         player.mode = nextMode;
         player.selectedWordTerm = '';
         player.drillPeek = false;
+        player.settingsOpen = false;
         if (isDrillMode()) {
             const segs = getSegments();
             player.drillIdx = Math.max(0, Math.min(segs.length - 1, player.drillIdx));
         }
         initAudioForCurrentMode();
         renderModalBody();
+        renderSettingsSheet();
     }
 
     function toggleShowEn() {
         player.showEn = !player.showEn;
         renderModalBody();
+        if (player.settingsOpen) renderSettingsSheet();
     }
 
     function toggleShowVi() {
         player.showVi = !player.showVi;
         renderModalBody();
+        if (player.settingsOpen) renderSettingsSheet();
     }
 
     function toggleAutoPauseQuestion(checked) {
-        player.autoPauseQuestion = Boolean(checked);
+        player.autoPauseQuestion = (typeof checked === 'boolean') ? checked : !player.autoPauseQuestion;
         player.lastTriggeredPauseSeg = -1;
+        if (player.settingsOpen) renderSettingsSheet();
+    }
+
+    function togglePinTop() {
+        player.pinTop = !player.pinTop;
+        saveUiPrefs();
+        renderModalBody();
+        if (player.settingsOpen) renderSettingsSheet();
+    }
+
+    function toggleHeaderCollapse() {
+        player.headerCollapsed = !player.headerCollapsed;
+        saveUiPrefs();
+        renderModalHeader();
+    }
+
+    function toggleSettings() {
+        player.settingsOpen = !player.settingsOpen;
+        renderSettingsSheet();
+    }
+
+    function closeSettings() {
+        if (!player.settingsOpen) return;
+        player.settingsOpen = false;
+        renderSettingsSheet();
     }
 
     function inspectWord(term) {
@@ -1746,6 +1901,53 @@
         }
     }
 
+    function renderModalHeader() {
+        const headerEl = document.getElementById('va-ms-header');
+        const ms = player.activeStory;
+        if (!headerEl || !ms) return;
+
+        const collapsed = Boolean(player.headerCollapsed);
+        const headerPills = extractHeaderPills(ms);
+
+        headerEl.className = `va-ms-header bg-gradient-to-r from-indigo-900 via-indigo-800 to-violet-800 px-4 sm:px-5 ${collapsed ? 'py-2.5' : 'py-3 sm:py-3.5'} text-white shrink-0 transition-all`;
+        headerEl.innerHTML = `
+            <div class="flex items-start justify-between gap-2.5">
+                <div class="space-y-1.5 min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5 min-h-[32px]">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[10px] font-extrabold uppercase tracking-wider">
+                            Mini-Story • ${esc(ms.level || 'A1')}
+                        </span>
+                        <span id="va-ms-done-badge"></span>
+                    </div>
+                    ${collapsed ? '' : `
+                        <div class="space-y-0.5">
+                            <h3 class="text-base sm:text-lg font-extrabold leading-snug break-words">${esc(ms.title)}</h3>
+                            ${ms.titleVi ? `<p class="text-xs sm:text-[13px] text-indigo-100/95 leading-snug break-words">${esc(ms.titleVi)}</p>` : ''}
+                        </div>
+                        ${headerPills.length ? `
+                            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                ${headerPills.map(p => `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white/15 text-indigo-100 border border-white/15 text-[10px] sm:text-[11px] font-bold">${esc(p)}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                    `}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="window.VA_MINISTORY.toggleHeaderCollapse()"
+                        class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-all"
+                        title="${collapsed ? 'Mở rộng thông tin bài học' : 'Thu gọn tiêu đề'}">
+                        <i class="fa-solid ${collapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-xs"></i>
+                    </button>
+                    <button type="button" onclick="window.VA_MINISTORY.close()"
+                        class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-all"
+                        title="Đóng (Esc)">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        renderModalHeaderMeta();
+    }
+
     function renderEngineBanner() {
         const el = document.getElementById('va-ms-engine-note');
         if (!el) return;
@@ -1757,14 +1959,15 @@
     }
 
     function renderSpeedButton() {
-        const btn = document.getElementById('va-ms-speed-btn');
+        const settingsBtn = document.getElementById('va-ms-settings-btn');
         const isDefault = Math.abs(player.speed - 1.0) < 0.01;
-        if (btn) {
-            btn.className = isDefault
-                ? 'inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap'
-                : 'inline-flex items-center justify-center gap-1 h-9 px-2.5 sm:px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap';
-            btn.title = 'Bấm để đổi tốc độ phát (0.75x / 0.85x / 1x / 1.15x)';
-            btn.innerHTML = `<span class="font-bold opacity-80">Tốc độ:</span><span>${formatSpeedLabel(player.speed)}</span>`;
+        if (settingsBtn) {
+            const highlighted = player.settingsOpen || !isDefault || player.autoPauseQuestion;
+            settingsBtn.className = highlighted
+                ? 'inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap'
+                : 'inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap';
+            settingsBtn.title = 'Cài đặt trình phát (Tốc độ, EN/VI, Tự dừng, Ghim phần trên)';
+            settingsBtn.innerHTML = `<i class="fa-solid fa-gear text-sm"></i><span>${formatSpeedLabel(player.speed)}</span>`;
         }
 
         const drillSpeedBtn = document.getElementById('va-ms-drill-speed-btn');
@@ -1785,6 +1988,120 @@
             : 'inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap';
         btn.title = on ? 'Đang lặp liên tục toàn bài xuyên màn hình khóa (bấm để tắt)' : 'Bật phát lặp liên tục toàn bài';
         btn.innerHTML = `<i class="fa-solid fa-repeat text-xs"></i><span class="text-[11px] sm:hidden">Lặp</span><span class="hidden sm:inline text-xs">${on ? 'Đang lặp' : 'Lặp bài'}</span>`;
+    }
+
+    function renderSettingsSheet() {
+        const slot = document.getElementById('va-ms-settings-sheet');
+        if (!slot) return;
+        renderSpeedButton();
+
+        if (!player.settingsOpen) {
+            slot.classList.add('hidden');
+            slot.innerHTML = '';
+            return;
+        }
+
+        const isQa = player.mode === 'qa';
+        const switchRow = ({ icon, title, subtitle, checked, onClick, disabled = false, badge = '' }) => `
+            <button type="button" ${disabled ? 'disabled' : `onclick="${onClick}"`}
+                class="w-full flex items-center justify-between gap-3 py-2.5 px-3 rounded-2xl border border-slate-100 bg-slate-50/80 ${disabled ? 'opacity-65 cursor-default' : 'hover:bg-indigo-50/60 hover:border-indigo-100 cursor-pointer'} transition-all text-left">
+                <div class="flex items-start gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-white border border-slate-200/80 text-indigo-600 flex items-center justify-center text-xs shrink-0 mt-0.5">
+                        <i class="fa-solid ${icon}"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-800">${title}</span>
+                            ${badge ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-bold">${badge}</span>` : ''}
+                        </div>
+                        ${subtitle ? `<p class="text-[11px] text-slate-500 leading-snug mt-0.5">${subtitle}</p>` : ''}
+                    </div>
+                </div>
+                <span class="w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 flex items-center ${checked ? 'bg-indigo-600 justify-end' : 'bg-slate-300 justify-start'}">
+                    <span class="w-5 h-5 rounded-full bg-white shadow-xs"></span>
+                </span>
+            </button>
+        `;
+
+        slot.classList.remove('hidden');
+        slot.innerHTML = `
+            <div onclick="if (event.target === this) window.VA_MINISTORY.closeSettings()"
+                class="absolute inset-0 z-30 bg-slate-900/40 backdrop-blur-[1px] flex items-end justify-center p-0">
+                <div class="va-ms-sheet-slide-up w-full max-h-[85%] overflow-y-auto bg-white rounded-t-3xl border-t border-slate-200 shadow-[0_-12px_32px_-8px_rgba(15,23,42,0.25)] p-4 sm:p-5 space-y-3.5">
+                    <div class="w-10 h-1 rounded-full bg-slate-200 mx-auto -mt-1"></div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-sliders"></i>
+                            </span>
+                            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Tùy chọn trình phát</h4>
+                        </div>
+                        <button type="button" onclick="window.VA_MINISTORY.closeSettings()"
+                            class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+                            title="Đóng cài đặt">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Chọn tốc độ phát -->
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Tốc độ phát</span>
+                        <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+                            ${SPEED_OPTIONS.map(spd => {
+                                const active = Math.abs(player.speed - spd) < 0.01;
+                                return `
+                                    <button type="button" onclick="window.VA_MINISTORY.setSpeed(${spd})"
+                                        class="py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${active ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-indigo-700 hover:bg-white/70'}">
+                                        ${formatSpeedLabel(spd)}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    
+
+                    <!-- Các công tắc hiển thị & luyện tập -->
+                    <div class="space-y-2">
+                        ${switchRow({
+                            icon: 'fa-eye',
+                            title: 'Hiện lời thoại (EN)',
+                            subtitle: isQa ? 'Bật để xem câu tiếng Anh khi nghe phản xạ' : 'Luôn hiển thị ở chế độ Truyện gốc',
+                            checked: isQa ? player.showEn : true,
+                            disabled: !isQa,
+                            badge: isQa ? '' : 'Luôn bật',
+                            onClick: 'window.VA_MINISTORY.toggleShowEn()'
+                        })}
+                        ${switchRow({
+                            icon: 'fa-language',
+                            title: 'Hiện dịch tiếng Việt (VI)',
+                            subtitle: 'Hiển thị bản dịch đối chiếu bên dưới từng câu',
+                            checked: player.showVi,
+                            onClick: 'window.VA_MINISTORY.toggleShowVi()'
+                        })}
+                        ${isQa ? switchRow({
+                            icon: 'fa-circle-pause',
+                            title: 'Tự dừng ở câu hỏi',
+                            subtitle: 'Tự tạm dừng sau câu hỏi để bạn trả lời to trước khi nghe đáp án',
+                            checked: player.autoPauseQuestion,
+                            onClick: 'window.VA_MINISTORY.toggleAutoPauseQuestion()'
+                        }) : ''}
+                        ${switchRow({
+                            icon: 'fa-thumbtack',
+                            title: 'Ghim cố định phần trên',
+                            subtitle: 'Chỉ cuộn danh sách câu bên dưới; tắt để cuộn toàn trang',
+                            checked: player.pinTop,
+                            onClick: 'window.VA_MINISTORY.togglePinTop()'
+                        })}
+                    </div>
+
+                    <button type="button" onclick="window.VA_MINISTORY.closeSettings()"
+                        class="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold transition-all cursor-pointer">
+                        Xong
+                    </button>
+                </div>
+            </div>
+        `;
     }
 
     function updatePlayButtonUI() {
@@ -1840,7 +2157,7 @@
         const secEl = document.getElementById('va-ms-countdown-sec');
         const barEl = document.getElementById('va-ms-countdown-bar');
         const seg = getSegments()[player.activeSegIdx];
-        const totalPause = Number(seg?.pauseAfter) || Number(player.activeStory?.pauseAfterQuestionSec) || 2.5;
+        const totalPause = getEffectivePauseSec(seg);
         if (secEl) secEl.textContent = `${player.pauseRemaining.toFixed(1)}s`;
         if (barEl) {
             const pct = Math.max(0, Math.min(100, (player.pauseRemaining / totalPause) * 100));
@@ -1868,13 +2185,15 @@
 
         if (!seg) {
             stage.innerHTML = `
-                <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-blue-50 border border-indigo-200/80 text-center space-y-2.5">
-                    <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-sm">
-                        <i class="fa-solid fa-ear-listen"></i>
+                <div class="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-blue-50 border border-indigo-200/80 text-center space-y-2">
+                    <div class="flex items-center justify-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm shadow-xs">
+                            <i class="fa-solid fa-ear-listen"></i>
+                        </span>
+                        <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Sẵn sàng luyện phản xạ Nghe – Đáp!</h4>
                     </div>
-                    <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Sẵn sàng luyện phản xạ Nghe – Đáp!</h4>
                     <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                        Mình tạm <strong>ẩn chữ</strong> để tai bạn nghe trước. Mỗi khi nghe câu hỏi, bạn hãy <strong>trả lời to thành tiếng</strong> ngay trong 2.5 giây nghỉ (chỉ cần nói ngắn như <em>"Yes!"</em>, <em>"No, at 9 a.m.!"</em>) nhé.
+                        Mỗi khi nghe câu hỏi, hãy <strong>trả lời to thành tiếng</strong> trong <strong>${formatPauseLabel(player.activeStory?.pauseAfterQuestionSec || 3)}</strong> nghỉ. Bấm nút <strong>⚙️</strong> bên dưới để chỉnh tốc độ, hiện lời thoại EN/VI hoặc bật Tự dừng.
                     </p>
                 </div>
             `;
@@ -1883,16 +2202,16 @@
 
         if (player.waitingAfterQuestion) {
             stage.innerHTML = `
-                <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-white border-2 border-amber-300 text-center space-y-3 shadow-xs">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold">
+                <div class="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-white border-2 border-amber-300 text-center space-y-2.5 shadow-xs">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-[11px] sm:text-xs font-extrabold">
                         <i class="fa-solid fa-microphone"></i>
                         <span>ĐANG TẠM DỪNG — ĐẾN LƯỢT BẠN TRẢ LỜI TO!</span>
                     </span>
-                    ${player.showEn ? `<p class="text-base sm:text-lg font-extrabold text-slate-900">${esc(seg.en)}</p>` : `<p class="text-xs sm:text-sm font-bold text-amber-900">Nói to câu trả lời của bạn bằng tiếng Anh rồi bấm tiếp để kiểm tra nhé!</p>`}
+                    ${player.showEn ? `<p class="text-sm sm:text-lg font-extrabold text-slate-900">${esc(seg.en)}</p>` : `<p class="text-xs sm:text-sm font-bold text-amber-900">Nói to câu trả lời của bạn bằng tiếng Anh rồi bấm tiếp để kiểm tra nhé!</p>`}
                     ${player.showVi ? `<p class="text-xs text-slate-600">${esc(seg.vi)}</p>` : ''}
                     <div>
                         <button type="button" onclick="window.VA_MINISTORY.continueAfterQuestion()"
-                            class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all cursor-pointer">
+                            class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all cursor-pointer">
                             Tôi đã trả lời — Nghe đáp án <i class="fa-solid fa-arrow-right ml-1"></i>
                         </button>
                     </div>
@@ -1903,9 +2222,9 @@
 
         if (player.inPauseWindow && seg.role === 'question') {
             stage.innerHTML = `
-                <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white border-2 border-emerald-400 text-center space-y-3 shadow-xs">
+                <div class="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white border-2 border-emerald-400 text-center space-y-2.5 shadow-xs">
                     <div class="flex items-center justify-center gap-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold animate-pulse">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] sm:text-xs font-extrabold animate-pulse">
                             <i class="fa-solid fa-microphone-lines"></i>
                             <span>TRẢ LỜI TO THÀNH TIẾNG NGAY!</span>
                         </span>
@@ -1949,17 +2268,17 @@
         };
 
         stage.innerHTML = `
-            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br ${roleMeta.bg} border text-center space-y-2.5 transition-all">
+            <div class="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br ${roleMeta.bg} border text-center space-y-2 transition-all">
                 <div class="flex items-center justify-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold ${roleMeta.badge}">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${roleMeta.badge}">
                         <i class="fa-solid ${roleMeta.icon}"></i>
                         <span>${roleMeta.label}</span>
                     </span>
                     <span class="text-[11px] font-bold text-slate-400">Nhịp ${player.activeSegIdx + 1}/${segs.length}</span>
                 </div>
                 ${player.showEn
-                    ? `<p class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">${highlightTargetWordsHTML(seg.en, player.activeStory.targetWords)}</p>`
-                    : `<p class="text-xs sm:text-sm font-semibold text-slate-500">🎧 Đang ẩn lời thoại — tập trung nghe ngữ điệu nhé (hoặc bật <strong>Hiện lời thoại</strong> bên dưới)</p>`}
+                    ? `<p class="text-sm sm:text-lg font-extrabold text-slate-900 leading-relaxed">${highlightTargetWordsHTML(seg.en, player.activeStory.targetWords)}</p>`
+                    : `<p class="text-xs sm:text-sm font-semibold text-slate-500">🎧 Đang ẩn lời thoại — tập trung nghe ngữ điệu nhé (mở <strong>⚙️</strong> để bật lời thoại)</p>`}
                 ${player.showVi ? `<p class="text-xs sm:text-sm text-slate-600">${esc(seg.vi)}</p>` : ''}
             </div>
         `;
@@ -2084,7 +2403,6 @@
                 </div>
             `;
         } else {
-            // CHÍNH TẢ (DICTATION)
             const st = player.dictationState[idx] || { text: '', checked: false };
             const expectedWords = splitDictationWords(seg.en);
             const typedWords = splitDictationWords(st.text || '');
@@ -2185,7 +2503,6 @@
             }
         }
 
-        // Danh sách câu phía dưới: câu chưa làm sẽ che mờ (ẩn chữ) để không lộ đáp án
         const store = isCloze ? player.clozeState : player.dictationState;
         const rowsHtml = segs.map((s, sIdx) => {
             const isCurrent = sIdx === idx;
@@ -2223,9 +2540,7 @@
         }).join('');
 
         container.innerHTML = `
-            <!-- Thẻ bài tập chính -->
             <div class="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-4">
-                <!-- Thanh điều khiển nghe câu hiện tại -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <button id="va-ms-drill-play-btn" type="button" onclick="window.VA_MINISTORY.toggleDrillPlay()"
@@ -2254,7 +2569,6 @@
                     </div>
                 </div>
 
-                <!-- Thanh tiến độ câu -->
                 <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                     <div class="h-full bg-indigo-500 rounded-full transition-all duration-200" style="width: ${progressPct}%"></div>
                 </div>
@@ -2263,7 +2577,6 @@
                 ${actionHtml}
             </div>
 
-            <!-- Danh sách các câu trong bài (ẩn chữ các câu chưa làm) -->
             <div class="space-y-2">
                 <div class="flex items-center justify-between px-1">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Danh sách câu trong truyện</span>
@@ -2362,7 +2675,7 @@
         if (!showTranscript) {
             listEl.innerHTML = `
                 <div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">
-                    Lời thoại đang ẩn để luyện phản xạ nghe tự nhiên. Bấm <strong>Hiện lời thoại (EN)</strong> hoặc <strong>Hiện dịch (VI)</strong> phía trên nếu bạn muốn đối chiếu nhé!
+                    Lời thoại đang ẩn để luyện phản xạ nghe tự nhiên. Bấm icon <strong>⚙️</strong> ở góc dưới trái để bật <strong>Lời thoại (EN)</strong> hoặc <strong>Dịch (VI)</strong> khi cần đối chiếu nhé!
                 </div>
             `;
             return;
@@ -2388,7 +2701,7 @@
                         <div class="flex items-center gap-1.5">
                             <span class="text-[10px] font-mono font-bold text-slate-400">#${idx + 1}</span>
                             ${roleTag(seg.role)}
-                            ${seg.role === 'question' && player.mode === 'qa' ? `<span class="text-[10px] font-bold text-emerald-600">• nghỉ ${seg.pauseAfter || 2.5}s</span>` : ''}
+                            ${seg.role === 'question' && player.mode === 'qa' ? `<span class="text-[10px] font-bold text-emerald-600">• nghỉ ${formatPauseLabel(getEffectivePauseSec(seg))}</span>` : ''}
                         </div>
                         ${showEnLine ? `<p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${highlightTargetWordsHTML(seg.en, player.activeStory.targetWords)}</p>` : ''}
                         ${showViLine ? `<p class="text-xs sm:text-sm text-slate-600">${esc(seg.vi)}</p>` : ''}
@@ -2403,92 +2716,95 @@
         }).join('');
     }
 
+    function centerActiveTabInStrip() {
+        const strip = document.getElementById('va-ms-tabs');
+        if (!strip) return;
+        const activeBtn = strip.querySelector('[data-ms-tab-active="1"]');
+        if (!activeBtn) return;
+        const targetLeft = activeBtn.offsetLeft - Math.max(0, (strip.clientWidth - activeBtn.clientWidth) / 2);
+        strip.scrollLeft = Math.max(0, targetLeft);
+    }
+
     function renderModalBody() {
         const bodyEl = document.getElementById('va-ms-modal-body');
         const footerEl = document.getElementById('va-ms-footer');
         const ms = player.activeStory;
         if (!bodyEl || !ms) return;
 
-        const isQa = player.mode === 'qa';
         const isStory = player.mode === 'story';
+        const isQa = player.mode === 'qa';
         const isCloze = player.mode === 'cloze';
         const isDictation = player.mode === 'dictation';
         const drillActive = isDrillMode();
+        const pinned = Boolean(player.pinTop);
 
         if (footerEl) {
             footerEl.classList.toggle('hidden', drillActive);
         }
 
+        // Bật/Tắt chế độ ghim cố định phần trên
+        bodyEl.className = pinned
+            ? 'flex-1 min-h-0 flex flex-col overflow-hidden bg-slate-50/40'
+            : 'flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-3.5 space-y-3 bg-slate-50/40';
+
+        const topZoneCls = pinned
+            ? 'shrink-0 px-4 sm:px-5 pt-3 pb-2.5 space-y-2.5 bg-slate-50/95 border-b border-slate-200/80'
+            : 'space-y-3';
+
+        const scrollZoneCls = pinned
+            ? 'flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-3 space-y-2.5'
+            : 'space-y-2.5';
+
         const tabBtnCls = (active) => active
-            ? 'py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-white text-indigo-700 shadow-xs'
-            : 'py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-indigo-700';
+            ? 'shrink-0 sm:flex-1 py-2 px-3.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap bg-white text-indigo-700 shadow-xs'
+            : 'shrink-0 sm:flex-1 py-2 px-3.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap text-slate-600 hover:text-indigo-700';
 
         bodyEl.innerHTML = `
-            <!-- Thanh chọn 4 chế độ -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-2xl">
-                <button type="button" onclick="window.VA_MINISTORY.setMode('story')" class="${tabBtnCls(isStory)}">
-                    <i class="fa-solid fa-book-open-reader"></i>
-                    <span>Truyện gốc</span>
-                </button>
-                <button type="button" onclick="window.VA_MINISTORY.setMode('qa')" class="${tabBtnCls(isQa)}">
-                    <i class="fa-solid fa-comments"></i>
-                    <span>Nghe &amp; Đáp</span>
-                </button>
-                <button type="button" onclick="window.VA_MINISTORY.setMode('cloze')" class="${tabBtnCls(isCloze)}">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <span>Điền từ</span>
-                </button>
-                <button type="button" onclick="window.VA_MINISTORY.setMode('dictation')" class="${tabBtnCls(isDictation)}">
-                    <i class="fa-solid fa-keyboard"></i>
-                    <span>Chính tả</span>
-                </button>
-            </div>
-
-            <!-- Thông báo nhẹ nếu chưa xuất MP3 ElevenLabs -->
-            <div id="va-ms-engine-note" class="hidden px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200/90 text-[11px] sm:text-xs text-amber-900 flex items-start gap-2">
-                <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mt-0.5 shrink-0"></i>
-                <span>Đang phát thử bằng giọng máy (TTS). Chạy <code class="px-1 py-0.5 rounded bg-white font-mono text-[10px]">python build_ministory_audio.py</code> để tạo bản thu <strong>MP3 ElevenLabs</strong> giàu ngữ điệu &amp; đồng bộ phụ đề chuẩn từng giây nhé!</span>
-            </div>
-
-            ${drillActive ? `
-                <!-- Khu vực luyện Điền từ / Chính tả -->
-                <div id="va-ms-drill-workspace" class="space-y-3.5"></div>
-            ` : `
-                <!-- Khung sân khấu trực quan cho Nghe & Đáp -->
-                <div id="va-ms-qa-stage"></div>
-
-                <!-- Hàng công tắc tiện ích -->
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        ${isQa ? `
-                            <button type="button" onclick="window.VA_MINISTORY.toggleShowEn()"
-                                class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${player.showEn ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">
-                                <i class="fa-regular ${player.showEn ? 'fa-eye-slash' : 'fa-eye'} mr-1"></i>${player.showEn ? 'Ẩn lời thoại (EN)' : 'Hiện lời thoại (EN)'}
-                            </button>
-                        ` : ''}
-                        <button type="button" onclick="window.VA_MINISTORY.toggleShowVi()"
-                            class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${player.showVi ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300'}">
-                            <i class="fa-solid fa-language mr-1"></i>${player.showVi ? 'Ẩn dịch (VI)' : 'Hiện dịch (VI)'}
-                        </button>
-                    </div>
-
-                    ${isQa ? `
-                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
-                            <input type="checkbox" ${player.autoPauseQuestion ? 'checked' : ''}
-                                onchange="window.VA_MINISTORY.toggleAutoPauseQuestion(this.checked)"
-                                class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer">
-                            <span>Tự dừng ở câu hỏi</span>
-                        </label>
-                    ` : `
-                        <span class="text-[11px] font-semibold text-slate-400">Chạm vào câu để nghe lại • Chạm từ tô màu để lưu SRS</span>
-                    `}
+            <!-- Phần trên (có thể ghim cố định hoặc cuộn theo trang) -->
+            <div id="va-ms-top-zone" class="${topZoneCls}">
+                <!-- Thanh 4 tab trượt ngang 1 hàng -->
+                <div id="va-ms-tabs" class="va-ms-tabs-scroll flex items-center gap-1.5 overflow-x-auto bg-slate-100 p-1 rounded-2xl">
+                    <button type="button" data-ms-tab-active="${isStory ? '1' : '0'}" onclick="window.VA_MINISTORY.setMode('story')" class="${tabBtnCls(isStory)}">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <span>Truyện gốc</span>
+                    </button>
+                    <button type="button" data-ms-tab-active="${isQa ? '1' : '0'}" onclick="window.VA_MINISTORY.setMode('qa')" class="${tabBtnCls(isQa)}">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Nghe &amp; Đáp</span>
+                    </button>
+                    <button type="button" data-ms-tab-active="${isCloze ? '1' : '0'}" onclick="window.VA_MINISTORY.setMode('cloze')" class="${tabBtnCls(isCloze)}">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Điền từ</span>
+                    </button>
+                    <button type="button" data-ms-tab-active="${isDictation ? '1' : '0'}" onclick="window.VA_MINISTORY.setMode('dictation')" class="${tabBtnCls(isDictation)}">
+                        <i class="fa-solid fa-keyboard"></i>
+                        <span>Chính tả</span>
+                    </button>
                 </div>
 
-                <!-- Danh sách lời thoại đồng bộ -->
-                <div id="va-ms-transcript-list" class="space-y-2"></div>
-            `}
+                <!-- Thông báo nhẹ nếu chưa xuất MP3 ElevenLabs -->
+                <div id="va-ms-engine-note" class="hidden px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-200/90 text-[11px] sm:text-xs text-amber-900 flex items-start gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mt-0.5 shrink-0"></i>
+                    <span>Đang phát thử bằng giọng máy (TTS). Chạy <code class="px-1 py-0.5 rounded bg-white font-mono text-[10px]">python build_ministory_audio.py</code> để tạo bản thu <strong>MP3 ElevenLabs</strong> chuẩn từng giây nhé!</span>
+                </div>
+
+                ${isQa ? `<div id="va-ms-qa-stage"></div>` : ''}
+            </div>
+
+            <!-- Vùng cuộn câu bên dưới -->
+            <div id="va-ms-scroll-zone" class="${scrollZoneCls}">
+                ${drillActive ? `
+                    <div id="va-ms-drill-workspace" class="space-y-3.5"></div>
+                ` : `
+                    ${isStory ? `
+                        <p class="text-[11px] font-semibold text-slate-400 px-1">Chạm vào câu để nghe lại • Chạm từ tô màu để lưu SRS • Bấm <strong>⚙️</strong> để bật dịch VI</p>
+                    ` : ''}
+                    <div id="va-ms-transcript-list" class="space-y-2"></div>
+                `}
+            </div>
         `;
 
+        centerActiveTabInStrip();
         renderEngineBanner();
         renderWordInspector();
 
@@ -2511,7 +2827,11 @@
 
         if (e.key === 'Escape') {
             e.preventDefault();
-            closePlayer();
+            if (player.settingsOpen) {
+                closeSettings();
+            } else {
+                closePlayer();
+            }
         } else if (e.code === 'Space') {
             e.preventDefault();
             togglePlay();
@@ -2536,16 +2856,18 @@
 
         injectStyles();
         closePlayer();
+        loadUiPrefs();
+
         player.activeStory = ms;
         player.mode = 'story';
         player.showEn = false;
         player.showVi = false;
         player.autoPauseQuestion = false;
+        player.settingsOpen = false;
         player.loopAll = false;
         player.selectedWordTerm = '';
         player.speed = loadSavedSpeed();
 
-        // Reset trạng thái luyện tập cho phiên mở bài mới
         player.drillIdx = 0;
         player.drillLoop = false;
         player.drillPeek = false;
@@ -2556,8 +2878,6 @@
 
         initAudioForCurrentMode();
 
-        const headerPills = extractHeaderPills(ms);
-
         const modal = document.createElement('div');
         modal.id = 'va-ministory-modal';
         modal.className = 'fixed inset-0 z-[9999] bg-slate-900/65 backdrop-blur-xs flex items-stretch sm:items-center justify-center p-0 sm:p-4';
@@ -2566,43 +2886,18 @@
         };
 
         modal.innerHTML = `
-            <div class="va-ms-dialog w-full h-[100dvh] sm:h-auto sm:max-h-[92vh] sm:max-w-2xl bg-white rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border sm:border-slate-200/90 flex flex-col overflow-hidden animate-fade-in">
-                <!-- Header -->
-                <div class="va-ms-header bg-gradient-to-r from-indigo-900 via-indigo-800 to-violet-800 px-4 sm:px-5 py-3.5 sm:py-4 text-white shrink-0">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="space-y-1.5 min-w-0 flex-1">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[10px] font-extrabold uppercase tracking-wider">
-                                    Mini-Story • ${esc(ms.level || 'A1')}
-                                </span>
-                                <span id="va-ms-done-badge"></span>
-                            </div>
-                            <div class="space-y-0.5">
-                                <h3 class="text-base sm:text-lg font-extrabold leading-snug break-words">${esc(ms.title)}</h3>
-                                ${ms.titleVi ? `<p class="text-xs sm:text-[13px] text-indigo-100/95 leading-snug break-words">${esc(ms.titleVi)}</p>` : ''}
-                            </div>
-                            ${headerPills.length ? `
-                                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                                    ${headerPills.map(p => `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white/15 text-indigo-100 border border-white/15 text-[10px] sm:text-[11px] font-bold">${esc(p)}</span>`).join('')}
-                                </div>
-                            ` : ''}
-                        </div>
-                        <button type="button" onclick="window.VA_MINISTORY.close()"
-                            class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 cursor-pointer transition-all"
-                            title="Đóng (Esc)">
-                            <i class="fa-solid fa-xmark text-sm"></i>
-                        </button>
-                    </div>
-                </div>
+            <div class="va-ms-dialog relative w-full h-[100dvh] sm:h-[90vh] sm:max-h-[92vh] sm:max-w-2xl bg-white rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border sm:border-slate-200/90 flex flex-col overflow-hidden animate-fade-in">
+                <!-- Header (hỗ trợ thu gọn xuống 1 dòng) -->
+                <div id="va-ms-header"></div>
 
-                <!-- Nội dung cuộn -->
-                <div id="va-ms-modal-body" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-slate-50/40"></div>
+                <!-- Nội dung chính (Ghim trên + Cuộn dưới hoặc Cuộn cả trang) -->
+                <div id="va-ms-modal-body"></div>
 
                 <!-- Thẻ tra từ ghim nổi (Floating Bar) ngay phía trên thanh điều khiển đáy -->
                 <div id="va-ms-word-inspector" class="hidden shrink-0"></div>
 
-                <!-- Thanh điều khiển phát Audio dính đáy (ẩn khi ở Điền từ / Chính tả để nhường chỗ bàn phím) -->
-                <div id="va-ms-footer" class="va-ms-footer px-3 sm:px-5 py-3.5 bg-white border-t border-slate-200/90 shrink-0 space-y-2.5">
+                <!-- Thanh điều khiển phát Audio dính đáy -->
+                <div id="va-ms-footer" class="va-ms-footer px-3 sm:px-5 py-3 bg-white border-t border-slate-200/90 shrink-0 space-y-2">
                     <div class="flex items-center gap-2.5">
                         <span id="va-ms-cur-time" class="text-[11px] font-mono font-bold text-slate-500 min-w-[44px]">0:00</span>
                         <input id="va-ms-seek" type="range" min="0" max="100" step="0.5" value="0"
@@ -2612,13 +2907,20 @@
                     </div>
 
                     <div class="flex items-center justify-between gap-2">
-                        <button id="va-ms-speed-btn" type="button" onclick="window.VA_MINISTORY.cycleSpeed()"></button>
+                        <!-- Nút bánh xe cài đặt (gom Tốc độ, EN/VI, Tự dừng, Ghim phần trên) -->
+                        <button id="va-ms-settings-btn" type="button" onclick="window.VA_MINISTORY.toggleSettings()"></button>
 
-                        <div class="flex items-center gap-2">
+                        <!-- Câu trước / Tua lùi 3s / Play / Câu sau -->
+                        <div class="flex items-center gap-1.5 sm:gap-2">
                             <button type="button" onclick="window.VA_MINISTORY.prevSegment()"
                                 class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 flex items-center justify-center text-sm transition-all cursor-pointer"
                                 title="Câu trước (Mũi tên trái)">
                                 <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button type="button" onclick="window.VA_MINISTORY.seekRelative(-3)"
+                                class="h-9 px-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 flex items-center justify-center gap-0.5 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap"
+                                title="Tua ngược 3 giây">
+                                <i class="fa-solid fa-rotate-left text-[11px]"></i><span>3s</span>
                             </button>
                             <button id="va-ms-play-btn" type="button" onclick="window.VA_MINISTORY.togglePlay()"></button>
                             <button type="button" onclick="window.VA_MINISTORY.nextSegment()"
@@ -2628,6 +2930,7 @@
                             </button>
                         </div>
 
+                        <!-- Lặp liên tục & Xong lượt -->
                         <div class="flex items-center gap-1.5">
                             <button id="va-ms-loop-all-btn" type="button" onclick="window.VA_MINISTORY.toggleLoopAll()"></button>
                             <button type="button" onclick="window.VA_MINISTORY.completeCurrent()"
@@ -2638,6 +2941,9 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Bảng cài đặt nổi (mở từ nút bánh xe ⚙️) -->
+                <div id="va-ms-settings-sheet" class="hidden"></div>
             </div>
         `;
 
@@ -2646,8 +2952,9 @@
         document.addEventListener('keydown', handleModalKeydown);
         document.addEventListener('visibilitychange', handleVisibilityChange);
 
-        renderModalHeaderMeta();
+        renderModalHeader();
         renderModalBody();
+        renderSettingsSheet();
     }
 
     function closePlayer() {
@@ -2669,6 +2976,7 @@
         document.removeEventListener('keydown', handleModalKeydown);
         document.removeEventListener('visibilitychange', handleVisibilityChange);
         player.activeStory = null;
+        player.settingsOpen = false;
     }
 
     loadProgress();
@@ -2690,15 +2998,19 @@
         toggleLoopSegment,
         cycleSpeed,
         setSpeed,
+        setQuestionPause,
         toggleShowEn,
         toggleShowVi,
         toggleAutoPauseQuestion,
+        togglePinTop,
+        toggleHeaderCollapse,
+        toggleSettings,
+        closeSettings,
         inspectWord,
         closeWordInspector,
         speakWord: speakSingleWord,
         saveWord: saveTargetWordToSrs,
         completeCurrent: () => markCompleted(player.activeStory, true),
-        // API cho 2 tab Điền từ & Chính tả
         toggleDrillPlay,
         toggleDrillLoop,
         toggleDrillPeek,
