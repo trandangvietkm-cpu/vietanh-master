@@ -1,7 +1,7 @@
 /**
  * MODULE TRANG RIÊNG: PHẢN XẠ TỪ VỰNG 60 GIÂY (js/vocab_quiz.js)
  * - Đồng bộ giao diện trang riêng (#view-quiz) với 1000 từ cốt lõi & Phòng sát hạch cuối chặng
- * - Khai thác kho 3.293 từ offline (window.VA_DICTIONARY_CORE), 200 Phrasal Verbs (window.VA_PHRASAL_VERBS) & Sổ tay cá nhân
+ * - Khai thác kho 3.299 từ offline (window.VA_DICTIONARY_CORE), 200 Phrasal Verbs (window.VA_PHRASAL_VERBS) & Sổ tay cá nhân
  * - 3 chế độ chơi: Anh -> Việt | Việt -> Anh | Nghe loa -> Chọn từ
  * - Tính điểm Combo, lưu Kỷ lục cá nhân, cộng XP tự động & cho phép lưu nhanh các từ trả lời sai
  */

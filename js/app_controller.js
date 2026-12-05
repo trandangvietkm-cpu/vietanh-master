@@ -694,29 +694,27 @@ function syncTopicSubTabButtonsUI(target) {
         // Lọc từ vựng sạch cho Mức 1 (chỉ giữ thực từ / cụm từ đáng lưu Sổ tay)
        function filterCleanVocabHints(question) {
             const rawHints = Array.isArray(question && question.hints) ? question.hints : [];
-            const extraGrammarPhrases = new Set([
-                'i am', 'you are', 'he is', 'she is', 'it is', 'we are', 'they are',
-                'am not', 'is not', 'are not', 'was not', 'were not',
-                'do not', 'does not', 'did not', 'do you', 'does he', 'does she',
-                'are you', 'is he', 'is she', 'is it', 'have got', 'has got',
-                'this is', 'that is', "that's", 'these are', 'those are',
-                'there is', "there's", 'there are', "there isn't", "there aren't",
-                'is there', 'are there', 'a/an', 'a / an', 'am/is/are', 'do/does'
-            ]);
+
+            const rePronounPlusAux = /^(i|you|he|she|it|we|they|this|that|these|those|there)\s+(am|is|are|was|were|do|does|did|have|has|had|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|can|can't|cannot|will|won't|would|wouldn't|could|couldn't|should|shouldn't|must)(\s+not)?$/i;
+            const reAuxPlusPronoun = /^(am|is|are|was|were|do|does|did|have|has|had|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|can|can't|will|won't|would|could|should)\s+(i|you|he|she|it|we|they|there|this|that|these|those)(\s+not)?$/i;
+            const reContractedPronoun = /^(i'm|you're|he's|she's|it's|we're|they're|that's|there's|i've|you've|we've|they've|i'll|you'll|he'll|she'll|we'll|they'll)(\s+not)?$/i;
+            const reFormulaNote = /^(v-?ing|v-?ed|v-?s\/es|to be|s\s*\+|a\s*\/\s*an|am\/is\/are|do\/does|is\/are|was\/were|have\/has)/i;
 
             return rawHints.filter(h => {
                 if (!h || !h.en) return false;
                 const cleanFull = String(h.en)
                     .toLowerCase()
                     .replace(/[’`]/g, "'")
-                    .replace(/[.?!,]+$/g, '')
+                    .replace(/[.?!,…]+$/g, '')
                     .replace(/\s+/g, ' ')
                     .trim();
 
                 if (!cleanFull) return false;
                 if (VA_GRAMMAR_ONLY_HINTS.has(cleanFull)) return false;
-                if (extraGrammarPhrases.has(cleanFull)) return false;
-                if (/^(v-?ing|v-?ed|v-?s\/es|to be|s\s*\+)/i.test(cleanFull)) return false;
+                if (rePronounPlusAux.test(cleanFull)) return false;
+                if (reAuxPlusPronoun.test(cleanFull)) return false;
+                if (reContractedPronoun.test(cleanFull)) return false;
+                if (reFormulaNote.test(cleanFull)) return false;
                 return true;
             });
         }

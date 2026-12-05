@@ -4,6 +4,7 @@
  *  - Lớp 1: Thẻ <audio> cố định (va-persistent-audio-player) phát MP3 xuyên màn hình khóa
  *  - Lớp 2: Silent WAV Keep-Alive giữ kết nối Audio Session khi đếm ngược
  *  - Lớp 3: Media Session API đồng bộ điều khiển ngoài màn hình khóa
+ *  - Hệ thống ánh xạ thư mục audio phân tầng (stages/stage_X/en|vi & warmup/day_XX/en|vi)
  *  - Hệ thống chọn giọng Web Speech API tối ưu + Modal Cài đặt giọng đọc
  */
 
@@ -189,7 +190,7 @@
 
         function speakWithWebSpeechAPI(cleanText, btnElement, customRate = 0.95, onComplete = null, token = vaPlaybackToken) {
             if (!('speechSynthesis' in window)) {
-                showToast("Trình duyệt của bạn không hỗ trợ đọc phát âm.", "warning");
+                if (typeof showToast === 'function') showToast("Trình duyệt của bạn không hỗ trợ đọc phát âm.", "warning");
                 if (typeof onComplete === 'function' && token === vaPlaybackToken) onComplete();
                 return;
             }
@@ -215,10 +216,62 @@
             window.speechSynthesis.speak(utterance);
         }
 
-        // Hỗ trợ cả file MP3 tạo sẵn (audio/<id>.mp3) và Web Speech API tối ưu + callback onComplete
+        // Ánh xạ đường dẫn MP3 dùng chung cho cả Tiếng Anh & Tiếng Việt
+        let __lastSpeakKey = '';
+        let __lastSpeakTime = 0;
+        let __audioStageCacheLen = -1;
+        let __audioStageByIdMap = new Map();
+
+        function resolveStageIdForAudio(audioId) {
+            const list = Array.isArray(window.SENTENCE_STRUCTURES_DATA) ? window.SENTENCE_STRUCTURES_DATA : [];
+            if (list.length !== __audioStageCacheLen) {
+                __audioStageByIdMap = new Map();
+                list.forEach(st => {
+                    const stgId = st && st.stageId ? String(st.stageId).trim() : '';
+                    if (!stgId || !Array.isArray(st.situations)) return;
+                    st.situations.forEach(sit => {
+                        if (sit && sit.id) {
+                            __audioStageByIdMap.set(String(sit.id).trim(), stgId);
+                        }
+                    });
+                });
+                __audioStageCacheLen = list.length;
+            }
+            if (__audioStageByIdMap.has(audioId)) return __audioStageByIdMap.get(audioId);
+
+            const m = audioId.match(/^(?:st|s)(\d+)_/i);
+            if (m) return `stage_${Number(m[1])}`;
+            if (/^sit_/i.test(audioId)) return 'stage_1';
+            return '';
+        }
+
+        function buildStructuredAudioUrl(audioId, lang = 'en') {
+            const cleanId = String(audioId || '').trim();
+            const safeLang = lang === 'vi' ? 'vi' : 'en';
+            if (!cleanId) return '';
+
+            // 1. Gói 1000 từ cốt lõi (Warmup): warmup_day_01_1 -> ./audio/warmup/day_01/en|vi/warmup_day_01_01.mp3
+            const mWu = cleanId.match(/^warmup_day_(\d+)_(\d+)$/i);
+            if (mWu) {
+                const dayStr = String(Number(mWu[1])).padStart(2, '0');
+                const idxStr = String(Number(mWu[2])).padStart(2, '0');
+                return `./audio/warmup/day_${dayStr}/${safeLang}/warmup_day_${dayStr}_${idxStr}.mp3`;
+            }
+
+            // 2. Các Chặng Sơ đồ học (stage_1 -> stage_8)
+            const stageId = resolveStageIdForAudio(cleanId);
+            if (stageId) {
+                return `./audio/stages/${encodeURIComponent(stageId)}/${safeLang}/${encodeURIComponent(cleanId)}.mp3`;
+            }
+
+            // 3. Dự phòng cho file lẻ ở thư mục gốc
+            return safeLang === 'vi'
+                ? `./audio/${encodeURIComponent(cleanId)}_vi.mp3`
+                : `./audio/${encodeURIComponent(cleanId)}.mp3`;
+        }
+
+        // Hỗ trợ cả file MP3 tạo sẵn và Web Speech API tối ưu + callback onComplete
         function speakText(text, btnElement = null, customRate = 0.95, options = {}) {
-            let __lastSpeakKey = '';
-            let __lastSpeakTime = 0;
             const cleanText = String(text || '').replace(/^["']|["']$/g, '').trim();
             const onComplete = (options && typeof options.onComplete === 'function') ? options.onComplete : null;
             if (!cleanText) {
@@ -227,11 +280,11 @@
             }
             const nowMs = Date.now();
             const speakKey = `${cleanText.toLowerCase()}|${customRate}`;
-            if (speakKey === __lastSpeakKey && (nowMs - __lastSpeakTime) < 250) {
+            if (!onComplete && speakKey === __lastSpeakKey && (nowMs - __lastSpeakTime) < 250) {
                 return;
             }
             __lastSpeakKey = speakKey;
-            __lastSpeakTime = nowMs;   
+            __lastSpeakTime = nowMs;
 
             stopAllPlayback();
             const myToken = vaPlaybackToken;
@@ -246,39 +299,43 @@
             }
 
             if (audioId && !missingMp3AudioIds.has(audioId) && !(options && options.forceTTS)) {
-                const audioUrl = `./audio/${encodeURIComponent(audioId)}.mp3`;
-                const audio = getPersistentAudioPlayer();
-                audio.onended = null;
-                audio.onerror = null;
-                audio.loop = false;
-                audio.src = audioUrl;
-                audio.playbackRate = customRate;
-                activeMp3Audio = audio;
+                try {
+                    const audioUrl = buildStructuredAudioUrl(audioId, 'en');
+                    const audio = getPersistentAudioPlayer();
+                    audio.onended = null;
+                    audio.onerror = null;
+                    audio.loop = false;
+                    activeMp3Audio = audio;
 
-                if (btnElement) btnElement.classList.add('speaking-btn');
+                    if (btnElement) btnElement.classList.add('speaking-btn');
 
-                let fallbackTriggered = false;
-                const triggerFallback = () => {
-                    if (fallbackTriggered || myToken !== vaPlaybackToken) return;
-                    fallbackTriggered = true;
-                    missingMp3AudioIds.add(audioId);
-                    if (activeMp3Audio === audio) activeMp3Audio = null;
-                    if (btnElement) btnElement.classList.remove('speaking-btn');
-                    speakWithWebSpeechAPI(cleanText, btnElement, customRate, onComplete, myToken);
-                };
+                    let fallbackTriggered = false;
+                    const triggerFallback = () => {
+                        if (fallbackTriggered || myToken !== vaPlaybackToken) return;
+                        fallbackTriggered = true;
+                        missingMp3AudioIds.add(audioId);
+                        if (activeMp3Audio === audio) activeMp3Audio = null;
+                        if (btnElement) btnElement.classList.remove('speaking-btn');
+                        speakWithWebSpeechAPI(cleanText, btnElement, customRate, onComplete, myToken);
+                    };
 
-                audio.onended = () => {
-                    if (activeMp3Audio === audio) activeMp3Audio = null;
-                    if (btnElement) btnElement.classList.remove('speaking-btn');
-                    if (onComplete && myToken === vaPlaybackToken) onComplete();
-                };
-                audio.onerror = triggerFallback;
+                    audio.onended = () => {
+                        if (activeMp3Audio === audio) activeMp3Audio = null;
+                        if (btnElement) btnElement.classList.remove('speaking-btn');
+                        if (onComplete && myToken === vaPlaybackToken) onComplete();
+                    };
+                    audio.onerror = triggerFallback;
+                    audio.src = audioUrl;
+                    audio.playbackRate = customRate;
 
-                const playPromise = audio.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(triggerFallback);
+                    const playPromise = audio.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(triggerFallback);
+                    }
+                    return;
+                } catch (e) {
+                    // Rơi an toàn về Web Speech API
                 }
-                return;
             }
 
             speakWithWebSpeechAPI(cleanText, btnElement, customRate, onComplete, myToken);
@@ -290,7 +347,6 @@
             if (existing) existing.remove();
 
             const voices = refreshAvailableEnglishVoices();
-            const currentVoice = getSelectedEnglishVoice();
             const savedName = (localStorage.getItem(VA_TTS_VOICE_STORAGE_KEY) || '').trim();
             const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -359,7 +415,7 @@
             const sel = document.getElementById('va-voice-select');
             if (sel) localStorage.setItem(VA_TTS_VOICE_STORAGE_KEY, sel.value);
             document.getElementById('va-voice-settings-modal')?.remove();
-            showToast("Đã lưu tùy chọn giọng đọc tiếng Anh!", "success");
+            if (typeof showToast === 'function') showToast("Đã lưu tùy chọn giọng đọc tiếng Anh!", "success");
         }
 
         // Tự động gắn nút chọn giọng nhỏ gọn ngay cạnh nút "Chậm" (không cần sửa index.html)
@@ -378,7 +434,7 @@
         });
 
 
-        // ==================== HỆ THỐNG PHÁT ÂM TIẾNG VIỆT LAI (MP3 audio/<id>_vi.mp3 + WEB SPEECH API vi-VN) ====================
+        // ==================== HỆ THỐNG PHÁT ÂM TIẾNG VIỆT LAI (MP3 audio/.../vi/<id>.mp3 + WEB SPEECH API vi-VN) ====================
         let cachedVietnameseVoices = [];
         const missingViMp3AudioIds = new Set();
 
@@ -439,7 +495,7 @@
             window.speechSynthesis.speak(utterance);
         }
 
-        // Phát âm câu tiếng Việt: Ưu tiên MP3 tạo sẵn (audio/<id>_vi.mp3 - chạy xuyên màn hình khóa), tự lùi về Web Speech API (vi-VN)
+        // Phát âm câu tiếng Việt: Ưu tiên MP3 theo cấu trúc mới (audio/stages|warmup/.../vi/<id>.mp3), tự lùi về Web Speech API (vi-VN)
         function speakVietnameseText(text, btnElement = null, customRate = 1.0, options = {}) {
             const cleanText = String(text || '').replace(/^["'“”]|["'“”]$/g, '').trim();
             const onComplete = (options && typeof options.onComplete === 'function') ? options.onComplete : null;
@@ -450,42 +506,57 @@
 
             stopAllPlayback();
             const myToken = vaPlaybackToken;
-            const audioId = options && options.audioId ? String(options.audioId).trim() : '';
+            let audioId = options && options.audioId ? String(options.audioId).trim() : '';
+
+            // Tự nhận diện audioId nếu đang đọc đúng câu tiếng Việt của câu hỏi hiện tại
+            if (!audioId && !(options && options.forceTTS) && typeof getActiveQuestionObject === 'function') {
+                const activeQ = getActiveQuestionObject();
+                const activeVi = activeQ && activeQ.vi
+                    ? String(activeQ.vi).replace(/^["'“”]|["'“”]$/g, '').trim().toLowerCase()
+                    : '';
+                if (activeQ && activeQ.id && activeVi && activeVi === cleanText.toLowerCase()) {
+                    audioId = String(activeQ.id).trim();
+                }
+            }
 
             if (audioId && !missingViMp3AudioIds.has(audioId) && !(options && options.forceTTS)) {
-                const audioUrl = `./audio/${encodeURIComponent(audioId)}_vi.mp3`;
-                const audio = getPersistentAudioPlayer();
-                audio.onended = null;
-                audio.onerror = null;
-                audio.loop = false;
-                audio.src = audioUrl;
-                audio.playbackRate = customRate;
-                activeMp3Audio = audio;
+                try {
+                    const audioUrl = buildStructuredAudioUrl(audioId, 'vi');
+                    const audio = getPersistentAudioPlayer();
+                    audio.onended = null;
+                    audio.onerror = null;
+                    audio.loop = false;
+                    activeMp3Audio = audio;
 
-                if (btnElement) btnElement.classList.add('speaking-btn');
+                    if (btnElement) btnElement.classList.add('speaking-btn');
 
-                let fallbackTriggered = false;
-                const triggerFallback = () => {
-                    if (fallbackTriggered || myToken !== vaPlaybackToken) return;
-                    fallbackTriggered = true;
-                    missingViMp3AudioIds.add(audioId);
-                    if (activeMp3Audio === audio) activeMp3Audio = null;
-                    if (btnElement) btnElement.classList.remove('speaking-btn');
-                    speakVietnameseWithWebSpeechAPI(cleanText, btnElement, customRate, onComplete, myToken);
-                };
+                    let fallbackTriggered = false;
+                    const triggerFallback = () => {
+                        if (fallbackTriggered || myToken !== vaPlaybackToken) return;
+                        fallbackTriggered = true;
+                        missingViMp3AudioIds.add(audioId);
+                        if (activeMp3Audio === audio) activeMp3Audio = null;
+                        if (btnElement) btnElement.classList.remove('speaking-btn');
+                        speakVietnameseWithWebSpeechAPI(cleanText, btnElement, customRate, onComplete, myToken);
+                    };
 
-                audio.onended = () => {
-                    if (activeMp3Audio === audio) activeMp3Audio = null;
-                    if (btnElement) btnElement.classList.remove('speaking-btn');
-                    if (onComplete && myToken === vaPlaybackToken) onComplete();
-                };
-                audio.onerror = triggerFallback;
+                    audio.onended = () => {
+                        if (activeMp3Audio === audio) activeMp3Audio = null;
+                        if (btnElement) btnElement.classList.remove('speaking-btn');
+                        if (onComplete && myToken === vaPlaybackToken) onComplete();
+                    };
+                    audio.onerror = triggerFallback;
+                    audio.src = audioUrl;
+                    audio.playbackRate = customRate;
 
-                const playPromise = audio.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(triggerFallback);
+                    const playPromise = audio.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(triggerFallback);
+                    }
+                    return;
+                } catch (e) {
+                    // Rơi an toàn về Web Speech API
                 }
-                return;
             }
 
             speakVietnameseWithWebSpeechAPI(cleanText, btnElement, customRate, onComplete, myToken);

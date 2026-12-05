@@ -492,10 +492,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 ],
                 "hints": [
                     {
-                        "en": "Is this...",
-                        "vi": "Đây có phải là..."
-                    },
-                    {
                         "en": "hot soup",
                         "vi": "súp nóng"
                     }
@@ -652,7 +648,7 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 }
             },
             {
-               "context": "Tình huống 12/15 • Hỏi thăm về đồng nghiệp tại văn phòng",
+                "context": "Tình huống 12/15 • Hỏi thăm về đồng nghiệp tại văn phòng",
                 "stageTag": "Chặng 3: Ứng dụng A1",
                 "level": "A1",
                 "topic": "office",
@@ -739,10 +735,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     "France"
                 ],
                 "hints": [
-                    {
-                        "en": "Are these...",
-                        "vi": "Đây có phải là..."
-                    },
                     {
                         "en": "from France",
                         "vi": "đến từ Pháp"
@@ -850,10 +842,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     "doctor"
                 ],
                 "hints": [
-                    {
-                        "en": "Isn't he...",
-                        "vi": "Anh ấy không phải là... sao?"
-                    },
                     {
                         "en": "your doctor",
                         "vi": "bác sĩ của bạn"

@@ -298,34 +298,51 @@
         return '';
     }
 
-    // Tự động gọi API Dịch thuật Anh - Việt miễn phí (Google Translate GTX + MyMemory Fallback) cho mọi từ/cụm từ bất kỳ
-    async function fetchVietnameseMeaningAPI(text) {
+    // Tự động gọi API Dịch thuật Anh - Việt (ghép đủ mảnh câu + chặn dịch cụt + chống rác cache)
+    async function fetchVietnameseMeaningAPI(text, shouldCache = true) {
         const clean = (text || '').trim();
-        if (!clean || clean.length > 80) return null;
+        if (!clean || clean.length < 2 || clean.length > 200) return null;
+        if (hasVietnameseDiacritics(clean)) return null;
 
         const offline = lookupOfflineVietnameseMeaning(clean);
         if (offline) return offline;
 
-        // Ưu tiên 1: Google Translate бесплатный endpoint (cực nhanh & chuẩn nghĩa từ đơn tiếng Việt)
+        const isSingleWord = !/\s/.test(clean);
+        const enWordCount = clean.split(/\s+/).filter(Boolean).length;
+
+        const isValidTranslation = (viText) => {
+            const t = String(viText || '').trim();
+            if (!t || t.toLowerCase() === clean.toLowerCase()) return false;
+            const viWordCount = t.split(/\s+/).filter(Boolean).length;
+            // Chặn lỗi dịch cụt: câu tiếng Anh >= 3 từ thì bản dịch tiếng Việt không thể chỉ có 1 từ (như "nó")
+            if (enWordCount >= 3 && viWordCount < 2) return false;
+            return true;
+        };
+
+        // Ưu tiên 1: Google Translate endpoint
         try {
-            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&q=${encodeURIComponent(clean)}`;
+            const dtParam = isSingleWord ? 'dt=t&dt=bd' : 'dt=t';
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&${dtParam}&q=${encodeURIComponent(clean)}`;
             const res = await fetch(url);
             if (res.ok) {
                 const data = await res.json();
-                // Nếu có từ điển từ loại (dt=bd) cho từ đơn, ghép 2 nghĩa thông dụng nhất cho tự nhiên
-                if (data && Array.isArray(data[1]) && data[1][0] && Array.isArray(data[1][0][1])) {
-                    const topTerms = data[1][0][1].slice(0, 2).map(t => t.trim()).filter(Boolean);
-                    if (topTerms.length > 0) {
-                        const resultVi = topTerms.join(', ');
-                        saveLearnedViMeaningCache(clean, resultVi);
+                // Chỉ lấy danh sách nghĩa từ điển (dt=bd) khi dịch ĐÚNG 1 TỪ ĐƠN
+                if (isSingleWord && data && Array.isArray(data[1]) && data[1][0] && Array.isArray(data[1][0][1])) {
+                    const topTerms = data[1][0][1].slice(0, 2).map(t => String(t || '').trim()).filter(Boolean);
+                    const resultVi = topTerms.join(', ');
+                    if (isValidTranslation(resultVi)) {
+                        if (shouldCache) saveLearnedViMeaningCache(clean, resultVi);
                         return resultVi;
                     }
                 }
-                // Nếu là cụm từ hoặc chỉ có bản dịch chính (data[0])
-                if (data && Array.isArray(data[0]) && data[0][0] && data[0][0][0]) {
-                    const mainTrans = String(data[0][0][0]).trim();
-                    if (mainTrans && mainTrans.toLowerCase() !== clean.toLowerCase()) {
-                        saveLearnedViMeaningCache(clean, mainTrans);
+                // Ghép TOÀN BỘ các mảnh trong data[0] thay vì chỉ lấy data[0][0][0]
+                if (data && Array.isArray(data[0])) {
+                    const mainTrans = data[0]
+                        .map(seg => (Array.isArray(seg) && seg[0]) ? String(seg[0]) : '')
+                        .join('')
+                        .trim();
+                    if (isValidTranslation(mainTrans)) {
+                        if (shouldCache) saveLearnedViMeaningCache(clean, mainTrans);
                         return mainTrans;
                     }
                 }
@@ -338,10 +355,12 @@
             if (res2.ok) {
                 const data2 = await res2.json();
                 const translated = data2?.responseData?.translatedText;
-                if (translated && translated.toLowerCase() !== clean.toLowerCase()) {
+                if (translated) {
                     const cleanTrans = translated.replace(/^[.,;:\s]+|[.,;:\s]+$/g, '').trim();
-                    saveLearnedViMeaningCache(clean, cleanTrans);
-                    return cleanTrans;
+                    if (isValidTranslation(cleanTrans)) {
+                        if (shouldCache) saveLearnedViMeaningCache(clean, cleanTrans);
+                        return cleanTrans;
+                    }
                 }
             }
         } catch (e) {}
@@ -521,6 +540,77 @@
         }
     }
     
+    function escapeVocabRegex(str) {
+        return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function containsTargetPhrase(sentence, phrase) {
+        if (!sentence || !phrase) return false;
+        const normSent = String(sentence).toLowerCase();
+        const words = String(phrase)
+            .toLowerCase()
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+        if (words.length === 0) return false;
+
+        // 1. Ưu tiên khớp nguyên cụm theo đúng ranh giới từ
+        const exactPattern = words.map(escapeVocabRegex).join('\\s+');
+        if (new RegExp(`\\b${exactPattern}\\b`, 'i').test(normSent)) {
+            return true;
+        }
+
+        // 2. Chấp nhận dạng chia đuôi cơ bản (s/es/ed/ing/ies/ied) nhưng vẫn chặn bắt nhầm từ con
+        return words.every(w => {
+            if (w.length <= 3) {
+                return new RegExp(`\\b${escapeVocabRegex(w)}\\b`, 'i').test(normSent);
+            }
+            let stem = w;
+            if (/(ies|ied)$/.test(w)) stem = w.slice(0, -3);
+            else if (/(ing)$/.test(w) && w.length > 5) stem = w.slice(0, -3);
+            else if (/(es|ed)$/.test(w) && w.length > 4) stem = w.slice(0, -2);
+            else if (/[ey]$/.test(w)) stem = w.slice(0, -1);
+            else if (w.endsWith('s')) stem = w.slice(0, -1);
+
+            const base = stem.length >= 3 ? stem : w;
+            return new RegExp(`\\b${escapeVocabRegex(base)}(?:e|es|ed|ing|s|y|ies|ied|ying)?\\b`, 'i').test(normSent);
+        });
+    }
+
+    function pickMatchedExampleForWord(cleanEn, currentQ, dictEntry) {
+        // Ưu tiên 1: Thử lần lượt câu Casual và Formal của bài dịch đang mở
+        if (currentQ) {
+            const candidates = [currentQ.sampleCasual, currentQ.sampleFormal]
+                .filter(s => typeof s === 'string' && s.trim());
+            const matchedFromQ = candidates.find(sent => containsTargetPhrase(sent, cleanEn));
+            if (matchedFromQ) {
+                return {
+                    fromCurrentQ: true,
+                    exampleEn: matchedFromQ.trim(),
+                    exampleVi: currentQ.vi || ''
+                };
+            }
+        }
+
+        // Ưu tiên 2: Bài dịch dùng từ khác -> lấy câu chuẩn từ Từ điển lõi 3K
+        if (dictEntry) {
+            const dictEx = (dictEntry.exampleEn || dictEntry.example || dictEntry.ex || '').trim();
+            if (dictEx && containsTargetPhrase(dictEx, cleanEn)) {
+                return {
+                    fromCurrentQ: false,
+                    exampleEn: dictEx,
+                    exampleVi: (dictEntry.exampleVi || dictEntry.exVi || dictEntry.ex_vi || '').trim()
+                };
+            }
+        }
+
+        // Ưu tiên 3: Không có câu khớp -> để trống, tuyệt đối không lưu câu lệch nghĩa
+        return {
+            fromCurrentQ: false,
+            exampleEn: '',
+            exampleVi: ''
+        };
+    }
 
    window.saveWordToVocabBank = function (enText, viMeaning, btnEl = null) {
         const cleanEn = (enText || "").trim();
@@ -538,30 +628,21 @@
         }
 
         const currentQ = (typeof getActiveQuestionObject === 'function') ? getActiveQuestionObject() : null;
-        const dictCore = (typeof window.VA_DICTIONARY_CORE === 'object' && window.VA_DICTIONARY_CORE) ? window.VA_DICTIONARY_CORE : null;
-        const dictEntry = dictCore ? dictCore[cleanEn.toLowerCase()] : null;
+        const dictEntry = lookupCoreDictionary(cleanEn);
+        const pickedEx = pickMatchedExampleForWord(cleanEn, currentQ, dictEntry);
 
-        // Chỉ lấy câu đang học nếu câu đó thực sự chứa từ đang lưu
-        const currentSampleEn = currentQ ? (currentQ.sampleCasual || "") : "";
-        const isWordInCurrentQ = currentSampleEn && currentSampleEn.toLowerCase().includes(cleanEn.toLowerCase());
-
-        let exampleEn = "";
-        let exampleVi = "";
+        let exampleEn = pickedEx.exampleEn;
+        let exampleVi = pickedEx.exampleVi;
         let level = "A2";
         let topicLabel = "Từ vựng thực chiến";
         let ipaVal = getPhraseIPA(cleanEn);
 
-        if (isWordInCurrentQ) {
-            exampleEn = currentSampleEn;
-            exampleVi = currentQ.vi || "";
+        if (pickedEx.fromCurrentQ && currentQ) {
             level = (typeof normalizeCEFRLevel === 'function') ? normalizeCEFRLevel(currentQ.level) : (currentQ.level || "A2");
             topicLabel = (currentQ.isStructureMode && currentQ.structureInfo)
                 ? currentQ.structureInfo.shortName
                 : (typeof TOPIC_LABELS !== 'undefined' && TOPIC_LABELS[currentQ.topic] ? TOPIC_LABELS[currentQ.topic] : "Giao tiếp");
         } else if (dictEntry) {
-            // Tự động lấy câu ví dụ, trình độ và IPA từ Từ điển 3K
-            exampleEn = dictEntry.exampleEn || dictEntry.example || dictEntry.ex || "";
-            exampleVi = dictEntry.exampleVi || dictEntry.exVi || dictEntry.ex_vi || "";
             level = dictEntry.level || "A2";
             topicLabel = "Từ điển 3K";
             if (dictEntry.ipa) ipaVal = dictEntry.ipa;
@@ -2502,6 +2583,84 @@ const masterPillHTML = !isAlreadyMastered ? `
         if (updated) renderVocabSection();
     }
 
+   const ONLINE_POS_MAP = {
+        noun: 'n',
+        verb: 'v',
+        adjective: 'adj',
+        adverb: 'adv',
+        preposition: 'prep'
+    };
+
+    // Tận dụng đúng lượt gọi dictionaryapi.dev (không cần API key) để lấy thêm Từ loại + Câu ví dụ
+    async function fetchOnlineWordBundle(text) {
+        const clean = String(text || '').trim();
+        const words = clean.replace(/[.,?!;:"']/g, '').split(/\s+/).filter(Boolean);
+        if (words.length === 0 || words.length > 4) return null;
+
+        // Cụm nhiều từ (2–4 từ): chỉ lấy ghép IPA từ hàm có sẵn
+        if (words.length > 1) {
+            const multiIpa = await fetchAccurateIPAFromDictionaryAPI(clean);
+            return { ipa: multiIpa || '', pos: 'phr', exampleEn: '' };
+        }
+
+        const lower = words[0].toLowerCase();
+        let ipa = EXTRA_IPA_DICT[lower]
+            ? `/${EXTRA_IPA_DICT[lower]}/`
+            : (typeof IPA_DICT !== 'undefined' && IPA_DICT[lower] ? `/${IPA_DICT[lower]}/` : '');
+        let pos = '';
+        let exampleEn = '';
+
+        try {
+            const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lower)}`);
+            if (!res.ok) return ipa ? { ipa, pos: '', exampleEn: '' } : null;
+            const data = await res.json();
+            const entry = Array.isArray(data) ? data[0] : null;
+            if (!entry) return ipa ? { ipa, pos: '', exampleEn: '' } : null;
+
+            if (!ipa) {
+                const rawPhonetic = entry.phonetic || (entry.phonetics && entry.phonetics.find(p => p.text)?.text);
+                if (rawPhonetic) {
+                    ipa = `/${rawPhonetic.replace(/^\/|\/$/g, '').trim()}/`;
+                }
+            }
+
+            if (Array.isArray(entry.meanings)) {
+                const candidates = [];
+                for (const m of entry.meanings) {
+                    const mappedPos = ONLINE_POS_MAP[String(m.partOfSpeech || '').toLowerCase()] || '';
+                    if (!pos && mappedPos) pos = mappedPos;
+
+                    if (Array.isArray(m.definitions)) {
+                        for (const def of m.definitions) {
+                            const ex = String(def.example || '').trim();
+                            if (!ex || ex.length < 15 || ex.length > 110) continue;
+                            const hasWord = typeof containsTargetPhrase === 'function'
+                                ? containsTargetPhrase(ex, lower)
+                                : new RegExp(`\\b${lower}`, 'i').test(ex);
+                            if (hasWord) candidates.push(ex);
+                        }
+                    }
+                }
+                if (candidates.length > 0) {
+                    // Ưu tiên câu ngắn gọn, dễ đọc (<= 85 ký tự)
+                    candidates.sort((a, b) => a.length - b.length);
+                    exampleEn = candidates.find(s => s.length <= 85) || candidates[0];
+                }
+            }
+            return { ipa, pos, exampleEn };
+        } catch (e) {
+            return ipa ? { ipa, pos: '', exampleEn: '' } : null;
+        }
+    }
+
+    function bindAutoFillReset(el, evtName = 'input') {
+        if (!el || el.dataset.manualBound === '1') return;
+        el.addEventListener(evtName, () => {
+            el.dataset.autoFilled = '0';
+        });
+        el.dataset.manualBound = '1';
+    }
+
     let ipaLookupTimer = null;
     window.autoPreviewModalIPA = function (enValue, forceViLookup = false) {
         const ipaInput = document.getElementById('custom-vocab-ipa');
@@ -2513,15 +2672,43 @@ const masterPillHTML = !isAlreadyMastered ? `
         const emojiInput = document.getElementById('custom-vocab-emoji');
         if (!ipaInput) return;
 
+        // Nếu người dùng tự gõ/chọn tay thì tắt cờ autoFilled để không bị tự ghi đè
+        bindAutoFillReset(viInput, 'input');
+        bindAutoFillReset(exInput, 'input');
+        bindAutoFillReset(exViInput, 'input');
+        bindAutoFillReset(posSelect, 'change');
+
+        const clearAutoFilledExtras = (clearViToo = false) => {
+            if (exInput && exInput.dataset.autoFilled === '1') {
+                exInput.value = '';
+                exInput.dataset.autoFilled = '0';
+            }
+            if (exViInput && exViInput.dataset.autoFilled === '1') {
+                exViInput.value = '';
+                exViInput.placeholder = 'VD: Chúng ta cần đặt chỗ ở.';
+                exViInput.dataset.autoFilled = '0';
+            }
+            if (posSelect && posSelect.dataset.autoFilled === '1') {
+                posSelect.value = '';
+                posSelect.dataset.autoFilled = '0';
+            }
+            if (clearViToo && viInput && viInput.dataset.autoFilled === '1') {
+                viInput.value = '';
+                viInput.dataset.autoFilled = '0';
+            }
+        };
+
         const clean = (enValue || '').trim();
+        clearTimeout(ipaLookupTimer);
         if (!clean) {
             ipaInput.value = '';
+            clearAutoFilledExtras(true);
             return;
         }
 
+        // NHÁNH 1: TỪ CÓ TRONG TỪ ĐIỂN LÕI 3K
         const coreEntry = lookupCoreDictionary(clean);
         if (coreEntry) {
-            clearTimeout(ipaLookupTimer);
             if (coreEntry.ipa) ipaInput.value = coreEntry.ipa;
 
             const canAutoFillVi = forceViLookup || (viInput && (!viInput.value.trim() || viInput.dataset.autoFilled === '1'));
@@ -2530,63 +2717,123 @@ const masterPillHTML = !isAlreadyMastered ? `
                 viInput.dataset.autoFilled = '1';
             }
 
-            if (posSelect && coreEntry.pos) posSelect.value = coreEntry.pos;
+            if (posSelect && coreEntry.pos && (!posSelect.value || posSelect.dataset.autoFilled === '1')) {
+                posSelect.value = coreEntry.pos;
+                posSelect.dataset.autoFilled = '1';
+            }
 
             if (levelSelect && coreEntry.level && ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(coreEntry.level.toUpperCase())) {
                 levelSelect.value = coreEntry.level.toUpperCase();
             }
 
-            if (exInput && coreEntry.example && (!exInput.value.trim() || exInput.dataset.autoFilled === '1')) {
+            if (coreEntry.example && exInput && (!exInput.value.trim() || exInput.dataset.autoFilled === '1')) {
                 exInput.value = coreEntry.example;
                 exInput.dataset.autoFilled = '1';
 
                 if (exViInput && (!exViInput.value.trim() || exViInput.dataset.autoFilled === '1')) {
-                    exViInput.value = '';
-                    exViInput.placeholder = 'Đang dịch câu ví dụ...';
-                    fetchVietnameseMeaningAPI(coreEntry.example).then(translatedEx => {
-                        const targetExVi = document.getElementById('custom-vocab-ex-vi');
-                        if (targetExVi && translatedEx && (!targetExVi.value.trim() || targetExVi.dataset.autoFilled === '1')) {
-                            targetExVi.value = translatedEx;
-                            targetExVi.dataset.autoFilled = '1';
-                        }
-                    });
+                    if (coreEntry.exampleVi) {
+                        exViInput.value = coreEntry.exampleVi;
+                        exViInput.dataset.autoFilled = '1';
+                    } else {
+                        exViInput.value = '';
+                        exViInput.placeholder = 'Đang dịch câu ví dụ...';
+                        fetchVietnameseMeaningAPI(coreEntry.example, false).then(translatedEx => {
+                            const targetExVi = document.getElementById('custom-vocab-ex-vi');
+                            if (
+                                targetExVi && translatedEx &&
+                                (document.getElementById('custom-vocab-en')?.value || '').trim() === clean &&
+                                (!targetExVi.value.trim() || targetExVi.dataset.autoFilled === '1')
+                            ) {
+                                targetExVi.value = translatedEx;
+                                targetExVi.dataset.autoFilled = '1';
+                            }
+                        });
+                    }
                 }
+            } else if (!coreEntry.example) {
+                clearAutoFilledExtras(false);
             }
 
             if (emojiInput) emojiInput.value = suggestVisualEmoji(clean, coreEntry.vi);
             return;
         }
 
+        // NHÁNH 2: TỪ NGOÀI 3K -> DỌN SẠCH Ô VÍ DỤ / TỪ LOẠI TỰ ĐIỀN CỦA TỪ TRƯỚC ĐÓ
+        clearAutoFilledExtras(false);
         ipaInput.value = getPhraseIPA(clean);
+
         const canAutoFillVi = forceViLookup || (viInput && (!viInput.value.trim() || viInput.dataset.autoFilled === '1'));
         const offlineVi = lookupOfflineVietnameseMeaning(clean);
-        if (canAutoFillVi && viInput && offlineVi) {
-            viInput.value = offlineVi;
-            viInput.dataset.autoFilled = '1';
-            if (emojiInput) emojiInput.value = suggestVisualEmoji(clean, offlineVi);
+        if (canAutoFillVi && viInput) {
+            if (offlineVi) {
+                viInput.value = offlineVi;
+                viInput.dataset.autoFilled = '1';
+                if (emojiInput) emojiInput.value = suggestVisualEmoji(clean, offlineVi);
+            } else if (viInput.dataset.autoFilled === '1') {
+                viInput.value = '';
+            }
         }
 
-        clearTimeout(ipaLookupTimer);
+        if (clean.length < 2 || hasVietnameseDiacritics(clean)) return;
+
+        // Sau 650ms dừng gõ mới gọi tra online (không ghi vào va_vi_meaning_cache cho tới khi bấm Lưu)
         ipaLookupTimer = setTimeout(async () => {
-            const accurateIpa = await fetchAccurateIPAFromDictionaryAPI(clean);
-            if (accurateIpa && document.getElementById('custom-vocab-ipa')) {
-                document.getElementById('custom-vocab-ipa').value = accurateIpa;
-            }
+            const isStillSameWord = () => (document.getElementById('custom-vocab-en')?.value || '').trim() === clean;
+            if (!isStillSameWord()) return;
 
             const currentViEl = document.getElementById('custom-vocab-vi');
-            if (currentViEl && (!currentViEl.value.trim() || currentViEl.dataset.autoFilled === '1')) {
-                const apiVi = await fetchVietnameseMeaningAPI(clean);
-                if (apiVi && document.getElementById('custom-vocab-vi')) {
-                    const targetVi = document.getElementById('custom-vocab-vi');
-                    if (!targetVi.value.trim() || targetVi.dataset.autoFilled === '1') {
-                        targetVi.value = apiVi;
-                        targetVi.dataset.autoFilled = '1';
-                        const targetEmoji = document.getElementById('custom-vocab-emoji');
-                        if (targetEmoji) targetEmoji.value = suggestVisualEmoji(clean, apiVi);
+            const needVi = Boolean(currentViEl && (!currentViEl.value.trim() || currentViEl.dataset.autoFilled === '1'));
+
+            const [bundle, apiVi] = await Promise.all([
+                fetchOnlineWordBundle(clean),
+                needVi ? fetchVietnameseMeaningAPI(clean, false) : Promise.resolve(null)
+            ]);
+            if (!isStillSameWord()) return;
+
+            if (bundle?.ipa) {
+                const ipaEl = document.getElementById('custom-vocab-ipa');
+                if (ipaEl) ipaEl.value = bundle.ipa;
+            }
+
+            if (bundle?.pos) {
+                const posEl = document.getElementById('custom-vocab-pos');
+                if (posEl && (!posEl.value || posEl.dataset.autoFilled === '1')) {
+                    posEl.value = bundle.pos;
+                    posEl.dataset.autoFilled = '1';
+                }
+            }
+
+            if (apiVi) {
+                const targetVi = document.getElementById('custom-vocab-vi');
+                if (targetVi && (!targetVi.value.trim() || targetVi.dataset.autoFilled === '1')) {
+                    targetVi.value = apiVi;
+                    targetVi.dataset.autoFilled = '1';
+                    const targetEmoji = document.getElementById('custom-vocab-emoji');
+                    if (targetEmoji) targetEmoji.value = suggestVisualEmoji(clean, apiVi);
+                }
+            }
+
+            if (bundle?.exampleEn) {
+                const targetEx = document.getElementById('custom-vocab-ex');
+                if (targetEx && (!targetEx.value.trim() || targetEx.dataset.autoFilled === '1')) {
+                    targetEx.value = bundle.exampleEn;
+                    targetEx.dataset.autoFilled = '1';
+
+                    const targetExVi = document.getElementById('custom-vocab-ex-vi');
+                    if (targetExVi && (!targetExVi.value.trim() || targetExVi.dataset.autoFilled === '1')) {
+                        targetExVi.value = '';
+                        targetExVi.placeholder = 'Đang dịch câu ví dụ...';
+                        const viEx = await fetchVietnameseMeaningAPI(bundle.exampleEn, false);
+                        if (isStillSameWord() && viEx && (!targetExVi.value.trim() || targetExVi.dataset.autoFilled === '1')) {
+                            targetExVi.value = viEx;
+                            targetExVi.dataset.autoFilled = '1';
+                        } else if (isStillSameWord()) {
+                            targetExVi.placeholder = 'VD: Chúng ta cần đặt chỗ ở.';
+                        }
                     }
                 }
             }
-        }, 300);
+        }, 650);
     };
 
     window.openQuickAddVocabModal = function (editId = null) {
@@ -3071,8 +3318,10 @@ const masterPillHTML = !isAlreadyMastered ? `
         }
 
         const currentQ = (typeof getActiveQuestionObject === 'function') ? getActiveQuestionObject() : null;
-        const exampleEn = currentQ ? (currentQ.sampleCasual || '') : '';
-        const exampleVi = currentQ ? (currentQ.vi || '') : '';
+        const dictEntry = lookupCoreDictionary(cleanWord);
+        const pickedEx = pickMatchedExampleForWord(cleanWord, currentQ, dictEntry);
+        const exampleEn = pickedEx.exampleEn;
+        const exampleVi = pickedEx.exampleVi;
         const level = currentQ && typeof normalizeCEFRLevel === 'function' ? normalizeCEFRLevel(currentQ.level) : 'A2';
         const exactVi = lookupOfflineVietnameseMeaning(cleanWord);
 
@@ -3082,6 +3331,7 @@ const masterPillHTML = !isAlreadyMastered ? `
         const ipaInput = document.getElementById('custom-vocab-ipa');
         const viInput = document.getElementById('custom-vocab-vi');
         const exInput = document.getElementById('custom-vocab-ex');
+        const exViInput = document.getElementById('custom-vocab-ex-vi');
         const levelSelect = document.getElementById('custom-vocab-level');
         const emojiInput = document.getElementById('custom-vocab-emoji');
 
@@ -3101,6 +3351,7 @@ const masterPillHTML = !isAlreadyMastered ? `
             }, { once: true });
         }
         if (exInput) exInput.value = exampleEn;
+        if (exViInput) exViInput.value = exampleVi;
         if (levelSelect) levelSelect.value = level;
         if (emojiInput) emojiInput.value = suggestVisualEmoji(cleanWord, exactVi);
 

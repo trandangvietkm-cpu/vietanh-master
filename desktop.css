@@ -51,7 +51,7 @@ header button:has(.fa-moon), header button:has(.fa-sun) {
 }
 body.va-ds-collapsed #floating-action-dock { left: calc(50% + 36px) !important; }
 
-/* 2. Thanh Tra nhanh từ Anh - Việt (3.293 từ) trên Header */
+/* 2. Thanh Tra nhanh từ Anh - Việt (3.299 từ) trên Header */
 #va-desktop-dict-search-wrap {
   display: block !important;
   position: relative;

@@ -200,7 +200,7 @@
                 <button type="button" onclick="closeSystemMenuSheet(); if(typeof openMiniLookup==='function') openMiniLookup();"
                     class="w-full mt-3 mb-3.5 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-100 text-slate-500 text-xs font-medium text-left border border-slate-200/80">
                     <i class="fa-solid fa-magnifying-glass text-indigo-500 text-xs"></i>
-                    <span>Tra nhanh từ Anh – Việt (3.293 từ)...</span>
+                    <span>Tra nhanh từ Anh – Việt (3.299 từ)...</span>
                 </button>
 
                 <!-- Chia 3 nhóm rõ ràng giúp người mới dễ tìm, đỡ ngợp -->

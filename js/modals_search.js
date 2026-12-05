@@ -1187,7 +1187,7 @@ function openGlobalSearchModal() {
                 <div class="space-y-1.5">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Tìm bài học & Tra từ điển</h2>
                     <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                        Tra nghĩa nhanh <strong>Anh–Việt / Việt–Anh</strong> (kho 3.293 từ offline) hoặc tìm bài học, ngữ pháp bất kỳ.
+                        Tra nghĩa nhanh <strong>Anh–Việt / Việt–Anh</strong> (kho 3.299 từ offline) hoặc tìm bài học, ngữ pháp bất kỳ.
                     </p>
                 </div>
 

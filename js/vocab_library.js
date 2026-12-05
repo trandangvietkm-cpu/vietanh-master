@@ -3,7 +3,7 @@
  * - Tự động gắn nút "Từ điển" lên thanh Header (cạnh nút Sổ tay)
  * - Gồm 3 tab chuyên biệt:
  *    1. Khám phá 3K (Lọc A1-C1, Từ loại, A-Z, Tìm nhanh, Phân trang 30 từ/trang, Lưu 1 chạm)
- *    2. Flashcard ngẫu nhiên (Lật thẻ ngẫu nhiên từ kho 3.293 từ theo trình độ, nghe loa & lưu nhanh)
+ *    2. Flashcard ngẫu nhiên (Lật thẻ ngẫu nhiên từ kho 3.299 từ theo trình độ, nghe loa & lưu nhanh)
  *    3. Phản xạ 60s (Lối vào Mini-game tốc độ + Kỷ lục cá nhân)
  */
 
@@ -562,7 +562,7 @@
                 <button type="button" onclick="if (typeof openMiniLookup === 'function') openMiniLookup();"
                     class="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-indigo-50/70 text-slate-500 hover:text-indigo-700 text-xs sm:text-sm font-medium text-left border border-slate-200/80 hover:border-indigo-200 transition-all">
                     <i class="fa-solid fa-magnifying-glass text-indigo-500 text-xs sm:text-sm shrink-0"></i>
-                    <span class="truncate">Tra nhanh từ Anh – Việt (3.293 từ)...</span>
+                    <span class="truncate">Tra nhanh từ Anh – Việt (3.299 từ)...</span>
                 </button>
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -791,7 +791,7 @@
                 <div class="px-4 pb-4 pt-2 border-t border-slate-100 text-left space-y-2.5 text-xs text-slate-600 leading-relaxed">
                     <div class="flex items-start gap-2">
                         <span class="text-emerald-600 font-black mt-0.5">1.</span>
-                        <p><strong class="text-slate-800">Sàng lọc nhanh kho 3.293 từ Oxford:</strong> Khác với Flashcard Sổ tay (ôn lại từ đã lưu), chế độ này giúp bạn rà nhanh theo từng cấp độ <strong>A1 → C1</strong> để nhặt đúng những từ mình còn thiếu, tránh mất thời gian học lại từ đã thuộc.</p>
+                        <p><strong class="text-slate-800">Sàng lọc nhanh kho 3.299 từ Oxford:</strong> Khác với Flashcard Sổ tay (ôn lại từ đã lưu), chế độ này giúp bạn rà nhanh theo từng cấp độ <strong>A1 → C1</strong> để nhặt đúng những từ mình còn thiếu, tránh mất thời gian học lại từ đã thuộc.</p>
                     </div>
                     <div class="flex items-start gap-2">
                         <span class="text-emerald-600 font-black mt-0.5">2.</span>

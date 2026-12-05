@@ -1,6 +1,6 @@
 /**
  * DESKTOP SHELL (js/desktop_shell.js)
- * Sidebar trái cố định + Thanh tra nhanh 3.293 từ trên Header cho màn hình máy tính (>= 769px)
+ * Sidebar trái cố định + Thanh tra nhanh 3.299 từ trên Header cho màn hình máy tính (>= 769px)
  */
 (function () {
     function isDesktop() {
@@ -109,7 +109,7 @@
         });
     }
 
-    // 2. Gắn thanh Tra nhanh từ Anh - Việt (3.293 từ) vào Header Desktop
+    // 2. Gắn thanh Tra nhanh từ Anh - Việt (3.299 từ) vào Header Desktop
     function mountDesktopHeaderSearch() {
         const headerInner = document.querySelector('header > div');
         if (!headerInner || document.getElementById('va-desktop-dict-search-wrap')) return;
@@ -119,7 +119,7 @@
         wrap.className = 'va-ds-header-search';
         wrap.innerHTML = `
             <i class="fa-solid fa-magnifying-glass va-ds-search-icon"></i>
-            <input id="va-desktop-dict-input" type="search" autocomplete="off" placeholder="Tra nhanh từ Anh – Việt (3.293 từ)..." />
+            <input id="va-desktop-dict-input" type="search" autocomplete="off" placeholder="Tra nhanh từ Anh – Việt (3.299 từ)..." />
             <div id="va-desktop-dict-dropdown" class="va-ds-dict-dropdown hidden"></div>
         `;
 
@@ -171,7 +171,7 @@
                 const safeQ = rawQ.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
                 dropdown.innerHTML = `
                     <div class="va-ds-dict-empty" style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 12px;">
-                        <span>Không tìm thấy từ "<strong>${safeQ}</strong>" trong kho 3.293 từ.</span>
+                        <span>Không tìm thấy từ "<strong>${safeQ}</strong>" trong kho 3.299 từ.</span>
                         <button type="button" onclick="window.__vaQuickAddOutsideDict && window.__vaQuickAddOutsideDict('${encodeURIComponent(rawQ)}')"
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition-all">
                             <i class="fa-solid fa-plus text-[10px]"></i>

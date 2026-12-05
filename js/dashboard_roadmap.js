@@ -1963,78 +1963,98 @@
             return { level, rankTitle, currentInLevel, xpPerLevel, pct: Math.round((currentInLevel / xpPerLevel) * 100) };
         }
 
-        window.exportProfileBackupJson = function () {
-            try {
-                const payload = {
-                    app: 'VietAnhMaster',
-                    exportedAt: new Date().toISOString(),
-                    warmupProgress: safeReadStorageJSON('va_warmup_progress_v1', null),
-                    storage: {}
-                };
-                for (let i = 0; i < localStorage.length; i++) {
-                    const k = localStorage.key(i);
-                    if (k) payload.storage[k] = localStorage.getItem(k);
-                }
-                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                const today = getTodayDateKey();
-                a.href = url;
-                a.download = `vietanh-master-backup-${today}.json`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                URL.revokeObjectURL(url);
-                if (typeof showToast === 'function') showToast('Đã tải xuống file sao lưu .json!', 'success');
-            } catch (e) {
-                if (typeof showToast === 'function') showToast('Không thể xuất file sao lưu lúc này.', 'warning');
-            }
-        };
+        const BACKUP_SENSITIVE_KEY_RE = /(api[_-]?key|secret|token|password)/i;
+    const BACKUP_JUNK_KEYS = ['app', 'type', 'exportedAt'];
 
-        window.triggerImportProfileBackup = function () {
-            let input = document.getElementById('va-profile-import-input');
-            if (!input) {
-                input = document.createElement('input');
-                input.id = 'va-profile-import-input';
-                input.type = 'file';
-                input.accept = '.json,application/json';
-                input.className = 'hidden';
-                input.addEventListener('change', (ev) => {
-                    const file = ev.target.files && ev.target.files[0];
-                    if (!file) return;
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                        try {
-                            const parsed = JSON.parse(String(reader.result || '{}'));
-                            const dataMap = (parsed && parsed.storage && typeof parsed.storage === 'object') ? parsed.storage : parsed;
-                            let restoredKeys = 0;
-                            Object.keys(dataMap).forEach(k => {
-                                if (typeof dataMap[k] === 'string') {
-                                    localStorage.setItem(k, dataMap[k]);
-                                    restoredKeys++;
-                                }
-                            });
-                            if (parsed && parsed.warmupProgress && typeof parsed.warmupProgress === 'object' && !dataMap['va_warmup_progress_v1']) {
-                                localStorage.setItem('va_warmup_progress_v1', JSON.stringify(parsed.warmupProgress));
+    function isSafeBackupStorageKey(key) {
+        if (!key || typeof key !== 'string') return false;
+        // Chỉ sao lưu/khôi phục các khóa dữ liệu của app (bắt đầu bằng va_)
+        if (!key.startsWith('va_')) return false;
+        // Tuyệt đối không xuất/ghi đè khóa Gemini API hay thông tin nhạy cảm
+        if (key === 'va_gemini_api_key' || BACKUP_SENSITIVE_KEY_RE.test(key)) return false;
+        return true;
+    }
+
+    window.exportProfileBackupJson = function () {
+        try {
+            const payload = {
+                app: 'VietAnhMaster',
+                exportedAt: new Date().toISOString(),
+                storage: {}
+            };
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (isSafeBackupStorageKey(k)) {
+                    payload.storage[k] = localStorage.getItem(k);
+                }
+            }
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const today = getTodayDateKey();
+            a.href = url;
+            a.download = `vietanh-master-backup-${today}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            if (typeof showToast === 'function') showToast('Đã tải xuống file sao lưu .json (đã ẩn API Key)!', 'success');
+        } catch (e) {
+            if (typeof showToast === 'function') showToast('Không thể xuất file sao lưu lúc này.', 'warning');
+        }
+    };
+
+    window.triggerImportProfileBackup = function () {
+        let input = document.getElementById('va-profile-import-input');
+        if (!input) {
+            input = document.createElement('input');
+            input.id = 'va-profile-import-input';
+            input.type = 'file';
+            input.accept = '.json,application/json';
+            input.className = 'hidden';
+            input.addEventListener('change', (ev) => {
+                const file = ev.target.files && ev.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(String(reader.result || '{}'));
+                        const dataMap = (parsed && parsed.storage && typeof parsed.storage === 'object') ? parsed.storage : parsed;
+                        let restoredKeys = 0;
+
+                        // Tự động dọn rác metadata cũ nếu từng bị ghi nhầm vào localStorage
+                        BACKUP_JUNK_KEYS.forEach(junkKey => localStorage.removeItem(junkKey));
+
+                        Object.keys(dataMap).forEach(k => {
+                            if (isSafeBackupStorageKey(k) && typeof dataMap[k] === 'string') {
+                                localStorage.setItem(k, dataMap[k]);
                                 restoredKeys++;
                             }
-                            if (restoredKeys > 0) {
-                                if (typeof showToast === 'function') showToast('Khôi phục thành công! Đang tải lại ứng dụng...', 'success');
-                                setTimeout(() => window.location.reload(), 700);
-                            } else {
-                                if (typeof showToast === 'function') showToast('File sao lưu không có dữ liệu hợp lệ.', 'warning');
-                            }
-                        } catch (err) {
-                            if (typeof showToast === 'function') showToast('File .json không đúng định dạng!', 'warning');
+                        });
+
+                        // Tương thích ngược với các file backup cũ có tách riêng warmupProgress
+                        if (parsed && parsed.warmupProgress && typeof parsed.warmupProgress === 'object' && !dataMap['va_warmup_progress_v1']) {
+                            localStorage.setItem('va_warmup_progress_v1', JSON.stringify(parsed.warmupProgress));
+                            restoredKeys++;
                         }
-                        input.value = '';
-                    };
-                    reader.readAsText(file);
-                });
-                document.body.appendChild(input);
-            }
-            input.click();
-        };
+
+                        if (restoredKeys > 0) {
+                            if (typeof showToast === 'function') showToast('Khôi phục thành công (giữ nguyên API Key)! Đang tải lại...', 'success');
+                            setTimeout(() => window.location.reload(), 700);
+                        } else {
+                            if (typeof showToast === 'function') showToast('File sao lưu không có dữ liệu hợp lệ.', 'warning');
+                        }
+                    } catch (err) {
+                        if (typeof showToast === 'function') showToast('File .json không đúng định dạng!', 'warning');
+                    }
+                    input.value = '';
+                };
+                reader.readAsText(file);
+            });
+            document.body.appendChild(input);
+        }
+        input.click();
+    };
 
         window.editProfileDisplayName = function () {
             if (typeof openAuthModal === 'function') {
