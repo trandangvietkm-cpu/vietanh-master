@@ -1656,54 +1656,75 @@
 </div>
 
 
-    <!-- ==================== TẦNG DỮ LIỆU PHÂN TÁCH THEO CHẶNG (DATA LAYER) ==================== -->
-    <script src="./data/data_registry.js"></script>
-    <script src="./data/stage_1.js"></script>
-    <script src="./data/stage_2.js"></script>
-    <script src="./data/stage_3.js"></script>
-    <!-- Khi soạn thêm Chặng 2..8, chỉ cần thêm 1 dòng: <script src="./data/stage_2.js"></script> -->
-    <script src="./js/storage_manager.js?v=7"></script>
-    <script src="./js/audio_engine.js?v=5"></script>
-    <script src="./js/ai_evaluator.js?v=5"></script>
-    <script src="./js/station_milestone.js"></script>
-    <script src="./js/dashboard_roadmap.js?v=5"></script>
-    
-    <script src="./js/app_controller.js?v=5"></script>
-    <script src="./js/modals_search.js?v=6"></script>
-    <script src="./data/dictionary_core.js?v=6"></script>
-    <script src="./data/phrasal_verbs.js"></script>
-    <script src="./data/warmup_packs.js?v=1"></script>
-    <script src="./js/vocab_module.js?v=10"></script>
-    <script src="./js/vocab_library.js?v=7"></script>
-    <script src="./js/vocab_quiz.js?v=7"></script>
-    <script src="./js/vocab_quick_tools.js?v=5"></script>
-    <script src="./js/mobile_shell.js?v=5"></script>
-    <script src="./js/desktop_shell.js?v=6"></script>
-    <script src="./js/word_detail_modal.js?v=6"></script>
-    <script src="./js/error_tracker.js?v=5"></script>
-    <script src="./js/cloze_engine.js?v=5"></script>
-    <script src="./js/cloze_ui.js?v=6"></script>
-    <script src="./js/srs_vocab_engine.js?v=5"></script>
-    <script src="./js/srs_vocab_ui.js?v=6"></script>
-    <script src="./js/audio_drill.js?v=9"></script>
-    <script src="./js/warmup_module.js?v=1"></script>
-    <script src="data/ministories_data.js?v=2"></script>
-    <script src="js/ministory_player.js?v=1"></script>
-    <script src="./js/natural_expr_module.js?v=1"></script>
-    <script src="./js/checkpoint_exam.js?v=4"></script>
-    <script src="./js/gemini_assistant.js?v=7"></script>
-    <script src="./js/ipa_studio.js"></script>
+    <script>
+  (function () {
+    const APP_VER = 'v14'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
+    const scripts = [
+      './data/data_registry.js',
+      './data/stage_1.js',
+      './data/stage_2.js',
+      './data/stage_3.js',
+      './js/storage_manager.js',
+      './js/audio_engine.js',
+      './js/ai_evaluator.js',
+      './js/station_milestone.js',
+      './js/dashboard_roadmap.js',
+      './js/app_controller.js',
+      './js/modals_search.js',
+      './data/dictionary_core.js',
+      './data/phrasal_verbs.js',
+      './data/warmup_packs.js',
+      './js/vocab_module.js',
+      './js/vocab_library.js',
+      './js/vocab_quiz.js',
+      './js/vocab_quick_tools.js',
+      './js/mobile_shell.js',
+      './js/desktop_shell.js',
+      './js/word_detail_modal.js',
+      './js/error_tracker.js',
+      './js/cloze_engine.js',
+      './js/cloze_ui.js',
+      './js/srs_vocab_engine.js',
+      './js/srs_vocab_ui.js',
+      './js/audio_drill.js',
+      './js/warmup_module.js',
+      './data/ministories_data.js',
+      './js/ministory_player.js',
+      './js/natural_expr_module.js',
+      './js/checkpoint_exam.js',
+      './js/gemini_assistant.js',
+      './js/ipa_studio.js'
+    ];
 
-    <!-- Kích hoạt Service Worker (PWA) -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-          .then((reg) => console.log('PWA Ready:', reg.scope))
-          .catch((err) => console.warn('PWA Register Error:', err));
+    scripts.forEach((src) => {
+      const s = document.createElement('script');
+      s.src = `${src}?v=${APP_VER}`;
+      s.defer = false;
+      document.write(s.outerHTML);
+    });
+  })();
+</script>
+
+<!-- Kích hoạt Service Worker (PWA) -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
       });
-    }
-  </script>
+
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => {
+          reg.update();
+          console.log('PWA Ready:', reg.scope);
+        })
+        .catch((err) => console.warn('PWA Register Error:', err));
+    });
+  }
+</script>
   
 <!-- ==================== MODAL HƯỚNG DẪN NGƯỜI MỚI (ONBOARDING) ==================== -->
 <div id="va-onboarding-modal"

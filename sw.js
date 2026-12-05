@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vietanh-master-v12';
+const CACHE_NAME = 'vietanh-master-v14';
 
 // Cài đặt Service Worker và kích hoạt ngay lập tức
 self.addEventListener('install', (event) => {
@@ -8,15 +8,16 @@ self.addEventListener('install', (event) => {
 // Dọn dẹp các phiên bản cache cũ khi nâng cấp
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 // Chiến lược Network-First: Luôn lấy bản mới nhất từ mạng, lỗi mạng mới dùng cache

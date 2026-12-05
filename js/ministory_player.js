@@ -45,6 +45,29 @@
         lastTriggeredPauseSeg: -1
     };
 
+    let msWakeLock = null;
+
+    async function requestScreenWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        if (document.visibilityState !== 'visible') return;
+        if (msWakeLock) return;
+        try {
+            msWakeLock = await navigator.wakeLock.request('screen');
+            msWakeLock.addEventListener('release', () => {
+                msWakeLock = null;
+            });
+        } catch (e) {}
+    }
+
+    async function releaseScreenWakeLock() {
+        if (!msWakeLock) return;
+        try {
+            await msWakeLock.release();
+        } catch (e) {} finally {
+            msWakeLock = null;
+        }
+    }
+
     function injectStyles() {
         if (document.getElementById('va-ministory-inline-style')) return;
         const st = document.createElement('style');
@@ -218,13 +241,20 @@
 
         try {
             if (typeof global.MediaMetadata === 'function') {
+                const icon192 = new URL('./icons/icon-192.png', global.location.href).href;
+                const icon512 = new URL('./icons/icon-512.png', global.location.href).href;
                 navigator.mediaSession.metadata = new global.MediaMetadata({
                     title: ms.title || 'Mini-Story',
                     artist: 'ViệtAnh Master • Mini-Story',
-                    album: `${modeLabel}${ms.titleVi ? ' • ' + ms.titleVi : ''}`
+                    album: `${modeLabel}${ms.titleVi ? ' • ' + ms.titleVi : ''}`,
+                    artwork: [
+                        { src: icon192, sizes: '192x192', type: 'image/png' },
+                        { src: icon512, sizes: '512x512', type: 'image/png' }
+                    ]
                 });
             }
         } catch (e) {}
+        
 
         const bindHandler = (action, fn) => {
             try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {}
@@ -467,6 +497,7 @@
         }
         updatePlayButtonUI();
         updateMediaSessionState();
+        releaseScreenWakeLock();
     }
 
     function initAudioForCurrentMode() {
@@ -515,6 +546,7 @@
                 updateMediaSessionState();
                 updateMediaSessionPositionState();
                 startMp3SyncLoop();
+                requestScreenWakeLock();
             });
 
             audio.addEventListener('pause', () => {
@@ -527,6 +559,9 @@
                 updatePlayButtonUI();
                 updateMediaSessionState();
                 updateMediaSessionPositionState();
+                if (!player.waitingAfterQuestion) {
+                releaseScreenWakeLock();
+           }
             });
 
             audio.addEventListener('timeupdate', () => {
@@ -575,6 +610,7 @@
                 }
                 updatePlayButtonUI();
                 updateMediaSessionState();
+                releaseScreenWakeLock();
             });
 
             audio.addEventListener('error', () => {
@@ -674,13 +710,18 @@
     }
 
     function handleVisibilityChange() {
-        if (!document.hidden && player.engine === 'mp3' && player.audio) {
-            if (!player.audio.paused) {
-                player.isPlaying = true;
-                updatePlayButtonUI();
-                startMp3SyncLoop();
-            } else {
-                updateProgressBarUI();
+        if (!document.hidden) {
+            if (player.engine === 'mp3' && player.audio) {
+                if (!player.audio.paused) {
+                    player.isPlaying = true;
+                    updatePlayButtonUI();
+                    startMp3SyncLoop();
+                    requestScreenWakeLock();
+                } else {
+                    updateProgressBarUI();
+                }
+            } else if (player.isPlaying) {
+                requestScreenWakeLock();
             }
         }
     }
@@ -711,6 +752,7 @@
 
         const token = ++player.ttsSessionToken;
         player.isPlaying = true;
+        requestScreenWakeLock();
         player.waitingAfterQuestion = false;
         player.ttsSegIdx = startIdx;
         player.activeSegIdx = startIdx;
@@ -852,6 +894,7 @@
         }
         updatePlayButtonUI();
         updateMediaSessionState();
+        releaseScreenWakeLock();
     }
 
     function continueAfterQuestion() {
