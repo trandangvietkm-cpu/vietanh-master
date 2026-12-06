@@ -3,6 +3,179 @@
  * Phụ trách: Khởi tạo dữ liệu, quản lý State, LocalStorage (XP, Streak, Sổ tay, Hộp ôn tập 3 ngày, Tài khoản & Đồng bộ Admin)
  */
 
+// ==========================================
+    // CỔNG LƯU TRỮ DÙNG CHUNG TOÀN HỆ THỐNG (NEXT.JS + DB READY)
+    // Mọi module mới chỉ đọc/ghi qua window.VA_STORAGE thay vì gọi localStorage trực tiếp.
+    // ==========================================
+    (function initVAStorageGateway(global) {
+        if (global.VA_STORAGE) return;
+
+        // Danh mục khóa chuẩn hóa: tách rõ dữ liệu sẽ đồng bộ Database vs. chỉ lưu trên máy người dùng
+        const KEYS = {
+            // --- Nhóm đồng bộ Database (Cloud Sync) ---
+            USER: 'va_user',
+            XP: 'va_xp',
+            STREAK: 'va_streak',
+            STREAK_META: 'va_streak_meta',
+            XP_TRACKER: 'va_xp_tracker',
+            DAILY_COUNTS: 'va_daily_counts',
+            COMPLETED_SITUATIONS: 'va_completed_situations',
+            FAILED_SITUATIONS: 'va_failed_situations',
+            VOCAB_BANK: 'va_vocab_bank',
+            NOTEBOOK: 'va_notebook',
+            REVIEW_BOX: 'va_review_box',
+            ERROR_LOGS: 'va_error_logs',
+            WARMUP_PROGRESS: 'va_warmup_progress_v1',
+            IPA_PRACTICED: 'va_ipa_practiced_v1',
+            IPA_REWARDED_XP: 'va_ipa_rewarded_xp_v1',
+            DICTATION_DONE: 'va_dictation_done',
+            AD_SPEAK: 'va_ad_speak_v1',
+            VOCAB_QUIZ_BEST: 'va_vocab_quiz_best',
+            CLOZE_PREFS: 'va_cloze_prefs_v3',
+            MINISTORY_RETELL: 'va_ministory_retell_v1',
+            THEME: 'va_theme',
+            TTS_VOICE: 'va_tts_voice_name',
+            GEMINI_MODEL: 'va_gemini_model',
+            SIDEBAR_COLLAPSED: 'va_ds_collapsed',
+
+            // --- Nhóm CHỈ LƯU CỤC BỘ (KHÔNG bao giờ đồng bộ Cloud / Backup) ---
+            GEMINI_API_KEY: 'va_gemini_api_key',
+            GEMINI_USER_ENABLED: 'va_gemini_user_enabled',
+            GEMINI_DISCOVERED_MODELS: 'va_gemini_discovered_models'
+        };
+
+        const LOCAL_ONLY_KEYS = new Set([
+            KEYS.GEMINI_API_KEY,
+            KEYS.GEMINI_USER_ENABLED,
+            KEYS.GEMINI_DISCOVERED_MODELS,
+            'va_vi_meaning_cache',
+            'va_word_detail_cache_v1',
+            '__dev_warmup_preview',
+
+        ]);
+
+        // Theo dõi các khóa có thay đổi để sau này Next.js chỉ đẩy phần thay đổi lên Database
+        const dirtyKeys = new Set();
+
+        function notifyChange(key, action) {
+            const syncable = !LOCAL_ONLY_KEYS.has(key);
+            if (syncable) dirtyKeys.add(key);
+            try {
+                global.dispatchEvent(new CustomEvent('va-storage-change', {
+                    detail: { key, action, syncable, at: Date.now() }
+                }));
+            } catch (e) {}
+        }
+
+        function getRaw(key, fallback = '') {
+            try {
+                const val = localStorage.getItem(key);
+                return val === null || val === undefined ? fallback : val;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function setRaw(key, value) {
+            try {
+                localStorage.setItem(key, String(value));
+                notifyChange(key, 'set');
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function remove(key) {
+            try {
+                localStorage.removeItem(key);
+                notifyChange(key, 'remove');
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function getJSON(key, fallback = null) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw === null || raw === undefined || raw === '') return fallback;
+                return JSON.parse(raw);
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function setJSON(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                notifyChange(key, 'set');
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // Nghiệp vụ dùng chung cho Sổ tay SRS (tránh mỗi module tự đọc/ghi & tự dựng cấu trúc thẻ)
+        const vocab = {
+            getAll() {
+                const list = getJSON(KEYS.VOCAB_BANK, []);
+                return Array.isArray(list) ? list : [];
+            },
+            saveAll(list) {
+                return setJSON(KEYS.VOCAB_BANK, Array.isArray(list) ? list : []);
+            },
+            has(term) {
+                const low = String(term || '').trim().toLowerCase();
+                if (!low) return false;
+                return this.getAll().some(v => String(v?.en || '').trim().toLowerCase() === low);
+            },
+            add(entry) {
+                const cleanEn = String(entry?.en || '').trim();
+                if (!cleanEn) return false;
+                const bank = this.getAll();
+                const low = cleanEn.toLowerCase();
+                if (bank.some(v => String(v?.en || '').trim().toLowerCase() === low)) return false;
+
+                bank.unshift({
+                    id: entry.id || (`voc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`),
+                    en: cleanEn,
+                    vi: entry.vi || '',
+                    ipa: entry.ipa || '',
+                    pos: entry.pos || '',
+                    emoji: entry.emoji || '📘',
+                    imageUrl: entry.imageUrl || '',
+                    level: entry.level || 'A1',
+                    topic: entry.topic || 'Từ vựng cá nhân',
+                    exampleEn: entry.exampleEn || '',
+                    exampleVi: entry.exampleVi || '',
+                    note: entry.note || '',
+                    source: entry.source || 'manual',
+                    starred: Boolean(entry.starred),
+                    mastered: Boolean(entry.mastered),
+                    foreverMastered: Boolean(entry.foreverMastered),
+                    reviewStage: Number(entry.reviewStage) || 0,
+                    nextReviewDue: entry.nextReviewDue || null,
+                    addedAt: entry.addedAt || new Date().toISOString()
+                });
+                return this.saveAll(bank);
+            }
+        };
+
+        global.VA_STORAGE = {
+            KEYS,
+            isLocalOnlyKey: (key) => LOCAL_ONLY_KEYS.has(key),
+            getRaw,
+            setRaw,
+            remove,
+            getJSON,
+            setJSON,
+            vocab,
+            getDirtyKeys: () => Array.from(dirtyKeys),
+            clearDirtyKeys: () => dirtyKeys.clear()
+        };
+    })(window);
+
     // ==========================================
     // KHUNG SƠ ĐỒ HỌC A1–B1 CỐ ĐỊNH (8 CHẶNG & 5 CHỦ ĐỀ)
     // ==========================================
@@ -585,7 +758,8 @@
                         theme: localStorage.getItem('va_theme') || 'light',
                         ttsVoiceName: localStorage.getItem('va_tts_voice_name') || '',
                         geminiModel: localStorage.getItem('va_gemini_model') || '',
-                        sidebarCollapsed: localStorage.getItem('va_ds_collapsed') === 'true'
+                        sidebarCollapsed: localStorage.getItem('va_ds_collapsed') === 'true',
+                        clozePrefs: window.VA_STORAGE ? window.VA_STORAGE.getJSON('va_cloze_prefs_v3', null) : null
                     },
                     progress: {
                         xp: state.xp || 0,
@@ -729,6 +903,9 @@
                 }
                 if (typeof preferences.sidebarCollapsed === 'boolean') {
                     localStorage.setItem('va_ds_collapsed', String(preferences.sidebarCollapsed));
+                }
+                if (preferences.clozePrefs && typeof preferences.clozePrefs === 'object') {
+                    window.VA_STORAGE.setJSON('va_cloze_prefs_v3', preferences.clozePrefs);
                 }
 
                 // 4. Khôi phục Từ vựng, Sổ tay, Hộp ôn tập & Sổ lỗi

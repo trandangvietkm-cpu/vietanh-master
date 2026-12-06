@@ -156,7 +156,7 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "tense": "present",
                 "form": "affirmative",
                 "cefrReason": "Câu đơn giản giới thiệu nghề nghiệp người thứ ba",
-                "vi": "Anh ấy là kỹ sư mới trong công ty.",
+                "vi": "Anh ấy là kỹ sư mới trong công ty chúng ta.",
                 "sampleCasual": "He's a new engineer in our office.",
                 "sampleFormal": "He is a new engineer in our company.",
                 "ipa": "/hiːz ə nuː ˌɛndʒəˈnɪr ɪn ˈaʊər ˈɔːfɪs/",
@@ -1320,10 +1320,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     {
                         "en": "favorite food",
                         "vi": "món ăn yêu thích"
-                    },
-                    {
-                        "en": "What is",
-                        "vi": "Cái gì là"
                     }
                 ],
                 "alternatives": [
@@ -1659,11 +1655,8 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     {
                         "en": "her phone number",
                         "vi": "số điện thoại của cô ấy"
-                    },
-                    {
-                        "en": "What is",
-                        "vi": "là gì"
                     }
+        
                 ],
                 "alternatives": [
                     {
@@ -3778,7 +3771,7 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "level": "A1",
                 "term": "engineer",
                 "pos": "n",
-                "ipa": "/ˌendʒəˈnɪr/",
+                "ipa": "/ˌendʒɪˈnɪr/",
                 "vi": "kỹ sư",
                 "exampleEn": "He's a new engineer.",
                 "exampleVi": "Anh ấy là kỹ sư mới."

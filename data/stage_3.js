@@ -2841,8 +2841,9 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "Ho Chi Minh City is the [lớn nhất] [thành phố] in Vietnam.",
                         hints: [
-                            { en: "biggest", vi: "lớn nhất" },
-                            { en: "city", vi: "thành phố" }
+                            { en: "city", vi: "thành phố" },
+                            { en: "biggest", vi: "lớn nhất" }
+                            
                         ],
                         alternatives: [
                             { label: "Trang trọng hơn", en: "Ho Chi Minh City is the largest city in Vietnam.", speakable: "Ho Chi Minh City is the largest city in Vietnam." }

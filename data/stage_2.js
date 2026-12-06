@@ -3815,10 +3815,6 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "grammarHint": "'sugar' không đếm được nên dùng 'a little sugar' (KHÔNG dùng 'a few sugar').",
                 "hints": [
                     {
-                        "en": "Can I have...",
-                        "vi": "Cho mình xin..."
-                    },
-                    {
                         "en": "a little sugar",
                         "vi": "một chút đường"
                     }
@@ -4365,10 +4361,7 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "ipa": "/kæn aɪ hæv æn aɪst mɪlk ˈkɔːfi pliːz/",
                 "grammarHint": "Dùng 'Can I have + an iced milk coffee, please?' ('iced' bắt đầu bằng nguyên âm /aɪ/ nên dùng 'an').",
                 "hints": [
-                    {
-                        "en": "Can I have...",
-                        "vi": "Cho mình..."
-                    },
+                
                     {
                         "en": "an iced milk coffee",
                         "vi": "một ly cà phê sữa đá"
@@ -4617,11 +4610,8 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                     {
                         "en": "a glass of water",
                         "vi": "một ly nước"
-                    },
-                    {
-                        "en": "Can I have...",
-                        "vi": "Cho mình xin..."
                     }
+            
                 ],
                 "alternatives": [
                     {

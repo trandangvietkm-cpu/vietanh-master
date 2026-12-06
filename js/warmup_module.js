@@ -13,8 +13,9 @@
     const STORAGE_KEY = 'va_warmup_progress_v1';
     const FREE_DAYS_LIMIT = 7;
     const TOTAL_ROADMAP_DAYS = 100;
-    const IS_PRO_USER = false; // Sau này trên Next.js gán động theo trạng thái tài khoản Pro
-    const PRO_UPGRADE_URL = 'https://zalo.me/0368041403'; // Điền link trang đăng ký / nâng cấp (nếu để trống sẽ mở mục Góp ý & Liên hệ)
+    const DAYS_PER_WEEK = 7;
+    const TOTAL_WEEKS = Math.ceil(TOTAL_ROADMAP_DAYS / DAYS_PER_WEEK); // 15 tuần
+    const IS_PRO_USER = true; // Bản Beta / Tặng cộng đồng: mở toàn bộ 100 ngày miễn phí
 
     let progress = {
         activeDay: 1,
@@ -38,14 +39,67 @@
         dictationShowPeek: false
     };
 
+   const DEV_PREVIEW_KEY = '__dev_warmup_preview';
+
+    function wuStoreGet(key, fallback = '') {
+        if (global.VA_STORAGE) return global.VA_STORAGE.getRaw(key, fallback);
+        try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function wuStoreSet(key, val) {
+        if (global.VA_STORAGE) { global.VA_STORAGE.setRaw(key, val); return; }
+        try { localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+    function wuStoreRemove(key) {
+        if (global.VA_STORAGE) { global.VA_STORAGE.remove(key); return; }
+        try { localStorage.removeItem(key); } catch (e) {}
+    }
+    function wuStoreGetJSON(key, fallback) {
+        if (global.VA_STORAGE) return global.VA_STORAGE.getJSON(key, fallback);
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+    }
+    function wuStoreSetJSON(key, val) {
+        if (global.VA_STORAGE) { global.VA_STORAGE.setJSON(key, val); return; }
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function isDevPreviewActive() {
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            if (params.get('warmup_preview') === '1') return true;
+            if (params.get('warmup_preview') === '0') return false;
+            return wuStoreGet(DEV_PREVIEW_KEY, '') === '1';
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function isUnlockedAll() {
+        return IS_PRO_USER || isDevPreviewActive();
+    }
+
+    function setDevPreview(enabled) {
+        if (enabled) wuStoreSet(DEV_PREVIEW_KEY, '1');
+        else wuStoreRemove(DEV_PREVIEW_KEY);
+        loadProgress();
+        renderAll();
+        if (typeof global.showToast === 'function') {
+            global.showToast(
+                enabled
+                    ? '🔓 Đã bật Chế độ Test tác giả (mở toàn bộ ngày đã có dữ liệu).'
+                    : '🔒 Đã quay về chế độ người dùng thường (khóa 7 ngày đầu).',
+                'info'
+            );
+        }
+    }
+
     function isDayUnlocked(day) {
         const num = Number(day) || 1;
-        return IS_PRO_USER || num <= FREE_DAYS_LIMIT;
+        return isUnlockedAll() || num <= FREE_DAYS_LIMIT;
     }
 
     function loadProgress() {
         try {
-            const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            const raw = wuStoreGetJSON(STORAGE_KEY, null);
             if (raw && typeof raw === 'object') {
                 progress.activeDay = Number(raw.activeDay) || 1;
                 progress.completedDays = Array.isArray(raw.completedDays) ? raw.completedDays : [];
@@ -71,7 +125,7 @@
 
     function saveProgress() {
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        wuStoreSetJSON(STORAGE_KEY, progress);
         } catch (e) {}
     }
 
@@ -93,7 +147,7 @@
 
     function getPacks() {
         const all = getAllPacks();
-        if (IS_PRO_USER) return all;
+        if (isUnlockedAll()) return all;
         return all.filter(p => isDayUnlocked(p.day));
     }
 
@@ -105,7 +159,7 @@
     }
 
     function isTrialCompleted() {
-        if (IS_PRO_USER) return false;
+        if (isUnlockedAll()) return false;
         const unlocked = getPacks();
         if (unlocked.length < FREE_DAYS_LIMIT) return false;
         return unlocked.every(p => progress.completedDays.includes(p.day));
@@ -262,6 +316,98 @@
         if (!el) return;
         el.scrollBy({ left: dir * 220, behavior: 'smooth' });
     }
+    function getWeekForDay(day) {
+        const num = Math.max(1, Math.min(Number(day) || 1, TOTAL_ROADMAP_DAYS));
+        return Math.ceil(num / DAYS_PER_WEEK);
+    }
+
+    function getWeekRange(weekNum) {
+        const w = Math.max(1, Math.min(Number(weekNum) || 1, TOTAL_WEEKS));
+        const startDay = (w - 1) * DAYS_PER_WEEK + 1;
+        const endDay = Math.min(w * DAYS_PER_WEEK, TOTAL_ROADMAP_DAYS);
+        return { week: w, startDay, endDay };
+    }
+
+    function isWeekUnlocked(weekNum) {
+        const { startDay } = getWeekRange(weekNum);
+        return isDayUnlocked(startDay);
+    }
+
+    function getPacksForWeek(weekNum) {
+        const { startDay, endDay } = getWeekRange(weekNum);
+        return getPacks().filter(p => p.day >= startDay && p.day <= endDay);
+    }
+
+    function getWeekCompletionStats(weekNum) {
+        const { startDay, endDay } = getWeekRange(weekNum);
+        const totalInWeek = endDay - startDay + 1;
+        const unlockedPacks = getPacksForWeek(weekNum);
+        const doneCount = unlockedPacks.filter(p => progress.completedDays.includes(p.day)).length;
+        return {
+            week: weekNum,
+            startDay,
+            endDay,
+            totalInWeek,
+            unlockedCount: unlockedPacks.length,
+            doneCount,
+            isComplete: unlockedPacks.length > 0 && doneCount === totalInWeek,
+            isUnlocked: isWeekUnlocked(weekNum)
+        };
+    }
+
+    function getNextSuggestedDay() {
+        const unlocked = getPacks();
+        if (unlocked.length === 0) return 1;
+        const firstIncomplete = unlocked.find(p => !progress.completedDays.includes(p.day));
+        return firstIncomplete ? firstIncomplete.day : unlocked[unlocked.length - 1].day;
+    }
+
+    function selectWeek(weekNum) {
+        const w = Math.max(1, Math.min(Number(weekNum) || 1, TOTAL_WEEKS));
+        if (!isWeekUnlocked(w)) {
+            renderWarmupPage();
+            showProUnlockInfo('locked_day');
+            return;
+        }
+        const weekPacks = getPacksForWeek(w);
+        if (weekPacks.length === 0) {
+            if (typeof global.showToast === 'function') {
+                global.showToast(`Tuần ${w} chưa có dữ liệu từ vựng.`, 'info');
+            }
+            return;
+        }
+        const targetPack = weekPacks.find(p => !progress.completedDays.includes(p.day)) || weekPacks[0];
+        selectActiveDay(targetPack.day);
+    }
+
+    function stepWeek(dir) {
+        const currentWeek = getWeekForDay(progress.activeDay);
+        const nextWeek = currentWeek + (Number(dir) || 0);
+        if (nextWeek < 1 || nextWeek > TOTAL_WEEKS) return;
+        selectWeek(nextWeek);
+    }
+
+    function jumpToSuggestedDay() {
+        const target = getNextSuggestedDay();
+        selectActiveDay(target);
+        if (typeof global.showToast === 'function') {
+            global.showToast(`Đã chuyển về Ngày ${target} (Tuần ${getWeekForDay(target)})!`, 'info');
+        }
+    }
+
+    function notifyUpcomingMiniStory(weekNum) {
+        if (typeof global.showToast === 'function') {
+            global.showToast(`📖 Chuyện ngắn Phản xạ Tuần ${weekNum} đang được biên soạn và sẽ mở sớm!`, 'info');
+        }
+    }
+
+    function scrollActiveWeekChipIntoView() {
+        const strip = document.getElementById('va-wu-week-strip');
+        const activeBtn = strip ? strip.querySelector('[data-active-week="1"]') : null;
+        if (!strip || !activeBtn) return;
+        const targetLeft = activeBtn.offsetLeft - (strip.clientWidth / 2) + (activeBtn.clientWidth / 2);
+        strip.scrollLeft = Math.max(0, targetLeft);
+    }
 
     function completeDay(day) {
         const num = Number(day);
@@ -343,7 +489,11 @@
             input.focus();
             return;
         }
-        progress.customSentences[term.toLowerCase()] = val;
+        const key = term.toLowerCase();
+     progress.customSentences[key] = val;
+     if (progress.aiFeedbackMap[key] && progress.aiFeedbackMap[key].sentence !== val) {
+         delete progress.aiFeedbackMap[key];
+     }
         saveProgress();
         if (typeof global.showToast === 'function') global.showToast(`Đã lưu câu đặt với từ "${term}"!`, 'success');
         renderWarmupPage();
@@ -356,7 +506,9 @@
         if (!term || !sentenceEn) return { status: 'skipped', term };
 
         try {
-            let bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
+            let bank = global.VA_STORAGE?.vocab
+                ? global.VA_STORAGE.vocab.getAll()
+                : (wuStoreGetJSON('va_vocab_bank', []) || []);
             if (!Array.isArray(bank)) bank = [];
 
             const existingIdx = bank.findIndex(
@@ -406,8 +558,8 @@
                 status = 'created';
             }
 
-            localStorage.setItem('va_vocab_bank', JSON.stringify(bank));
-
+            if (global.VA_STORAGE?.vocab) global.VA_STORAGE.vocab.saveAll(bank);
+            else wuStoreSetJSON('va_vocab_bank', bank);
             if (typeof global.updateNotebookBadge === 'function') global.updateNotebookBadge();
             if (typeof global.syncSrsVocabTabInReview === 'function') global.syncSrsVocabTabInReview();
             if (typeof global.updateSrsVocabBadges === 'function') global.updateSrsVocabBadges();
@@ -601,56 +753,26 @@
         }
     }
 
-    // ==================== ĐỌC CẤU HÌNH GEMINI AI SẴN CÓ & CHẤM CÂU ====================
-    function getExistingGeminiConfig() {
-        let apiKey = '';
-        let model = 'gemini-2.5-flash';
-        let enabled = true;
-
-        // 1. Ưu tiên đọc từ biến toàn cục AI_CONFIG nếu app đang dùng
-        if (global.AI_CONFIG && typeof global.AI_CONFIG === 'object') {
-            if (global.AI_CONFIG.apiKey) apiKey = String(global.AI_CONFIG.apiKey).trim();
-            if (global.AI_CONFIG.model) model = String(global.AI_CONFIG.model).trim();
-            if (global.AI_CONFIG.enabled === false) enabled = false;
-        }
-
-        // 2. Dự phòng đọc từ các khóa localStorage phổ biến của ViệtAnh Master
-        if (!apiKey) {
-            const jsonKeys = ['va_ai_config', 'AI_CONFIG', 'va_gemini_config'];
-            for (const k of jsonKeys) {
-                try {
-                    const obj = JSON.parse(localStorage.getItem(k) || 'null');
-                    if (obj && typeof obj === 'object') {
-                        if (obj.apiKey) apiKey = String(obj.apiKey).trim();
-                        if (obj.model) model = String(obj.model).trim();
-                        if (obj.enabled === false) enabled = false;
-                        if (apiKey) break;
-                    }
-                } catch (e) {}
-            }
-        }
-
-        if (!apiKey) {
-            const strKeys = ['va_gemini_api_key', 'va_ai_api_key', 'gemini_api_key', 'GEMINI_API_KEY'];
-            for (const k of strKeys) {
-                const v = (localStorage.getItem(k) || '').trim();
-                if (v) {
-                    apiKey = v;
-                    break;
-                }
-            }
-        }
-
-        const storedModel = (localStorage.getItem('va_gemini_model') || localStorage.getItem('va_ai_model') || '').trim();
-        if (storedModel) model = storedModel;
-
-        const storedEnabled = localStorage.getItem('va_ai_enabled');
-        if (storedEnabled === '0' || storedEnabled === 'false') enabled = false;
-
-        return { apiKey, model, enabled };
-    }
+   // ==================== AI CHẤM CÂU QUA CỔNG CHUNG VA_GEMINI ====================
+    const WARMUP_GRADE_SCHEMA = {
+        type: 'OBJECT',
+        properties: {
+            isCorrect: { type: 'BOOLEAN' },
+            usedTargetWord: { type: 'BOOLEAN' },
+            score: { type: 'NUMBER' },
+            corrected: { type: 'STRING' },
+            sentenceVi: { type: 'STRING' },
+            naturalSuggestion: { type: 'STRING' },
+            explanationVi: { type: 'STRING' }
+        },
+        required: ['isCorrect', 'usedTargetWord', 'score', 'corrected', 'sentenceVi', 'naturalSuggestion', 'explanationVi']
+    };
 
     function openGeminiSettingsShortcut() {
+        if (typeof global.openGeminiSettingsPage === 'function') {
+            global.openGeminiSettingsPage();
+            return;
+        }
         const triggers = Array.from(document.querySelectorAll('button, a, [role="button"]'));
         const geminiBtn =
             document.querySelector(
@@ -685,16 +807,15 @@
             return;
         }
 
-        // Tự lưu câu người dùng vừa gõ
         progress.customSentences[term.toLowerCase()] = sentence;
         saveProgress();
 
-        const cfg = getExistingGeminiConfig();
-        if (!cfg.enabled) {
-            if (typeof global.showToast === 'function') global.showToast('Gemini AI đang tắt. Hãy bật lại trong Cài đặt Gemini AI.', 'warning');
-            return;
-        }
-        if (!cfg.apiKey) {
+        const gateway = global.VA_GEMINI;
+        if (!gateway || !gateway.isReady()) {
+            if (gateway && !gateway.isUserEnabled()) {
+                if (typeof global.showToast === 'function') global.showToast('Gemini AI đang tạm tắt. Hãy bật lại trong Cài đặt Gemini AI.', 'warning');
+                return;
+            }
             progress.aiFeedbackMap[term.toLowerCase()] = {
                 sentence,
                 needApiKey: true,
@@ -716,7 +837,7 @@
             'QUY TẮC XƯNG HÔ BẮT BUỘC: Luôn xưng "mình" và gọi người học là "bạn" (không xưng thầy/cô/em).',
             `Bạn ấy đang tự đặt 1 câu tiếng Anh với từ/cụm mục tiêu: "${term}" (nghĩa: ${meaningVi}).`,
             `Câu bạn ấy viết: "${sentence}"`,
-            'Hãy chấm câu ngắn gọn, thực tế và CHỈ trả về JSON hợp lệ (không thêm markdown ```json) theo đúng cấu trúc:',
+            'Hãy chấm câu ngắn gọn, thực tế và CHỈ trả về JSON hợp lệ theo đúng cấu trúc:',
             '{',
             '  "isCorrect": true/false (true nếu câu đúng ngữ pháp và dùng đúng nghĩa từ mục tiêu; false nếu sai ngữ pháp hoặc dùng sai nghĩa),',
             '  "usedTargetWord": true/false,',
@@ -729,29 +850,7 @@
         ].join('\n');
 
         try {
-            // Lưu ý khi lên Next.js: chỉ cần đổi fetch này sang POST /api/grade-sentence
-            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-            const res = await fetch(endpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: {
-                        temperature: 0.2,
-                        responseMimeType: 'application/json'
-                    }
-                })
-            });
-
-            if (!res.ok) {
-                const errText = await res.text();
-                throw new Error(`HTTP ${res.status}: ${errText.slice(0, 140)}`);
-            }
-
-            const data = await res.json();
-            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-            const parsed = JSON.parse(cleaned);
+            const { parsed } = await gateway.generateJSON(prompt, WARMUP_GRADE_SCHEMA, { temperature: 0.2 });
 
             const isCorrect = Boolean(parsed.isCorrect);
             const usedTargetWord = parsed.usedTargetWord !== false;
@@ -791,7 +890,7 @@
         } catch (err) {
             progress.aiFeedbackMap[term.toLowerCase()] = {
                 sentence,
-                error: `Không thể chấm câu lúc này (${err.message || 'Lỗi kết nối Gemini API'}).`
+                error: gateway.formatError(err)
             };
         } finally {
             pageState.isGrading = false;
@@ -1152,12 +1251,52 @@
         const reviewPacks = (pack.reviewDays || []).map(d => getPackByDay(d)).filter(Boolean);
         const stats = getTotalStats();
 
-        const dayPillsHtml = packs.map(p => {
+        const currentWeek = getWeekForDay(pack.day);
+        const weekRange = getWeekRange(currentWeek);
+        const weekPacks = getPacksForWeek(currentWeek);
+        const weekStats = getWeekCompletionStats(currentWeek);
+        const suggestedDay = getNextSuggestedDay();
+
+        const weekOptionsHtml = Array.from({ length: TOTAL_WEEKS }, (_, idx) => {
+            const ws = getWeekCompletionStats(idx + 1);
+            const statusSuffix = !ws.isUnlocked
+                ? ' 🔒 (Pro)'
+                : (ws.isComplete ? ` ✓ (${ws.doneCount}/${ws.totalInWeek})` : ` (${ws.doneCount}/${ws.totalInWeek})`);
+            return `<option value="${ws.week}" ${ws.week === currentWeek ? 'selected' : ''} class="text-slate-900">Tuần ${ws.week} • Ngày ${ws.startDay}–${ws.endDay}${statusSuffix}</option>`;
+        }).join('');
+
+        const weekChipsHtml = Array.from({ length: TOTAL_WEEKS }, (_, idx) => {
+            const ws = getWeekCompletionStats(idx + 1);
+            const isCurrent = ws.week === currentWeek;
+            let cls = 'bg-white/10 hover:bg-white/20 text-indigo-100 border-white/15';
+            let icon = '';
+            if (isCurrent) {
+                cls = 'bg-white text-indigo-800 border-white shadow-sm';
+                if (ws.isComplete) icon = '<i class="fa-solid fa-check text-[9px] text-emerald-600"></i>';
+            } else if (!ws.isUnlocked) {
+                cls = 'bg-slate-900/25 hover:bg-amber-500/25 text-amber-200/90 border-amber-300/25';
+                icon = '<i class="fa-solid fa-lock text-[8px]"></i>';
+            } else if (ws.isComplete) {
+                cls = 'bg-emerald-400/25 hover:bg-emerald-400/35 text-emerald-100 border-emerald-300/40';
+                icon = '<i class="fa-solid fa-check text-[9px]"></i>';
+            }
+            return `
+                <button type="button" ${isCurrent ? 'data-active-week="1"' : ''}
+                    onclick="window.VA_WARMUP.selectWeek(${ws.week})"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition-all flex items-center gap-1 shrink-0 cursor-pointer ${cls}"
+                    title="Tuần ${ws.week}: Ngày ${ws.startDay}–${ws.endDay}${!ws.isUnlocked ? ' (Bản Pro)' : ` • Đã xong ${ws.doneCount}/${ws.totalInWeek} ngày`}">
+                    ${icon}
+                    <span>T${ws.week}</span>
+                </button>
+            `;
+        }).join('');
+
+        const dayPillsHtml = weekPacks.map(p => {
             const done = progress.completedDays.includes(p.day);
             const isCurrent = p.day === pack.day;
             let cls = 'bg-white text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 border-slate-200';
             if (isCurrent) {
-                cls = 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
+                cls = 'bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-amber-300/80';
             } else if (done) {
                 cls = 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100';
             }
@@ -1171,25 +1310,38 @@
             `;
         }).join('');
 
-        const week1Ms = (global.VA_MINISTORY_BY_ATTACH && global.VA_MINISTORY_BY_ATTACH['warmup_week_1']) || null;
-        const week1MsDone = week1Ms && global.VA_MINISTORY && typeof global.VA_MINISTORY.isCompleted === 'function'
-            ? global.VA_MINISTORY.isCompleted(week1Ms.id)
+        const weekAttachKey = `warmup_week_${currentWeek}`;
+        const weekMs = (global.VA_MINISTORY_BY_ATTACH && global.VA_MINISTORY_BY_ATTACH[weekAttachKey]) || null;
+        const weekMsDone = weekMs && global.VA_MINISTORY && typeof global.VA_MINISTORY.isCompleted === 'function'
+            ? global.VA_MINISTORY.isCompleted(weekMs.id)
             : false;
-        const week1MsListenCount = week1Ms && global.VA_MINISTORY && typeof global.VA_MINISTORY.getListenCount === 'function'
-            ? global.VA_MINISTORY.getListenCount(week1Ms.id)
+        const weekMsListenCount = weekMs && global.VA_MINISTORY && typeof global.VA_MINISTORY.getListenCount === 'function'
+            ? global.VA_MINISTORY.getListenCount(weekMs.id)
             : 0;
 
-        const miniStoryPillHtml = week1Ms ? `
-            <button type="button" onclick="window.VA_MINISTORY && window.VA_MINISTORY.open('${safeJsStr(week1Ms.id)}')"
-                class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${week1MsDone ? 'bg-emerald-500 text-white border-emerald-400 shadow-xs' : 'bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-600 hover:to-fuchsia-600 text-white border-violet-300/60 shadow-xs'}"
-                title="Chuyện ngắn Phản xạ (Hỏi–Đáp) tổng ôn Tuần 1">
-                <i class="fa-solid ${week1MsDone ? 'fa-circle-check' : 'fa-headphones'} text-[10px]"></i>
-                <span>Mini-Story Tuần 1</span>
+        const miniStoryPillHtml = weekMs ? `
+            <button type="button" onclick="window.VA_MINISTORY && window.VA_MINISTORY.open('${safeJsStr(weekMs.id)}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${weekMsDone ? 'bg-emerald-500 text-white border-emerald-400 shadow-xs' : 'bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-600 hover:to-fuchsia-600 text-white border-violet-300/60 shadow-xs'}"
+                title="Chuyện ngắn Phản xạ (Hỏi–Đáp) tổng ôn Tuần ${currentWeek}">
+                <i class="fa-solid ${weekMsDone ? 'fa-circle-check' : 'fa-headphones'} text-[10px]"></i>
+                <span>Mini-Story Tuần ${currentWeek}</span>
             </button>
-        ` : '';
+        ` : `
+            <button type="button" onclick="window.VA_WARMUP.notifyUpcomingMiniStory(${currentWeek})"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-dashed border-violet-300/50 bg-white/10 hover:bg-white/20 text-violet-100 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+                title="Chuyện ngắn Phản xạ tổng ôn Tuần ${currentWeek} sắp ra mắt">
+                <i class="fa-solid fa-headphones text-[10px] opacity-80"></i>
+                <span>Mini-Story Tuần ${currentWeek} (Sắp có)</span>
+            </button>
+        `;
 
-        const miniStoryBannerHtml = week1Ms ? `
-            <!-- Thẻ Chuyện ngắn Phản xạ (Mini-Story) tổng ôn Tuần 1 -->
+        const miniStoryBadgeAccess = weekMs && weekMs.isPro ? 'Pro' : 'Miễn phí';
+        const miniStoryDesc = weekMs && weekMs.subtitle
+            ? `${esc(weekMs.subtitle)} — Nghe–Đáp phản xạ (ẩn chữ), POV 3 thì &amp; Tự kể lại.`
+            : `Nghe – đáp tốc độ (ẩn chữ) &amp; Truyện gốc đồng bộ phụ đề tổng ôn cho Ngày ${weekRange.startDay}–${weekRange.endDay}.`;
+
+        const miniStoryBannerHtml = weekMs ? `
+            <!-- Thẻ Chuyện ngắn Phản xạ (Mini-Story) tổng ôn Tuần ${currentWeek} -->
             <div class="bg-gradient-to-r from-violet-50 via-white to-indigo-50 rounded-3xl border border-violet-200/90 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                 <div class="flex items-start sm:items-center gap-3.5 min-w-0">
                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm text-lg">
@@ -1197,33 +1349,52 @@
                     </div>
                     <div class="min-w-0 space-y-0.5">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <span class="px-2 py-0.5 rounded-md bg-violet-100 text-violet-800 text-[10px] font-extrabold uppercase tracking-wider">Tổng ôn Tuần 1 • Miễn phí</span>
-                            ${week1MsDone
-                                ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-extrabold"><i class="fa-solid fa-check mr-0.5"></i>Đã nghe ${week1MsListenCount} lượt</span>`
+                            <span class="px-2 py-0.5 rounded-md bg-violet-100 text-violet-800 text-[10px] font-extrabold uppercase tracking-wider">Tổng ôn Tuần ${currentWeek} • ${miniStoryBadgeAccess}</span>
+                            ${weekMs.level ? `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">${esc(weekMs.level)}</span>` : ''}
+                            ${weekMsDone
+                                ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-extrabold"><i class="fa-solid fa-check mr-0.5"></i>Đã nghe ${weekMsListenCount} lượt</span>`
                                 : `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold">+20 XP</span>`}
                         </div>
                         <h4 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">
-                            Chuyện ngắn Phản xạ: ${esc(week1Ms.titleVi)}
+                            Chuyện ngắn Phản xạ: ${esc(weekMs.titleVi || weekMs.title)}
                         </h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Nghe – đáp tốc độ (ẩn chữ) &amp; Truyện gốc đồng bộ phụ đề xâu chuỗi <strong>27 từ cốt lõi + 12 Phrasal Verbs</strong> của Ngày 1–7.
+                            ${miniStoryDesc}
                         </p>
                     </div>
                 </div>
-                <button type="button" onclick="window.VA_MINISTORY && window.VA_MINISTORY.open('${safeJsStr(week1Ms.id)}')"
+                <button type="button" onclick="window.VA_MINISTORY && window.VA_MINISTORY.open('${safeJsStr(weekMs.id)}')"
                     class="w-full sm:w-auto px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
                     <i class="fa-solid fa-play text-xs"></i>
-                    <span>${week1MsDone ? 'Nghe &amp; Đáp lại' : 'Nghe &amp; Đáp ngay'}</span>
+                    <span>${weekMsDone ? 'Nghe &amp; Đáp lại' : 'Nghe &amp; Đáp ngay'}</span>
                 </button>
             </div>
-        ` : '';
+        ` : `
+            <!-- Thẻ chờ Chuyện ngắn Phản xạ Tuần ${currentWeek} (tự kích hoạt khi thêm vào ministories_data.js) -->
+            <div class="bg-gradient-to-r from-slate-50 via-white to-violet-50/60 rounded-3xl border border-dashed border-violet-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 text-base">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div class="min-w-0 space-y-0.5">
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-violet-100/80 text-violet-700 text-[10px] font-extrabold uppercase tracking-wider">Tổng ôn Tuần ${currentWeek} • Sắp ra mắt</span>
+                        <h4 class="font-extrabold text-sm sm:text-base text-slate-800 leading-snug">
+                            Chuyện ngắn Phản xạ Tuần ${currentWeek} (Ngày ${weekRange.startDay}–${weekRange.endDay})
+                        </h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Bài tổng ôn Nghe–Đáp &amp; Tự kể lại 3 thì cho bộ từ Tuần ${currentWeek} sẽ tự động hiển thị tại đây ngay khi hoàn tất dữ liệu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        `;
 
-        const lockedPillHtml = !IS_PRO_USER ? `
+        const lockedPillHtml = !isUnlockedAll() ? `
             <button type="button" onclick="window.VA_WARMUP.showProUnlockInfo('locked_day')"
                 class="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-dashed border-amber-300 bg-amber-50/80 text-amber-800 hover:bg-amber-100 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
                 title="Mở khóa trọn bộ ${TOTAL_ROADMAP_DAYS} ngày (Ngày ${FREE_DAYS_LIMIT + 1} – ${TOTAL_ROADMAP_DAYS})">
                 <i class="fa-solid fa-lock text-[10px] text-amber-600"></i>
-                <span>Ngày ${FREE_DAYS_LIMIT + 1}–${TOTAL_ROADMAP_DAYS} (Pro)</span>
+                <span>Tuần 2–${TOTAL_WEEKS} (Pro)</span>
             </button>
         ` : '';
 
@@ -1644,50 +1815,77 @@
             `;
         }
 
+        const devBannerHtml = isDevPreviewActive()
+       ? '<div class="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-amber-900">' +
+           '<span><i class="fa-solid fa-flask text-amber-600 mr-1.5"></i>Chế độ Test tác giả: Đang mở toàn bộ ' + packs.length + ' ngày có dữ liệu (người dùng thường vẫn khóa ' + FREE_DAYS_LIMIT + ' ngày đầu)</span>' +
+           '<button type="button" onclick="window.VA_WARMUP.setDevPreview(false)" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white cursor-pointer">Về chế độ khóa 7 ngày</button>' +
+         '</div>'
+       : '';
+
         container.innerHTML = `
-            <!-- Header Trang: 100 ngày làm chủ 1000 từ cốt lõi -->
-            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-800 rounded-3xl p-5 sm:p-6 text-white shadow-md space-y-4">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-xs font-bold text-indigo-200">
-                                <i class="fa-solid fa-bolt text-amber-300 mr-1"></i>10 phút mỗi ngày • 10 từ + 2 Phrasal Verbs
-                            </span>
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">100 ngày làm chủ 1000 từ cốt lõi</h2>
+        ${devBannerHtml}
+          <!-- Header Trang: 100 ngày làm chủ 1000 từ cốt lõi -->
+            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-800 rounded-3xl p-4 sm:p-6 text-white shadow-md space-y-3 sm:space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-3">
+                    <div class="space-y-0.5 sm:space-y-1">
+                        <span class="text-[11px] sm:text-xs font-bold text-indigo-200 inline-flex items-center">
+                            <i class="fa-solid fa-bolt text-amber-300 mr-1"></i>10 phút mỗi ngày • 10 từ + 2 Phrasal Verbs
+                        </span>
+                        <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug">100 ngày làm chủ 1000 từ cốt lõi</h2>
                     </div>
-                    <div class="bg-white/15 backdrop-blur-xs rounded-2xl px-3.5 py-2 text-right shrink-0">
+                    <div class="bg-white/15 backdrop-blur-xs rounded-xl sm:rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 flex sm:block items-center justify-between gap-2 sm:text-right shrink-0">
                         <p class="text-[10px] uppercase tracking-wider text-indigo-200 font-bold">Tiến độ của bạn</p>
-                        <p class="text-sm sm:text-base font-extrabold text-white">${stats.completedDaysCount}/${stats.availableDays} ngày • ${stats.checkedCount}/${stats.totalItems} mục</p>
+                        <p class="text-xs sm:text-base font-extrabold text-white">${stats.completedDaysCount}/${stats.availableDays} ngày • ${stats.checkedCount}/${stats.totalItems} mục</p>
                     </div>
                 </div>
 
-                <!-- Dải chọn ngày có gợi ý vuốt ngang rõ ràng -->
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-indigo-200">
-                        <span class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-calendar-days text-amber-300"></i>
-                            <span>Chọn ngày học</span>
-                        </span>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] text-indigo-200/90">Vuốt ngang để xem thêm</span>
-                            <button type="button" onclick="window.VA_WARMUP.scrollDayPills(-1)"
-                                class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer" title="Cuộn sang trái">
-                                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                <!-- Điều hướng theo 15 Tuần + tối đa 7 ngày/tuần -->
+                <div class="space-y-2 sm:space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div class="flex items-center gap-1.5 w-full sm:w-auto flex-nowrap">
+                            <button type="button" onclick="window.VA_WARMUP.stepWeek(-1)"
+                                ${currentWeek <= 1 ? 'disabled' : ''}
+                                class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+                                title="Tuần trước">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
                             </button>
-                            <button type="button" onclick="window.VA_WARMUP.scrollDayPills(1)"
-                                class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer" title="Cuộn sang phải">
-                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            <select id="va-wu-week-select" onchange="window.VA_WARMUP.selectWeek(this.value)"
+                                class="flex-1 min-w-0 sm:flex-none bg-white/15 hover:bg-white/20 text-white border border-white/25 rounded-xl px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-amber-300 cursor-pointer truncate">
+                                ${weekOptionsHtml}
+                            </select>
+                            <button type="button" onclick="window.VA_WARMUP.stepWeek(1)"
+                                ${currentWeek >= TOTAL_WEEKS ? 'disabled' : ''}
+                                class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+                                title="Tuần sau">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
                             </button>
+                            <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-indigo-100 shrink-0">
+                                <i class="fa-solid fa-calendar-week text-amber-300 text-[10px]"></i>
+                                <span>Tuần ${currentWeek}/${TOTAL_WEEKS} • Xong ${weekStats.doneCount}/${weekStats.totalInWeek} ngày</span>
+                            </span>
                         </div>
+                        ${pack.day !== suggestedDay ? `
+                            <button type="button" onclick="window.VA_WARMUP.jumpToSuggestedDay()"
+                                class="self-start sm:self-auto px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-extrabold shadow-xs transition-all flex items-center gap-1 cursor-pointer shrink-0">
+                                <i class="fa-solid fa-location-crosshairs text-[10px]"></i>
+                                <span>Về Ngày ${suggestedDay}</span>
+                            </button>
+                        ` : ''}
                     </div>
-                    <div class="relative">
-                        <div id="va-wu-day-pills" class="va-wu-days-scroll flex items-center gap-1.5 overflow-x-auto pb-2 pr-8 scroll-smooth">
+
+                    <!-- Dải chip tổng quan 15 Tuần (chỉ hiện trên Tablet/Desktop để tránh 2 thanh cuộn trên Mobile) -->
+                    <div id="va-wu-week-strip" class="hidden sm:flex va-wu-days-scroll items-center gap-1 overflow-x-auto py-0.5 pb-1 scroll-smooth">
+                        ${weekChipsHtml}
+                    </div>
+
+                    <!-- Dải ngày của Tuần đang chọn (tối đa 7 ngày + Mini-Story Tuần) -->
+                    <div class="relative pt-1.5 border-t border-white/15">
+                        <div id="va-wu-day-pills" class="va-wu-days-scroll flex items-center gap-1.5 overflow-x-auto py-1 px-0.5 pr-6 scroll-smooth">
                             ${dayPillsHtml}
                             ${miniStoryPillHtml}
                             ${lockedPillHtml}
                         </div>
-                        <div class="pointer-events-none absolute top-0 right-0 bottom-2 w-8 bg-gradient-to-l from-blue-800 to-transparent rounded-r-xl"></div>
+                        <div class="pointer-events-none absolute top-1.5 right-0 bottom-0 w-7 bg-gradient-to-l from-blue-800 to-transparent rounded-r-xl sm:hidden"></div>
                     </div>
                 </div>
             </div>
@@ -1696,7 +1894,7 @@
             <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
                 <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
                     <div>
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Ngày ${pack.day} / ${TOTAL_ROADMAP_DAYS}</span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Tuần ${currentWeek}/${TOTAL_WEEKS} • Ngày ${pack.day} / ${TOTAL_ROADMAP_DAYS}</span>
                         <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${esc(pack.title)}</h3>
                         <p class="text-xs text-slate-500">${esc(pack.subtitle)}</p>
                     </div>
@@ -1717,7 +1915,7 @@
                                     <span>Sang Ngày ${pack.day + 1}</span>
                                     <i class="fa-solid fa-arrow-right text-xs"></i>
                                 </button>
-                            ` : (!IS_PRO_USER ? `
+                           ` : (!isUnlockedAll() ? `
                                 <button type="button" onclick="window.VA_WARMUP.showProUnlockInfo('${isTrialCompleted() ? 'completed_trial' : 'locked_day'}')"
                                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all cursor-pointer">
                                     <i class="fa-solid fa-crown text-xs"></i>
@@ -1753,7 +1951,7 @@
 
             ${miniStoryBannerHtml}
 
-            ${!IS_PRO_USER ? `
+            ${!isUnlockedAll() ? `
             <!-- Banner định hướng mở khóa 100 ngày (chuẩn bị cho bản Next.js) -->
             <div class="bg-gradient-to-r ${isTrialCompleted() ? 'from-emerald-50 via-white to-amber-50 border-emerald-200/90' : 'from-amber-50 via-white to-indigo-50 border-amber-200/80'} rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -1778,8 +1976,9 @@
                     ${isTrialCompleted() ? `Mở khóa Ngày ${FREE_DAYS_LIMIT + 1}–${TOTAL_ROADMAP_DAYS}` : 'Xem quyền lợi bản Pro'}
                 </button>
             </div>
-            ` : ''}
+           ` : ''}
         `;
+        scrollActiveWeekChipIntoView();
     }
 
     function renderAll() {
@@ -1812,6 +2011,14 @@
                 background: rgba(255,255,255,0.48);
                 border-radius: 999px;
             }
+                @media (max-width: 639px) {
+                .va-wu-days-scroll {
+                    scrollbar-width: none;
+                }
+                .va-wu-days-scroll::-webkit-scrollbar {
+                    display: none;
+                }
+            }
             @keyframes vaWuPopIn {
                 from { opacity: 0; transform: translateY(10px) scale(0.97); }
                 to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1833,11 +2040,16 @@
 
     global.VA_WARMUP = {
         renderAll,
+        setDevPreview,
         getHomeSummary,
         renderHomeShortcut,
         renderWarmupPage,
         openWarmupPage,
         selectActiveDay,
+        selectWeek,
+        stepWeek,
+        jumpToSuggestedDay,
+        notifyUpcomingMiniStory,
         setPageTab,
         toggleReviewAccordion,
         toggleItemChecked,

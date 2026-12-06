@@ -372,3 +372,173 @@ if (document.readyState === 'loading') {
     initMobileShell();
 }
 })();
+/**
+ * GLOBAL MOBILE KEYBOARD GUARD (Toàn hệ thống)
+ * - Tự nhận diện thanh điều hướng ghim đáy trên mobile (gắn data-va-kb-hide="true").
+ * - Kết hợp focusin/focusout + visualViewport + bắt trường hợp DOM bị thay thế bằng innerHTML
+ *   để bật/tắt class `va-keyboard-open` chuẩn trên cả iOS Safari & Android Chrome.
+ */
+(function initGlobalMobileKeyboardGuard() {
+    if (window.__VA_MOBILE_KB_GUARD_INIT__) return;
+    window.__VA_MOBILE_KB_GUARD_INIT__ = true;
+
+    const NON_TEXT_INPUT_TYPES = new Set([
+        'button', 'submit', 'reset', 'checkbox', 'radio',
+        'range', 'file', 'color', 'hidden', 'image'
+    ]);
+
+    let baseViewportHeight = window.innerHeight || 0;
+    let vvKeyboardActive = false;
+    let syncTimer = null;
+
+    function isMobileViewport() {
+        return window.matchMedia('(max-width: 1023px)').matches;
+    }
+
+    function isEditableElement(el) {
+        if (!el || el.nodeType !== 1) return false;
+        if (el.disabled || el.readOnly) return false;
+        if (el.isContentEditable) return true;
+        const tag = (el.tagName || '').toUpperCase();
+        if (tag === 'TEXTAREA') return true;
+        if (tag === 'INPUT') {
+            const type = String(el.type || 'text').toLowerCase();
+            return !NON_TEXT_INPUT_TYPES.has(type);
+        }
+        return false;
+    }
+
+    // Tự tìm & gắn dấu cho thanh bottom nav mobile (tránh đụng nhầm modal hoặc thanh có ô input)
+    function tagMobileFixedBottomBars() {
+        if (!isMobileViewport()) return;
+
+        const knownSelectors = [
+            '#mobile-bottom-nav',
+            '.mobile-bottom-nav',
+            '#va-mobile-bottom-nav',
+            '.va-mobile-bottom-nav',
+            'nav.fixed.bottom-0',
+            '[id*="bottom-nav"]',
+            '[class*="bottom-nav"]'
+        ].join(', ');
+
+        document.querySelectorAll(knownSelectors).forEach(el => {
+            if (!el.closest('#va-ministory-modal, [role="dialog"]')) {
+                el.setAttribute('data-va-kb-hide', 'true');
+            }
+        });
+
+        // Dự phòng: quét thêm các thanh fixed sát đáy màn hình chứa >= 2 nút điều hướng và không có input
+        document.querySelectorAll('nav, footer, body > div').forEach(el => {
+            if (el.hasAttribute('data-va-kb-hide')) return;
+            if (el.closest('#va-ministory-modal, [role="dialog"], .va-author-backdrop')) return;
+            if (el.querySelector('input, textarea, [contenteditable="true"]')) return;
+
+            const style = window.getComputedStyle(el);
+            if (style.position !== 'fixed' || style.display === 'none') return;
+
+            const rect = el.getBoundingClientRect();
+            const isNearBottom = Math.abs(window.innerHeight - rect.bottom) <= 24 || style.bottom === '0px';
+            const isNavHeight = rect.height >= 40 && rect.height <= 120;
+            const isFullWidth = rect.width >= window.innerWidth * 0.8;
+            const hasNavItems = el.querySelectorAll('button, a').length >= 2;
+
+            if (isNearBottom && isNavHeight && isFullWidth && hasNavItems) {
+                el.setAttribute('data-va-kb-hide', 'true');
+            }
+        });
+    }
+
+    function setKeyboardOpen(open) {
+        const shouldOpen = Boolean(open) && isMobileViewport();
+        document.documentElement.classList.toggle('va-keyboard-open', shouldOpen);
+        document.body.classList.toggle('va-keyboard-open', shouldOpen);
+    }
+
+    function syncKeyboardState() {
+        if (!isMobileViewport()) {
+            vvKeyboardActive = false;
+            setKeyboardOpen(false);
+            return;
+        }
+        const active = document.activeElement;
+        const hasFocusedInput = isEditableElement(active) && document.body.contains(active);
+        setKeyboardOpen(hasFocusedInput || vvKeyboardActive);
+    }
+
+    function scheduleSync(delayMs = 150) {
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(syncKeyboardState, delayMs);
+    }
+
+    // 1. Khi focus vào bất kỳ ô gõ chữ nào trên toàn app -> ẩn bottom nav ngay lập tức
+    document.addEventListener('focusin', (e) => {
+        if (!isMobileViewport() || !isEditableElement(e.target)) return;
+        tagMobileFixedBottomBars();
+        setKeyboardOpen(true);
+
+        // Cuộn nhẹ ô nhập liệu vào vùng nhìn thoáng sau khi bàn phím trượt lên
+        setTimeout(() => {
+            if (document.activeElement === e.target && typeof e.target.scrollIntoView === 'function') {
+                try {
+                    e.target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                } catch (err) {}
+            }
+        }, 260);
+    }, true);
+
+    // 2. Khi rời ô nhập liệu (bấm nút ✓ đóng bàn phím iOS hoặc chạm ra ngoài)
+    document.addEventListener('focusout', () => {
+        scheduleSync(120);
+    }, true);
+
+    // 3. Dự phòng khi bấm nút (Kiểm tra / Dừng / Đổi tab) làm DOM render lại bằng innerHTML mà không phát focusout
+    document.addEventListener('click', () => {
+        if (document.body.classList.contains('va-keyboard-open')) {
+            scheduleSync(180);
+        }
+    }, true);
+
+    // 4. Theo dõi chiều cao thực tế qua VisualViewport (chuẩn cho cả iOS Safari & Android Back button)
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+            if (!isMobileViewport()) {
+                vvKeyboardActive = false;
+                setKeyboardOpen(false);
+                return;
+            }
+            const vvH = window.visualViewport.height;
+            const winH = window.innerHeight;
+            if (!vvKeyboardActive && vvH > baseViewportHeight) {
+                baseViewportHeight = vvH;
+            }
+            const refHeight = Math.max(baseViewportHeight, winH);
+            const drop = refHeight - vvH;
+
+            if (drop > 130) {
+                tagMobileFixedBottomBars();
+                vvKeyboardActive = true;
+                setKeyboardOpen(true);
+            } else if (vvKeyboardActive && drop < 80) {
+                vvKeyboardActive = false;
+                setKeyboardOpen(false);
+            }
+        });
+    }
+
+    // 5. Cập nhật lại mốc chiều cao khi xoay màn hình
+    window.addEventListener('orientationchange', () => {
+        vvKeyboardActive = false;
+        setKeyboardOpen(false);
+        setTimeout(() => {
+            baseViewportHeight = window.innerHeight || 0;
+            tagMobileFixedBottomBars();
+        }, 350);
+    });
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(tagMobileFixedBottomBars, 150));
+    } else {
+        setTimeout(tagMobileFixedBottomBars, 150);
+    }
+})();

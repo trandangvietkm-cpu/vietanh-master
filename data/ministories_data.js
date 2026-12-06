@@ -645,7 +645,167 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
             }
         ],
         "storyDurationSec": 50.69,
-        "qaDurationSec": 189.41
+        "qaDurationSec": 189.41,
+        "povs": [
+            {
+                "key": "present",
+                "label": "Hiện tại",
+                "badge": "Thói quen",
+                "timeMarker": "Every morning",
+                "grammarNote": "Hiện tại đơn • Động từ thêm -s/-es với ngôi He/Minh",
+                "useDefaultStory": true
+            },
+            {
+                "key": "past",
+                "label": "Quá khứ",
+                "badge": "Hôm qua",
+                "timeMarker": "Yesterday morning",
+                "grammarNote": "Quá khứ đơn • Động từ chia V2/V-ed (woke, got, took, ate, paid...)",
+                "audioReady": false,
+                "audio": "",
+                "durationSec": 0,
+                "segments": [
+                    {
+                        "id": "p1",
+                        "role": "story",
+                        "en": "Yesterday morning, Minh woke up early at six a.m., but he got up at nine a.m.!",
+                        "vi": "Sáng hôm qua, Minh đã tỉnh giấc sớm lúc 6 giờ, nhưng tận 9 giờ anh ấy mới ra khỏi giường!",
+                        "changes": ["Yesterday morning", "woke up", "got up"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p2",
+                        "role": "story",
+                        "en": "He turned off the kitchen light, took his phone and bag, and left home.",
+                        "vi": "Anh ấy đã tắt đèn nhà bếp, cầm điện thoại và túi xách, rồi rời khỏi nhà.",
+                        "changes": ["turned off", "took", "left"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p3",
+                        "role": "story",
+                        "en": "He got on a bus near his street, and got off at a quiet café.",
+                        "vi": "Anh ấy đã lên một chuyến xe buýt gần phố nhà mình, và xuống xe ở một quán cà phê yên tĩnh.",
+                        "changes": ["got on", "got off"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p4",
+                        "role": "story",
+                        "en": "Minh was hungry, so he ate out. He checked the menu and ordered cheap coffee and breakfast.",
+                        "vi": "Minh đã thấy đói nên anh ấy đi ăn ngoài. Anh ấy đã xem thực đơn rồi gọi cà phê giá rẻ và bữa sáng.",
+                        "changes": ["was", "ate out", "checked", "ordered"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p5",
+                        "role": "story",
+                        "en": "At a small table, he practiced English. He looked up new words and wrote down short notes.",
+                        "vi": "Tại một chiếc bàn nhỏ, anh ấy đã luyện tiếng Anh. Anh ấy đã tra cứu từ mới và ghi chép những ghi chú ngắn.",
+                        "changes": ["practiced", "looked up", "wrote down"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p6",
+                        "role": "story",
+                        "en": "Later, his friend Lan came to hang out, and Minh paid for the bill by card.",
+                        "vi": "Sau đó, bạn anh ấy là Lan đã đến đi chơi cùng, và Minh đã thanh toán hóa đơn bằng thẻ.",
+                        "changes": ["came", "paid for"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p7",
+                        "role": "story",
+                        "en": "Minh felt a bit tired yesterday, but he calmed down, smiled, and never gave up!",
+                        "vi": "Hôm qua Minh đã cảm thấy hơi mệt một chút, nhưng anh ấy đã bình tĩnh lại, mỉm cười và không bao giờ bỏ cuộc!",
+                        "changes": ["felt", "yesterday", "calmed down", "smiled", "gave up"],
+                        "start": 0,
+                        "end": 0
+                    }
+                ]
+            },
+            {
+                "key": "future",
+                "label": "Tương lai",
+                "badge": "Ngày mai",
+                "timeMarker": "Tomorrow morning",
+                "grammarNote": "Tương lai đơn • will + động từ nguyên mẫu (không chia -s/-es)",
+                "audioReady": false,
+                "audio": "",
+                "durationSec": 0,
+                "segments": [
+                    {
+                        "id": "f1",
+                        "role": "story",
+                        "en": "Tomorrow morning, Minh will wake up early at six a.m., but he will get up at nine a.m.!",
+                        "vi": "Sáng mai, Minh sẽ tỉnh giấc sớm lúc 6 giờ, nhưng tận 9 giờ anh ấy mới ra khỏi giường!",
+                        "changes": ["Tomorrow morning", "will wake up", "will get up"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f2",
+                        "role": "story",
+                        "en": "He will turn off the kitchen light, take his phone and bag, and leave home.",
+                        "vi": "Anh ấy sẽ tắt đèn nhà bếp, cầm điện thoại và túi xách, rồi rời khỏi nhà.",
+                        "changes": ["will turn off", "take", "leave"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f3",
+                        "role": "story",
+                        "en": "He will get on a bus near his street, and get off at a quiet café.",
+                        "vi": "Anh ấy sẽ lên một chuyến xe buýt gần phố nhà mình, và xuống xe ở một quán cà phê yên tĩnh.",
+                        "changes": ["will get on", "get off"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f4",
+                        "role": "story",
+                        "en": "Minh will be hungry, so he will eat out. He will check the menu and order cheap coffee and breakfast.",
+                        "vi": "Minh sẽ thấy đói nên anh ấy sẽ đi ăn ngoài. Anh ấy sẽ xem thực đơn rồi gọi cà phê giá rẻ và bữa sáng.",
+                        "changes": ["will be", "will eat out", "will check", "order"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f5",
+                        "role": "story",
+                        "en": "At a small table, he will practice English. He will look up new words and write down short notes.",
+                        "vi": "Tại một chiếc bàn nhỏ, anh ấy sẽ luyện tiếng Anh. Anh ấy sẽ tra cứu từ mới và ghi chép những ghi chú ngắn.",
+                        "changes": ["will practice", "will look up", "write down"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f6",
+                        "role": "story",
+                        "en": "Later, his friend Lan will come to hang out, and Minh will pay for the bill by card.",
+                        "vi": "Sau đó, bạn anh ấy là Lan sẽ đến đi chơi cùng, và Minh sẽ thanh toán hóa đơn bằng thẻ.",
+                        "changes": ["will come", "will pay for"],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f7",
+                        "role": "story",
+                        "en": "Minh will feel a bit tired tomorrow, but he will calm down, smile, and never give up!",
+                        "vi": "Ngày mai Minh sẽ cảm thấy hơi mệt một chút, nhưng anh ấy sẽ bình tĩnh lại, mỉm cười và không bao giờ bỏ cuộc!",
+                        "changes": ["will feel", "tomorrow", "will calm down", "smile", "give up"],
+                        "start": 0,
+                        "end": 0
+                    }
+                ]
+            }
+        ]
     }
 ]
 /* VA_MINISTORIES_JSON_END */;

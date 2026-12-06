@@ -4,7 +4,17 @@
  *  - Lõi trình phát duy nhất (buildAudioDrillCoreHTML): dùng chung cho cả Tab inline (#ws-audiodrill-panel) và Popup mỏng (Hộp ôn tập / Checkpoint).
  *  - Chạy nền xuyên màn hình khóa dựa trên js/audio_engine.js (Persistent <audio>, Silent WAV, Media Session) + Screen Wake Lock.
  *  - Tab Nghe chép chính tả độc lập (Strict Match, bắt buộc gõ đúng 100%).
+ *  - Hỗ trợ trộn ngẫu nhiên mặc định kèm nút chuyển về Thứ tự gốc cho cả Nghe–Nói và Nghe chép.
  */
+
+function shuffleAudioDrillList(list) {
+    const arr = Array.isArray(list) ? list.slice() : [];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
 
 // ==================== 1. LUYỆN NGHE–NÓI & SHADOWING (1 LÕI — 2 VỎ BỌC) ====================
 const audioDrillState = {
@@ -14,7 +24,9 @@ const audioDrillState = {
     isNotebookMode: false, // true khi phát Podcast từ Sổ tay (Từ vựng hoặc Mẫu câu)
     structId: null,
     title: '',
+    originalSituations: [],
     situations: [],
+    shuffleOrder: true,    // Bật mặc định chế độ trộn ngẫu nhiên
     index: 0,
     mode: 'reflex',        // 'reflex' (Việt -> Nghỉ -> Anh) | 'shadowing' (Anh -> Nghỉ -> Nhại / Podcast)
     isPlaying: false,
@@ -222,12 +234,16 @@ function buildAudioDrillCoreHTML(displayTitle, totalCount, isModal = false) {
 
                     <!-- Hàng tùy chọn nhanh -->
                     <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             <button id="ad-speed-btn" type="button" onclick="cycleAudioDrillSpeed()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 transition-all">
                                 Tốc độ: 0.85x
                             </button>
                             <button id="ad-wait-btn" type="button" onclick="cycleAudioDrillWait()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all">
                                 Chờ: 3s
+                            </button>
+                            <button id="ad-shuffle-btn" type="button" onclick="toggleAudioDrillShuffleOrder()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-all inline-flex items-center gap-1" title="Đang trộn ngẫu nhiên — Bấm để chuyển về Thứ tự gốc">
+                                <i class="fa-solid fa-shuffle text-[11px]"></i>
+                                <span>Đang trộn</span>
                             </button>
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
@@ -275,8 +291,10 @@ function mountAudioDrillIntoPanel(list, displayTitle, startIndex = 0, structId =
     audioDrillState.isNotebookMode = false;
     audioDrillState.structId = structId;
     audioDrillState.title = displayTitle || 'Luyện Nghe–Nói';
-    audioDrillState.situations = validList;
-    audioDrillState.index = Math.max(0, Math.min(startIndex || 0, validList.length - 1));
+    audioDrillState.originalSituations = validList.slice();
+    audioDrillState.shuffleOrder = validList.length > 1;
+    audioDrillState.situations = audioDrillState.shuffleOrder ? shuffleAudioDrillList(validList) : validList.slice();
+    audioDrillState.index = audioDrillState.shuffleOrder ? 0 : Math.max(0, Math.min(startIndex || 0, validList.length - 1));
     audioDrillState.isPlaying = false;
     audioDrillState.phase = 'idle';
     audioDrillState.revealedManually = false;
@@ -346,8 +364,10 @@ function openAudioDrillModal(optionsOrStructId = null) {
     audioDrillState.isNotebookMode = isNotebookMode;
     audioDrillState.structId = structId;
     audioDrillState.title = displayTitle;
-    audioDrillState.situations = situations;
-    audioDrillState.index = startIndex;
+    audioDrillState.originalSituations = situations.slice();
+    audioDrillState.shuffleOrder = !isNotebookMode && situations.length > 1;
+    audioDrillState.situations = audioDrillState.shuffleOrder ? shuffleAudioDrillList(situations) : situations.slice();
+    audioDrillState.index = audioDrillState.shuffleOrder ? 0 : startIndex;
 
     if (isNotebookMode) {
         // Podcast Sổ tay luôn chạy thuần Nghe & Shadowing tiếng Anh
@@ -486,6 +506,44 @@ function cycleAudioDrillWait() {
     updateAudioDrillUI();
 }
 
+function toggleAudioDrillShuffleOrder() {
+    if (!audioDrillState.originalSituations || audioDrillState.originalSituations.length <= 1) return;
+
+    clearAudioDrillTimers();
+    audioDrillState.runId++;
+    if (typeof stopAllPlayback === 'function') stopAllPlayback();
+
+    const currentItem = audioDrillState.situations[audioDrillState.index];
+    const unit = audioDrillState.isVocabMode ? 'từ' : 'câu';
+    const unitCap = audioDrillState.isVocabMode ? 'Từ' : 'Câu';
+
+    audioDrillState.shuffleOrder = !audioDrillState.shuffleOrder;
+    audioDrillState.revealedManually = false;
+
+    if (audioDrillState.shuffleOrder) {
+        audioDrillState.situations = shuffleAudioDrillList(audioDrillState.originalSituations);
+        audioDrillState.index = 0;
+        if (typeof showToast === 'function') {
+            showToast(`🔀 Đã bật chế độ trộn ngẫu nhiên (${audioDrillState.situations.length} ${unit})`, 'info');
+        }
+    } else {
+        audioDrillState.situations = audioDrillState.originalSituations.slice();
+        const origIdx = currentItem ? audioDrillState.situations.indexOf(currentItem) : -1;
+        audioDrillState.index = origIdx >= 0 ? origIdx : 0;
+        if (typeof showToast === 'function') {
+            showToast(`📋 Đã chuyển về thứ tự gốc (${unitCap} ${audioDrillState.index + 1}/${audioDrillState.situations.length})`, 'info');
+        }
+    }
+
+    if (audioDrillState.isPlaying) {
+        startAudioDrillCurrentItem();
+    } else {
+        audioDrillState.phase = 'idle';
+        syncAudioDrillMediaSession();
+        updateAudioDrillUI();
+    }
+}
+
 function toggleAudioDrillLoop() {
     audioDrillState.continuousLoop = !audioDrillState.continuousLoop;
     updateAudioDrillUI();
@@ -554,6 +612,9 @@ function toggleAudioDrillPlay() {
         updateAudioDrillUI();
     } else {
         if (audioDrillState.phase === 'done') {
+            if (audioDrillState.shuffleOrder && audioDrillState.originalSituations.length > 1) {
+                audioDrillState.situations = shuffleAudioDrillList(audioDrillState.originalSituations);
+            }
             audioDrillState.index = 0;
         }
         audioDrillState.isPlaying = true;
@@ -625,6 +686,9 @@ function startAudioDrillCurrentItem() {
                 audioDrillState.index++;
                 startAudioDrillCurrentItem();
             } else if (audioDrillState.continuousLoop) {
+                if (audioDrillState.shuffleOrder && audioDrillState.originalSituations.length > 1) {
+                    audioDrillState.situations = shuffleAudioDrillList(audioDrillState.originalSituations);
+                }
                 audioDrillState.index = 0;
                 startAudioDrillCurrentItem();
             } else {
@@ -919,6 +983,7 @@ function updateAudioDrillUI() {
 
     const speedBtn = document.getElementById('ad-speed-btn');
     const waitBtn = document.getElementById('ad-wait-btn');
+    const shuffleBtn = document.getElementById('ad-shuffle-btn');
     const hideChk = document.getElementById('ad-hide-en-toggle');
     const speakViChk = document.getElementById('ad-speak-vi-toggle');
     const speakViWrap = document.getElementById('ad-speak-vi-wrap');
@@ -929,6 +994,24 @@ function updateAudioDrillUI() {
 
     if (speedBtn) speedBtn.innerText = `Tốc độ: ${audioDrillState.speed}x`;
     if (waitBtn) waitBtn.innerText = audioDrillState.waitSec === 0 ? 'Chờ: 0s' : `Chờ: ${audioDrillState.waitSec}s`;
+
+    if (shuffleBtn) {
+        if (audioDrillState.originalSituations.length <= 1) {
+            shuffleBtn.classList.add('hidden');
+        } else {
+            shuffleBtn.classList.remove('hidden');
+            if (audioDrillState.shuffleOrder) {
+                shuffleBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-all inline-flex items-center gap-1';
+                shuffleBtn.innerHTML = '<i class="fa-solid fa-shuffle text-[11px]"></i><span>Đang trộn</span>';
+                shuffleBtn.title = 'Đang trộn ngẫu nhiên — Bấm để chuyển về Thứ tự gốc';
+            } else {
+                shuffleBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all inline-flex items-center gap-1';
+                shuffleBtn.innerHTML = '<i class="fa-solid fa-list-ol text-[11px]"></i><span>Thứ tự gốc</span>';
+                shuffleBtn.title = 'Đang theo thứ tự gốc — Bấm để trộn ngẫu nhiên';
+            }
+        }
+    }
+
     if (hideChk) hideChk.checked = audioDrillState.hideEnglish;
     if (speakViChk) speakViChk.checked = audioDrillState.speakVi;
     if (speakExChk) speakExChk.checked = audioDrillState.speakExample;
@@ -951,7 +1034,9 @@ const VA_DICTATION_DONE_KEY = 'va_dictation_done';
 
 const dictationTabState = {
     structId: null,
+    originalSituations: [],
     situations: [],
+    shuffleOrder: true,       // Bật mặc định chế độ trộn ngẫu nhiên
     index: 0,
     speed: 0.85,              // 0.7 | 0.85 | 1.0
     isCurrentPassed: false,
@@ -974,6 +1059,63 @@ function saveDictationDoneMap() {
         localStorage.setItem(VA_DICTATION_DONE_KEY, JSON.stringify(dictationTabState.doneMap));
     } catch (e) {}
 }
+
+function buildDictationOrderedList(originalList, shuffleOrder) {
+    const base = Array.isArray(originalList) ? originalList.slice() : [];
+    if (!shuffleOrder || base.length <= 1) return base;
+
+    const unfinished = base.filter(s => !dictationTabState.doneMap[s.id]);
+    const finished = base.filter(s => Boolean(dictationTabState.doneMap[s.id]));
+    if (unfinished.length > 0 && finished.length > 0) {
+        return [...shuffleAudioDrillList(unfinished), ...shuffleAudioDrillList(finished)];
+    }
+    return shuffleAudioDrillList(base);
+}
+
+function ensureDictationShuffleButton() {
+    let btn = document.getElementById('dict-shuffle-btn');
+    if (btn) return btn;
+
+    const anchor = document.getElementById('dict-speed-btn') || document.getElementById('dict-done-badge');
+    if (!anchor || !anchor.parentElement) return null;
+
+    if (anchor.parentElement.classList.contains('flex')) {
+        anchor.parentElement.classList.add('flex-wrap');
+    }
+
+    btn = document.createElement('button');
+    btn.id = 'dict-shuffle-btn';
+    btn.type = 'button';
+    btn.setAttribute('onclick', 'toggleDictationShuffleOrder()');
+    anchor.insertAdjacentElement('afterend', btn);
+    return btn;
+}
+
+function toggleDictationShuffleOrder() {
+    if (!dictationTabState.originalSituations || dictationTabState.originalSituations.length <= 1) return;
+    if (typeof stopAllPlayback === 'function') stopAllPlayback();
+
+    const currentItem = dictationTabState.situations[dictationTabState.index];
+    dictationTabState.shuffleOrder = !dictationTabState.shuffleOrder;
+
+    if (dictationTabState.shuffleOrder) {
+        dictationTabState.situations = buildDictationOrderedList(dictationTabState.originalSituations, true);
+        dictationTabState.index = 0;
+        if (typeof showToast === 'function') {
+            showToast(`🔀 Đã bật chế độ trộn ngẫu nhiên (${dictationTabState.situations.length} câu)`, 'info');
+        }
+        loadDictationQuestion(0, true);
+    } else {
+        dictationTabState.situations = dictationTabState.originalSituations.slice();
+        const origIdx = currentItem ? dictationTabState.situations.indexOf(currentItem) : -1;
+        dictationTabState.index = origIdx >= 0 ? origIdx : 0;
+        if (typeof showToast === 'function') {
+            showToast(`📋 Đã chuyển về thứ tự gốc (Câu ${dictationTabState.index + 1}/${dictationTabState.situations.length})`, 'info');
+        }
+        loadDictationQuestion(dictationTabState.index, false);
+    }
+}
+
 // Bảng chuẩn hóa hơn 45 dạng viết tắt tiếng Anh thông dụng (chấp nhận cả 2 chiều viết tắt <-> đầy đủ)
 const VA_DICTATION_CONTRACTIONS = {
     "i'm": ["i", "am"],
@@ -1148,12 +1290,15 @@ function initDictationTabForList(list, contextKey, startIndex = 0) {
 
     const isSameContext = dictationTabState.structId === contextKey;
     dictationTabState.structId = contextKey;
-    dictationTabState.situations = validList;
+    dictationTabState.originalSituations = validList.slice();
 
-    if (!isSameContext) {
-        const safeStart = Math.max(0, Math.min(startIndex || 0, validList.length - 1));
-        dictationTabState.index = safeStart;
-    } else if (dictationTabState.index >= validList.length) {
+    if (!isSameContext || dictationTabState.situations.length !== validList.length) {
+        dictationTabState.shuffleOrder = validList.length > 1;
+        dictationTabState.situations = buildDictationOrderedList(validList, dictationTabState.shuffleOrder);
+        dictationTabState.index = dictationTabState.shuffleOrder
+            ? 0
+            : Math.max(0, Math.min(startIndex || 0, validList.length - 1));
+    } else if (dictationTabState.index >= dictationTabState.situations.length) {
         dictationTabState.index = 0;
     }
 
@@ -1168,13 +1313,13 @@ function initDictationTabForCurrentStruct() {
 
     const isSameStruct = dictationTabState.structId === struct.id;
     dictationTabState.structId = struct.id;
-    dictationTabState.situations = struct.situations;
+    dictationTabState.originalSituations = struct.situations.slice();
 
-    if (!isSameStruct) {
-        // Nhảy tới câu đầu tiên chưa chép xong trong Trạm (hoặc câu 1 nếu đã xong hết)
-        const firstUnfinished = struct.situations.findIndex(s => !dictationTabState.doneMap[s.id]);
-        dictationTabState.index = firstUnfinished !== -1 ? firstUnfinished : 0;
-    } else if (dictationTabState.index >= struct.situations.length) {
+    if (!isSameStruct || dictationTabState.situations.length !== struct.situations.length) {
+        dictationTabState.shuffleOrder = struct.situations.length > 1;
+        dictationTabState.situations = buildDictationOrderedList(struct.situations, dictationTabState.shuffleOrder);
+        dictationTabState.index = 0;
+    } else if (dictationTabState.index >= dictationTabState.situations.length) {
         dictationTabState.index = 0;
     }
 
@@ -1377,7 +1522,9 @@ function stepDictationPrev() {
 }
 
 function goNextDictationQuestion() {
-    if (!dictationTabState.isCurrentPassed) {
+    const curItem = dictationTabState.situations[dictationTabState.index];
+    const canGoNext = dictationTabState.isCurrentPassed || Boolean(curItem && dictationTabState.doneMap[curItem.id]);
+    if (!canGoNext) {
         if (typeof showToast === 'function') {
             showToast('Bạn cần gõ chính xác 100% câu hiện tại để mở khóa câu tiếp theo!', 'warning');
         }
@@ -1405,6 +1552,9 @@ function goNextDictationQuestion() {
         } else if (typeof showToast === 'function') {
             showToast('🎉 Tuyệt vời! Bạn đã hoàn thành Nghe chép trọn bộ Trạm này!', 'success');
         }
+        if (dictationTabState.shuffleOrder && dictationTabState.originalSituations.length > 1) {
+            dictationTabState.situations = buildDictationOrderedList(dictationTabState.originalSituations, true);
+        }
         loadDictationQuestion(0, false);
     }
 }
@@ -1414,6 +1564,8 @@ function updateDictationTabUI() {
     if (total === 0) return;
 
     const cur = dictationTabState.index + 1;
+    const curItem = dictationTabState.situations[dictationTabState.index];
+    const isAlreadyDone = Boolean(curItem && dictationTabState.doneMap[curItem.id]);
     const doneCount = dictationTabState.situations.filter(s => Boolean(dictationTabState.doneMap[s.id])).length;
     const pct = Math.round((cur / total) * 100);
 
@@ -1421,6 +1573,7 @@ function updateDictationTabUI() {
     const doneEl = document.getElementById('dict-done-badge');
     const barEl = document.getElementById('dict-progress-bar');
     const speedBtn = document.getElementById('dict-speed-btn');
+    const shuffleBtn = ensureDictationShuffleButton();
     const peekBtn = document.getElementById('dict-peek-btn');
     const nextBtn = document.getElementById('dict-next-btn');
     const nextIcon = document.getElementById('dict-next-icon');
@@ -1429,6 +1582,23 @@ function updateDictationTabUI() {
     if (doneEl) doneEl.innerText = `Đã chép: ${doneCount}/${total}`;
     if (barEl) barEl.style.width = `${pct}%`;
     if (speedBtn) speedBtn.innerHTML = `<i class="fa-solid fa-gauge-simple-low"></i><span>Tốc độ: ${dictationTabState.speed}x</span>`;
+
+    if (shuffleBtn) {
+        if (dictationTabState.originalSituations.length <= 1) {
+            shuffleBtn.classList.add('hidden');
+        } else {
+            shuffleBtn.classList.remove('hidden');
+            if (dictationTabState.shuffleOrder) {
+                shuffleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-all';
+                shuffleBtn.innerHTML = '<i class="fa-solid fa-shuffle text-[11px]"></i><span>Đang trộn</span>';
+                shuffleBtn.title = 'Đang trộn ngẫu nhiên — Bấm để chuyển về Thứ tự gốc';
+            } else {
+                shuffleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all';
+                shuffleBtn.innerHTML = '<i class="fa-solid fa-list-ol text-[11px]"></i><span>Thứ tự gốc</span>';
+                shuffleBtn.title = 'Đang theo thứ tự gốc — Bấm để trộn ngẫu nhiên';
+            }
+        }
+    }
 
     if (peekBtn) {
         peekBtn.innerHTML = dictationTabState.showPeekAnswer
@@ -1442,6 +1612,11 @@ function updateDictationTabUI() {
             nextBtn.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all cursor-pointer';
             nextBtn.title = 'Sang câu tiếp theo (Enter)';
             if (nextIcon) nextIcon.className = 'fa-solid fa-arrow-right text-xs';
+        } else if (isAlreadyDone) {
+            nextBtn.disabled = false;
+            nextBtn.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-all cursor-pointer';
+            nextBtn.title = 'Câu này đã chép đạt trước đó — Bấm để đi tiếp hoặc gõ lại để ôn';
+            if (nextIcon) nextIcon.className = 'fa-solid fa-arrow-right text-xs';
         } else {
             nextBtn.disabled = true;
             nextBtn.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-200 text-slate-400 cursor-not-allowed transition-all';
@@ -1452,7 +1627,6 @@ function updateDictationTabUI() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-
     const dictInput = document.getElementById('dict-input');
     if (dictInput) {
         dictInput.addEventListener('keydown', (e) => {
@@ -1463,10 +1637,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     checkDictationInput();
                 }
-            } else if (e.key === 'F1') {
-                e.preventDefault();
-                playDictationCurrentAudio();
             }
         });
+    }
+
+    if (!window._vaDictationShortcutBound) {
+        window._vaDictationShortcutBound = true;
+        window.addEventListener('keydown', (e) => {
+            const panel = document.getElementById('ws-dictation-panel');
+            if (!panel || panel.classList.contains('hidden') || panel.offsetParent === null) return;
+            if (document.getElementById('va-audio-drill-modal')) return;
+
+            // Không cướp phím khi đang gõ ở ô khác (vd: ô Tra nhanh trên thanh tiêu đề)
+            const activeEl = document.activeElement;
+            const isOtherInput = activeEl
+                && activeEl.id !== 'dict-input'
+                && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable);
+            if (isOtherInput) return;
+
+            const isF1 = (e.key === 'F1' || e.code === 'F1' || e.keyCode === 112);
+            const isTab = (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey);
+            const isCtrlSpace = (e.ctrlKey && !e.altKey && !e.metaKey && (e.code === 'Space' || e.key === ' '));
+
+            if (!isF1 && !isTab && !isCtrlSpace) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            playDictationCurrentAudio();
+
+            // Giữ/đưa con trỏ vào lại ô nhập để gõ tiếp ngay
+            const inputEl = document.getElementById('dict-input');
+            if (inputEl && document.activeElement !== inputEl) {
+                inputEl.focus();
+            }
+        }, true);
     }
 });

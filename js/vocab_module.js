@@ -8,6 +8,22 @@
  */
 
 (function () {
+    function vStoreGet(key, fallback = '') {
+        if (window.VA_STORAGE) return window.VA_STORAGE.getRaw(key, fallback);
+        try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function vStoreSet(key, val) {
+        if (window.VA_STORAGE) { window.VA_STORAGE.setRaw(key, val); return; }
+        try { localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+    function vStoreGetJSON(key, fallback) {
+        if (window.VA_STORAGE) return window.VA_STORAGE.getJSON(key, fallback);
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+    }
+    function vStoreSetJSON(key, val) {
+        if (window.VA_STORAGE) { window.VA_STORAGE.setJSON(key, val); return; }
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
     // 1. TỪ ĐIỂN IPA MỞ RỘNG CHO GIA ĐÌNH & ĐỜI SỐNG HÀNG NGÀY
     const EXTRA_IPA_DICT = {
         "mother": "ˈmʌðər", "mom": "mɑːm", "mum": "mʌm", "father": "ˈfɑːðər", "dad": "dæd",
@@ -212,11 +228,7 @@
 
     // Bộ nhớ đệm tự học (Self-Learning Cache) lưu các từ đã tra API hoặc người dùng đã từng lưu
     function getLearnedViMeaningCache() {
-        try {
-            return JSON.parse(localStorage.getItem('va_vi_meaning_cache')) || {};
-        } catch (e) {
-            return {};
-        }
+        return vStoreGetJSON('va_vi_meaning_cache', {}) || {};
     }
 
     function saveLearnedViMeaningCache(word, viMeaning) {
@@ -224,11 +236,9 @@
         const cleanW = word.trim().toLowerCase();
         const cleanVi = viMeaning.trim();
         if (!cleanW || !cleanVi) return;
-        try {
-            const cache = getLearnedViMeaningCache();
-            cache[cleanW] = cleanVi;
-            localStorage.setItem('va_vi_meaning_cache', JSON.stringify(cache));
-        } catch (e) {}
+        const cache = getLearnedViMeaningCache();
+        cache[cleanW] = cleanVi;
+        vStoreSetJSON('va_vi_meaning_cache', cache);
     }
 
     // Chuẩn hóa từ gốc (Stemming cơ bản) nếu từ có hậu tố -s/-es/-ed/-ing/-ly
@@ -417,7 +427,9 @@
 
     function getVocabBank() {
         try {
-            const raw = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
+            const raw = window.VA_STORAGE?.vocab
+                ? window.VA_STORAGE.vocab.getAll()
+                : (vStoreGetJSON('va_vocab_bank', []) || []);
             let modified = false;
             raw.forEach(item => {
                 const cleanKey = (item.en || '').trim().toLowerCase();
@@ -429,7 +441,6 @@
                     item.emoji = suggestVisualEmoji(item.en, item.vi);
                     modified = true;
                 }
-                // Tự đồng bộ trường mastered theo chuẩn 1 nguồn SRS (chỉ true khi đạt Hộp 4)
                 const shouldMastered = getVocabSrsBox(item) >= 4;
                 if (Boolean(item.mastered) !== shouldMastered) {
                     item.mastered = shouldMastered;
@@ -437,7 +448,8 @@
                 }
             });
             if (modified) {
-                localStorage.setItem('va_vocab_bank', JSON.stringify(raw));
+                if (window.VA_STORAGE?.vocab) window.VA_STORAGE.vocab.saveAll(raw);
+                else vStoreSetJSON('va_vocab_bank', raw);
             }
             return raw;
         } catch (e) {
@@ -446,7 +458,8 @@
     }
 
     function saveVocabBank(list) {
-        localStorage.setItem('va_vocab_bank', JSON.stringify(list));
+        if (window.VA_STORAGE?.vocab) window.VA_STORAGE.vocab.saveAll(list);
+        else vStoreSetJSON('va_vocab_bank', list);
         updateCombinedNotebookBadge();
     }
 
@@ -978,8 +991,8 @@
     let flashcardIndex = 0;
     let isFlashcardFlipped = false;
     let flashcardOrder = null;
-    let flashcardMode = localStorage.getItem('va_fc_mode') || 'en_vi';
-    let flashcardAutoSpeak = localStorage.getItem('va_fc_auto_speak') !== '0';
+    let flashcardMode = vStoreGet('va_fc_mode', 'en_vi') || 'en_vi';
+    let flashcardAutoSpeak = vStoreGet('va_fc_auto_speak', '1') !== '0';
     let currentFlashcardDeck = [];
 
     const flippedVocabIds = new Set();
@@ -1017,7 +1030,7 @@
             return window.WordDetailService.getCachedSync(key);
         }
         try {
-            const map = JSON.parse(localStorage.getItem('va_word_detail_cache_v1') || '{}');
+        const map = vStoreGetJSON('va_word_detail_cache_v1', {}) || {};
             return map[key] || null;
         } catch (e) {
             return null;
@@ -1168,20 +1181,18 @@
 
     const pendingAiUserExamples = {};
 
-    function getVocabGeminiStatus() {
-        if (window.GeminiAssistantBridge) {
-            const userEnabled = window.GeminiAssistantBridge.isUserEnabled();
-            const hasKey = window.GeminiAssistantBridge.hasKey();
-            const ready = window.GeminiAssistantBridge.isReady();
-            return { ready, userEnabled, hasKey };
+   function getVocabGeminiStatus() {
+        const gw = window.VA_GEMINI || window.GeminiAssistantBridge;
+        if (gw) {
+            return {
+                ready: gw.isReady(),
+                userEnabled: gw.isUserEnabled(),
+                hasKey: gw.hasKey()
+            };
         }
-        let userEnabled = true;
-        let hasKey = false;
-        try {
-            const flag = localStorage.getItem('va_gemini_user_enabled');
-            userEnabled = flag === null ? true : flag === 'true';
-            hasKey = Boolean((localStorage.getItem('va_gemini_api_key') || '').trim());
-        } catch (e) {}
+        const flag = vStoreGet('va_gemini_user_enabled', '');
+        const userEnabled = flag === '' ? true : flag === 'true';
+        const hasKey = Boolean(vStoreGet('va_gemini_api_key', '').trim());
         return { ready: userEnabled && hasKey, userEnabled, hasKey };
     }
 
@@ -1210,48 +1221,17 @@
             required: ['isCorrect', 'containsWord', 'correctedEn', 'vi', 'feedbackVi']
         };
 
-        // Ưu tiên gọi qua bộ máy chuẩn của gemini_assistant.js (tự fallback model & retry khi quá tải)
+        if (window.VA_GEMINI && typeof window.VA_GEMINI.generateJSON === 'function') {
+            const { parsed } = await window.VA_GEMINI.generateJSON(prompt, schema, { temperature: 0.2 });
+            if (parsed && typeof parsed.correctedEn === 'string') return parsed;
+            throw new Error('GEMINI_INVALID_JSON');
+        }
         if (window.GeminiAssistantBridge && typeof window.GeminiAssistantBridge.callJSON === 'function') {
             const { parsed } = await window.GeminiAssistantBridge.callJSON(prompt, schema);
             if (parsed && typeof parsed.correctedEn === 'string') return parsed;
             throw new Error('GEMINI_INVALID_JSON');
         }
-
-        // Dự phòng nếu gemini_assistant.js chưa tải
-        const apiKey = (localStorage.getItem('va_gemini_api_key') || '').trim();
-        const savedModel = (localStorage.getItem('va_gemini_model') || '').trim();
-        const modelsToTry = Array.from(new Set([savedModel, 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean)));
-
-        let lastErr = null;
-        for (const model of modelsToTry) {
-            try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: prompt }] }],
-                        generationConfig: {
-                            temperature: 0.2,
-                            responseMimeType: 'application/json',
-                            responseSchema: schema
-                        }
-                    })
-                });
-                if (!res.ok) {
-                    lastErr = new Error(`HTTP ${res.status}`);
-                    continue;
-                }
-                const data = await res.json();
-                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                const cleanJson = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-                const parsed = JSON.parse(cleanJson);
-                if (parsed && typeof parsed.correctedEn === 'string') return parsed;
-            } catch (err) {
-                lastErr = err;
-            }
-        }
-        throw lastErr || new Error('GEMINI_FAILED');
+        throw new Error('GEMINI_FAILED');
     }
 
     window.saveVocabUserExampleInline = function (id) {
@@ -1739,7 +1719,7 @@
     window.setFlashcardStudyMode = function (mode) {
         if (!['en_vi', 'vi_en', 'audio'].includes(mode)) return;
         flashcardMode = mode;
-        localStorage.setItem('va_fc_mode', mode);
+        vStoreSet('va_fc_mode', mode);
         isFlashcardFlipped = false;
         renderVocabSection();
         if (mode === 'audio') {
@@ -1749,7 +1729,7 @@
 
     window.toggleFlashcardAutoSpeak = function () {
         flashcardAutoSpeak = !flashcardAutoSpeak;
-        localStorage.setItem('va_fc_auto_speak', flashcardAutoSpeak ? '1' : '0');
+        vStoreSet('va_fc_auto_speak', flashcardAutoSpeak ? '1' : '0');
         renderVocabSection();
         if (typeof showToast === 'function') {
             showToast(flashcardAutoSpeak ? "🔊 Đã bật tự động phát âm khi lật thẻ" : "🔇 Đã tắt tự động phát âm khi lật thẻ", "info");
@@ -3265,7 +3245,7 @@ const masterPillHTML = !isAlreadyMastered ? `
             if (idx !== -1) {
                 state.notebook[idx] = { ...state.notebook[idx], vi, casual, formal, topic };
             }
-            localStorage.setItem('va_notebook', JSON.stringify(state.notebook));
+            vStoreSetJSON('va_notebook', state.notebook);
             document.getElementById('quick-add-sentence-modal')?.remove();
             safeRenderSentenceNotebook();
             if (typeof showToast === 'function') showToast('Đã cập nhật mẫu câu!', 'success');
@@ -3280,7 +3260,7 @@ const masterPillHTML = !isAlreadyMastered ? `
             topic,
             addedAt: new Date().toISOString()
         });
-        localStorage.setItem('va_notebook', JSON.stringify(state.notebook));
+        vStoreSetJSON('va_notebook', state.notebook);
         updateCombinedNotebookBadge();
         document.getElementById('quick-add-sentence-modal')?.remove();
         safeRenderSentenceNotebook();

@@ -12,6 +12,7 @@
     const AI_CONFIG = {
         ALLOW_PERSONAL_API_KEY: true,   // Đổi thành false nếu muốn tắt chức năng nhập khóa cá nhân trên toàn web
         ALLOW_SYSTEM_PRO_KEY: false,    // Bật true khi lên Next.js và có API khóa hệ thống cho bản trả phí
+        PROXY_ENDPOINT: '/api/gemini',  // Đường dẫn API Route khi chuyển sang Next.js
         SHOW_PRO_PREVIEW_CARD: true     // Hiện thẻ giới thiệu Gói Pro (Sắp ra mắt) bên dưới thẻ BYOK
     };
 
@@ -47,27 +48,38 @@
             .replace(/"/g, '&quot;');
     }
 
+    function storeGet(key, fallback = '') {
+        if (window.VA_STORAGE) return window.VA_STORAGE.getRaw(key, fallback);
+        try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function storeSet(key, val) {
+        if (window.VA_STORAGE) { window.VA_STORAGE.setRaw(key, val); return; }
+        try { localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+    function storeRemove(key) {
+        if (window.VA_STORAGE) { window.VA_STORAGE.remove(key); return; }
+        try { localStorage.removeItem(key); } catch (e) {}
+    }
+    function storeGetJSON(key, fallback) {
+        if (window.VA_STORAGE) return window.VA_STORAGE.getJSON(key, fallback);
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+    }
+    function storeSetJSON(key, val) {
+        if (window.VA_STORAGE) { window.VA_STORAGE.setJSON(key, val); return; }
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
     function getStoredKey() {
-        try {
-            return (localStorage.getItem(STORAGE_KEY_API) || '').trim();
-        } catch (e) {
-            return '';
-        }
+        return storeGet(STORAGE_KEY_API, '').trim();
     }
 
     function isUserAIEnabled() {
-        try {
-            const val = localStorage.getItem(STORAGE_KEY_ENABLED);
-            return val === null ? true : val === 'true';
-        } catch (e) {
-            return true;
-        }
+        const val = storeGet(STORAGE_KEY_ENABLED, '');
+        return val === '' ? true : val === 'true';
     }
 
     function setUserAIEnabled(flag) {
-        try {
-            localStorage.setItem(STORAGE_KEY_ENABLED, flag ? 'true' : 'false');
-        } catch (e) {}
+        storeSet(STORAGE_KEY_ENABLED, flag ? 'true' : 'false');
         updateHeaderGeminiButtonState();
     }
 
@@ -80,28 +92,24 @@
     }
 
     function getStoredModel() {
-        try {
-            const m = (localStorage.getItem(STORAGE_KEY_MODEL) || '').trim();
-            if (!m || DEPRECATED_MODELS.has(m)) {
-                localStorage.setItem(STORAGE_KEY_MODEL, DEFAULT_MODEL);
-                return DEFAULT_MODEL;
-            }
-            return m;
-        } catch (e) {
+        const m = storeGet(STORAGE_KEY_MODEL, '').trim();
+        if (!m || DEPRECATED_MODELS.has(m)) {
+            storeSet(STORAGE_KEY_MODEL, DEFAULT_MODEL);
             return DEFAULT_MODEL;
         }
+        return m;
     }
 
     function getModelOptionsList() {
         const merged = [...BASE_MODEL_OPTIONS];
-        try {
-            const discovered = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_MODELS)) || [];
+        const discovered = storeGetJSON(STORAGE_KEY_CUSTOM_MODELS, []);
+        if (Array.isArray(discovered)) {
             discovered.forEach(item => {
                 if (item && item.id && !merged.some(m => m.id === item.id)) {
                     merged.push(item);
                 }
             });
-        } catch (e) {}
+        }
         const current = getStoredModel();
         if (current && !merged.some(m => m.id === current)) {
             merged.unshift({ id: current, label: `${current} (Đang chọn)` });
@@ -110,17 +118,15 @@
     }
 
     function saveGeminiConfig(key, model) {
-        try {
-            const cleanKey = (key || '').trim();
-            if (cleanKey) {
-                localStorage.setItem(STORAGE_KEY_API, cleanKey);
-            } else {
-                localStorage.removeItem(STORAGE_KEY_API);
-            }
-            if (model) {
-                localStorage.setItem(STORAGE_KEY_MODEL, model.trim());
-            }
-        } catch (e) {}
+        const cleanKey = (key || '').trim();
+        if (cleanKey) {
+            storeSet(STORAGE_KEY_API, cleanKey);
+        } else {
+            storeRemove(STORAGE_KEY_API);
+        }
+        if (model) {
+            storeSet(STORAGE_KEY_MODEL, model.trim());
+        }
         updateHeaderGeminiButtonState();
     }
 
@@ -173,26 +179,32 @@
         });
 
         if (validModels.length > 0) {
-            try {
-                localStorage.setItem(STORAGE_KEY_CUSTOM_MODELS, JSON.stringify(validModels.slice(0, 12)));
-            } catch (e) {}
+            storeSetJSON(STORAGE_KEY_CUSTOM_MODELS, validModels.slice(0, 12));
         }
 
         return validModels;
     }
 
-    async function executeGenerateContentOnce(key, model, promptText, responseSchema) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-        const payload = {
-            contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: {
-                temperature: 0.25,
-                responseMimeType: 'application/json'
-            }
+   async function executeGenerateContentOnce(key, model, promptText, options = {}) {
+        const expectJson = options.expectJson !== false;
+        const generationConfig = {
+            temperature: typeof options.temperature === 'number' ? options.temperature : 0.25
         };
-        if (responseSchema) {
-            payload.generationConfig.responseSchema = responseSchema;
+        if (expectJson) {
+            generationConfig.responseMimeType = 'application/json';
+            if (options.responseSchema) {
+                generationConfig.responseSchema = options.responseSchema;
+            }
         }
+
+        const useSystemProxy = Boolean(AI_CONFIG.ALLOW_SYSTEM_PRO_KEY && !options.overrideKey);
+        const url = useSystemProxy
+            ? AI_CONFIG.PROXY_ENDPOINT
+            : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+
+        const payload = useSystemProxy
+            ? { model, prompt: promptText, generationConfig }
+            : { contents: [{ parts: [{ text: promptText }] }], generationConfig };
 
         const res = await fetch(url, {
             method: 'POST',
@@ -205,6 +217,7 @@
             try {
                 const errJson = await res.json();
                 if (errJson?.error?.message) errMsg = errJson.error.message;
+                else if (errJson?.message) errMsg = errJson.message;
             } catch (e) {}
             const err = new Error(errMsg);
             err.status = res.status;
@@ -212,11 +225,19 @@
         }
 
         const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error('Gemini không trả về nội dung.');
+        const parts = data?.candidates?.[0]?.content?.parts;
+        const rawText = Array.isArray(parts)
+            ? parts.map(p => p?.text || '').join('').trim()
+            : String(data?.text || '').trim();
 
-        const cleaned = text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        return { parsed: JSON.parse(cleaned), model };
+        if (!rawText) throw new Error('Gemini không trả về nội dung.');
+
+        if (!expectJson) {
+            return { text: rawText, model };
+        }
+
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        return { parsed: JSON.parse(cleaned), text: cleaned, model };
     }
 
     function isModelUnavailableError(err) {
@@ -247,18 +268,46 @@
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    async function callGeminiJSON(promptText, responseSchema, overrideKey = null, overrideModel = null) {
+    function formatGeminiErrorVi(err) {
+        const code = String(err?.message || '');
+        if (code === 'AI_DISABLED') {
+            return 'Trợ lý Gemini AI đang tạm tắt. Bạn hãy bật lại trong mục Gemini AI ở góc trên nhé!';
+        }
+        if (code === 'NO_KEY') {
+            return 'Chưa có Gemini API Key. Bấm nút "Gemini AI" ở góc trên bên phải để gắn khóa miễn phí nhé!';
+        }
+        return code || 'Không thể kết nối Gemini AI lúc này. Thử lại sau vài giây nhé!';
+    }
+
+    async function callGeminiUnified(promptText, options = {}) {
+        const overrideKey = options.overrideKey !== undefined ? options.overrideKey : null;
+        const overrideModel = options.overrideModel || null;
+        const ignoreUserToggle = Boolean(options.ignoreUserToggle || overrideKey !== null);
+
+        if (!ignoreUserToggle && !isUserAIEnabled()) {
+            throw new Error('AI_DISABLED');
+        }
+
         const key = (overrideKey !== null ? overrideKey : getStoredKey()).trim();
         const primaryModel = (overrideModel || getStoredModel()).trim();
-        if (!key) {
+        const useSystemProxy = Boolean(AI_CONFIG.ALLOW_SYSTEM_PRO_KEY && overrideKey === null);
+
+        if (!useSystemProxy && !key) {
             throw new Error('NO_KEY');
         }
+
+        const execOpts = {
+            expectJson: options.expectJson !== false,
+            responseSchema: options.responseSchema || null,
+            temperature: options.temperature,
+            overrideKey
+        };
 
         let lastErr = null;
         let primaryPermanentlyUnavailable = false;
 
         try {
-            return await executeGenerateContentOnce(key, primaryModel, promptText, responseSchema);
+            return await executeGenerateContentOnce(key, primaryModel, promptText, execOpts);
         } catch (err) {
             lastErr = err;
             primaryPermanentlyUnavailable = isModelUnavailableError(err);
@@ -271,7 +320,7 @@
             if (isOverload && !primaryPermanentlyUnavailable) {
                 await delayMs(1500);
                 try {
-                    return await executeGenerateContentOnce(key, primaryModel, promptText, responseSchema);
+                    return await executeGenerateContentOnce(key, primaryModel, promptText, execOpts);
                 } catch (retryPrimaryErr) {
                     lastErr = retryPrimaryErr;
                     if (!isRetryableOverloadError(retryPrimaryErr) && !isModelUnavailableError(retryPrimaryErr)) {
@@ -297,19 +346,21 @@
                 }
             });
 
-            try {
-                const liveModels = await fetchAvailableModelsForKey(key);
-                liveModels.slice(0, 4).forEach(m => {
-                    if (m.id !== primaryModel && !fallbackCandidates.includes(m.id)) {
-                        fallbackCandidates.push(m.id);
-                    }
-                });
-            } catch (e) {}
+            if (!useSystemProxy) {
+                try {
+                    const liveModels = await fetchAvailableModelsForKey(key);
+                    liveModels.slice(0, 4).forEach(m => {
+                        if (m.id !== primaryModel && !fallbackCandidates.includes(m.id)) {
+                            fallbackCandidates.push(m.id);
+                        }
+                    });
+                } catch (e) {}
+            }
 
             for (const candModel of fallbackCandidates) {
                 try {
-                    const result = await executeGenerateContentOnce(key, candModel, promptText, responseSchema);
-                    if (overrideKey === null && primaryPermanentlyUnavailable) {
+                    const result = await executeGenerateContentOnce(key, candModel, promptText, execOpts);
+                    if (!useSystemProxy && overrideKey === null && primaryPermanentlyUnavailable) {
                         saveGeminiConfig(key, candModel);
                     }
                     return result;
@@ -323,6 +374,23 @@
 
             throw lastErr;
         }
+    }
+
+    async function callGeminiJSON(promptText, responseSchema, overrideKey = null, overrideModel = null) {
+        return callGeminiUnified(promptText, {
+            expectJson: true,
+            responseSchema,
+            overrideKey,
+            overrideModel,
+            ignoreUserToggle: overrideKey !== null
+        });
+    }
+
+    async function callGeminiText(promptText, options = {}) {
+        return callGeminiUnified(promptText, {
+            ...options,
+            expectJson: false
+        });
     }
 
     // ==================== 1. NÚT CÀI ĐẶT GEMINI AI TRÊN HEADER ====================
@@ -1163,16 +1231,28 @@ Trả về JSON gồm:
         }
     };
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', injectHeaderGeminiButton);
-    } else {
-        injectHeaderGeminiButton();
-    }
+    // Cổng gọi Gemini AI dùng chung duy nhất cho toàn bộ ứng dụng
+    window.VA_GEMINI = {
+        getConfig: () => ({ ...AI_CONFIG }),
+        isUserEnabled: isUserAIEnabled,
+        isReady: isGeminiReady,
+        hasKey: () => Boolean(getStoredKey()),
+        getModel: getStoredModel,
+        openSettings: () => window.openGeminiSettingsPage(),
+        generateJSON: (promptText, responseSchema = null, options = {}) =>
+            callGeminiUnified(promptText, { ...options, expectJson: true, responseSchema }),
+        generateText: (promptText, options = {}) =>
+            callGeminiText(promptText, options),
+        formatError: formatGeminiErrorVi
+    };
+
+    // Giữ tương thích ngược cho các module cũ gọi GeminiAssistantBridge
     window.GeminiAssistantBridge = {
         isUserEnabled: isUserAIEnabled,
         isReady: isGeminiReady,
         hasKey: () => Boolean(getStoredKey()),
-        callJSON: (promptText, responseSchema) => callGeminiJSON(promptText, responseSchema)
+        callJSON: (promptText, responseSchema) => callGeminiJSON(promptText, responseSchema),
+        callText: (promptText, options) => callGeminiText(promptText, options)
     };
 
     if (document.readyState === 'loading') {

@@ -2084,6 +2084,7 @@ window.VA_PHRASAL_VERBS = [
         "level": "A1",
         "topic": "travel",
         "separable": true,
+        "vi": "cởi ra (quần áo, giày dép); cất cánh (máy bay)",
         "example": "She took off her shoes before entering.",
         "exampleIpa": "/ʃi tʊk ɔːf hɜːr ʃuːz bɪˈfɔːr ˈentərɪŋ/",
         "exampleVi": "Cô ấy cởi giày trước khi vào nhà.",

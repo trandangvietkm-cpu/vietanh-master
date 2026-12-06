@@ -1768,7 +1768,7 @@
             return guides[cefr] || guides.B1;
         }
 
-        // 5. TÍNH NĂNG TẠO CÂU MỚI BẰNG AI (Khóa đúng trình độ CEFR, chống lặp câu cũ & không nhân bản câu cũ khi thiếu API Key)
+    // 5. TÍNH NĂNG TẠO CÂU MỚI BẰNG AI (Đi qua cổng chung window.VA_GEMINI)
         async function generateNewQuestionWithAI() {
             if (typeof state !== 'undefined' && (state.activeCheckpointStageId === 'review_box' || (state.practiceMode !== 'structure' && Boolean(state.activeCheckpointStageId)))) {
                 if (typeof showToast === 'function') {
@@ -1781,7 +1781,28 @@
             if (!btn) return;
             const originalHTML = btn.innerHTML;
 
-            const activeKey = (typeof window.getUserGeminiApiKey === "function") ? window.getUserGeminiApiKey() : apiKey;
+            const gateway = window.VA_GEMINI;
+            const aiDisabledByUser = Boolean(gateway && !gateway.isUserEnabled());
+            const aiReady = Boolean(gateway && gateway.isReady());
+
+            const variationSchema = {
+                type: 'OBJECT',
+                properties: {
+                    vi: { type: 'STRING' },
+                    hints: {
+                        type: 'ARRAY',
+                        items: {
+                            type: 'OBJECT',
+                            properties: { en: { type: 'STRING' }, vi: { type: 'STRING' } },
+                            required: ['en', 'vi']
+                        }
+                    },
+                    sampleCasual: { type: 'STRING' },
+                    sampleFormal: { type: 'STRING' },
+                    keywords: { type: 'ARRAY', items: { type: 'STRING' } }
+                },
+                required: ['vi', 'hints', 'sampleCasual', 'sampleFormal', 'keywords']
+            };
 
             if (state.practiceMode === 'structure') {
                 const struct = SENTENCE_STRUCTURES.find(s => s.id === state.selectedStructureId);
@@ -1789,8 +1810,7 @@
 
                 const targetCefr = resolveTargetCefrForVariation(struct);
 
-                // Nếu chưa gắn API Key -> chỉ dùng biến thể biên soạn riêng (nếu còn), tuyệt đối không nhân bản câu cũ
-                if (!activeKey) {
+                if (!aiReady) {
                     const localGen = buildLocalSmartVariation(struct);
                     if (localGen) {
                         const newSit = {
@@ -1804,6 +1824,8 @@
                         renderSituationStepper();
                         renderCurrentQuestion();
                         showToast(`✨ Đã tạo Tình huống biến thể mới (#${struct.situations.length}) cho cấu trúc này!`, "success");
+                    } else if (aiDisabledByUser) {
+                        showToast('Trợ lý Gemini AI đang tạm tắt. Hãy bật lại trong mục Gemini AI ở góc trên nhé!', 'info');
                     } else {
                         showAiVariationKeyPromptModal();
                     }
@@ -1814,8 +1836,6 @@
                 btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-indigo-600"></i><span>Đang tạo...</span>`;
 
                 try {
-                    const activeModel = localStorage.getItem("va_gemini_model") || "gemini-flash-lite-latest";
-                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${encodeURIComponent(activeKey)}`;
                     const existingSamples = (struct.situations || []).slice(-8).map(s => `- ${s.vi}`).join('\n');
                     const cefrGuide = buildCefrConstraintInstruction(targetCefr);
 
@@ -1826,40 +1846,7 @@ ${existingSamples || '(chưa có)'}
 
 Trả về JSON gồm: câu tiếng Việt (vi), 3 từ khóa/cụm từ gợi ý (hints), 2 câu mẫu tiếng Anh (sampleCasual & sampleFormal) đều áp dụng đúng cấu trúc trên và đúng trình độ ${targetCefr}, cùng danh sách từ khóa chính (keywords).`;
 
-                    const payload = {
-                        contents: [{ parts: [{ text: prompt }] }],
-                        generationConfig: {
-                            responseMimeType: "application/json",
-                            responseSchema: {
-                                type: "OBJECT",
-                                properties: {
-                                    vi: { type: "STRING" },
-                                    hints: {
-                                        type: "ARRAY",
-                                        items: {
-                                            type: "OBJECT",
-                                            properties: { en: { type: "STRING" }, vi: { type: "STRING" } },
-                                            required: ["en", "vi"]
-                                        }
-                                    },
-                                    sampleCasual: { type: "STRING" },
-                                    sampleFormal: { type: "STRING" },
-                                    keywords: { type: "ARRAY", items: { type: "STRING" } }
-                                },
-                                required: ["vi", "hints", "sampleCasual", "sampleFormal", "keywords"]
-                            }
-                        }
-                    };
-
-                    const response = await fetchWithBackoff(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    if (!response.ok) throw new Error("AI Generate Failed");
-                    const data = await response.json();
-                    const generated = JSON.parse(data.candidates[0].content.parts[0].text);
+                    const { parsed: generated } = await gateway.generateJSON(prompt, variationSchema);
 
                     const newSit = {
                         id: `${struct.id}_ai_${Date.now()}`,
@@ -1888,7 +1875,7 @@ Trả về JSON gồm: câu tiếng Việt (vi), 3 từ khóa/cụm từ gợi �
                         renderCurrentQuestion();
                         showToast(`✨ Đã tạo Tình huống biến thể mới (#${struct.situations.length}) cho cấu trúc này!`, "success");
                     } else {
-                        showToast("Không kết nối được Gemini AI để tạo biến thể mới. Bạn kiểm tra lại mạng hoặc khóa API trong mục Gemini AI nhé!", "warning");
+                        showToast(gateway.formatError(e), "warning");
                     }
                 } finally {
                     btn.disabled = false;
@@ -1898,8 +1885,12 @@ Trả về JSON gồm: câu tiếng Việt (vi), 3 từ khóa/cụm từ gợi �
             }
 
             // Chế độ Chủ đề tự do
-            if (!activeKey) {
-                showAiVariationKeyPromptModal();
+            if (!aiReady) {
+                if (aiDisabledByUser) {
+                    showToast('Trợ lý Gemini AI đang tạm tắt. Hãy bật lại trong mục Gemini AI ở góc trên nhé!', 'info');
+                } else {
+                    showAiVariationKeyPromptModal();
+                }
                 return;
             }
 
@@ -1917,8 +1908,6 @@ Trả về JSON gồm: câu tiếng Việt (vi), 3 từ khóa/cụm từ gợi �
             const recentTopicVi = (state.filteredList || []).slice(0, 6).map(q => `- ${q.vi}`).join('\n');
 
             try {
-                const activeModel = localStorage.getItem("va_gemini_model") || "gemini-flash-lite-latest";
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${encodeURIComponent(activeKey)}`;
                 const prompt = `Hãy tạo 1 bài tập luyện dịch câu MỚI từ tiếng Việt sang tiếng Anh thực tế, tự nhiên cho người Việt.
 Chủ đề: ${topicName}
 Cấp độ mục tiêu: ${levelName}
@@ -1928,40 +1917,7 @@ ${recentTopicVi || '(chưa có)'}
 
 Yêu cầu trả về JSON gồm câu tiếng Việt tự nhiên (không sáo rỗng), 3 từ khóa/cụm từ gợi ý tiếng Anh đắt giá kèm nghĩa tiếng Việt, và 2 câu dịch mẫu (casual & formal) đúng trình độ ${levelKey}.`;
 
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: {
-                        responseMimeType: "application/json",
-                        responseSchema: {
-                            type: "OBJECT",
-                            properties: {
-                                vi: { type: "STRING" },
-                                hints: {
-                                    type: "ARRAY",
-                                    items: {
-                                        type: "OBJECT",
-                                        properties: { en: { type: "STRING" }, vi: { type: "STRING" } },
-                                        required: ["en", "vi"]
-                                    }
-                                },
-                                sampleCasual: { type: "STRING" },
-                                sampleFormal: { type: "STRING" },
-                                keywords: { type: "ARRAY", items: { type: "STRING" } }
-                            },
-                            required: ["vi", "hints", "sampleCasual", "sampleFormal", "keywords"]
-                        }
-                    }
-                };
-
-                const response = await fetchWithBackoff(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) throw new Error("AI Generate Failed");
-                const data = await response.json();
-                const generated = JSON.parse(data.candidates[0].content.parts[0].text);
+                const { parsed: generated } = await gateway.generateJSON(prompt, variationSchema);
 
                 const newQuestion = {
                     id: 'ai_' + Date.now(),
@@ -1975,9 +1931,8 @@ Yêu cầu trả về JSON gồm câu tiếng Việt tự nhiên (không sáo r�
                 state.currentIndex = 0;
                 renderCurrentQuestion();
                 showToast(`✨ Đã tạo câu luyện dịch mới chuẩn ${levelKey} bằng AI!`, "success");
-
             } catch (err) {
-                showToast("Không kết nối được Gemini AI để tạo biến thể mới. Bạn kiểm tra lại mạng hoặc khóa API trong mục Gemini AI nhé!", "warning");
+                showToast(gateway.formatError(err), "warning");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = originalHTML;

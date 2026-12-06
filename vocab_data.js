@@ -26,7 +26,7 @@ window.VOCAB_REPOSITORY_DATA = [
         "level": "A1",
         "term": "engineer",
         "pos": "n",
-        "ipa": "/ˌendʒəˈnɪr/",
+        "ipa": "/ˌendʒɪˈnɪr/",
         "vi": "kỹ sư",
         "exampleEn": "He's a new engineer.",
         "exampleVi": "Anh ấy là kỹ sư mới."

@@ -696,9 +696,17 @@
                                             <span>Tốc độ: 0.85x</span>
                                         </button>
                                     </div>
-                                    <p class="text-[11px] text-slate-400">
-                                        Phím tắt: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[10px]">F1</kbd> nghe lại • <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[10px]">Enter</kbd> kiểm tra / sang câu tiếp
-                                    </p>
+                                    <p class="hidden md:block text-[11px] text-slate-400">
+                                    Phím tắt:
+                                    <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[10px]">Tab</kbd>
+                                    /
+                                    <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[10px]">Ctrl+Space</kbd>
+                                    /
+                                    <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[10px]">F1</kbd>
+                                    nghe lại •
+                                    <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[10px]">Enter</kbd>
+                                    kiểm tra / sang câu tiếp
+                                </p>
                                 </div>
 
                                 <!-- Hộp phản hồi từng từ (Strict Match: Xanh = Đúng, ____ = Chưa đúng/Thiếu) -->
@@ -1658,14 +1666,20 @@
 
     <script>
   (function () {
-    const APP_VER = 'v15'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
+    const APP_VER = 'v16'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
     const scripts = [
       './data/data_registry.js',
       './data/stage_1.js',
       './data/stage_2.js',
       './data/stage_3.js',
+      './data/stage_4.js',
+      './data/stage_5.js',
+      './data/stage_6.js',
+      './data/stage_7.js',
+      './data/stage_8.js',
       './js/storage_manager.js',
       './js/audio_engine.js',
+      './js/word_form_matcher.js',
       './js/ai_evaluator.js',
       './js/station_milestone.js',
       './js/dashboard_roadmap.js',
@@ -1689,7 +1703,10 @@
       './js/audio_drill.js',
       './js/warmup_module.js',
       './data/ministories_data.js',
+      './js/ministory_audio.js',
+      './js/ministory_drills.js',
       './js/ministory_player.js',
+      './js/ministory_retell.js',
       './js/natural_expr_module.js',
       './js/checkpoint_exam.js',
       './js/gemini_assistant.js',

@@ -1738,36 +1738,36 @@
                     const previewEn = st.situations && st.situations[0] ? st.situations[0].sampleCasual : '';
                     const isLastInStage = idx === stageStructs.length - 1;
 
-                    return `
-                        <div class="relative flex items-stretch gap-3">
+                 return `
+                        <div class="relative flex items-stretch gap-2.5 sm:gap-3">
                             <!-- Đường nối trạm bên trái -->
-                            <div class="flex flex-col items-center pt-3">
-                                <div class="w-8 h-8 rounded-full font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs transition-all ${nodeClass}" style="${nodeStyle}">
+                            <div class="flex flex-col items-center pt-3 shrink-0">
+                                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs transition-all ${nodeClass}" style="${nodeStyle}">
                                     ${isFullyMastered ? '<i class="fa-solid fa-crown"></i>' : (isDone ? '<i class="fa-solid fa-check"></i>' : (idx + 1))}
                                 </div>
                                 ${!isLastInStage ? `<div class="w-0.5 flex-1 my-1 rounded-full ${isDone ? 'bg-emerald-300' : 'bg-slate-200'}"></div>` : ''}
                             </div>
 
                             <!-- Thẻ Trạm (Chạm lần 1: sáng khung chọn • Chạm lần 2: vào phòng luyện) -->
-                            <div onclick="handleRoadmapStationClick('${st.id}')" class="flex-1 mb-2.5 p-4 rounded-2xl border ${cardClass} cursor-pointer transition-all shadow-2xs hover:shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="${cardFocusStyle}">
+                            <div onclick="handleRoadmapStationClick('${st.id}')" class="flex-1 min-w-0 overflow-hidden mb-2.5 p-3.5 sm:p-4 rounded-2xl border ${cardClass} cursor-pointer transition-all shadow-2xs hover:shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3" style="${cardFocusStyle}">
                                 <div class="min-w-0 flex-1 space-y-1">
                                     <div class="flex flex-wrap items-center gap-1.5">
                                         <span class="text-[11px] font-extrabold" style="color:${accentHex};">Trạm ${stageInfo.number}.${idx + 1}</span>
                                         <span class="px-1.5 py-0.2 rounded text-[10px] font-extrabold bg-sky-50 text-sky-700 border border-sky-200">${normalizeCEFRLevel(st.level)}</span>
                                         ${statusPill}
                                     </div>
-                                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">${st.title}</h4>
-                                    ${previewEn ? `<p class="text-xs text-slate-500 italic truncate">"${previewEn}"</p>` : ''}
+                                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug break-words">${st.title}</h4>
+                                    ${previewEn ? `<p class="text-xs text-slate-500 italic line-clamp-2 sm:line-clamp-1 break-words">"${previewEn}"</p>` : ''}
                                 </div>
 
-                                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 sm:min-w-[125px]">
-                                    <div class="flex items-center gap-2 w-28 sm:w-full">
+                                <div class="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-1 sm:pt-0 shrink-0 sm:min-w-[125px]">
+                                    <div class="flex items-center gap-2 flex-1 max-w-[130px] sm:max-w-none sm:w-full">
                                         <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden flex-1">
                                             <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background:${isDone ? '#10b981' : accentHex};"></div>
                                         </div>
-                                        <span class="text-[11px] font-bold text-slate-500">${pct}%</span>
+                                        <span class="text-[11px] font-bold text-slate-500 shrink-0">${pct}%</span>
                                     </div>
-                                    <span class="inline-flex items-center gap-1 text-xs font-extrabold transition-all ${ctaClass}" style="${ctaStyle}">
+                                    <span class="inline-flex items-center gap-1 text-xs font-extrabold whitespace-nowrap shrink-0 transition-all ${ctaClass}" style="${ctaStyle}">
                                         <span>${done > 0 && !isDone ? 'Học tiếp' : (isDone ? 'Ôn lại' : 'Bắt đầu')}</span>
                                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                     </span>
@@ -1778,7 +1778,7 @@
                 }).join('');
 
                 const checkpointBtnHtml = (isExpanded && (stageStructs.length >= 2 || stageTotalSits >= 5)) ? `
-                    <div class="pt-2 pl-11">
+                    <div class="pt-2 pl-0 sm:pl-11">
                         <button type="button" onclick="startStageCheckpointReview('${stageInfo.id}')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-sm transition-all">
                             <i class="fa-solid fa-trophy text-amber-100"></i>
                             <span>Ôn trộn cuối ${stageInfo.shortTitle} (Checkpoint phản xạ)</span>
@@ -1798,28 +1798,28 @@
                     <div id="roadmap-stage-card-${stageInfo.id}" class="bg-white rounded-3xl border ${isStageMastered ? 'border-emerald-300' : 'border-slate-200/90'} shadow-sm overflow-hidden transition-all"
                          style="border-left: 5px solid ${accentHex}; scroll-margin-top: 84px;">
                         <div onclick="toggleRoadmapStage('${stageInfo.id}')"
-                             class="px-5 py-4 ${isExpanded ? 'border-b border-slate-100' : ''} flex flex-wrap items-center justify-between gap-3 cursor-pointer select-none transition-colors"
+                             class="px-4 sm:px-5 py-3.5 sm:py-4 ${isExpanded ? 'border-b border-slate-100' : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer select-none transition-colors"
                              style="background: linear-gradient(90deg, ${isStageMastered ? 'rgba(16, 185, 129, 0.12)' : theme.soft} 0%, transparent 78%);"
                              title="${isExpanded ? 'Bấm để thu gọn chặng này' : 'Bấm để mở danh sách trạm'}">
                             <div class="flex items-start gap-3 min-w-0 flex-1">
-                                <div class="w-10 h-10 rounded-2xl text-white font-extrabold text-base flex items-center justify-center shadow-xs shrink-0"
+                                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center justify-center shadow-xs shrink-0"
                                      style="background:${accentHex};">
                                     ${isStageMastered ? '<i class="fa-solid fa-crown text-amber-200"></i>' : stageInfo.number}
                                 </div>
-                                <div class="min-w-0">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">${stageInfo.title}</h3>
-                                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold"
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                        <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug break-words">${stageInfo.title}</h3>
+                                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0"
                                               style="background:${theme.pillBg}; color:${accentHex};">${stageInfo.levelRange}</span>
                                         ${collapsedStatusTag}
                                     </div>
-                                    <p class="text-xs text-slate-500 mt-0.5 leading-relaxed ${isExpanded ? '' : 'line-clamp-1'}">${stageInfo.desc}</p>
+                                    <p class="text-xs text-slate-500 mt-1 leading-relaxed break-words ${isExpanded ? '' : 'line-clamp-1'}">${stageInfo.desc}</p>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-3 shrink-0">
-                                <div class="text-right">
-                                    <div class="text-xs font-extrabold" style="color:${accentHex};">${stageDoneSits}/${stageTotalSits} câu</div>
-                                    <div class="w-20 sm:w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t border-slate-200/60 sm:border-t-0 shrink-0">
+                                <div class="flex items-center sm:flex-col sm:items-end gap-2.5 sm:gap-1 flex-1 sm:flex-none">
+                                    <div class="text-xs font-extrabold whitespace-nowrap" style="color:${accentHex};">${stageDoneSits}/${stageTotalSits} câu</div>
+                                    <div class="flex-1 sm:flex-none max-w-[140px] sm:w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden">
                                         <div class="h-full rounded-full transition-all duration-500" style="width: ${stagePercent}%; background:${accentHex};"></div>
                                     </div>
                                 </div>
@@ -1830,7 +1830,7 @@
                         </div>
 
                         ${isExpanded ? `
-                            <div class="p-4 sm:p-5">
+                            <div class="p-3 sm:p-5">
                                 ${stationsHtml}
                                 ${checkpointBtnHtml}
                             </div>
@@ -1849,54 +1849,14 @@
             container.innerHTML = quickJumpBarHtml + emptyBannerHtml + stagesHtml;
         }
 
-        function startStageCheckpointReview(stageId) {
-            const stageInfo = getStageInfoById(stageId);
-            const stageStructs = SENTENCE_STRUCTURES.filter(st => st.stageId === stageId);
-            if (stageStructs.length === 0) return;
-
-            // Rút ngẫu nhiên 1-3 câu từ mỗi cấu trúc trong Chặng (tối đa 12 câu) để trộn phản xạ
-            const pool = [];
-            const perStruct = stageStructs.length === 1 ? 8 : Math.max(2, Math.ceil(10 / stageStructs.length));
-            stageStructs.forEach(st => {
-                const picked = shuffleArray(st.situations || []).slice(0, perStruct);
-                picked.forEach(sit => {
-                    pool.push({
-                        ...sit,
-                        topic: normalizeTopicKey(sit.topic, st.topics),
-                        sourceStructId: st.id,
-                        sourceStructShortName: st.shortName || st.title,
-                        sourceStageId: stageId,
-                        isStructureMode: false
-                    });
-                });
-            });
-
-            if (pool.length === 0) {
-                showToast("Chặng này chưa có câu hỏi nào để ôn trộn!", "warning");
+       function startStageCheckpointReview(stageId) {
+            if (window.VA_CHECKPOINT_EXAM && typeof window.VA_CHECKPOINT_EXAM.start === 'function') {
+                window.VA_CHECKPOINT_EXAM.start(stageId);
                 return;
             }
-
-            state.activeCheckpointStageId = stageId;
-            state.filteredList = shuffleArray(pool).slice(0, 12);
-            state.currentIndex = 0;
-
-            switchPracticeMode('topic', true);
-            const cpBanner = document.getElementById('checkpoint-mode-banner');
-            const cpTitle = document.getElementById('checkpoint-banner-title');
-            const cpSub = document.getElementById('checkpoint-banner-sub');
-            const topicFilterCard = document.getElementById('topic-filter-card');
-            const emptyStateEl = document.getElementById('topic-empty-state');
-
-            if (cpBanner) cpBanner.classList.remove('hidden');
-            if (topicFilterCard) topicFilterCard.classList.add('hidden');
-            if (emptyStateEl) emptyStateEl.classList.add('hidden');
-            if (cpTitle) cpTitle.innerText = `🏆 Ôn trộn cuối ${stageInfo.shortTitle} (${state.filteredList.length} câu)`;
-            if (cpSub) cpSub.innerText = `${stageInfo.title} • Trộn ngẫu nhiên từ ${stageStructs.length} cấu trúc (không báo trước công thức).`;
-            const cpBackBtn = cpBanner ? cpBanner.querySelector('button[onclick*="exitStageCheckpointToRoadmap"]') : null;
-            if (cpBackBtn) cpBackBtn.innerHTML = `<i class="fa-solid fa-arrow-left mr-1"></i> Sơ đồ học`;
-
-            renderCurrentQuestion();
-            showToast(`🏆 Bắt đầu Trạm Ôn trộn cuối ${stageInfo.shortTitle} (${state.filteredList.length} câu)!`, "success");
+            if (typeof showToast === 'function') {
+                showToast("Module Phòng Sát hạch chưa sẵn sàng, vui lòng tải lại trang!", "warning");
+            }
         }
 
         function exitStageCheckpointToRoadmap() {

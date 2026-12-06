@@ -699,6 +699,7 @@ function syncTopicSubTabButtonsUI(target) {
             const reAuxPlusPronoun = /^(am|is|are|was|were|do|does|did|have|has|had|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|can|can't|will|won't|would|could|should)\s+(i|you|he|she|it|we|they|there|this|that|these|those)(\s+not)?$/i;
             const reContractedPronoun = /^(i'm|you're|he's|she's|it's|we're|they're|that's|there's|i've|you've|we've|they've|i'll|you'll|he'll|she'll|we'll|they'll)(\s+not)?$/i;
             const reFormulaNote = /^(v-?ing|v-?ed|v-?s\/es|to be|s\s*\+|a\s*\/\s*an|am\/is\/are|do\/does|is\/are|was\/were|have\/has)/i;
+            const reWhOrModalChunk = /^(what|where|when|who|why|how|which)\s+(am|is|are|was|were|do|does|did)$|^(can|could|may)\s+i\s+have$/i;
 
             return rawHints.filter(h => {
                 if (!h || !h.en) return false;
@@ -982,8 +983,8 @@ function syncTopicSubTabButtonsUI(target) {
                 used_target_structure: true,
                 title: "Đáp án chuẩn & Các cách diễn đạt tương tự",
                 feedback: question.isStructureMode
-                    ? `Đây là đáp án tham khảo áp dụng cấu trúc "${question.structureInfo.shortName}" (${question.structureInfo.formula}). Bạn hãy nghe phát âm, xem thêm các cách diễn đạt tương tự bên dưới và tự gõ lại câu để nhớ lâu hơn nhé!`
-                    : "Dưới đây là các cách dịch tự nhiên chuẩn người bản xứ. Bạn có thể nghe phát âm từng câu và lưu vào Sổ tay để ôn tập.",
+                    ? `Nghe phát âm câu mẫu, xem các cách nói tương đương bên dưới rồi tự gõ lại để nhớ cấu trúc "${question.structureInfo.shortName}".`
+                    : "Nghe phát âm câu mẫu, xem các cách nói tương đương bên dưới rồi tự gõ lại để ghi nhớ.",
                 casual_native: question.sampleCasual,
                 formal_native: question.sampleFormal,
                 alternatives: pedagogy.alternatives

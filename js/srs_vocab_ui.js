@@ -3,6 +3,18 @@
  * Tầng Giao diện & Kết nối vào màn hình Hộp ôn tập (#view-review) cho cả Desktop & Mobile
  */
 (function () {
+    function srsGetRaw(key, fallback = '') {
+        if (window.VA_STORAGE) return window.VA_STORAGE.getRaw(key, fallback);
+        try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function srsSetRaw(key, val) {
+        if (window.VA_STORAGE) { window.VA_STORAGE.setRaw(key, val); return; }
+        try { localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+    function srsGetJSON(key, fallback) {
+        if (window.VA_STORAGE) return window.VA_STORAGE.getJSON(key, fallback);
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+    }
     const uiState = {
         activeSubTab: 'sentences', // 'sentences' | 'vocab_srs'
         boxFilter: 'due',          // 'due' | 'all' | '1' | '2' | '3' | '4'
@@ -18,20 +30,21 @@
         hintStep: 0,
         usedHint: false,
         showBox2Vi: false,
-        hideBox3Vi: localStorage.getItem('va_srs_box3_hide_vi') === '1',
+        hideBox3Vi: srsGetRaw('va_srs_box3_hide_vi', '0') === '1',
         showBox4Vi: false,
-        autoSpeakOnCorrect: localStorage.getItem('va_srs_auto_speak') !== '0',
+        autoSpeakOnCorrect: srsGetRaw('va_srs_auto_speak', '1') !== '0',
         sessionXP: 0,
         correctCount: 0
     };
-
+    
     function readVocabBank() {
-        try { return JSON.parse(localStorage.getItem('va_vocab_bank')) || []; }
-        catch (e) { return []; }
+        if (window.VA_STORAGE?.vocab) return window.VA_STORAGE.vocab.getAll();
+        return srsGetJSON('va_vocab_bank', []) || [];
     }
 
     function writeVocabBank(list) {
-        localStorage.setItem('va_vocab_bank', JSON.stringify(list));
+        if (window.VA_STORAGE?.vocab) window.VA_STORAGE.vocab.saveAll(list);
+        else { try { localStorage.setItem('va_vocab_bank', JSON.stringify(list)); } catch (e) {} }
         if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
     }
 
@@ -953,7 +966,7 @@
         if (uiState.answered) return;
         captureTypingDraft();
         uiState.hideBox3Vi = !uiState.hideBox3Vi;
-        try { localStorage.setItem('va_srs_box3_hide_vi', uiState.hideBox3Vi ? '1' : '0'); } catch (e) {}
+        srsSetRaw('va_srs_box3_hide_vi', uiState.hideBox3Vi ? '1' : '0');
         renderSrsPanel();
     };
     window.vaSrsRevealBox4Vi = function () {
@@ -964,7 +977,7 @@
     };
     window.vaSrsToggleAutoSpeak = function () {
         uiState.autoSpeakOnCorrect = !uiState.autoSpeakOnCorrect;
-        localStorage.setItem('va_srs_auto_speak', uiState.autoSpeakOnCorrect ? '1' : '0');
+        srsSetRaw('va_srs_auto_speak', uiState.autoSpeakOnCorrect ? '1' : '0');
         renderSrsPanel();
     };
     window.vaSrsSpeak = function (text, btnEl = null) {

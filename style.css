@@ -603,3 +603,35 @@ html.va-dark .va-card-note-input {
     color: #f8fafc !important;
     border-color: var(--va-border) !important;
 }
+/* ==================== XỬ LÝ BÀN PHÍM ẢO TRÊN MOBILE (TOÀN HỆ THỐNG) ==================== */
+@media (max-width: 1023px) {
+    /* 1. Ẩn thanh điều hướng dưới đáy & các thanh nổi phụ khi bàn phím đang mở */
+    html.va-keyboard-open [data-va-kb-hide="true"],
+    body.va-keyboard-open [data-va-kb-hide="true"],
+    body.va-keyboard-open #mobile-bottom-nav,
+    body.va-keyboard-open .mobile-bottom-nav,
+    body.va-keyboard-open #va-mobile-bottom-nav,
+    body.va-keyboard-open .va-mobile-bottom-nav {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
+    /* 2. Bỏ khoảng trống đáy (chừa cho bottom nav) khi bàn phím mở để màn hình gọn hơn */
+    body.va-keyboard-open main {
+        padding-bottom: 16px !important;
+    }
+
+    /* 3. Chặn iOS Safari tự động phóng to màn hình khi chạm vào ô nhập liệu (< 16px) */
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    input[type="tel"],
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+}
