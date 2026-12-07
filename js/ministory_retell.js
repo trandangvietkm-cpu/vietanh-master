@@ -37,6 +37,8 @@
     let ctxRef = null;
     let timerInterval = null;
     let activeRec = null;
+    let recRestartTimer = null;
+    let recQuickFailCount = 0;
 
     const state = {
         durationSec: 60,
@@ -56,6 +58,7 @@
 
         // Trạng thái micro đang thu
         recTarget: null,       // null | { type: 'scene', segIdx, povKey } | { type: 'full', povKey }
+        recCarryText: '',
         recFinalText: '',
         recInterimText: ''
     };
@@ -162,15 +165,66 @@
         return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
+  const IRREGULAR_FAMILIES = [
+        ['be', 'am', 'is', 'are', 'was', 'were', 'been', 'being'],
+        ['wake', 'wakes', 'woke', 'woken', 'waking'],
+        ['get', 'gets', 'got', 'gotten', 'getting'],
+        ['take', 'takes', 'took', 'taken', 'taking'],
+        ['leave', 'leaves', 'left', 'leaving'],
+        ['eat', 'eats', 'ate', 'eaten', 'eating'],
+        ['write', 'writes', 'wrote', 'written', 'writing'],
+        ['come', 'comes', 'came', 'coming'],
+        ['pay', 'pays', 'paid', 'paying'],
+        ['feel', 'feels', 'felt', 'feeling'],
+        ['give', 'gives', 'gave', 'given', 'giving'],
+        ['go', 'goes', 'went', 'gone', 'going'],
+        ['do', 'does', 'did', 'done', 'doing'],
+        ['have', 'has', 'had', 'having'],
+        ['make', 'makes', 'made', 'making'],
+        ['see', 'sees', 'saw', 'seen', 'seeing'],
+        ['say', 'says', 'said', 'saying'],
+        ['buy', 'buys', 'bought', 'buying'],
+        ['drink', 'drinks', 'drank', 'drunk', 'drinking'],
+        ['sleep', 'sleeps', 'slept', 'sleeping'],
+        ['meet', 'meets', 'met', 'meeting'],
+        ['run', 'runs', 'ran', 'running'],
+        ['sit', 'sits', 'sat', 'sitting'],
+        ['speak', 'speaks', 'spoke', 'spoken', 'speaking'],
+        ['spend', 'spends', 'spent', 'spending'],
+        ['think', 'thinks', 'thought', 'thinking'],
+        ['tell', 'tells', 'told', 'telling'],
+        ['find', 'finds', 'found', 'finding'],
+        ['keep', 'keeps', 'kept', 'keeping'],
+        ['know', 'knows', 'knew', 'known', 'knowing'],
+        ['send', 'sends', 'sent', 'sending'],
+        ['wear', 'wears', 'wore', 'worn', 'wearing']
+    ];
+
+    const IRREGULAR_GROUP_MAP = (() => {
+        const map = new Map();
+        IRREGULAR_FAMILIES.forEach((fam, idx) => fam.forEach(w => map.set(w, idx)));
+        return map;
+    })();
+
     function normalizeSpeechText(raw) {
-        let s = String(raw || '').toLowerCase().replace(/[’‘`]/g, "'");
+        let s = String(raw || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        s = s.toLowerCase().replace(/[’‘`]/g, "'");
         // Mở rộng dạng viết tắt hay gặp khi nhận diện giọng nói
         s = s.replace(/\b(he|she|it|i|we|you|they|minh|lan)'ll\b/g, '$1 will');
+        s = s.replace(/\b(he|she|it)'s\b/g, '$1 is');
+        s = s.replace(/\bi'm\b/g, 'i am');
+        s = s.replace(/\b(you|we|they)'re\b/g, '$1 are');
         s = s.replace(/\bwon't\b/g, 'will not');
         s = s.replace(/\bdoesn't\b/g, 'does not');
         s = s.replace(/\bdidn't\b/g, 'did not');
-        // Chuẩn hóa giờ giấc: "6:00 a.m." / "6 a.m." / "six a.m." -> "6 am"
-        s = s.replace(/\b(\d{1,2}):00\s*(a\.?m\.?|p\.?m\.?)\b/gi, '$1 $2');
+        s = s.replace(/\bdon't\b/g, 'do not');
+        s = s.replace(/\bisn't\b/g, 'is not');
+        s = s.replace(/\bwasn't\b/g, 'was not');
+        s = s.replace(/\baren't\b/g, 'are not');
+        s = s.replace(/\bweren't\b/g, 'were not');
+        // Chuẩn hóa giờ giấc: "6:00 a.m." / "6am" / "6 a.m." / "six a.m." -> "6 am"
+        s = s.replace(/\b(\d{1,2}):00\b/g, '$1');
+        s = s.replace(/\b(\d{1,2})\s*(a\.?m\.?|p\.?m\.?)\b/gi, '$1 $2');
         s = s.replace(/\ba\.m\.?/gi, 'am').replace(/\bp\.m\.?/gi, 'pm');
         s = s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g, m => NUM_WORD_TO_DIGIT[m] || m);
         s = s.replace(/[^a-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -182,6 +236,114 @@
         if (!normHaystack || !needle) return false;
         const re = new RegExp(`(?:^|\\s)${escapeRe(needle)}(?:$|\\s)`, 'i');
         return re.test(normHaystack);
+    }
+
+    function getRegularStems(word) {
+        const stems = new Set([word]);
+        if (word.length < 3) return stems;
+        if (word.endsWith('ies') && word.length > 4) stems.add(word.slice(0, -3) + 'y');
+        if (word.endsWith('ied') && word.length > 4) stems.add(word.slice(0, -3) + 'y');
+        if (word.endsWith('es') && word.length > 3) {
+            stems.add(word.slice(0, -2));
+            stems.add(word.slice(0, -1));
+        } else if (word.endsWith('s') && !word.endsWith('ss') && word.length > 3) {
+            stems.add(word.slice(0, -1));
+        }
+        if (word.endsWith('ed') && word.length > 4) {
+            stems.add(word.slice(0, -2));
+            stems.add(word.slice(0, -1));
+        }
+        if (word.endsWith('ing') && word.length > 5) {
+            stems.add(word.slice(0, -3));
+            stems.add(word.slice(0, -3) + 'e');
+        }
+        return stems;
+    }
+
+    function isSameLemmaWrongForm(a, b) {
+        if (!a || !b || a === b) return false;
+        const gA = IRREGULAR_GROUP_MAP.get(a);
+        if (gA !== undefined && gA === IRREGULAR_GROUP_MAP.get(b)) return true;
+        if (a.length < 3 || b.length < 3) return false;
+        const stemsA = getRegularStems(a);
+        const stemsB = getRegularStems(b);
+        for (const s of stemsA) {
+            if (s.length >= 3 && stemsB.has(s)) return true;
+        }
+        return false;
+    }
+
+    function tokenizeDisplayAndNorm(rawText) {
+        const displayWords = String(rawText || '').trim().split(/\s+/).filter(Boolean);
+        const normTokens = [];
+        const tokenToDisp = [];
+        displayWords.forEach((dw, dispIdx) => {
+            const parts = normalizeSpeechText(dw).split(' ').filter(Boolean);
+            parts.forEach(p => {
+                normTokens.push(p);
+                tokenToDisp.push(dispIdx);
+            });
+        });
+        return { displayWords, normTokens, tokenToDisp };
+    }
+
+    function alignTokenArrays(targetNorms, spokenNorms) {
+        const m = targetNorms.length;
+        const n = spokenNorms.length;
+        const dp = Array.from({ length: m + 1 }, () => new Int32Array(n + 1));
+
+        for (let i = 1; i <= m; i++) {
+            for (let j = 1; j <= n; j++) {
+                let best = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                let pairScore = 0;
+                if (targetNorms[i - 1] === spokenNorms[j - 1]) pairScore = 3;
+                else if (isSameLemmaWrongForm(targetNorms[i - 1], spokenNorms[j - 1])) pairScore = 1;
+                if (pairScore > 0 && dp[i - 1][j - 1] + pairScore > best) {
+                    best = dp[i - 1][j - 1] + pairScore;
+                }
+                dp[i][j] = best;
+            }
+        }
+
+        const targetStatuses = new Array(m).fill('missing');
+        const spokenStatuses = new Array(n).fill('extra');
+        let i = m, j = n;
+        while (i > 0 && j > 0) {
+            const tTok = targetNorms[i - 1];
+            const sTok = spokenNorms[j - 1];
+            const exact = tTok === sTok;
+            const wrongForm = !exact && isSameLemmaWrongForm(tTok, sTok);
+            const pairScore = exact ? 3 : (wrongForm ? 1 : 0);
+
+            if (pairScore > 0 && dp[i][j] === dp[i - 1][j - 1] + pairScore) {
+                targetStatuses[i - 1] = exact ? 'exact' : 'tense_error';
+                spokenStatuses[j - 1] = exact ? 'exact' : 'tense_error';
+                i--;
+                j--;
+            } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+                i--;
+            } else {
+                j--;
+            }
+        }
+
+        return { scorePoints: dp[m][n], targetStatuses, spokenStatuses };
+    }
+
+    function pickBestWindowForFullStory(targetNorms, fullSpokenNorms) {
+        const winLen = Math.min(fullSpokenNorms.length, Math.max(targetNorms.length + 6, Math.ceil(targetNorms.length * 1.5)));
+        if (fullSpokenNorms.length <= winLen) return fullSpokenNorms;
+        let bestScore = -1;
+        let bestSlice = fullSpokenNorms.slice(0, winLen);
+        for (let start = 0; start <= fullSpokenNorms.length - winLen; start++) {
+            const slice = fullSpokenNorms.slice(start, start + winLen);
+            const res = alignTokenArrays(targetNorms, slice);
+            if (res.scorePoints > bestScore) {
+                bestScore = res.scorePoints;
+                bestSlice = slice;
+            }
+        }
+        return bestSlice;
     }
 
     function extractKeywordsForSegment(seg, segIdx, povKey) {
@@ -267,87 +429,134 @@
         return deduped;
     }
 
-    // ==================== MỨC 1: CHẤM ĐIỂM TỪ KHÓA + CHIA THÌ TỨC THÌ ====================
-    function evaluateSceneSpeech(seg, segIdx, povKey, spokenText) {
+    // ==================== MỨC 1: CHẤM ĐIỂM SO KHỚP CÂU GỐC THEO THÌ ====================
+    function evaluateSceneSpeech(seg, segIdx, povKey, spokenText, isFullRecording = false) {
         const cleanText = String(spokenText || '').trim();
-        const normSpoken = normalizeSpeechText(cleanText);
         const keywords = extractKeywordsForSegment(seg, segIdx, povKey);
         const activePov = ctxRef?.getActivePov(povKey);
         const isDefaultPov = !activePov || Boolean(activePov.useDefaultStory);
-        const povChanges = (!isDefaultPov && Array.isArray(seg.changes)) ? seg.changes.filter(Boolean) : [];
 
+        const targetParsed = tokenizeDisplayAndNorm(seg.en || '');
+        const spokenParsed = tokenizeDisplayAndNorm(cleanText);
+        const targetNorms = targetParsed.normTokens;
+        const activeSpokenNorms = isFullRecording
+            ? pickBestWindowForFullStory(targetNorms, spokenParsed.normTokens)
+            : spokenParsed.normTokens;
+        const normScope = activeSpokenNorms.join(' ');
+
+        // 1. So khớp từng từ theo đúng thứ tự với câu gốc seg.en của thì đang chọn
+        const alignment = alignTokenArrays(targetNorms, activeSpokenNorms);
+        const totalWords = targetNorms.length;
+        const matchedWords = alignment.targetStatuses.filter(st => st === 'exact').length;
+        const tenseErrorWords = alignment.targetStatuses.filter(st => st === 'tense_error').length;
+        const missingWords = Math.max(0, totalWords - matchedWords - tenseErrorWords);
+
+        // Gán màu trạng thái về từng từ hiển thị người dùng đã nói (chế độ nói từng cảnh)
+        const spokenWordDiff = isFullRecording ? [] : spokenParsed.displayWords.map((dw, dispIdx) => {
+            const statuses = [];
+            spokenParsed.tokenToDisp.forEach((dIdx, tIdx) => {
+                if (dIdx === dispIdx) statuses.push(alignment.spokenStatuses[tIdx]);
+            });
+            let status = 'extra';
+            if (statuses.length && statuses.every(st => st === 'exact')) status = 'exact';
+            else if (statuses.includes('tense_error')) status = 'tense_error';
+            else if (statuses.includes('exact')) status = 'exact';
+            return { word: dw, status };
+        });
+
+        // 2. Tập các điểm chia thì cần kiểm tra chặt ở CẢ 3 THÌ (gồm cả Hiện tại -s/-es)
+        const hasWillInSpoken = /\bwill\b/i.test(normScope);
+        const rawTenseTargets = [];
+        if (!isDefaultPov && Array.isArray(seg.changes)) {
+            seg.changes.filter(Boolean).forEach(ch => rawTenseTargets.push(ch));
+        }
+        keywords.forEach(kw => {
+            if (kw.expectedSurface && normalizeSpeechText(kw.expectedSurface) !== normalizeSpeechText(kw.label)) {
+                rawTenseTargets.push(kw.expectedSurface);
+            }
+        });
+        const seenTense = new Set();
+        const tenseTargets = rawTenseTargets.filter(ch => {
+            const k = normalizeSpeechText(ch);
+            if (!k || seenTense.has(k)) return false;
+            seenTense.add(k);
+            return true;
+        });
+
+        function matchesTensePhrase(phrase) {
+            const normCh = normalizeSpeechText(phrase);
+            if (containsPhraseNormalized(normScope, phrase)) return true;
+            // Ở thì Tương lai, cho phép lược bớt "will" lặp ở vế sau nếu câu đã có "will"
+            if (normCh.startsWith('will ') && hasWillInSpoken) {
+                return containsPhraseNormalized(normScope, normCh.slice(5));
+            }
+            return false;
+        }
+
+        const missedChanges = [];
+        let changeHits = 0;
+        tenseTargets.forEach(ch => {
+            if (matchesTensePhrase(ch)) changeHits++;
+            else missedChanges.push(ch);
+        });
+
+        // 3. Cập nhật trạng thái chip gợi ý (chỉ bật Xanh khi nói đúng dạng chia thì trong seg.en; nói nguyên mẫu -> bật Vàng ⚠)
         const hitKeys = {};
         const tenseWarnKeys = {};
         let kwHits = 0;
-
         keywords.forEach(kw => {
-            let matched = false;
-            if ((kw.type === 'pv' || kw.type === 'core') && kw.wordObj && global.VA_WORD_MATCHER && typeof global.VA_WORD_MATCHER.matchesTerm === 'function') {
-                matched = global.VA_WORD_MATCHER.matchesTerm(cleanText, kw.wordObj) || containsPhraseNormalized(normSpoken, kw.label);
-            } else {
-                matched = containsPhraseNormalized(normSpoken, kw.label) || containsPhraseNormalized(normSpoken, kw.expectedSurface);
-            }
-            if (matched) {
+            const expectedForm = kw.expectedSurface || kw.label;
+            const exactSurfaceOk = matchesTensePhrase(expectedForm);
+            if (exactSurfaceOk) {
                 hitKeys[kw.key] = true;
                 kwHits++;
-                // Nếu đang ở thì Quá khứ/Tương lai và chip này nằm trong danh sách đổi thì mà người học đọc nhầm nguyên mẫu -> nhắc chia thì
-                if (!isDefaultPov && kw.expectedSurface && normalizeSpeechText(kw.expectedSurface) !== normalizeSpeechText(kw.label)) {
-                    if (!containsPhraseNormalized(normSpoken, kw.expectedSurface)) {
-                        tenseWarnKeys[kw.key] = kw.expectedSurface;
-                    }
+                return;
+            }
+            let looseMatched = false;
+            if ((kw.type === 'pv' || kw.type === 'core') && kw.wordObj && global.VA_WORD_MATCHER && typeof global.VA_WORD_MATCHER.matchesTerm === 'function') {
+                looseMatched = global.VA_WORD_MATCHER.matchesTerm(normScope, kw.wordObj) || containsPhraseNormalized(normScope, kw.label);
+            } else {
+                looseMatched = containsPhraseNormalized(normScope, kw.label);
+            }
+            if (looseMatched) {
+                hitKeys[kw.key] = true;
+                if (normalizeSpeechText(expectedForm) !== normalizeSpeechText(kw.label)) {
+                    tenseWarnKeys[kw.key] = expectedForm;
+                } else {
+                    kwHits++;
                 }
             }
         });
 
-        // Kiểm tra các điểm đổi thì (seg.changes)
-        const missedChanges = [];
-        let changeHits = 0;
-        const hasWillInSpoken = /\bwill\b/i.test(normSpoken);
-
-        povChanges.forEach(ch => {
-            const normCh = normalizeSpeechText(ch);
-            let ok = containsPhraseNormalized(normSpoken, ch);
-            // Ở thì Tương lai, cho phép lược bớt "will" lặp lại ở vế sau nếu câu đã có "will" (vd: "will check ... and order")
-            if (!ok && normCh.startsWith('will ') && hasWillInSpoken) {
-                ok = containsPhraseNormalized(normSpoken, normCh.slice(5));
-            }
-            if (ok) changeHits++;
-            else missedChanges.push(ch);
-        });
-
-        // Tính độ phủ từ nội dung bổ trợ (giúp phân biệt nói trọn câu vs đọc rời 1-2 từ khóa)
-        const expectedContent = normalizeSpeechText(seg.en)
-            .split(' ')
-            .filter(w => w.length >= 3 && !FALLBACK_STOPWORDS.has(w));
-        const uniqueExpected = Array.from(new Set(expectedContent));
-        const spokenWordSet = new Set(normSpoken.split(' ').filter(Boolean));
-        const contentHits = uniqueExpected.filter(w => spokenWordSet.has(w)).length;
-        const contentRatio = uniqueExpected.length ? (contentHits / uniqueExpected.length) : 0;
-
-        const kwTotal = keywords.length;
-        const kwRatio = kwTotal ? (kwHits / kwTotal) : contentRatio;
-        const tenseRatio = povChanges.length ? (changeHits / povChanges.length) : 1;
-
+        // 4. Tính điểm tổng: 75% độ khớp từng từ câu gốc + 25% độ chuẩn chia thì
         let score = 0;
-        if (normSpoken.length > 0) {
-            if (povChanges.length > 0) {
-                score = Math.round((kwRatio * 0.58 + tenseRatio * 0.30 + contentRatio * 0.12) * 100);
-            } else {
-                score = Math.round((kwRatio * 0.78 + contentRatio * 0.22) * 100);
-            }
+        if (normScope.length > 0 && totalWords > 0) {
+            const denom = isFullRecording
+                ? totalWords
+                : (totalWords + Math.max(0, activeSpokenNorms.length - totalWords) * 0.5);
+            const sentenceRatio = Math.min(1, matchedWords / Math.max(1, denom));
+            const tenseRatio = tenseTargets.length ? (changeHits / tenseTargets.length) : 1;
+            score = tenseTargets.length > 0
+                ? Math.round((sentenceRatio * 0.75 + tenseRatio * 0.25) * 100)
+                : Math.round(sentenceRatio * 100);
             score = Math.max(0, Math.min(100, score));
         }
 
         return {
             text: cleanText,
             score,
+            matchedWords,
+            totalWords,
+            tenseErrorWords,
+            missingWords,
+            spokenWordDiff,
             hitKeys,
             tenseWarnKeys,
             missedChanges,
             kwHits,
-            kwTotal,
+            kwTotal: keywords.length,
             tenseHits: changeHits,
-            tenseTotal: povChanges.length
+            tenseTotal: tenseTargets.length
         };
     }
 
@@ -356,7 +565,7 @@
         const seg = segs[segIdx];
         if (!seg) return null;
 
-        const result = evaluateSceneSpeech(seg, segIdx, povKey, spokenText);
+        const result = evaluateSceneSpeech(seg, segIdx, povKey, spokenText, false);
         const speechMap = getMap(state.sceneSpeechByPov, povKey);
         speechMap[segIdx] = result;
 
@@ -366,10 +575,11 @@
         if (result.score >= PASS_SCENE_SCORE) {
             checkedMap[segIdx] = true;
             if (showFeedbackToast && typeof global.showToast === 'function') {
-                global.showToast(`✅ Cảnh #${segIdx + 1} đạt ${result.score}% — tự động tích hoàn thành!`, 'success');
+                const warnSuffix = result.missedChanges.length ? ` (lưu ý chia thì: ${result.missedChanges.join(', ')})` : '';
+                global.showToast(`✅ Cảnh #${segIdx + 1} đạt ${result.score}% (${result.matchedWords}/${result.totalWords} từ)${warnSuffix}!`, 'success');
             }
         } else if (showFeedbackToast && result.text && typeof global.showToast === 'function') {
-            global.showToast(`Cảnh #${segIdx + 1} đạt ${result.score}% (cần ≥ ${PASS_SCENE_SCORE}% để tự tích). Thử nói lại thêm từ khóa nhé!`, 'info');
+            global.showToast(`Cảnh #${segIdx + 1} đạt ${result.score}% (${result.matchedWords}/${result.totalWords} từ — cần ≥ ${PASS_SCENE_SCORE}%). Kiểm tra lại câu mẫu và chia thì nhé!`, 'info');
         }
 
         const isAllDoneNow = segs.length > 0 && segs.every((_, i) => Boolean(checkedMap[i]));
@@ -392,10 +602,9 @@
         let passedCount = 0;
 
         segs.forEach((seg, idx) => {
-            const evalRes = evaluateSceneSpeech(seg, idx, povKey, clean);
+            const evalRes = evaluateSceneSpeech(seg, idx, povKey, clean, true);
             const speechMap = getMap(state.sceneSpeechByPov, povKey);
             const prev = speechMap[idx];
-            // Chỉ ghi đè nếu điểm cao hơn hoặc cảnh chưa từng có bài nói riêng
             if (!prev || evalRes.score >= prev.score) {
                 speechMap[idx] = { ...evalRes, fromFullRecording: true };
             }
@@ -417,10 +626,29 @@
         }
     }
 
-    // ==================== WEB SPEECH API (MICRO TRỰC TIẾP) ====================
+    // ==================== WEB SPEECH API (MICRO TRỰC TIẾP — TỰ DỪNG THỦ CÔNG) ====================
+    function clearRecRestartTimer() {
+        if (recRestartTimer) {
+            clearTimeout(recRestartTimer);
+            recRestartTimer = null;
+        }
+    }
+
+    function getCombinedLiveRecText() {
+        return [state.recCarryText, state.recFinalText, state.recInterimText]
+            .map(s => String(s || '').trim())
+            .filter(Boolean)
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
     function stopSpeechRecognition(applyCurrentText = false) {
+        clearRecRestartTimer();
+        recQuickFailCount = 0;
+
         const target = state.recTarget;
-        const combined = `${state.recFinalText} ${state.recInterimText}`.trim();
+        const combined = getCombinedLiveRecText();
 
         if (activeRec) {
             const recRef = activeRec;
@@ -432,14 +660,19 @@
         }
 
         state.recTarget = null;
+        state.recCarryText = '';
         state.recFinalText = '';
         state.recInterimText = '';
 
-        if (applyCurrentText && target && combined) {
-            if (target.type === 'scene') {
-                applySceneEvaluation(target.segIdx, target.povKey, combined, true);
-            } else if (target.type === 'full') {
-                applyFullStoryEvaluation(target.povKey, combined);
+        if (applyCurrentText && target) {
+            if (combined) {
+                if (target.type === 'scene') {
+                    applySceneEvaluation(target.segIdx, target.povKey, combined, true);
+                } else if (target.type === 'full') {
+                    applyFullStoryEvaluation(target.povKey, combined);
+                }
+            } else if (typeof global.showToast === 'function') {
+                global.showToast('Chưa thu được giọng nói — bạn bấm lại và nói gần micro hơn nhé!', 'info');
             }
         }
     }
@@ -447,43 +680,31 @@
     function updateLiveTranscriptDomOnly() {
         const target = state.recTarget;
         if (!target) return;
-        const text = `${state.recFinalText} ${state.recInterimText}`.trim();
-        const previewText = text || '🎙️ Đang lắng nghe... hãy nói to bằng tiếng Anh nhé!';
+        const text = getCombinedLiveRecText();
 
         if (target.type === 'scene') {
             const el = document.getElementById(`va-ms-retell-live-scene-${target.segIdx}`);
-            if (el) el.textContent = previewText;
+            if (el) el.textContent = text || '🎙️ Đang thu... nói xong hãy bấm "Dừng & Chấm"!';
         } else if (target.type === 'full') {
             const el = document.getElementById('va-ms-retell-live-full');
-            if (el) el.textContent = previewText;
+            if (el) el.textContent = text || '🎙️ Đang lắng nghe... hãy bắt đầu kể từ Cảnh #1!';
         }
     }
 
-    function startSpeechRecognition(targetObj) {
-        if (!SpeechRecCtor) {
-            if (typeof global.showToast === 'function') {
-                global.showToast('Trình duyệt này chưa hỗ trợ Micro nhận diện giọng nói. Bạn dùng nút "Gõ" hoặc mở bằng Chrome để chấm nói nhé!', 'warning');
-            }
-            return false;
-        }
-
-        // Dừng audio mẫu nếu đang phát để micro không thu nhầm giọng máy
-        if (ctxRef?.audio) ctxRef.audio.pausePlayback();
-        stopSpeechRecognition(false);
-
+    function spawnRecognizerInstance(targetObj) {
         const rec = new SpeechRecCtor();
         rec.lang = 'en-US';
         rec.interimResults = true;
         rec.maxAlternatives = 1;
-        rec.continuous = targetObj.type === 'full';
+        // Bật thu liên tục cho cả từng cảnh lẫn trọn bài để không bị tự ngắt khi lấy hơi
+        rec.continuous = true;
 
         activeRec = rec;
-        state.recTarget = targetObj;
-        state.recFinalText = '';
-        state.recInterimText = '';
+        const startedAt = Date.now();
 
         rec.onresult = (event) => {
             if (activeRec !== rec) return;
+            recQuickFailCount = 0;
             let finalPart = '';
             let interimPart = '';
             for (let i = 0; i < event.results.length; i++) {
@@ -506,34 +727,79 @@
                 }
                 stopSpeechRecognition(false);
                 renderAll();
-            } else if (errCode === 'no-speech' && targetObj.type === 'scene') {
+            } else if (errCode === 'audio-capture' || errCode === 'network') {
                 if (typeof global.showToast === 'function') {
-                    global.showToast('Chưa nghe rõ giọng nói — bạn thử nói gần micro hơn nhé!', 'info');
+                    global.showToast(
+                        errCode === 'audio-capture'
+                            ? 'Không tìm thấy Micro đang hoạt động trên thiết bị.'
+                            : 'Mất kết nối mạng tới bộ nhận diện giọng nói.',
+                        'warning'
+                    );
                 }
+                stopSpeechRecognition(true);
+                renderAll();
             }
+            // Với lỗi 'no-speech' khi người học đang ngập ngừng: bỏ qua để onend tự nối mic tiếp
         };
 
         rec.onend = () => {
             if (activeRec !== rec) return;
-            const curTarget = state.recTarget;
-            const combined = `${state.recFinalText} ${state.recInterimText}`.trim();
             activeRec = null;
-            state.recTarget = null;
-            state.recFinalText = '';
-            state.recInterimText = '';
 
-            if (curTarget && combined) {
-                if (curTarget.type === 'scene') {
-                    applySceneEvaluation(curTarget.segIdx, curTarget.povKey, combined, true);
-                } else if (curTarget.type === 'full') {
-                    applyFullStoryEvaluation(curTarget.povKey, combined);
+            // Nếu người dùng CHƯA bấm nút Dừng -> gộp chữ vừa thu vào recCarryText và tự nối mic tiếp
+            if (state.recTarget) {
+                const justCaptured = `${state.recFinalText} ${state.recInterimText}`.trim();
+                if (justCaptured) {
+                    state.recCarryText = [state.recCarryText, justCaptured].filter(Boolean).join(' ').trim();
                 }
+                state.recFinalText = '';
+                state.recInterimText = '';
+
+                if (Date.now() - startedAt < 800 && !justCaptured) {
+                    recQuickFailCount++;
+                    if (recQuickFailCount >= 3) {
+                        stopSpeechRecognition(true);
+                        renderAll();
+                        return;
+                    }
+                }
+
+                clearRecRestartTimer();
+                recRestartTimer = setTimeout(() => {
+                    if (!state.recTarget) return;
+                    try {
+                        spawnRecognizerInstance(targetObj);
+                    } catch (e) {
+                        stopSpeechRecognition(true);
+                        renderAll();
+                    }
+                }, 120);
             }
-            renderAll();
         };
 
+        rec.start();
+    }
+
+    function startSpeechRecognition(targetObj) {
+        if (!SpeechRecCtor) {
+            if (typeof global.showToast === 'function') {
+                global.showToast('Trình duyệt này chưa hỗ trợ Micro nhận diện giọng nói. Bạn dùng nút "Gõ" hoặc mở bằng Chrome để chấm nói nhé!', 'warning');
+            }
+            return false;
+        }
+
+        // Dừng audio mẫu nếu đang phát để micro không thu nhầm giọng máy
+        if (ctxRef?.audio) ctxRef.audio.pausePlayback();
+        stopSpeechRecognition(false);
+
+        state.recTarget = targetObj;
+        state.recCarryText = '';
+        state.recFinalText = '';
+        state.recInterimText = '';
+        recQuickFailCount = 0;
+
         try {
-            rec.start();
+            spawnRecognizerInstance(targetObj);
             renderAll();
             return true;
         } catch (e) {
@@ -1049,7 +1315,7 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
 
                     ${isFullRecording ? `
                         <div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-900">
-                            <span id="va-ms-retell-live-full">${esc(`${state.recFinalText} ${state.recInterimText}`.trim() || '🎙️ Đang lắng nghe... hãy bắt đầu kể từ Cảnh #1!')}</span>
+                            <span id="va-ms-retell-live-full">${esc(getCombinedLiveRecText() || '🎙️ Đang lắng nghe... hãy bắt đầu kể từ Cảnh #1!')}</span>
                         </div>
                     ` : ''}
 
@@ -1335,9 +1601,9 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                                 <span class="w-5 h-5 rounded-lg ${isChecked ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'} inline-flex items-center justify-center font-mono text-[10px]">${idx + 1}</span>
                                 <span>Cảnh #${idx + 1}</span>
                             </span>
-                            ${speechRes ? `
+                          ${speechRes ? `
                                 <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${scoreBadgeCls(speechRes.score)}">
-                                    ${speechRes.score}% (${speechRes.kwHits}/${speechRes.kwTotal} từ)
+                                    ${speechRes.score}% (${speechRes.matchedWords ?? speechRes.kwHits}/${speechRes.totalWords ?? speechRes.kwTotal} từ)
                                 </span>
                             ` : ''}
                         </div>
@@ -1361,20 +1627,33 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                     ${isRecordingThis ? `
                         <div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-900 flex items-start gap-2">
                             <i class="fa-solid fa-microphone-lines text-rose-500 mt-0.5 animate-pulse shrink-0"></i>
-                            <span id="va-ms-retell-live-scene-${idx}">${esc(`${state.recFinalText} ${state.recInterimText}`.trim() || '🎙️ Đang lắng nghe... hãy nói to cảnh này bằng tiếng Anh!')}</span>
+                           <span id="va-ms-retell-live-scene-${idx}">${esc(getCombinedLiveRecText() || '🎙️ Đang thu... nói xong hãy bấm "Dừng & Chấm"!')}</span>
                         </div>
                     ` : ''}
 
-                    ${!isRecordingThis && speechRes && speechRes.text ? `
+                 ${!isRecordingThis && speechRes && speechRes.text ? `
                         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                             ${!speechRes.fromFullRecording ? `
-                                <p class="text-xs text-slate-700 leading-snug">
+                                <p class="text-xs text-slate-700 leading-relaxed">
                                     <span class="font-extrabold text-slate-400 uppercase text-[10px] mr-1">Bạn nói:</span>
-                                    <span class="font-bold text-slate-900">"${esc(speechRes.text)}"</span>
+                                    ${(speechRes.spokenWordDiff && speechRes.spokenWordDiff.length)
+                                        ? speechRes.spokenWordDiff.map(tok => {
+                                            if (tok.status === 'exact') {
+                                                return `<span class="font-bold text-emerald-700">${esc(tok.word)}</span>`;
+                                            }
+                                            if (tok.status === 'tense_error') {
+                                                return `<span class="font-extrabold text-amber-800 bg-amber-100 px-1 rounded underline decoration-amber-500" title="Đúng gốc từ nhưng chưa chia đúng thì">${esc(tok.word)}</span>`;
+                                            }
+                                            return `<span class="font-bold text-rose-600 bg-rose-50 px-1 rounded" title="Từ lệch hoặc thừa so với câu gốc">${esc(tok.word)}</span>`;
+                                        }).join(' ')
+                                        : `<span class="font-bold text-slate-900">"${esc(speechRes.text)}"</span>`}
+                                </p>
+                                <p class="text-[11px] font-semibold text-slate-500">
+                                    Khớp câu gốc theo thì: <strong class="text-slate-700">${speechRes.matchedWords}/${speechRes.totalWords} từ</strong>${speechRes.missingWords > 0 ? ` • Thiếu <strong>${speechRes.missingWords}</strong> từ` : ''}${speechRes.tenseErrorWords > 0 ? ` • Sai dạng từ/thì: <strong class="text-amber-700">${speechRes.tenseErrorWords}</strong>` : ''}
                                 </p>
                             ` : `
                                 <p class="text-[11px] font-bold text-indigo-700">
-                                    <i class="fa-solid fa-microphone-lines mr-1"></i>Đã chấm từ bản Thu trọn bài (${speechRes.kwHits}/${speechRes.kwTotal} từ khóa)
+                                    <i class="fa-solid fa-microphone-lines mr-1"></i>Đã chấm từ bản Thu trọn bài (khớp ${speechRes.matchedWords}/${speechRes.totalWords} từ câu gốc)
                                 </p>
                             `}
                             ${speechRes.missedChanges && speechRes.missedChanges.length ? `
@@ -1416,7 +1695,7 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                                     class="px-3 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 ${isRecordingThis ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 shadow-2xs'}"
                                     title="Bấm nói tiếng Anh để máy tự chấm từ khóa và chia thì">
                                     <i class="fa-solid ${isRecordingThis ? 'fa-stop' : 'fa-microphone'} text-[11px]"></i>
-                                    <span>${isRecordingThis ? 'Dừng thu' : 'Nói để chấm'}</span>
+                                  <span>${isRecordingThis ? 'Dừng & Chấm' : 'Nói để chấm'}</span>
                                 </button>
                             ` : ''}
                             <button type="button" onclick="window.VA_MS_RETELL.toggleSceneTypeBox(${idx})"
