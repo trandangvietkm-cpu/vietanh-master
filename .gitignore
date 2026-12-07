@@ -6,3 +6,5 @@ js/admin_studio.js
 docs/
 .ministory_audio_cache/
 *.bak
+# Kho âm thanh đã chuyển lên Cloudflare R2 (giữ bản gốc cục bộ, không đẩy lên Git)
+audio/

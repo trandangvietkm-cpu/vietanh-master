@@ -540,7 +540,8 @@
         };
 
         if (q.sourceStageId && q.id) {
-            const mp3Path = `./audio/stages/${q.sourceStageId}/en/${q.id}.mp3`;
+            const rawMp3Path = `./audio/stages/${q.sourceStageId}/en/${q.id}.mp3`;
+            const mp3Path = window.vaAudioUrl ? window.vaAudioUrl(rawMp3Path) : rawMp3Path;
             try {
                 const audio = new Audio(mp3Path);
                 activeAudio = audio;

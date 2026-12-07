@@ -237,7 +237,8 @@
             }
 
             if (shouldTryMp3) {
-                const audio = new Audio(ctx.getAudioUrl());
+                const rawAudioUrl = ctx.getAudioUrl();
+                const audio = new Audio(window.vaAudioUrl ? window.vaAudioUrl(rawAudioUrl) : rawAudioUrl);
                 audio.preload = 'metadata';
                 audio.playbackRate = player.speed;
                 audio.playsInline = true;

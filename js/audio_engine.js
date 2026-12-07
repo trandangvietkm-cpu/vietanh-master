@@ -7,7 +7,35 @@
  *  - Hệ thống ánh xạ thư mục audio phân tầng (stages/stage_X/en|vi & warmup/day_XX/en|vi)
  *  - Hệ thống chọn giọng Web Speech API tối ưu + Modal Cài đặt giọng đọc
  */
+// ==================== CẤU HÌNH KHO AUDIO CLOUDFLARE R2 ====================
+// Đổi thành '' (chuỗi rỗng) nếu muốn tạm chạy file cục bộ ./audio/ khi test offline
+window.VA_AUDIO_BASE_URL = 'https://audio.vietanhmaster.com';
 
+// Tăng số phiên bản (vd: '1' -> '2') theo từng thư mục khi ghi đè giọng ElevenLabs mới
+window.VA_AUDIO_VERSIONS = {
+  warmup: '1',
+  stages: '1',
+  ministories: '1',
+  default: '1'
+};
+
+window.vaAudioUrl = function (relPath) {
+  if (!relPath) return '';
+  const raw = String(relPath).trim();
+  // Giữ nguyên nếu đã là URL đầy đủ hoặc bản ghi âm blob:/data:
+  if (/^(https?:|blob:|data:)/i.test(raw)) return raw;
+
+  const clean = raw.replace(/^(\.\/|\/)+/, '');
+  const base = String(window.VA_AUDIO_BASE_URL || '').replace(/\/+$/, '');
+  const match = clean.match(/^audio\/([^/]+)\//i);
+  const folder = match ? match[1].toLowerCase() : 'default';
+  const ver = (window.VA_AUDIO_VERSIONS && window.VA_AUDIO_VERSIONS[folder])
+    || (window.VA_AUDIO_VERSIONS && window.VA_AUDIO_VERSIONS.default)
+    || '1';
+  const sep = clean.includes('?') ? '&' : '?';
+
+  return base ? `${base}/${clean}${sep}v=${ver}` : `./${clean}${sep}v=${ver}`;
+};
 // 6. HỆ THỐNG PHÁT ÂM LAI (HƯỚNG 1: WEB SPEECH API TỐI ƯU + CHỌN GIỌNG | HƯỚNG 2: ƯU TIÊN FILE MP3 TẠO SẴN)
         const VA_TTS_VOICE_STORAGE_KEY = 'va_tts_voice_name';
         let cachedEnglishVoices = [];
@@ -246,29 +274,29 @@
         }
 
         function buildStructuredAudioUrl(audioId, lang = 'en') {
-            const cleanId = String(audioId || '').trim();
-            const safeLang = lang === 'vi' ? 'vi' : 'en';
-            if (!cleanId) return '';
+    const cleanId = String(audioId || '').trim();
+    const safeLang = lang === 'vi' ? 'vi' : 'en';
+    if (!cleanId) return '';
 
-            // 1. Gói 1000 từ cốt lõi (Warmup): warmup_day_01_1 -> ./audio/warmup/day_01/en|vi/warmup_day_01_01.mp3
-            const mWu = cleanId.match(/^warmup_day_(\d+)_(\d+)$/i);
-            if (mWu) {
-                const dayStr = String(Number(mWu[1])).padStart(2, '0');
-                const idxStr = String(Number(mWu[2])).padStart(2, '0');
-                return `./audio/warmup/day_${dayStr}/${safeLang}/warmup_day_${dayStr}_${idxStr}.mp3`;
-            }
+    // 1. Gói 1000 từ cốt lõi (Warmup): warmup_day_01_1 -> ./audio/warmup/day_01/en|vi/warmup_day_01_01.mp3
+    const mWu = cleanId.match(/^warmup_day_(\d+)_(\d+)$/i);
+    if (mWu) {
+        const dayStr = String(Number(mWu[1])).padStart(2, '0');
+        const idxStr = String(Number(mWu[2])).padStart(2, '0');
+        return window.vaAudioUrl(`./audio/warmup/day_${dayStr}/${safeLang}/warmup_day_${dayStr}_${idxStr}.mp3`);
+    }
 
-            // 2. Các Chặng Sơ đồ học (stage_1 -> stage_8)
-            const stageId = resolveStageIdForAudio(cleanId);
-            if (stageId) {
-                return `./audio/stages/${encodeURIComponent(stageId)}/${safeLang}/${encodeURIComponent(cleanId)}.mp3`;
-            }
+    // 2. Các Chặng Sơ đồ học (stage_1 -> stage_8)
+    const stageId = resolveStageIdForAudio(cleanId);
+    if (stageId) {
+        return window.vaAudioUrl(`./audio/stages/${encodeURIComponent(stageId)}/${safeLang}/${encodeURIComponent(cleanId)}.mp3`);
+    }
 
-            // 3. Dự phòng cho file lẻ ở thư mục gốc
-            return safeLang === 'vi'
-                ? `./audio/${encodeURIComponent(cleanId)}_vi.mp3`
-                : `./audio/${encodeURIComponent(cleanId)}.mp3`;
-        }
+    // 3. Dự phòng cho file lẻ ở thư mục gốc
+    return safeLang === 'vi'
+        ? window.vaAudioUrl(`./audio/${encodeURIComponent(cleanId)}_vi.mp3`)
+        : window.vaAudioUrl(`./audio/${encodeURIComponent(cleanId)}.mp3`);
+}
 
         // Hỗ trợ cả file MP3 tạo sẵn và Web Speech API tối ưu + callback onComplete
         function speakText(text, btnElement = null, customRate = 0.95, options = {}) {
