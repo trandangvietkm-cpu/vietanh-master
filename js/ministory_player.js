@@ -821,12 +821,12 @@
             el.classList.remove('hidden');
             const textEl = el.querySelector('span');
             if (textEl) {
-                if (isUsingCustomPov()) {
-                    const pov = getActivePov();
-                    textEl.innerHTML = `Phiên bản <strong>${esc(pov?.label || 'POV')} (${esc(pov?.badge || '')})</strong> đang phát thử bằng giọng máy (TTS) để bạn test nhịp đọc trước khi xuất MP3.`;
-                } else {
-                    textEl.innerHTML = `Đang phát thử bằng giọng máy (TTS). Chạy <code class="px-1 py-0.5 rounded bg-white font-mono text-[10px]">python build_ministory_audio.py</code> để tạo bản thu <strong>MP3 ElevenLabs</strong> chuẩn từng giây nhé!`;
-                }
+            if (isUsingCustomPov()) {
+  const pov = getActivePov();
+  textEl.innerHTML = `Phiên bản <strong>${esc(pov?.label || 'POV')}${pov?.badge ? ` (${esc(pov.badge)})` : ''}</strong> đang phát bằng giọng đọc tự động trong lúc chờ cập nhật bản thu âm chuẩn.`;
+} else {
+  textEl.innerHTML = 'Đang phát bằng <strong>giọng đọc tự động</strong>. Bản thu âm giọng bản xứ chuẩn studio cho bài này sẽ sớm được cập nhật!';
+}
             }
         } else {
             el.classList.add('hidden');
@@ -1420,7 +1420,7 @@
 
                 <div id="va-ms-engine-note" class="hidden px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-200/90 text-[11px] sm:text-xs text-amber-900 flex items-start gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mt-0.5 shrink-0"></i>
-                    <span>Đang phát thử bằng giọng máy (TTS). Chạy <code class="px-1 py-0.5 rounded bg-white font-mono text-[10px]">python build_ministory_audio.py</code> để tạo bản thu <strong>MP3 ElevenLabs</strong> chuẩn từng giây nhé!</span>
+                    <span>Đang phát bằng <strong>giọng đọc tự động</strong>. Bản thu âm giọng bản xứ chuẩn studio cho bài này sẽ sớm được cập nhật!</span>
                 </div>
 
                 ${isQa ? `<div id="va-ms-qa-stage"></div>` : ''}

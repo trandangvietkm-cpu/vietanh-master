@@ -579,7 +579,7 @@
             }
             if (!('speechSynthesis' in window)) {
                 if (typeof global.showToast === 'function') {
-                    global.showToast('Trình duyệt không hỗ trợ đọc thử. Hãy chạy build_ministory_audio.py để tạo MP3 ElevenLabs nhé!', 'warning');
+                global.showToast('Trình duyệt hiện tại chưa hỗ trợ giọng đọc tự động. Vui lòng thử lại trên Chrome/Safari hoặc đợi bản thu âm chuẩn của bài này nhé!', 'warning');
                 }
                 return;
             }

@@ -8861,6 +8861,1813 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 ]
             }
         ]
+    },
+                        {
+        "id": "ms_warmup_week_11",
+        "attachTo": "warmup_week_11",
+        "week": 11,
+        "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+        "voiceName": "Alice (British, Female)",
+        "title": "Linh's First Public Speech & Warm Applause",
+        "titleVi": "Bài thuyết trình đầu tiên & Tràng pháo tay dành cho Linh",
+        "subtitle": "Tổng ôn phản xạ Ngày 71–77 • 28 từ cốt lõi & 14 Phrasal Verbs",
+        "level": "B1",
+        "isPro": false,
+        "audioReady": false,
+        "audioMainStory": "./audio/ministories/w11_story.mp3",
+        "audioListenAnswer": "./audio/ministories/w11_qa.mp3",
+        "pauseAfterQuestionSec": 3.0,
+        "targetWords": [
+            {
+                "term": "speech",
+                "vi": "bài phát biểu, bài nói",
+                "ipa": "/spiːtʃ/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "outline",
+                "vi": "dàn ý, bố cục chính",
+                "ipa": "/ˈaʊtlaɪn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "go over",
+                "vi": "ôn kỹ lại, rà soát lại",
+                "ipa": "/ɡoʊ ˈoʊvər/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "script",
+                "vi": "kịch bản, bài viết mẫu",
+                "ipa": "/skrɪpt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "aloud",
+                "vi": "thành tiếng, đọc to",
+                "ipa": "/əˈlaʊd/",
+                "pos": "adv",
+                "type": "word"
+            },
+            {
+                "term": "dress up",
+                "vi": "ăn mặc chỉnh tề, trang trọng",
+                "ipa": "/dres ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "rehearse",
+                "vi": "tập dượt, diễn tập",
+                "ipa": "/rɪˈhɜːrs/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "polished",
+                "vi": "chỉn chu, trau chuốt",
+                "ipa": "/ˈpɑːlɪʃt/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "audience",
+                "vi": "khán giả, người nghe",
+                "ipa": "/ˈɔːdiəns/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "stage",
+                "vi": "sân khấu, bục phát biểu",
+                "ipa": "/steɪdʒ/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "pressure",
+                "vi": "áp lực",
+                "ipa": "/ˈpreʃər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "tremble",
+                "vi": "run rẩy (tay, giọng nói)",
+                "ipa": "/ˈtrembl/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "hold back",
+                "vi": "kìm nén lại",
+                "ipa": "/hoʊld bæk/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "blank",
+                "vi": "trống rỗng (đầu óc)",
+                "ipa": "/blæŋk/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "drop out",
+                "vi": "rút lui, bỏ cuộc giữa chừng",
+                "ipa": "/drɑːp aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "rely on",
+                "vi": "tin tưởng, dựa vào",
+                "ipa": "/rɪˈlaɪ ɑːn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "advice",
+                "vi": "lời khuyên",
+                "ipa": "/ədˈvaɪs/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "figure on",
+                "vi": "trông cậy vào, tin chắc vào",
+                "ipa": "/ˈfɪɡjər ɑːn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "reassure",
+                "vi": "trấn an, làm yên lòng",
+                "ipa": "/ˌriːəˈʃʊr/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "inhale",
+                "vi": "hít vào",
+                "ipa": "/ɪnˈheɪl/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "courage",
+                "vi": "lòng dũng cảm, sự can đảm",
+                "ipa": "/ˈkɜːrɪdʒ/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "stand up",
+                "vi": "đứng dậy, bước lên",
+                "ipa": "/stænd ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "podium",
+                "vi": "bục phát biểu",
+                "ipa": "/ˈpoʊdiəm/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "spotlight",
+                "vi": "ánh đèn sân khấu",
+                "ipa": "/ˈspɑːtlaɪt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "speak up",
+                "vi": "nói to rõ lên",
+                "ipa": "/spiːk ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "distinct",
+                "vi": "rành mạch, rõ ràng",
+                "ipa": "/dɪˈstɪŋkt/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "posture",
+                "vi": "tư thế (đứng, ngồi)",
+                "ipa": "/ˈpɑːstʃər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "hold up",
+                "vi": "giơ lên (cho mọi người xem)",
+                "ipa": "/hoʊld ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "gesture",
+                "vi": "cử chỉ (tay)",
+                "ipa": "/ˈdʒestʃər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "bring out",
+                "vi": "làm nổi bật, khơi dậy",
+                "ipa": "/brɪŋ aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "engaging",
+                "vi": "lôi cuốn, thu hút",
+                "ipa": "/ɪnˈɡeɪdʒɪŋ/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "convey",
+                "vi": "truyền đạt (thông điệp)",
+                "ipa": "/kənˈveɪ/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "get through",
+                "vi": "hoàn thành trọn vẹn, vượt qua",
+                "ipa": "/ɡet θruː/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "smoothly",
+                "vi": "trôi chảy, suôn sẻ",
+                "ipa": "/ˈsmuːðli/",
+                "pos": "adv",
+                "type": "word"
+            },
+            {
+                "term": "call out",
+                "vi": "gọi tên, mời phát biểu",
+                "ipa": "/kɔːl aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "clarify",
+                "vi": "làm rõ, giải thích thêm",
+                "ipa": "/ˈklærəfaɪ/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "applause",
+                "vi": "tràng pháo tay",
+                "ipa": "/əˈplɔːz/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "give out",
+                "vi": "phát ra, phân phát",
+                "ipa": "/ɡɪv aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "fill out",
+                "vi": "điền vào (biểu mẫu)",
+                "ipa": "/fɪl aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "compliment",
+                "vi": "lời khen ngợi",
+                "ipa": "/ˈkɑːmplɪmənt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "overcome",
+                "vi": "vượt qua (nỗi sợ, trở ngại)",
+                "ipa": "/ˌoʊvərˈkʌm/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "milestone",
+                "vi": "cột mốc đáng nhớ",
+                "ipa": "/ˈmaɪlstoʊn/",
+                "pos": "n",
+                "type": "word"
+            }
+        ],
+        "storySegments": [
+            {
+                "id": "s1",
+                "role": "story",
+                "en": "Every quarter, Linh writes a short speech with a clear outline and goes over her script aloud in front of the mirror. She dresses up in a formal white shirt and rehearses until her slides look truly polished.",
+                "vi": "Mỗi quý, Linh viết một bài phát biểu ngắn có dàn ý rõ ràng và ôn kỹ kịch bản thành tiếng trước gương. Cô ăn mặc chỉnh tề với chiếc áo sơ mi trắng trang trọng rồi tập dượt đến khi trang chiếu thật chỉn chu.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s2",
+                "role": "story",
+                "en": "Because she is naturally shy, seeing a big audience near the bright stage makes her feel frightened under pressure. Her palms turn cold, her hands tremble, and she holds back worry, afraid her mind will go blank and make her drop out!",
+                "vi": "Vì vốn tính nhút nhát, nhìn thấy đông khán giả quanh sân khấu sáng đèn khiến cô thấy sợ hãi dưới áp lực. Lòng bàn tay cô lạnh ngắt, đôi tay run rẩy và cô phải kìm nén nỗi lo, sợ đầu óc trống rỗng khiến mình rút lui!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s3",
+                "role": "story",
+                "en": "Thankfully, Linh always relies on Nam for calm advice and figures on her friends' warm support in the front row. Nam reassures her with one simple tip: inhale slowly, exhale tension, find a familiar smile, and step forward with courage.",
+                "vi": "May thay, Linh luôn tin tưởng lời khuyên điềm tĩnh của Nam và trông cậy vào sự ủng hộ ấm áp của bạn bè ở hàng ghế đầu. Nam trấn an cô bằng một mẹo nhỏ: hít vào thật chậm, thở ra căng thẳng, tìm một nụ cười thân quen và bước lên đầy can đảm.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s4",
+                "role": "story",
+                "en": "When the host announces her name, Linh stands up and calmly approaches the wooden podium under the spotlight. She smiles to greet the hall, speaks up with clear volume, and pronounces every word in a steady, distinct tone.",
+                "vi": "Khi người dẫn chương trình xướng tên, Linh đứng dậy và bình tĩnh tiến đến bục phát biểu gỗ dưới ánh đèn sân khấu. Cô mỉm cười chào cả hội trường, nói to rõ ràng và phát âm từng từ với giọng điệu vững vàng, rành mạch.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s5",
+                "role": "story",
+                "en": "She keeps tall posture, holds up one clear photo to highlight her idea, and only glances briefly at her notes. Her natural gestures bring out an engaging story that conveys her message well, and listeners nod as her confident gaze sweeps the room.",
+                "vi": "Cô giữ tư thế đứng thẳng, giơ lên một bức ảnh rõ nét để nhấn mạnh ý chính và chỉ liếc nhanh ghi chú. Cử chỉ tự nhiên của cô làm nổi bật câu chuyện lôi cuốn truyền đạt trọn thông điệp, khiến khán giả gật đầu khi ánh nhìn tự tin của cô lướt khắp phòng.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s6",
+                "role": "story",
+                "en": "Linh gets through every section smoothly with a fluent flow and emphasizes her main takeaway. When curious guests raise their hands, she calls out each person warmly, clarifies one step, responds with helpful examples, and smiles to conclude her talk.",
+                "vi": "Linh hoàn thành trọn vẹn từng phần một cách trôi chảy với mạch nói lưu loát và nhấn mạnh thông điệp cốt lõi. Khi những vị khách tò mò giơ tay, cô vui vẻ gọi tên từng người, làm rõ một bước, phản hồi bằng ví dụ hữu ích rồi mỉm cười khép lại bài nói.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s7",
+                "role": "story",
+                "en": "Warm applause fills the hall while Lan claps the loudest! Afterwards, Linh gives out short summary cards for guests to fill out feedback, receives kind compliments and praise, and feels truly proud of overcoming her fear to reach a big personal growth milestone!",
+                "vi": "Tràng pháo tay ấm áp vang khắp hội trường trong khi Lan vỗ tay to nhất! Sau đó, Linh phát những thẻ tóm tắt ngắn để khách điền góp ý, đón nhận bao lời khen chân thành và thấy thật tự hào vì đã vượt qua nỗi sợ để chạm cột mốc trưởng thành lớn!",
+                "start": 0,
+                "end": 0
+            }
+        ],
+        "qaSegments": [
+            {
+                "id": "qa_01",
+                "role": "story",
+                "en": "Every quarter, Linh writes a short speech with a clear outline and goes over her script aloud in front of the mirror. She dresses up in a formal white shirt and rehearses until her slides look truly polished.",
+                "vi": "Mỗi quý, Linh viết một bài phát biểu ngắn có dàn ý rõ ràng và ôn kỹ kịch bản thành tiếng trước gương. Cô ăn mặc chỉnh tề với chiếc áo sơ mi trắng trang trọng rồi tập dượt đến khi trang chiếu thật chỉn chu.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_02",
+                "role": "question",
+                "en": "How does Linh go over her script before the company event?",
+                "vi": "Linh ôn kỹ kịch bản bằng cách nào trước sự kiện công ty?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_03",
+                "role": "answer",
+                "en": "Aloud in front of the mirror! She goes over her script aloud in front of the mirror.",
+                "vi": "Đọc thành tiếng trước gương! Cô ôn kỹ kịch bản thành tiếng trước gương.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_04",
+                "role": "question",
+                "en": "Does she dress up in soft cotton pajamas for her formal speech?",
+                "vi": "Cô ấy có mặc đồ ngủ vải bông mềm cho bài phát biểu trang trọng không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_05",
+                "role": "answer",
+                "en": "Haha, no! Not pajamas! She dresses up in a formal white shirt.",
+                "vi": "Haha, không! Đâu phải đồ ngủ! Cô mặc chiếc áo sơ mi trắng trang trọng.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_06",
+                "role": "story",
+                "en": "Because she is naturally shy, seeing a big audience near the bright stage makes her feel frightened under pressure. Her palms turn cold, her hands tremble, and she holds back worry, afraid her mind will go blank and make her drop out!",
+                "vi": "Vì vốn tính nhút nhát, nhìn thấy đông khán giả quanh sân khấu sáng đèn khiến cô thấy sợ hãi dưới áp lực. Lòng bàn tay cô lạnh ngắt, đôi tay run rẩy và cô phải kìm nén nỗi lo, sợ đầu óc trống rỗng khiến mình rút lui!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_07",
+                "role": "question",
+                "en": "Why does seeing a big audience make Linh feel frightened?",
+                "vi": "Vì sao nhìn thấy đông khán giả khiến Linh cảm thấy sợ hãi?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_08",
+                "role": "answer",
+                "en": "Because she is naturally shy and feels a lot of pressure near the bright stage.",
+                "vi": "Vì bản tính cô vốn nhút nhát và cảm thấy nhiều áp lực trước sân khấu sáng đèn.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_09",
+                "role": "question",
+                "en": "What is she afraid might happen to her mind on stage?",
+                "vi": "Cô ấy sợ điều gì có thể xảy ra với đầu óc mình trên sân khấu?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_10",
+                "role": "answer",
+                "en": "She is afraid her mind will go blank and make her drop out!",
+                "vi": "Cô sợ đầu óc mình sẽ trống rỗng và khiến cô phải rút lui!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_11",
+                "role": "story",
+                "en": "Thankfully, Linh always relies on Nam for calm advice and figures on her friends' warm support in the front row. Nam reassures her with one simple tip: inhale slowly, exhale tension, find a familiar smile, and step forward with courage.",
+                "vi": "May thay, Linh luôn tin tưởng lời khuyên điềm tĩnh của Nam và trông cậy vào sự ủng hộ ấm áp của bạn bè ở hàng ghế đầu. Nam trấn an cô bằng một mẹo nhỏ: hít vào thật chậm, thở ra căng thẳng, tìm một nụ cười thân quen và bước lên đầy can đảm.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_12",
+                "role": "question",
+                "en": "Who does Linh always rely on for calm advice?",
+                "vi": "Linh luôn tin tưởng ai để xin lời khuyên điềm tĩnh?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_13",
+                "role": "answer",
+                "en": "Nam! She relies on Nam for calm advice and figures on her friends' support in the front row.",
+                "vi": "Nam! Cô tin tưởng lời khuyên điềm tĩnh của Nam và trông cậy vào sự ủng hộ của bạn bè ở hàng đầu.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_14",
+                "role": "question",
+                "en": "What simple tip does Nam use to reassure her?",
+                "vi": "Nam dùng mẹo đơn giản nào để trấn an cô ấy?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_15",
+                "role": "answer",
+                "en": "Inhale slowly, exhale tension, find a familiar smile, and step forward with courage!",
+                "vi": "Hít vào chậm rãi, thở ra căng thẳng, tìm một nụ cười thân quen và bước lên đầy can đảm!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_16",
+                "role": "story",
+                "en": "When the host announces her name, Linh stands up and calmly approaches the wooden podium under the spotlight. She smiles to greet the hall, speaks up with clear volume, and pronounces every word in a steady, distinct tone.",
+                "vi": "Khi người dẫn chương trình xướng tên, Linh đứng dậy và bình tĩnh tiến đến bục phát biểu gỗ dưới ánh đèn sân khấu. Cô mỉm cười chào cả hội trường, nói to rõ ràng và phát âm từng từ với giọng điệu vững vàng, rành mạch.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_17",
+                "role": "question",
+                "en": "Does Linh run away when the host announces her name?",
+                "vi": "Linh có bỏ chạy khi người dẫn chương trình xướng tên mình không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_18",
+                "role": "answer",
+                "en": "No! She stands up and calmly approaches the wooden podium under the spotlight.",
+                "vi": "Không! Cô đứng dậy và bình tĩnh tiến đến bục gỗ dưới ánh đèn sân khấu.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_19",
+                "role": "question",
+                "en": "How does she speak and pronounce every word?",
+                "vi": "Cô ấy nói và phát âm từng từ như thế nào?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_20",
+                "role": "answer",
+                "en": "She speaks up with clear volume and pronounces every word in a steady, distinct tone!",
+                "vi": "Cô nói to rõ âm lượng và phát âm từng từ với giọng vững vàng, rành mạch!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_21",
+                "role": "story",
+                "en": "She keeps tall posture, holds up one clear photo to highlight her idea, and only glances briefly at her notes. Her natural gestures bring out an engaging story that conveys her message well, and listeners nod as her confident gaze sweeps the room.",
+                "vi": "Cô giữ tư thế đứng thẳng, giơ lên một bức ảnh rõ nét để nhấn mạnh ý chính và chỉ liếc nhanh ghi chú. Cử chỉ tự nhiên của cô làm nổi bật câu chuyện lôi cuốn truyền đạt trọn thông điệp, khiến khán giả gật đầu khi ánh nhìn tự tin của cô lướt khắp phòng.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_22",
+                "role": "question",
+                "en": "What does Linh hold up to highlight her idea?",
+                "vi": "Linh giơ thứ gì lên để nhấn mạnh ý tưởng của mình?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_23",
+                "role": "answer",
+                "en": "One clear photo! She holds up one clear photo and only glances briefly at her notes.",
+                "vi": "Một bức ảnh rõ nét! Cô giơ một bức ảnh rõ nét lên và chỉ liếc nhanh ghi chú.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_24",
+                "role": "question",
+                "en": "Do the listeners fall asleep during her engaging story?",
+                "vi": "Khán giả có ngủ gật trong lúc cô kể câu chuyện lôi cuốn không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_25",
+                "role": "answer",
+                "en": "Not at all! Listeners nod in agreement because her natural gestures bring out an engaging story!",
+                "vi": "Chẳng hề! Khán giả gật đầu đồng tình vì cử chỉ tự nhiên của cô làm câu chuyện thật lôi cuốn!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_26",
+                "role": "story",
+                "en": "Linh gets through every section smoothly with a fluent flow and emphasizes her main takeaway. When curious guests raise their hands, she calls out each person warmly, clarifies one step, responds with helpful examples, and smiles to conclude her talk.",
+                "vi": "Linh hoàn thành trọn vẹn từng phần một cách trôi chảy với mạch nói lưu loát và nhấn mạnh thông điệp cốt lõi. Khi những vị khách tò mò giơ tay, cô vui vẻ gọi tên từng người, làm rõ một bước, phản hồi bằng ví dụ hữu ích rồi mỉm cười khép lại bài nói.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_27",
+                "role": "question",
+                "en": "Does Linh get through every section smoothly?",
+                "vi": "Linh có hoàn thành trọn vẹn từng phần một cách suôn sẻ không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_28",
+                "role": "answer",
+                "en": "Yes! She gets through every section smoothly with a fluent flow.",
+                "vi": "Có! Cô hoàn thành trọn vẹn từng phần rất suôn sẻ với mạch nói lưu loát.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_29",
+                "role": "question",
+                "en": "What does she do when curious guests raise their hands?",
+                "vi": "Cô ấy làm gì khi những vị khách tò mò giơ tay?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_30",
+                "role": "answer",
+                "en": "She calls out each person warmly, clarifies one step, and responds with helpful examples!",
+                "vi": "Cô vui vẻ gọi tên từng người, làm rõ một bước và phản hồi bằng những ví dụ hữu ích!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_31",
+                "role": "story",
+                "en": "Warm applause fills the hall while Lan claps the loudest! Afterwards, Linh gives out short summary cards for guests to fill out feedback, receives kind compliments and praise, and feels truly proud of overcoming her fear to reach a big personal growth milestone!",
+                "vi": "Tràng pháo tay ấm áp vang khắp hội trường trong khi Lan vỗ tay to nhất! Sau đó, Linh phát những thẻ tóm tắt ngắn để khách điền góp ý, đón nhận bao lời khen chân thành và thấy thật tự hào vì đã vượt qua nỗi sợ để chạm cột mốc trưởng thành lớn!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_32",
+                "role": "question",
+                "en": "Why does Linh feel truly proud after receiving warm applause and compliments?",
+                "vi": "Vì sao Linh cảm thấy thật tự hào sau khi nhận tràng pháo tay ấm áp và nhiều lời khen?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_33",
+                "role": "answer",
+                "en": "Because she overcame her fear and reached a big personal growth milestone! Brilliant job!",
+                "vi": "Vì cô ấy đã vượt qua nỗi sợ và chạm tới cột mốc trưởng thành lớn! Xuất sắc lắm!",
+                "start": 0,
+                "end": 0
+            }
+        ],
+        "storyDurationSec": 0,
+        "qaDurationSec": 0,
+        "povs": [
+            {
+                "key": "present",
+                "label": "Hiện tại",
+                "badge": "Thói quen",
+                "timeMarker": "Every quarter",
+                "grammarNote": "Hiện tại đơn • Động từ thêm -s/-es với ngôi She/Linh và Nam",
+                "useDefaultStory": true
+            },
+            {
+                "key": "past",
+                "label": "Quá khứ",
+                "badge": "Thứ Sáu trước",
+                "timeMarker": "Last Friday",
+                "grammarNote": "Quá khứ đơn • Động từ chia V2/V-ed (wrote, went, held, stood, spoke, brought, got, gave...)",
+                "audioReady": false,
+                "audio": "./audio/ministories/w11_pov_past.mp3",
+                "durationSec": 0,
+                "segments": [
+                    {
+                        "id": "p1",
+                        "role": "story",
+                        "en": "Last Friday, Linh wrote a short speech with a clear outline and went over her script aloud in front of the mirror. She dressed up in a formal white shirt and rehearsed until her slides looked truly polished.",
+                        "vi": "Thứ Sáu trước, Linh đã viết bài phát biểu ngắn có dàn ý rõ ràng và ôn kỹ kịch bản thành tiếng trước gương. Cô mặc áo sơ mi trắng trang trọng rồi tập dượt đến khi trang chiếu thật chỉn chu.",
+                        "changes": [
+                            "Last Friday",
+                            "wrote",
+                            "went over",
+                            "dressed up",
+                            "rehearsed",
+                            "looked"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p2",
+                        "role": "story",
+                        "en": "Because she was naturally shy, seeing a big audience near the bright stage made her feel frightened under pressure. Her palms turned cold, her hands trembled, and she held back worry, afraid her mind would go blank and make her drop out!",
+                        "vi": "Vì vốn tính nhút nhát, nhìn thấy đông khán giả quanh sân khấu khiến cô thấy sợ hãi dưới áp lực. Lòng bàn tay cô lạnh ngắt, đôi tay run rẩy và cô cố kìm nỗi lo, sợ đầu óc trống rỗng khiến mình rút lui!",
+                        "changes": [
+                            "was",
+                            "made",
+                            "turned",
+                            "trembled",
+                            "held back",
+                            "would go"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p3",
+                        "role": "story",
+                        "en": "Thankfully, Linh relied on Nam for calm advice and figured on her friends' warm support in the front row. Nam reassured her with one simple tip: inhale slowly, exhale tension, find a familiar smile, and step forward with courage.",
+                        "vi": "May thay, Linh đã tin tưởng lời khuyên điềm tĩnh của Nam và trông cậy vào sự ủng hộ ấm áp của bạn bè ở hàng đầu. Nam trấn an cô bằng một mẹo nhỏ: hít chậm, thở ra căng thẳng, tìm một nụ cười thân quen và bước lên đầy can đảm.",
+                        "changes": [
+                            "relied on",
+                            "figured on",
+                            "reassured"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p4",
+                        "role": "story",
+                        "en": "When the host announced her name, Linh stood up and calmly approached the wooden podium under the spotlight. She smiled to greet the hall, spoke up with clear volume, and pronounced every word in a steady, distinct tone.",
+                        "vi": "Khi người dẫn chương trình xướng tên, Linh đã đứng dậy và bình tĩnh tiến đến bục gỗ dưới ánh đèn sân khấu. Cô mỉm cười chào hội trường, nói to rõ và phát âm từng từ với giọng điệu vững vàng, rành mạch.",
+                        "changes": [
+                            "announced",
+                            "stood up",
+                            "approached",
+                            "smiled",
+                            "spoke up",
+                            "pronounced"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p5",
+                        "role": "story",
+                        "en": "She kept tall posture, held up one clear photo to highlight her idea, and only glanced briefly at her notes. Her natural gestures brought out an engaging story that conveyed her message well, and listeners nodded as her confident gaze swept the room.",
+                        "vi": "Cô giữ tư thế thẳng, giơ một bức ảnh rõ nét để nhấn mạnh ý chính và chỉ liếc nhanh ghi chú. Cử chỉ tự nhiên của cô đã làm nổi bật câu chuyện lôi cuốn truyền đạt trọn thông điệp, khiến khán giả gật đầu theo ánh nhìn tự tin của cô.",
+                        "changes": [
+                            "kept",
+                            "held up",
+                            "glanced",
+                            "brought out",
+                            "conveyed",
+                            "nodded",
+                            "swept"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p6",
+                        "role": "story",
+                        "en": "Linh got through every section smoothly with a fluent flow and emphasized her main takeaway. When curious guests raised their hands, she called out each person warmly, clarified one step, responded with helpful examples, and smiled to conclude her talk.",
+                        "vi": "Linh đã hoàn thành từng phần trôi chảy với mạch nói lưu loát và nhấn mạnh thông điệp chính. Khi khách tò mò giơ tay, cô vui vẻ gọi tên từng người, làm rõ một bước, phản hồi bằng ví dụ hữu ích rồi mỉm cười khép lại bài nói.",
+                        "changes": [
+                            "got through",
+                            "emphasized",
+                            "raised",
+                            "called out",
+                            "clarified",
+                            "responded",
+                            "smiled"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p7",
+                        "role": "story",
+                        "en": "Warm applause filled the hall while Lan clapped the loudest! Afterwards, Linh gave out short summary cards for guests to fill out feedback, received kind compliments and praise, and felt truly proud of overcoming her fear to reach a big personal growth milestone!",
+                        "vi": "Tràng pháo tay ấm áp đã vang khắp hội trường trong khi Lan vỗ tay to nhất! Sau đó, Linh phát thẻ tóm tắt để khách điền góp ý, nhận bao lời khen chân thành và thấy thật tự hào khi vượt qua nỗi sợ để chạm cột mốc trưởng thành lớn!",
+                        "changes": [
+                            "filled",
+                            "clapped",
+                            "gave out",
+                            "received",
+                            "felt"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    }
+                ]
+            },
+            {
+                "key": "future",
+                "label": "Tương lai",
+                "badge": "Tháng tới",
+                "timeMarker": "Next month",
+                "grammarNote": "Tương lai đơn • will + động từ nguyên mẫu",
+                "audioReady": false,
+                "audio": "./audio/ministories/w11_pov_future.mp3",
+                "durationSec": 0,
+                "segments": [
+                    {
+                        "id": "f1",
+                        "role": "story",
+                        "en": "Next month, Linh will write a short speech with a clear outline and go over her script aloud in front of the mirror. She will dress up in a formal white shirt and rehearse until her slides look truly polished.",
+                        "vi": "Tháng tới, Linh sẽ viết bài phát biểu ngắn có dàn ý rõ ràng và ôn kỹ kịch bản thành tiếng trước gương. Cô sẽ mặc áo sơ mi trắng trang trọng rồi tập dượt đến khi trang chiếu thật chỉn chu.",
+                        "changes": [
+                            "Next month",
+                            "will write",
+                            "go over",
+                            "will dress up",
+                            "rehearse"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f2",
+                        "role": "story",
+                        "en": "Because she is naturally shy, seeing a big audience near the bright stage will make her feel frightened under pressure. Her palms will turn cold, her hands will tremble, and she will hold back worry, afraid her mind might go blank and make her drop out!",
+                        "vi": "Vì vốn tính nhút nhát, nhìn thấy đông khán giả quanh sân khấu sẽ khiến cô thấy sợ hãi dưới áp lực. Lòng bàn tay cô sẽ lạnh ngắt, đôi tay sẽ run và cô sẽ cố kìm nỗi lo, sợ đầu óc trống rỗng khiến mình rút lui!",
+                        "changes": [
+                            "will make",
+                            "will turn",
+                            "will tremble",
+                            "will hold back"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f3",
+                        "role": "story",
+                        "en": "Thankfully, Linh will rely on Nam for calm advice and figure on her friends' warm support in the front row. Nam will reassure her with one simple tip: inhale slowly, exhale tension, find a familiar smile, and step forward with courage.",
+                        "vi": "May thay, Linh sẽ tin tưởng lời khuyên điềm tĩnh của Nam và trông cậy vào sự ủng hộ của bạn bè ở hàng đầu. Nam sẽ trấn an cô bằng một mẹo nhỏ: hít chậm, thở ra căng thẳng, tìm một nụ cười thân quen và bước lên đầy can đảm.",
+                        "changes": [
+                            "will rely on",
+                            "figure on",
+                            "will reassure"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f4",
+                        "role": "story",
+                        "en": "When the host announces her name, Linh will stand up and calmly approach the wooden podium under the spotlight. She will smile to greet the hall, speak up with clear volume, and pronounce every word in a steady, distinct tone.",
+                        "vi": "Khi người dẫn chương trình xướng tên, Linh sẽ đứng dậy và bình tĩnh tiến đến bục gỗ dưới ánh đèn sân khấu. Cô sẽ mỉm cười chào hội trường, nói to rõ và phát âm từng từ với giọng điệu vững vàng, rành mạch.",
+                        "changes": [
+                            "will stand up",
+                            "approach",
+                            "will smile",
+                            "speak up",
+                            "pronounce"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f5",
+                        "role": "story",
+                        "en": "She will keep tall posture, hold up one clear photo to highlight her idea, and only glance briefly at her notes. Her natural gestures will bring out an engaging story that conveys her message well, and listeners will nod as her confident gaze sweeps the room.",
+                        "vi": "Cô sẽ giữ tư thế thẳng, giơ một bức ảnh rõ nét để nhấn mạnh ý chính và chỉ liếc nhanh ghi chú. Cử chỉ tự nhiên sẽ làm nổi bật câu chuyện lôi cuốn truyền đạt trọn thông điệp, và khán giả sẽ gật đầu theo ánh nhìn tự tin của cô.",
+                        "changes": [
+                            "will keep",
+                            "hold up",
+                            "glance",
+                            "will bring out",
+                            "will nod"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f6",
+                        "role": "story",
+                        "en": "Linh will get through every section smoothly with a fluent flow and emphasize her main takeaway. When curious guests raise their hands, she will call out each person warmly, clarify one step, respond with helpful examples, and smile to conclude her talk.",
+                        "vi": "Linh sẽ hoàn thành từng phần trôi chảy với mạch nói lưu loát và nhấn mạnh thông điệp chính. Khi khách tò mò giơ tay, cô sẽ vui vẻ gọi tên từng người, làm rõ một bước, phản hồi bằng ví dụ hữu ích rồi mỉm cười khép lại bài nói.",
+                        "changes": [
+                            "will get through",
+                            "emphasize",
+                            "will call out",
+                            "clarify",
+                            "respond",
+                            "smile"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f7",
+                        "role": "story",
+                        "en": "Warm applause will fill the hall while Lan claps the loudest! Afterwards, Linh will give out short summary cards for guests to fill out feedback, receive kind compliments and praise, and feel truly proud of overcoming her fear to reach a big personal growth milestone!",
+                        "vi": "Tràng pháo tay ấm áp sẽ vang khắp hội trường trong khi Lan vỗ tay to nhất! Sau đó, Linh sẽ phát thẻ tóm tắt để khách điền góp ý, nhận bao lời khen chân thành và thấy thật tự hào khi vượt qua nỗi sợ để chạm cột mốc trưởng thành lớn!",
+                        "changes": [
+                            "will fill",
+                            "will give out",
+                            "receive",
+                            "feel"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ms_warmup_week_12",
+        "attachTo": "warmup_week_12",
+        "week": 12,
+        "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+        "voiceName": "George (British, Male)",
+        "title": "Alex's Hanoi Street Food & Egg Coffee Adventure",
+        "titleVi": "Chuyến khám phá bún chả & Cà phê trứng Hà Nội của Alex",
+        "subtitle": "Tổng ôn phản xạ Ngày 78–84 • 28 từ cốt lõi & 14 Phrasal Verbs",
+        "level": "B1",
+        "isPro": false,
+        "audioReady": false,
+        "audioMainStory": "./audio/ministories/w12_story.mp3",
+        "audioListenAnswer": "./audio/ministories/w12_qa.mp3",
+        "pauseAfterQuestionSec": 3.0,
+        "targetWords": [
+            {
+                "term": "ask out",
+                "vi": "mời đi ăn, rủ đi chơi",
+                "ipa": "/æsk aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "authentic",
+                "vi": "chuẩn vị, chính gốc",
+                "ipa": "/ɔːˈθentɪk/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "cuisine",
+                "vi": "ẩm thực",
+                "ipa": "/kwɪˈziːn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "come along",
+                "vi": "đi cùng",
+                "ipa": "/kʌm əˈlɔːŋ/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "take out",
+                "vi": "dẫn đi ăn ngoài, mời đi chơi",
+                "ipa": "/teɪk aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "alley",
+                "vi": "con ngõ nhỏ, hẻm nhỏ",
+                "ipa": "/ˈæli/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "specialty",
+                "vi": "món đặc sản",
+                "ipa": "/ˈspeʃəlti/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "stool",
+                "vi": "ghế đẩu (ghế nhựa thấp)",
+                "ipa": "/stuːl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "vendor",
+                "vi": "người bán hàng (quán nhỏ)",
+                "ipa": "/ˈvendər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "come from",
+                "vi": "đến từ, xuất thân từ",
+                "ipa": "/kʌm frʌm/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "grow up",
+                "vi": "lớn lên, trưởng thành",
+                "ipa": "/ɡroʊ ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "culture",
+                "vi": "văn hóa",
+                "ipa": "/ˈkʌltʃər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "hospitality",
+                "vi": "lòng hiếu khách",
+                "ipa": "/ˌhɑːspɪˈtæləti/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "grill",
+                "vi": "nướng (trên vỉ than)",
+                "ipa": "/ɡrɪl/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "charcoal",
+                "vi": "than hoa, than củi",
+                "ipa": "/ˈtʃɑːrkoʊl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "aroma",
+                "vi": "hương thơm ngào ngạt",
+                "ipa": "/əˈroʊmə/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "bring in",
+                "vi": "bưng ra, mang vào phục vụ",
+                "ipa": "/brɪŋ ɪn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "tender",
+                "vi": "mềm (thịt chín mềm ngon)",
+                "ipa": "/ˈtendər/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "dip",
+                "vi": "chấm, nhúng (vào nước chấm)",
+                "ipa": "/dɪp/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "show off",
+                "vi": "trổ tài, thể hiện",
+                "ipa": "/ʃoʊ ɔːf/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "utensil",
+                "vi": "dụng cụ ăn uống",
+                "ipa": "/juːˈtensl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "clumsy",
+                "vi": "vụng về, lóng ngóng",
+                "ipa": "/ˈklʌmzi/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "slip",
+                "vi": "trượt, tuột khỏi tay",
+                "ipa": "/slɪp/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "demonstrate",
+                "vi": "làm mẫu, hướng dẫn trực tiếp",
+                "ipa": "/ˈdemənstreɪt/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "think of",
+                "vi": "nghĩ về, cảm nhận về",
+                "ipa": "/θɪŋk əv/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "mouthwatering",
+                "vi": "ngon chảy nước miếng, cực hấp dẫn",
+                "ipa": "/ˈmaʊθwɔːtərɪŋ/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "give away",
+                "vi": "để lộ ra (cảm xúc, bí mật)",
+                "ipa": "/ɡɪv əˈweɪ/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "savory",
+                "vi": "đậm đà, mặn mà (món mặn)",
+                "ipa": "/ˈseɪvəri/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "crunchy",
+                "vi": "giòn rụm, giòn tan",
+                "ipa": "/ˈkrʌntʃi/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "obsessed",
+                "vi": "mê mẩn, phát cuồng vì",
+                "ipa": "/əbˈsest/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "drip",
+                "vi": "nhỏ giọt (cà phê phin)",
+                "ipa": "/drɪp/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "foam",
+                "vi": "lớp bọt kem",
+                "ipa": "/foʊm/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "creamy",
+                "vi": "béo ngậy, mịn như kem",
+                "ipa": "/ˈkriːmi/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "savor",
+                "vi": "thưởng thức chậm rãi, nhâm nhi",
+                "ipa": "/ˈseɪvər/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "take away",
+                "vi": "mua mang đi",
+                "ipa": "/teɪk əˈweɪ/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "hurry back",
+                "vi": "vội quay trở về",
+                "ipa": "/ˈhɜːri bæk/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "take apart",
+                "vi": "tháo rời, tách ra xem kỹ",
+                "ipa": "/teɪk əˈpɑːrt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "filter",
+                "vi": "phin lọc, bộ lọc",
+                "ipa": "/ˈfɪltər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "brew",
+                "vi": "pha (cà phê, trà)",
+                "ipa": "/bruː/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "take up",
+                "vi": "bắt đầu (một sở thích mới)",
+                "ipa": "/teɪk ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "passion",
+                "vi": "niềm đam mê",
+                "ipa": "/ˈpæʃn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "give back",
+                "vi": "đền đáp lại, chia sẻ lại",
+                "ipa": "/ɡɪv bæk/",
+                "pos": "phr.v",
+                "type": "pv"
+            }
+        ],
+        "storySegments": [
+            {
+                "id": "s1",
+                "role": "story",
+                "en": "Whenever Alex visits Hanoi, Lan and Nam ask him out to explore authentic local cuisine. He happily comes along as they take him out through a lively, bustling alley to recommend their favorite specialty: bun cha!",
+                "vi": "Mỗi khi Alex ghé Hà Nội, Lan và Nam lại mời anh đi khám phá ẩm thực địa phương chuẩn vị. Anh vui vẻ đi cùng khi họ dẫn anh xuyên qua một con ngõ nhộn nhịp để giới thiệu món đặc sản yêu thích: bún chả!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s2",
+                "role": "story",
+                "en": "Alex sits on a tiny blue plastic stool while the friendly vendor greets them warmly. He loves sharing where he comes from and how he grew up, and he truly appreciates the fascinating sidewalk culture, local customs, and warm hospitality.",
+                "vi": "Alex ngồi xuống chiếc ghế nhựa thấp màu xanh trong lúc cô chủ quán thân thiện niềm nở chào đón. Anh thích kể về nơi mình xuất thân và tuổi thơ lớn lên, đồng thời vô cùng trân trọng văn hóa vỉa hè lôi cuốn, tập quán địa phương và lòng hiếu khách ấm áp.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s3",
+                "role": "story",
+                "en": "Right by the entrance, cooks grill fresh pork over hot charcoal until a rich, smoky aroma fills the street. The staff brings in generous portions of tender meat, fresh herbs, and pickled papaya, and Lan shows Alex how to dip soft noodles into the broth.",
+                "vi": "Ngay cạnh lối vào, đầu bếp nướng thịt heo tươi trên than hoa rực hồng tới khi mùi khói thơm ngào ngạt lan khắp phố. Nhân viên bưng ra những suất thịt mềm đầy đặn, rau thơm tươi cùng đu đủ muối chua ngọt, rồi Lan chỉ Alex cách nhúng bún mềm vào nước chấm.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s4",
+                "role": "story",
+                "en": "Alex politely refuses a fork because he wants to show off his chopstick skills with the local utensil! At first his grip feels awkward, his clumsy fingers struggle to pinch the slippery noodles, and they slip right back into his bowl while Nam patiently demonstrates and Lan watches amused.",
+                "vi": "Alex lịch sự từ chối dùng dĩa vì muốn trổ tài cầm đũa theo dụng cụ bản địa! Lúc đầu cách cầm hơi gượng gạo, mấy ngón tay lóng ngóng loay hoay gắp sợi bún trơn tuột rơi ngược lại vào bát trong khi Nam kiên nhẫn làm mẫu còn Lan nhìn cười thích thú.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s5",
+                "role": "story",
+                "en": "When Nam asks what he thinks of the mouthwatering food, Alex's wide smile immediately gives away his pure delight! The savory, tangy, mildly spicy broth and crunchy spring rolls satisfy his hunger so well that he becomes obsessed and craves bun cha every weekend.",
+                "vi": "Khi Nam hỏi anh cảm thấy món ăn hấp dẫn này thế nào, nụ cười tươi của Alex lập tức để lộ niềm thích thú trọn vẹn! Nước chấm đậm đà chua dịu hơi cay nhẹ cùng nem rán giòn rụm thỏa mãn cơn đói đến mức anh mê mẩn và cuối tuần nào cũng thèm bún chả.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s6",
+                "role": "story",
+                "en": "Next, they visit Uncle Hung's cafe to try hot egg coffee, where strong dark coffee drips slowly beneath velvety, creamy foam made from whipped egg yolk. Alex gently swirls the rich layer, savors every sip like a warm dessert, and even buys a cup to take away before he hurries back home.",
+                "vi": "Tiếp đó, họ ghé quán chú Hùng thử cà phê trứng nóng, nơi cà phê đen đậm nhỏ giọt chậm rãi bên dưới lớp bọt kem mịn béo đánh từ lòng đỏ trứng. Alex khẽ khuấy đều lớp kem đậm đà, nhâm nhi từng ngụm như món tráng miệng ấm áp rồi mua thêm một ly mang đi trước khi vội quay về nhà.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "s7",
+                "role": "story",
+                "en": "Inspired by the unique taste, Alex takes apart his new silver phin filter to study the brewing technique and smells freshly roasted beans with sweet condensed milk. He decides to take up Vietnamese coffee brewing as a new passion, determined to master egg coffee and give back by brewing a cup for his friends!",
+                "vi": "Được truyền cảm hứng bởi hương vị độc đáo, Alex tháo rời chiếc phin bạc mới để tìm hiểu kỹ thuật pha và ngửi hạt cà phê mới rang cùng sữa đặc ngọt ngào. Anh quyết định bắt đầu niềm đam mê pha cà phê Việt, quyết tâm làm chủ món cà phê trứng để tự tay pha đáp lễ bạn bè!",
+                "start": 0,
+                "end": 0
+            }
+        ],
+        "qaSegments": [
+            {
+                "id": "qa_01",
+                "role": "story",
+                "en": "Whenever Alex visits Hanoi, Lan and Nam ask him out to explore authentic local cuisine. He happily comes along as they take him out through a lively, bustling alley to recommend their favorite specialty: bun cha!",
+                "vi": "Mỗi khi Alex ghé Hà Nội, Lan và Nam lại mời anh đi khám phá ẩm thực địa phương chuẩn vị. Anh vui vẻ đi cùng khi họ dẫn anh xuyên qua một con ngõ nhộn nhịp để giới thiệu món đặc sản yêu thích: bún chả!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_02",
+                "role": "question",
+                "en": "What do Lan and Nam ask Alex out to explore in Hanoi?",
+                "vi": "Lan và Nam mời Alex ra ngoài khám phá điều gì ở Hà Nội?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_03",
+                "role": "answer",
+                "en": "Authentic local cuisine! They take him out through a lively alley to recommend bun cha.",
+                "vi": "Ẩm thực địa phương chuẩn vị! Họ dẫn anh qua con ngõ nhộn nhịp để giới thiệu món bún chả.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_04",
+                "role": "question",
+                "en": "Do they take him to a quiet space station on the moon?",
+                "vi": "Họ có dẫn anh tới một trạm không gian yên tĩnh trên mặt trăng không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_05",
+                "role": "answer",
+                "en": "Haha, no! They take him through a lively, bustling alley for Hanoi's favorite specialty: bun cha!",
+                "vi": "Haha, không! Họ dẫn anh xuyên qua một con ngõ nhộn nhịp để ăn món đặc sản bún chả Hà Nội!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_06",
+                "role": "story",
+                "en": "Alex sits on a tiny blue plastic stool while the friendly vendor greets them warmly. He loves sharing where he comes from and how he grew up, and he truly appreciates the fascinating sidewalk culture, local customs, and warm hospitality.",
+                "vi": "Alex ngồi xuống chiếc ghế nhựa thấp màu xanh trong lúc cô chủ quán thân thiện niềm nở chào đón. Anh thích kể về nơi mình xuất thân và tuổi thơ lớn lên, đồng thời vô cùng trân trọng văn hóa vỉa hè lôi cuốn, tập quán địa phương và lòng hiếu khách ấm áp.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_07",
+                "role": "question",
+                "en": "What does Alex sit on at the street food shop?",
+                "vi": "Alex ngồi lên cái gì tại quán ăn đường phố?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_08",
+                "role": "answer",
+                "en": "A tiny blue plastic stool! And the friendly vendor greets them warmly.",
+                "vi": "Một chiếc ghế nhựa thấp màu xanh! Và cô chủ quán thân thiện chào đón họ nồng nhiệt.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_09",
+                "role": "question",
+                "en": "Does Alex appreciate the sidewalk culture and warm hospitality?",
+                "vi": "Alex có trân trọng văn hóa vỉa hè và lòng hiếu khách ấm áp không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_10",
+                "role": "answer",
+                "en": "Yes! He truly appreciates the fascinating sidewalk culture, local customs, and warm hospitality.",
+                "vi": "Có! Anh vô cùng trân trọng văn hóa vỉa hè lôi cuốn, tập quán địa phương và lòng hiếu khách ấm áp.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_11",
+                "role": "story",
+                "en": "Right by the entrance, cooks grill fresh pork over hot charcoal until a rich, smoky aroma fills the street. The staff brings in generous portions of tender meat, fresh herbs, and pickled papaya, and Lan shows Alex how to dip soft noodles into the broth.",
+                "vi": "Ngay cạnh lối vào, đầu bếp nướng thịt heo tươi trên than hoa rực hồng tới khi mùi khói thơm ngào ngạt lan khắp phố. Nhân viên bưng ra những suất thịt mềm đầy đặn, rau thơm tươi cùng đu đủ muối chua ngọt, rồi Lan chỉ Alex cách nhúng bún mềm vào nước chấm.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_12",
+                "role": "question",
+                "en": "How do the cooks prepare the fresh pork by the entrance?",
+                "vi": "Đầu bếp chế biến thịt heo tươi ngay lối vào bằng cách nào?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_13",
+                "role": "answer",
+                "en": "They grill fresh pork over hot charcoal until a rich, smoky aroma fills the street!",
+                "vi": "Họ nướng thịt heo tươi trên than hoa rực hồng tới khi hương khói thơm ngào ngạt lan khắp phố!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_14",
+                "role": "question",
+                "en": "What does Lan show Alex how to do with the soft noodles?",
+                "vi": "Lan chỉ cho Alex làm gì với những sợi bún mềm?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_15",
+                "role": "answer",
+                "en": "How to dip them into the warm broth along with tender meat and fresh herbs!",
+                "vi": "Cách nhúng bún vào bát nước chấm ấm cùng thịt mềm và rau thơm tươi!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_16",
+                "role": "story",
+                "en": "Alex politely refuses a fork because he wants to show off his chopstick skills with the local utensil! At first his grip feels awkward, his clumsy fingers struggle to pinch the slippery noodles, and they slip right back into his bowl while Nam patiently demonstrates and Lan watches amused.",
+                "vi": "Alex lịch sự từ chối dùng dĩa vì muốn trổ tài cầm đũa theo dụng cụ bản địa! Lúc đầu cách cầm hơi gượng gạo, mấy ngón tay lóng ngóng loay hoay gắp sợi bún trơn tuột rơi ngược lại vào bát trong khi Nam kiên nhẫn làm mẫu còn Lan nhìn cười thích thú.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_17",
+                "role": "question",
+                "en": "Why does Alex politely refuse a fork?",
+                "vi": "Tại sao Alex lịch sự từ chối dùng dĩa?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_18",
+                "role": "answer",
+                "en": "Because he wants to show off his chopstick skills with the local utensil!",
+                "vi": "Vì anh ấy muốn trổ tài cầm đũa theo dụng cụ ăn uống địa phương!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_19",
+                "role": "question",
+                "en": "Do the slippery noodles stay easily on his chopsticks at first?",
+                "vi": "Lúc đầu những sợi bún trơn có dễ nằm gọn trên đôi đũa của anh ấy không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_20",
+                "role": "answer",
+                "en": "Haha, no! They slip right back into his bowl while Nam patiently demonstrates!",
+                "vi": "Haha, không! Chúng tuột rơi ngược lại vào bát trong lúc Nam kiên nhẫn làm mẫu!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_21",
+                "role": "story",
+                "en": "When Nam asks what he thinks of the mouthwatering food, Alex's wide smile immediately gives away his pure delight! The savory, tangy, mildly spicy broth and crunchy spring rolls satisfy his hunger so well that he becomes obsessed and craves bun cha every weekend.",
+                "vi": "Khi Nam hỏi anh cảm thấy món ăn hấp dẫn này thế nào, nụ cười tươi của Alex lập tức để lộ niềm thích thú trọn vẹn! Nước chấm đậm đà chua dịu hơi cay nhẹ cùng nem rán giòn rụm thỏa mãn cơn đói đến mức anh mê mẩn và cuối tuần nào cũng thèm bún chả.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_22",
+                "role": "question",
+                "en": "What immediately gives away Alex's pure delight?",
+                "vi": "Điều gì lập tức để lộ niềm thích thú trọn vẹn của Alex?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_23",
+                "role": "answer",
+                "en": "His wide smile! Alex's wide smile immediately gives away his pure delight.",
+                "vi": "Nụ cười rạng rỡ của anh! Nụ cười tươi lập tức để lộ niềm thích thú trọn vẹn của Alex.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_24",
+                "role": "question",
+                "en": "Does he dislike the savory broth and crunchy spring rolls?",
+                "vi": "Anh ấy có không thích nước chấm đậm đà và nem rán giòn rụm không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_25",
+                "role": "answer",
+                "en": "Not at all! He becomes obsessed and craves bun cha every weekend!",
+                "vi": "Chẳng hề! Anh ấy mê mẩn và cuối tuần nào cũng thèm bún chả!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_26",
+                "role": "story",
+                "en": "Next, they visit Uncle Hung's cafe to try hot egg coffee, where strong dark coffee drips slowly beneath velvety, creamy foam made from whipped egg yolk. Alex gently swirls the rich layer, savors every sip like a warm dessert, and even buys a cup to take away before he hurries back home.",
+                "vi": "Tiếp đó, họ ghé quán chú Hùng thử cà phê trứng nóng, nơi cà phê đen đậm nhỏ giọt chậm rãi bên dưới lớp bọt kem mịn béo đánh từ lòng đỏ trứng. Alex khẽ khuấy đều lớp kem đậm đà, nhâm nhi từng ngụm như món tráng miệng ấm áp rồi mua thêm một ly mang đi trước khi vội quay về nhà.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_27",
+                "role": "question",
+                "en": "What is the velvety, creamy foam on top of egg coffee made from?",
+                "vi": "Lớp bọt kem mịn béo trên mặt cà phê trứng được làm từ gì?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_28",
+                "role": "answer",
+                "en": "Whipped egg yolk! And Alex savors every sip like a warm dessert.",
+                "vi": "Lòng đỏ trứng đánh bông! Và Alex nhâm nhi từng ngụm như một món tráng miệng ấm áp.",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_29",
+                "role": "question",
+                "en": "Does he buy an extra cup to take away before he hurries back home?",
+                "vi": "Anh ấy có mua thêm một ly mang đi trước khi vội về nhà không?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_30",
+                "role": "answer",
+                "en": "Yes! He loves it so much that he buys a cup to take away before hurrying back home!",
+                "vi": "Có! Anh thích đến mức mua thêm một ly mang đi trước khi vội quay về nhà!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_31",
+                "role": "story",
+                "en": "Inspired by the unique taste, Alex takes apart his new silver phin filter to study the brewing technique and smells freshly roasted beans with sweet condensed milk. He decides to take up Vietnamese coffee brewing as a new passion, determined to master egg coffee and give back by brewing a cup for his friends!",
+                "vi": "Được truyền cảm hứng bởi hương vị độc đáo, Alex tháo rời chiếc phin bạc mới để tìm hiểu kỹ thuật pha và ngửi hạt cà phê mới rang cùng sữa đặc ngọt ngào. Anh quyết định bắt đầu niềm đam mê pha cà phê Việt, quyết tâm làm chủ món cà phê trứng để tự tay pha đáp lễ bạn bè!",
+                "start": 0,
+                "end": 0
+            },
+            {
+                "id": "qa_32",
+                "role": "question",
+                "en": "What new passion does Alex decide to take up?",
+                "vi": "Alex quyết định bắt đầu niềm đam mê mới nào?",
+                "pauseAfter": 3.0,
+                "start": 0,
+                "end": 0,
+                "pauseEnd": 0
+            },
+            {
+                "id": "qa_33",
+                "role": "answer",
+                "en": "Vietnamese coffee brewing! He wants to master egg coffee and give back by brewing a cup for his friends! Wonderful job!",
+                "vi": "Pha cà phê Việt Nam! Anh muốn làm chủ món cà phê trứng và tự tay pha đáp lễ bạn bè! Tuyệt vời lắm!",
+                "start": 0,
+                "end": 0
+            }
+        ],
+        "storyDurationSec": 0,
+        "qaDurationSec": 0,
+        "povs": [
+            {
+                "key": "present",
+                "label": "Hiện tại",
+                "badge": "Thói quen",
+                "timeMarker": "Whenever Alex visits Hanoi",
+                "grammarNote": "Hiện tại đơn • Động từ thêm -s/-es với ngôi He/She (Alex, Lan, Nam)",
+                "useDefaultStory": true
+            },
+            {
+                "key": "past",
+                "label": "Quá khứ",
+                "badge": "Tối thứ Sáu trước",
+                "timeMarker": "Last Friday evening",
+                "grammarNote": "Quá khứ đơn • Động từ chia V2/V-ed (came, took, sat, brought, gave, became, bought...)",
+                "audioReady": false,
+                "audio": "./audio/ministories/w12_pov_past.mp3",
+                "durationSec": 0,
+                "segments": [
+                    {
+                        "id": "p1",
+                        "role": "story",
+                        "en": "Last Friday evening, Lan and Nam asked Alex out to explore authentic local cuisine. He happily came along as they took him out through a lively, bustling alley to recommend their favorite specialty: bun cha!",
+                        "vi": "Tối thứ Sáu trước, Lan và Nam đã mời Alex đi khám phá ẩm thực địa phương chuẩn vị. Anh vui vẻ đi cùng khi họ dẫn anh xuyên qua con ngõ nhộn nhịp để giới thiệu món đặc sản yêu thích: bún chả!",
+                        "changes": [
+                            "Last Friday evening",
+                            "asked",
+                            "came along",
+                            "took"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p2",
+                        "role": "story",
+                        "en": "Alex sat on a tiny blue plastic stool while the friendly vendor greeted them warmly. He loved sharing where he came from and how he grew up, and he truly appreciated the fascinating sidewalk culture, local customs, and warm hospitality.",
+                        "vi": "Alex đã ngồi xuống chiếc ghế nhựa thấp màu xanh trong lúc cô chủ quán niềm nở chào đón. Anh thích kể về quê hương và tuổi thơ lớn lên, đồng thời vô cùng trân trọng văn hóa vỉa hè, tập quán địa phương và lòng hiếu khách ấm áp.",
+                        "changes": [
+                            "sat",
+                            "greeted",
+                            "loved",
+                            "came from",
+                            "appreciated"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p3",
+                        "role": "story",
+                        "en": "Right by the entrance, cooks grilled fresh pork over hot charcoal until a rich, smoky aroma filled the street. The staff brought in generous portions of tender meat, fresh herbs, and pickled papaya, and Lan showed Alex how to dip soft noodles into the broth.",
+                        "vi": "Ngay lối vào, đầu bếp đã nướng thịt heo tươi trên than hoa rực hồng tới khi mùi khói thơm lan khắp phố. Nhân viên bưng ra những suất thịt mềm đầy đặn, rau thơm và đu đủ muối chua ngọt, rồi Lan chỉ Alex cách nhúng bún vào nước chấm.",
+                        "changes": [
+                            "grilled",
+                            "filled",
+                            "brought in",
+                            "showed"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p4",
+                        "role": "story",
+                        "en": "Alex politely refused a fork because he wanted to show off his chopstick skills with the local utensil! At first his grip felt awkward, his clumsy fingers struggled to pinch the slippery noodles, and they slipped right back into his bowl while Nam patiently demonstrated and Lan watched amused.",
+                        "vi": "Alex lịch sự từ chối dùng dĩa vì muốn trổ tài cầm đũa! Lúc đầu tay cầm hơi gượng gạo, mấy ngón tay lóng ngóng loay hoay gắp sợi bún trơn tuột rơi lại vào bát trong khi Nam kiên nhẫn làm mẫu còn Lan nhìn cười thích thú.",
+                        "changes": [
+                            "refused",
+                            "wanted",
+                            "felt",
+                            "struggled",
+                            "slipped",
+                            "demonstrated",
+                            "watched"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p5",
+                        "role": "story",
+                        "en": "When Nam asked what he thought of the mouthwatering food, Alex's wide smile immediately gave away his pure delight! The savory, tangy, mildly spicy broth and crunchy spring rolls satisfied his hunger so well that he became obsessed and craved bun cha every weekend.",
+                        "vi": "Khi Nam hỏi anh thấy món ăn hấp dẫn này thế nào, nụ cười tươi của Alex lập tức để lộ niềm thích thú! Nước chấm đậm đà chua dịu hơi cay cùng nem rán giòn rụm thỏa mãn cơn đói đến mức anh mê mẩn và cuối tuần nào cũng thèm bún chả.",
+                        "changes": [
+                            "asked",
+                            "thought of",
+                            "gave away",
+                            "satisfied",
+                            "became",
+                            "craved"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p6",
+                        "role": "story",
+                        "en": "Next, they visited Uncle Hung's cafe to try hot egg coffee, where strong dark coffee dripped slowly beneath velvety, creamy foam made from whipped egg yolk. Alex gently swirled the rich layer, savored every sip like a warm dessert, and even bought a cup to take away before he hurried back home.",
+                        "vi": "Tiếp đó, họ ghé quán chú Hùng thử cà phê trứng nóng, nơi cà phê đen đậm nhỏ giọt chậm rãi dưới lớp bọt kem mịn béo từ lòng đỏ trứng. Alex khẽ khuấy đều, nhâm nhi từng ngụm như món tráng miệng ấm áp rồi mua thêm một ly mang đi trước khi vội về nhà.",
+                        "changes": [
+                            "visited",
+                            "dripped",
+                            "swirled",
+                            "savored",
+                            "bought",
+                            "hurried back"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "p7",
+                        "role": "story",
+                        "en": "Inspired by the unique taste, Alex took apart his new silver phin filter to study the brewing technique and smelled freshly roasted beans with sweet condensed milk. He decided to take up Vietnamese coffee brewing as a new passion, determined to master egg coffee and give back by brewing a cup for his friends!",
+                        "vi": "Được truyền cảm hứng bởi hương vị độc đáo, Alex đã tháo rời chiếc phin bạc mới để học kỹ thuật pha và ngửi hạt cà phê mới rang cùng sữa đặc. Anh quyết định bắt đầu niềm đam mê pha cà phê Việt, quyết tâm làm chủ cà phê trứng để pha đáp lễ bạn bè!",
+                        "changes": [
+                            "took apart",
+                            "smelled",
+                            "decided"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    }
+                ]
+            },
+            {
+                "key": "future",
+                "label": "Tương lai",
+                "badge": "Tối thứ Sáu tới",
+                "timeMarker": "Next Friday evening",
+                "grammarNote": "Tương lai đơn • will + động từ nguyên mẫu",
+                "audioReady": false,
+                "audio": "./audio/ministories/w12_pov_future.mp3",
+                "durationSec": 0,
+                "segments": [
+                    {
+                        "id": "f1",
+                        "role": "story",
+                        "en": "Next Friday evening, Lan and Nam will ask Alex out to explore authentic local cuisine. He will happily come along as they take him out through a lively, bustling alley to recommend their favorite specialty: bun cha!",
+                        "vi": "Tối thứ Sáu tới, Lan và Nam sẽ mời Alex đi khám phá ẩm thực địa phương chuẩn vị. Anh sẽ vui vẻ đi cùng khi họ dẫn anh xuyên qua con ngõ nhộn nhịp để giới thiệu món đặc sản yêu thích: bún chả!",
+                        "changes": [
+                            "Next Friday evening",
+                            "will ask",
+                            "will happily come along"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f2",
+                        "role": "story",
+                        "en": "Alex will sit on a tiny blue plastic stool while the friendly vendor greets them warmly. He will love sharing where he comes from and how he grew up, and he will truly appreciate the fascinating sidewalk culture, local customs, and warm hospitality.",
+                        "vi": "Alex sẽ ngồi xuống chiếc ghế nhựa thấp màu xanh trong lúc cô chủ quán niềm nở chào đón. Anh sẽ thích kể về quê hương và tuổi thơ lớn lên, đồng thời vô cùng trân trọng văn hóa vỉa hè, tập quán địa phương và lòng hiếu khách ấm áp.",
+                        "changes": [
+                            "will sit",
+                            "will love",
+                            "will truly appreciate"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f3",
+                        "role": "story",
+                        "en": "Right by the entrance, cooks will grill fresh pork over hot charcoal until a rich, smoky aroma fills the street. The staff will bring in generous portions of tender meat, fresh herbs, and pickled papaya, and Lan will show Alex how to dip soft noodles into the broth.",
+                        "vi": "Ngay lối vào, đầu bếp sẽ nướng thịt heo tươi trên than hoa rực hồng tới khi mùi khói thơm lan khắp phố. Nhân viên sẽ bưng ra những suất thịt mềm đầy đặn, rau thơm và đu đủ muối chua ngọt, rồi Lan sẽ chỉ Alex cách nhúng bún vào nước chấm.",
+                        "changes": [
+                            "will grill",
+                            "will bring in",
+                            "will show"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f4",
+                        "role": "story",
+                        "en": "Alex will politely refuse a fork because he wants to show off his chopstick skills with the local utensil! At first his grip will feel awkward, his clumsy fingers will struggle to pinch the slippery noodles, and they will slip right back into his bowl while Nam patiently demonstrates and Lan watches amused.",
+                        "vi": "Alex sẽ lịch sự từ chối dùng dĩa vì muốn trổ tài cầm đũa! Lúc đầu tay cầm sẽ hơi gượng gạo, mấy ngón tay lóng ngóng sẽ loay hoay gắp sợi bún trơn tuột rơi lại vào bát trong khi Nam kiên nhẫn làm mẫu còn Lan nhìn cười thích thú.",
+                        "changes": [
+                            "will politely refuse",
+                            "will feel",
+                            "will struggle",
+                            "will slip"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f5",
+                        "role": "story",
+                        "en": "When Nam asks what he thinks of the mouthwatering food, Alex's wide smile will immediately give away his pure delight! The savory, tangy, mildly spicy broth and crunchy spring rolls will satisfy his hunger so well that he will become obsessed and crave bun cha every weekend.",
+                        "vi": "Khi Nam hỏi anh thấy món ăn hấp dẫn này thế nào, nụ cười tươi của Alex sẽ lập tức để lộ niềm thích thú! Nước chấm đậm đà chua dịu hơi cay cùng nem rán giòn rụm sẽ thỏa mãn cơn đói đến mức anh sẽ mê mẩn và cuối tuần nào cũng thèm bún chả.",
+                        "changes": [
+                            "will immediately give away",
+                            "will satisfy",
+                            "will become",
+                            "crave"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f6",
+                        "role": "story",
+                        "en": "Next, they will visit Uncle Hung's cafe to try hot egg coffee, where strong dark coffee drips slowly beneath velvety, creamy foam made from whipped egg yolk. Alex will gently swirl the rich layer, savor every sip like a warm dessert, and even buy a cup to take away before he hurries back home.",
+                        "vi": "Tiếp đó, họ sẽ ghé quán chú Hùng thử cà phê trứng nóng, nơi cà phê đen đậm nhỏ giọt chậm rãi dưới lớp bọt kem mịn béo từ lòng đỏ trứng. Alex sẽ khẽ khuấy đều, nhâm nhi từng ngụm như món tráng miệng ấm áp rồi mua thêm một ly mang đi trước khi vội về nhà.",
+                        "changes": [
+                            "will visit",
+                            "will gently swirl",
+                            "savor",
+                            "buy"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    },
+                    {
+                        "id": "f7",
+                        "role": "story",
+                        "en": "Inspired by the unique taste, Alex will take apart his new silver phin filter to study the brewing technique and smell freshly roasted beans with sweet condensed milk. He will decide to take up Vietnamese coffee brewing as a new passion, determined to master egg coffee and give back by brewing a cup for his friends!",
+                        "vi": "Được truyền cảm hứng bởi hương vị độc đáo, Alex sẽ tháo rời chiếc phin bạc mới để học kỹ thuật pha và ngửi hạt cà phê mới rang cùng sữa đặc. Anh sẽ quyết định bắt đầu niềm đam mê pha cà phê Việt, quyết tâm làm chủ cà phê trứng để pha đáp lễ bạn bè!",
+                        "changes": [
+                            "will take apart",
+                            "smell",
+                            "will decide"
+                        ],
+                        "start": 0,
+                        "end": 0
+                    }
+                ]
+            }
+        ]
     }
 ]
 /* VA_MINISTORIES_JSON_END */;
