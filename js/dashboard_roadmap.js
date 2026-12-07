@@ -7,18 +7,39 @@
  */
 
         // ==================== THEO DÕI SỐ CÂU ĐẠT TRONG NGÀY (CHO MỤC TIÊU 5 CÂU & LỊCH 30 NGÀY) ====================
-    function getTodayDateKey() {
+    function drStoreGet(key, fallback = '') {
+        if (window.VA_STORAGE) return window.VA_STORAGE.getRaw(key, fallback);
+        try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function drStoreSet(key, val) {
+        if (window.VA_STORAGE) { window.VA_STORAGE.setRaw(key, val); return; }
+        try { localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+    function drStoreRemove(key) {
+        if (window.VA_STORAGE && typeof window.VA_STORAGE.remove === 'function') {
+            window.VA_STORAGE.remove(key);
+            return;
+        }
+        try { localStorage.removeItem(key); } catch (e) {}
+    }
+    function drStoreGetJSON(key, fallback) {
+        if (window.VA_STORAGE) return window.VA_STORAGE.getJSON(key, fallback);
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+    }
+    function drStoreSetJSON(key, val) {
+        if (window.VA_STORAGE) { window.VA_STORAGE.setJSON(key, val); return; }
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+        function getTodayDateKey() {
         if (typeof getDateKeyWithOffset === 'function') return getDateKeyWithOffset(0);
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
+    
+
     function getDailyProgressMap() {
-        try {
-            return JSON.parse(localStorage.getItem('va_daily_counts')) || {};
-        } catch (e) {
-            return {};
-        }
+        return drStoreGetJSON('va_daily_counts', {}) || {};
     }
 
     function syncTodayCompletedCounter() {
@@ -29,11 +50,11 @@
 
         // Lưu mốc tổng số câu đầu ngày để tự tính số câu đạt thêm trong hôm nay (100% offline, không cần sửa ai_evaluator)
         const baseKey = 'va_daily_base_' + todayKey;
-        let baseTotal = localStorage.getItem(baseKey);
+        let baseTotal = drStoreGet(baseKey, null);
         if (baseTotal === null) {
             // Nếu hôm nay đã có streakActiveToday từ trước khi nâng cấp -> ghi nhận tối thiểu 1 câu
             const initialBase = state.streakActiveToday ? Math.max(0, totalNow - 1) : totalNow;
-            localStorage.setItem(baseKey, String(initialBase));
+            drStoreSet(baseKey, String(initialBase));
             baseTotal = String(initialBase);
         }
 
@@ -41,7 +62,7 @@
         const recordedToday = Math.max(map[todayKey] || 0, gainedToday, state.streakActiveToday ? 1 : 0);
         if (recordedToday !== (map[todayKey] || 0)) {
             map[todayKey] = recordedToday;
-            localStorage.setItem('va_daily_counts', JSON.stringify(map));
+            drStoreSetJSON('va_daily_counts', map);
         }
         return { todayCount: recordedToday, dailyMap: map };
     }
@@ -53,12 +74,12 @@
         ) || SENTENCE_STRUCTURES[0];
     }
 
-    function getWarmupHomeSummarySafe() {
+  function getWarmupHomeSummarySafe() {
         if (window.VA_WARMUP && typeof window.VA_WARMUP.getHomeSummary === 'function') {
             return window.VA_WARMUP.getHomeSummary();
         }
         try {
-            const raw = JSON.parse(localStorage.getItem('va_warmup_progress_v1') || 'null') || {};
+            const raw = drStoreGetJSON('va_warmup_progress_v1', null) || {};
             const activeDay = Math.min(7, Math.max(1, Number(raw.activeDay) || 1));
             const checkedList = (raw.checkedItems && Array.isArray(raw.checkedItems[String(activeDay)]))
                 ? raw.checkedItems[String(activeDay)]
@@ -90,7 +111,7 @@
 
     function getSrsVocabDueCountSafe(nowTs) {
         try {
-            const vocabBank = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
+            const vocabBank = (window.VA_STORAGE?.vocab ? window.VA_STORAGE.vocab.getAll() : drStoreGetJSON('va_vocab_bank', [])) || [];
             if (window.SrsVocabEngine && typeof window.SrsVocabEngine.getBoxStats === 'function') {
                 return window.SrsVocabEngine.getBoxStats(vocabBank, nowTs).dueTotal || 0;
             }
@@ -158,7 +179,7 @@
 
     window.startTodayPlan = function () {
         const { todayCount } = syncTodayCompletedCounter();
-        const reviewBox = JSON.parse(localStorage.getItem('va_review_box')) || [];
+        const reviewBox = drStoreGetJSON('va_review_box', []) || [];
         const srsDueCount = getSrsVocabDueCountSafe(Date.now());
 
         if (todayCount < 5) {
@@ -205,7 +226,7 @@
         const warmupInfo = getWarmupHomeSummarySafe();
 
         // Đồng bộ 1 nguồn duy nhất từ Hộp ôn tập (va_review_box) & SRS từ vựng (va_vocab_bank)
-        const reviewBox = JSON.parse(localStorage.getItem('va_review_box')) || [];
+        const reviewBox = drStoreGetJSON('va_review_box', []) || [];
         const totalReviewNeed = reviewBox.length;
         const nowTs = Date.now();
         const srsDueCount = getSrsVocabDueCountSafe(nowTs);
@@ -1887,7 +1908,7 @@
             let vocabCount = 0;
             let masteredVocabCount = 0;
             try {
-                const vocabBank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
+                const vocabBank = (window.VA_STORAGE?.vocab ? window.VA_STORAGE.vocab.getAll() : drStoreGetJSON('va_vocab_bank', [])) || [];
                 if (Array.isArray(vocabBank)) {
                     vocabCount = vocabBank.length;
                     masteredVocabCount = vocabBank.filter(v => v && (v.mastered || v.foreverMastered)).length;
@@ -1945,7 +1966,7 @@
             for (let i = 0; i < localStorage.length; i++) {
                 const k = localStorage.key(i);
                 if (isSafeBackupStorageKey(k)) {
-                    payload.storage[k] = localStorage.getItem(k);
+                    payload.storage[k] = drStoreGet(k, '');
                 }
             }
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1983,18 +2004,18 @@
                         let restoredKeys = 0;
 
                         // Tự động dọn rác metadata cũ nếu từng bị ghi nhầm vào localStorage
-                        BACKUP_JUNK_KEYS.forEach(junkKey => localStorage.removeItem(junkKey));
+                       BACKUP_JUNK_KEYS.forEach(junkKey => drStoreRemove(junkKey));
 
                         Object.keys(dataMap).forEach(k => {
                             if (isSafeBackupStorageKey(k) && typeof dataMap[k] === 'string') {
-                                localStorage.setItem(k, dataMap[k]);
+                                drStoreSet(k, dataMap[k]);
                                 restoredKeys++;
                             }
                         });
 
                         // Tương thích ngược với các file backup cũ có tách riêng warmupProgress
                         if (parsed && parsed.warmupProgress && typeof parsed.warmupProgress === 'object' && !dataMap['va_warmup_progress_v1']) {
-                            localStorage.setItem('va_warmup_progress_v1', JSON.stringify(parsed.warmupProgress));
+                            drStoreSetJSON('va_warmup_progress_v1', parsed.warmupProgress);
                             restoredKeys++;
                         }
 
@@ -2036,7 +2057,7 @@
               window.toggleThemeMode();
           } else {
               const isDark = document.documentElement.classList.toggle('va-dark');
-              localStorage.setItem('va_theme', isDark ? 'dark' : 'light');
+              drStoreSet('va_theme', isDark ? 'dark' : 'light');
           }
           renderProfilePage();
       };    
@@ -2210,12 +2231,9 @@
             // Danh sách 6 huy hiệu offline
             // Tính thêm chỉ số cho 6 huy hiệu mở rộng
             const nbBreakdown = getProfileNotebookBreakdown();
-            let dictationDoneCount = 0;
-            try {
-                const dictObj = JSON.parse(localStorage.getItem('va_dictation_done') || '{}');
-                dictationDoneCount = Object.values(dictObj).filter(Boolean).length;
-            } catch (e) {}
-            const quizBestScore = Number(localStorage.getItem('va_vocab_quiz_best') || localStorage.getItem('va_quiz_best') || 0);
+            const dictObj = drStoreGetJSON('va_dictation_done', {}) || {};
+            const dictationDoneCount = Object.values(dictObj).filter(Boolean).length;
+            const quizBestScore = Number(drStoreGet('va_vocab_quiz_best', '') || drStoreGet('va_quiz_best', '') || 0);
             const perfectScoreCount = Object.values(state.completedSituations || {}).filter(s => Number(s) >= 10).length;
             const completedStationsCount = (SENTENCE_STRUCTURES || []).filter(st =>
                 Array.isArray(st.situations) && st.situations.length > 0 &&

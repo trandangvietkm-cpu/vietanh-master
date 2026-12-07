@@ -23,7 +23,8 @@
         checkedItems: {},         // { "1": ["w:morning", "pv:pv_wake_up", ...] }
         customSentences: {},      // { "morning": "I drink tea every morning." }
         aiFeedbackMap: {},        // { "morning": { sentence, isCorrect, usedTargetWord, score, corrected, naturalSuggestion, explanationVi } }
-        dictationDone: {}         // { "warmup_day_01_1": true, ... }
+        dictationDone: {},         // { "warmup_day_01_1": true, ... }
+        speechBestScores: {}      // { "warmup_day_01_1": 92, ... }
     };
 
     let pageState = {
@@ -107,6 +108,7 @@
                 progress.customSentences = (raw.customSentences && typeof raw.customSentences === 'object') ? raw.customSentences : {};
                 progress.aiFeedbackMap = (raw.aiFeedbackMap && typeof raw.aiFeedbackMap === 'object') ? raw.aiFeedbackMap : {};
                 progress.dictationDone = (raw.dictationDone && typeof raw.dictationDone === 'object') ? raw.dictationDone : {};
+                progress.speechBestScores = (raw.speechBestScores && typeof raw.speechBestScores === 'object') ? raw.speechBestScores : {};
             }
         } catch (e) {}
 
@@ -1222,10 +1224,18 @@
                         ${it.exampleIpa ? `<p class="font-mono text-[11px] text-indigo-500/90 break-words">${esc(it.exampleIpa)}</p>` : ''}
                         <p class="text-xs text-slate-500">${esc(it.exampleVi)}</p>
                     </div>
-                    <button type="button" onclick="event.stopPropagation(); if(typeof speakText==='function') speakText('${speakEx}', this, 0.85, { audioId: '${audioIdSafe}' })"
-                        class="w-7 h-7 rounded-full bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 flex items-center justify-center shrink-0 transition-all cursor-pointer" title="Nghe câu ví dụ">
-                        <i class="fa-solid fa-play text-[10px]"></i>
-                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); if(typeof speakText==='function') speakText('${speakEx}', this, 0.85, { audioId: '${audioIdSafe}' })"
+                            class="w-7 h-7 rounded-full bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 flex items-center justify-center transition-all cursor-pointer" title="Nghe câu ví dụ">
+                            <i class="fa-solid fa-play text-[10px]"></i>
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); window.VA_WARMUP.openSpeechPractice(${packDay}, '${audioIdSafe}')"
+                            class="h-7 ${progress.speechBestScores[it.audioId] ? 'px-2 gap-1' : 'w-7'} rounded-full border flex items-center justify-center transition-all cursor-pointer ${(progress.speechBestScores[it.audioId] || 0) >= 80 ? 'bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border-emerald-300' : 'bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border-rose-200'}"
+                            title="Luyện đọc & chấm phát âm câu ví dụ">
+                            <i class="fa-solid fa-microphone text-[10px]"></i>
+                            ${progress.speechBestScores[it.audioId] ? `<span class="text-[10px] font-extrabold">${progress.speechBestScores[it.audioId]}%</span>` : ''}
+                        </button>
+                    </div>
                 </div>
                 ${it.note ? `<p class="mt-2 text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-xl px-2.5 py-1.5"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>${esc(it.note)}</p>` : ''}
             </div>
@@ -2038,6 +2048,417 @@
 
     loadProgress();
 
+// ==================== 4. POPUP LUYỆN PHÁT ÂM CÂU VÍ DỤ (FULL MÀN HÌNH) ====================
+    let speechModalState = {
+        isOpen: false,
+        day: 1,
+        audioId: '',
+        speed: 0.85,
+        isRecording: false,
+        heardText: '',
+        wordResults: [],
+        totalPercent: 0,
+        recordedAudioUrl: null,
+        recognizer: null,
+        mediaRecorder: null,
+        mediaStream: null,
+        audioChunks: [],
+        replayPlayer: null
+    };
+
+    function normSpeechWord(w) {
+        return String(w || '').toLowerCase().replace(/[^a-z0-9']/g, '');
+    }
+
+    function calcWordSimilarity(a, b) {
+        const s1 = normSpeechWord(a);
+        const s2 = normSpeechWord(b);
+        if (!s1 || !s2) return 0;
+        if (s1 === s2) return 100;
+        const m = s1.length, n = s2.length;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+            for (let j = 1; j <= n; j++) {
+                const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
+                dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+            }
+        }
+        const maxLen = Math.max(m, n);
+        return Math.max(0, Math.round((1 - dp[m][n] / maxLen) * 100));
+    }
+
+    function evaluateWarmupSpeech(targetSentence, spokenText) {
+        const targetWords = String(targetSentence || '').trim().split(/\s+/).filter(Boolean);
+        const spokenWords = String(spokenText || '').trim().split(/\s+/).filter(Boolean);
+        if (targetWords.length === 0) return { wordResults: [], totalPercent: 0 };
+
+        const usedIdx = new Set();
+        const wordResults = targetWords.map((tw, tIdx) => {
+            let bestScore = 0;
+            let bestIdx = -1;
+            spokenWords.forEach((sw, sIdx) => {
+                if (usedIdx.has(sIdx)) return;
+                const sim = calcWordSimilarity(tw, sw);
+                const posBonus = Math.abs(tIdx - sIdx) <= 2 ? 2 : 0;
+                if (sim + posBonus > bestScore) {
+                    bestScore = sim;
+                    bestIdx = sIdx;
+                }
+            });
+            if (bestIdx !== -1 && bestScore >= 40) usedIdx.add(bestIdx);
+            return { word: tw, score: Math.min(100, bestScore) };
+        });
+
+        const totalPercent = Math.round(wordResults.reduce((sum, r) => sum + r.score, 0) / wordResults.length);
+        return { wordResults, totalPercent };
+    }
+
+    function stopWarmupMic() {
+        speechModalState.isRecording = false;
+        if (speechModalState.recognizer) {
+            try { speechModalState.recognizer.stop(); } catch (e) {}
+            speechModalState.recognizer = null;
+        }
+        if (speechModalState.mediaRecorder && speechModalState.mediaRecorder.state !== 'inactive') {
+            try { speechModalState.mediaRecorder.stop(); } catch (e) {}
+        }
+        if (speechModalState.mediaStream) {
+            try { speechModalState.mediaStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            speechModalState.mediaStream = null;
+        }
+        if (speechModalState.isOpen) renderSpeechPracticeModal();
+    }
+
+    function handleSpeechModalEsc(e) {
+        if (e.key === 'Escape') closeSpeechPractice();
+    }
+
+    function closeSpeechPractice() {
+        stopWarmupMic();
+        if (speechModalState.replayPlayer) {
+            try { speechModalState.replayPlayer.pause(); } catch (e) {}
+            speechModalState.replayPlayer = null;
+        }
+        if (speechModalState.recordedAudioUrl) {
+            try { URL.revokeObjectURL(speechModalState.recordedAudioUrl); } catch (e) {}
+            speechModalState.recordedAudioUrl = null;
+        }
+        speechModalState.isOpen = false;
+        const modal = document.getElementById('va-wu-speech-modal');
+        if (modal) modal.remove();
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', handleSpeechModalEsc);
+        renderWarmupPage();
+    }
+
+    function getSpeechModalContext() {
+        const pack = getPackByDay(speechModalState.day);
+        const list = getDictationItems(pack);
+        const idx = list.findIndex(it => it.audioId === speechModalState.audioId);
+        const safeIdx = idx >= 0 ? idx : 0;
+        return { pack, list, idx: safeIdx, item: list[safeIdx] || null };
+    }
+
+    function openSpeechPractice(day, audioId) {
+        stopWarmupMic();
+        if (speechModalState.recordedAudioUrl) {
+            try { URL.revokeObjectURL(speechModalState.recordedAudioUrl); } catch (e) {}
+            speechModalState.recordedAudioUrl = null;
+        }
+        speechModalState.isOpen = true;
+        speechModalState.day = Number(day) || progress.activeDay;
+        speechModalState.audioId = String(audioId || '');
+        speechModalState.heardText = '';
+        speechModalState.wordResults = [];
+        speechModalState.totalPercent = 0;
+
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', handleSpeechModalEsc);
+        renderSpeechPracticeModal();
+    }
+
+    function stepWarmupSpeechItem(dir) {
+        const { pack, list, idx } = getSpeechModalContext();
+        if (!pack || list.length === 0) return;
+        const nextIdx = (idx + dir + list.length) % list.length;
+        openSpeechPractice(pack.day, list[nextIdx].audioId);
+    }
+
+    function cycleWarmupSpeechSpeed() {
+        const speeds = [0.7, 0.85, 1.0];
+        const i = speeds.indexOf(speechModalState.speed);
+        speechModalState.speed = speeds[(i + 1) % speeds.length];
+        renderSpeechPracticeModal();
+        playWarmupSpeechSample();
+    }
+
+    function playWarmupSpeechSample(btnEl = null) {
+        const { item } = getSpeechModalContext();
+        if (!item || typeof global.speakText !== 'function') return;
+        global.speakText(item.example, btnEl, speechModalState.speed, { audioId: item.audioId });
+    }
+
+    async function toggleWarmupMic() {
+        if (speechModalState.isRecording) {
+            stopWarmupMic();
+            return;
+        }
+        const SpeechRec = global.SpeechRecognition || global.webkitSpeechRecognition;
+        if (!SpeechRec) {
+            if (typeof global.showToast === 'function') {
+                global.showToast('Trình duyệt hiện tại chưa hỗ trợ nhận diện giọng nói (hãy dùng Chrome/Edge).', 'warning');
+            }
+            return;
+        }
+
+        const { item } = getSpeechModalContext();
+        if (!item) return;
+
+        if (speechModalState.recordedAudioUrl) {
+            try { URL.revokeObjectURL(speechModalState.recordedAudioUrl); } catch (e) {}
+            speechModalState.recordedAudioUrl = null;
+        }
+        speechModalState.isRecording = true;
+        speechModalState.heardText = 'Đang lắng nghe bạn đọc câu tiếng Anh...';
+        speechModalState.wordResults = [];
+        speechModalState.totalPercent = 0;
+        renderSpeechPracticeModal();
+
+        // Ghi âm song song để hỗ trợ nút "Nghe lại giọng bạn"
+        try {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                speechModalState.mediaStream = stream;
+                speechModalState.audioChunks = [];
+                const mr = new MediaRecorder(stream);
+                speechModalState.mediaRecorder = mr;
+                mr.ondataavailable = (ev) => {
+                    if (ev.data && ev.data.size > 0) speechModalState.audioChunks.push(ev.data);
+                };
+                mr.onstop = () => {
+                    if (speechModalState.audioChunks.length > 0) {
+                        const blob = new Blob(speechModalState.audioChunks, { type: 'audio/webm' });
+                        speechModalState.recordedAudioUrl = URL.createObjectURL(blob);
+                        if (speechModalState.isOpen) renderSpeechPracticeModal();
+                    }
+                };
+                mr.start();
+            }
+        } catch (e) {}
+
+        const rec = new SpeechRec();
+        rec.lang = 'en-US';
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        speechModalState.recognizer = rec;
+
+        rec.onresult = (event) => {
+            let transcript = '';
+            for (let i = 0; i < event.results.length; i++) {
+                transcript += event.results[i][0].transcript + ' ';
+            }
+            transcript = transcript.trim();
+            if (!transcript) return;
+
+            const evalRes = evaluateWarmupSpeech(item.example, transcript);
+            speechModalState.heardText = transcript;
+            speechModalState.wordResults = evalRes.wordResults;
+            speechModalState.totalPercent = evalRes.totalPercent;
+
+            const prevBest = Number(progress.speechBestScores[item.audioId]) || 0;
+            if (evalRes.totalPercent > prevBest) {
+                progress.speechBestScores[item.audioId] = evalRes.totalPercent;
+                saveProgress();
+            }
+            if (speechModalState.isOpen) renderSpeechPracticeModal();
+        };
+
+        rec.onerror = () => stopWarmupMic();
+        rec.onend = () => stopWarmupMic();
+        try {
+            rec.start();
+        } catch (e) {
+            stopWarmupMic();
+        }
+    }
+
+    function replayWarmupVoice(btnEl = null) {
+        if (speechModalState.recordedAudioUrl) {
+            try {
+                if (speechModalState.replayPlayer) {
+                    speechModalState.replayPlayer.pause();
+                    speechModalState.replayPlayer.currentTime = 0;
+                }
+                const audio = new Audio(speechModalState.recordedAudioUrl);
+                audio.playsInline = true;
+                speechModalState.replayPlayer = audio;
+                audio.play().catch(() => {});
+                return;
+            } catch (e) {}
+        }
+        if (typeof global.showToast === 'function') {
+            global.showToast('Chưa có bản ghi âm. Hãy bấm ĐỌC THỬ trước nhé!', 'info');
+        }
+    }
+
+    function renderSpeechPracticeModal() {
+        if (!speechModalState.isOpen) return;
+        const { pack, list, idx, item } = getSpeechModalContext();
+        if (!pack || !item) return;
+
+        let modal = document.getElementById('va-wu-speech-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'va-wu-speech-modal';
+            modal.className = 'fixed inset-0 z-50 bg-slate-50 flex flex-col overflow-hidden';
+            document.body.appendChild(modal);
+        }
+
+        const words = String(item.example || '').trim().split(/\s+/).filter(Boolean);
+        const ipaTokens = String(item.exampleIpa || '').replace(/^\/|\/$/g, '').trim().split(/\s+/).filter(Boolean);
+        const alignIpa = ipaTokens.length === words.length;
+
+        const wordBoxesHtml = words.map((w, i) => {
+            const clean = safeJsStr(w.replace(/[^a-zA-Z0-9'-]/g, '') || w);
+            const wIpa = alignIpa ? `/${ipaTokens[i]}/` : '';
+            return `
+                <button type="button" onclick="if(typeof speakText==='function') speakText('${clean}', this, 0.9, { forceTTS: true })"
+                    class="px-3 py-2 rounded-2xl bg-white hover:bg-indigo-50 border border-indigo-100 hover:border-indigo-300 shadow-2xs transition-all text-center cursor-pointer">
+                    <span class="block text-sm sm:text-base font-extrabold text-slate-900">${esc(w)}</span>
+                    ${wIpa ? `<span class="block font-mono text-[11px] text-slate-400 mt-0.5">${esc(wIpa)}</span>` : ''}
+                </button>
+            `;
+        }).join('');
+
+        const scorePillsHtml = speechModalState.wordResults.map(r => {
+            let cls = 'bg-rose-50 text-rose-700 border-rose-200';
+            if (r.score >= 80) cls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            else if (r.score >= 50) cls = 'bg-amber-50 text-amber-800 border-amber-200';
+            return `
+                <span class="inline-flex flex-col items-center px-2.5 py-1 rounded-xl border text-xs font-extrabold ${cls}">
+                    <span>${esc(r.word)}</span>
+                    <span class="text-[10px] opacity-80">${r.score}%</span>
+                </span>
+            `;
+        }).join('');
+
+        const pct = speechModalState.totalPercent;
+        const barColor = pct >= 80 ? 'bg-emerald-500' : (pct >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+        const bestScore = Number(progress.speechBestScores[item.audioId]) || 0;
+
+        modal.innerHTML = `
+            <!-- Header cố định trên cùng -->
+            <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">
+                        Ngày ${pack.day} • Câu ${idx + 1}/${list.length} • Luyện phát âm
+                    </span>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+                        ${esc(item.term)} <span class="font-semibold text-emerald-700">— ${esc(item.vi)}</span>
+                    </h3>
+                </div>
+                <button type="button" onclick="window.VA_WARMUP.closeSpeechPractice()"
+                    class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 transition-all cursor-pointer" title="Đóng (Esc)">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- Thân giữa cuộn mượt, căn giữa trên Desktop & full trên Mobile -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <div class="bg-indigo-50/50 rounded-3xl border-2 border-indigo-200/80 p-4 sm:p-6 space-y-4 shadow-xs">
+                        <!-- Thanh điều khiển trên thẻ -->
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold">
+                                <i class="fa-regular fa-circle-dot"></i>
+                                <span>Câu mẫu &amp; Luyện phát âm</span>
+                            </span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="window.VA_WARMUP.toggleWarmupMic()"
+                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold shadow-sm transition-all cursor-pointer ${speechModalState.isRecording ? 'bg-rose-500 hover:bg-rose-600 text-white animate-pulse' : 'bg-white hover:bg-rose-50 text-rose-600 border border-rose-200'}">
+                                    <i class="fa-solid ${speechModalState.isRecording ? 'fa-stop' : 'fa-microphone'}"></i>
+                                    <span>${speechModalState.isRecording ? 'ĐANG NGHE... (BẤM ĐỂ DỪNG)' : (speechModalState.wordResults.length ? 'ĐỌC LẠI' : 'ĐỌC THỬ')}</span>
+                                </button>
+                                <button type="button" onclick="window.VA_WARMUP.cycleWarmupSpeechSpeed()"
+                                    class="px-3 py-2 rounded-full bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold transition-all cursor-pointer">
+                                    ${speechModalState.speed}x
+                                </button>
+                                <button type="button" onclick="window.VA_WARMUP.playWarmupSpeechSample(this)"
+                                    class="w-9 h-9 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-sm transition-all cursor-pointer" title="Nghe câu mẫu">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Các ô từ lẻ + IPA -->
+                        <div class="flex flex-wrap gap-2 pt-1">${wordBoxesHtml}</div>
+                        ${!alignIpa && item.exampleIpa ? `<p class="font-mono text-xs sm:text-sm text-indigo-600">${esc(item.exampleIpa)}</p>` : ''}
+                        <p class="text-xs sm:text-sm text-slate-600 italic">"${esc(item.exampleVi)}"</p>
+
+                        <p class="text-xs font-bold text-indigo-600/90 pt-2 border-t border-indigo-200/60">
+                            <i class="fa-regular fa-hand-pointer mr-1"></i>Mẹo: Chạm trực tiếp vào bất kỳ ô từ vựng nào ở trên để nghe phát âm lẻ.
+                        </p>
+
+                        <!-- Bảng kết quả phát âm -->
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                                    KẾT QUẢ PHÁT ÂM (AI):
+                                </span>
+                                ${speechModalState.recordedAudioUrl ? `
+                                    <button type="button" onclick="window.VA_WARMUP.replayWarmupVoice(this)"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition-all cursor-pointer">
+                                        <i class="fa-solid fa-play text-[10px]"></i> NGHE LẠI GIỌNG BẠN
+                                    </button>
+                                ` : ''}
+                            </div>
+
+                            ${scorePillsHtml ? `<div class="flex flex-wrap gap-2">${scorePillsHtml}</div>` : ''}
+
+                            <div class="bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/60 text-xs sm:text-sm text-slate-600 italic">
+                                Hệ thống nghe thành: <strong class="text-indigo-700 not-italic">${esc(speechModalState.heardText || 'Bấm nút ĐỌC THỬ ở trên và đọc to câu tiếng Anh...')}</strong>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                                <div class="space-y-1">
+                                    <span class="text-[11px] font-bold uppercase text-slate-400 block">SO KHỚP CÂU MẪU</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">AI SẴN SÀNG</span>
+                                        ${bestScore > 0 ? `<span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-700">Cao nhất: ${bestScore}%</span>` : ''}
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] font-bold uppercase text-slate-400 block">GIỐNG</span>
+                                    <span class="text-2xl sm:text-3xl font-extrabold text-indigo-600">${pct}%</span>
+                                    <div class="w-28 h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1 ml-auto">
+                                        <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh chuyển câu cố định dưới cùng -->
+            <div class="bg-white border-t border-slate-200 px-4 sm:px-6 py-3 shrink-0">
+                <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+                    <button type="button" onclick="window.VA_WARMUP.stepWarmupSpeechItem(-1)"
+                        class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-extrabold transition-all cursor-pointer">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i>Câu trước
+                    </button>
+                    <button type="button" onclick="window.VA_WARMUP.stepWarmupSpeechItem(1)"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all cursor-pointer">
+                        Câu tiếp <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
     global.VA_WARMUP = {
         renderAll,
         setDevPreview,
@@ -2072,6 +2493,13 @@
         openGeminiSettingsShortcut,
         showProUnlockInfo,
         closeProUpgradeModal,
-        handleProUpgradeAction
+        handleProUpgradeAction,
+        openSpeechPractice,
+        closeSpeechPractice,
+        toggleWarmupMic,
+        replayWarmupVoice,
+        cycleWarmupSpeechSpeed,
+        playWarmupSpeechSample,
+        stepWarmupSpeechItem
     };
 })(window);
