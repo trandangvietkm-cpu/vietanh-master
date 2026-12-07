@@ -19,6 +19,72 @@
     function normalizeWord(word) {
         return String(word || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
+function normalizePosToken(raw) {
+        const p = String(raw || '').trim().toLowerCase().replace(/\.$/, '');
+        if (!p) return '';
+        if (p === 'phr.v' || p === 'phrv' || p === 'phrasal verb' || p === 'phr v') return 'phr.v';
+        if (p === 'noun' || p === 'n') return 'n';
+        if (p === 'verb' || p === 'v') return 'v';
+        if (p === 'adjective' || p === 'adj') return 'adj';
+        if (p === 'adverb' || p === 'adv') return 'adv';
+        if (p === 'preposition' || p === 'prep') return 'prep';
+        if (p === 'conjunction' || p === 'conj') return 'conj';
+        if (p === 'pronoun' || p === 'pron') return 'pron';
+        if (p === 'determiner' || p === 'det') return 'det';
+        if (p === 'interjection' || p === 'interj') return 'interj';
+        return p;
+    }
+
+    function buildCombinedPosTags(entry, aiDetail) {
+        const tags = [];
+        const addRaw = (raw) => {
+            if (!raw) return;
+            String(raw).split(/[\/,|;]+/).forEach(part => {
+                const tok = normalizePosToken(part);
+                if (tok && !tags.includes(tok)) tags.push(tok);
+            });
+        };
+        if (entry && entry.pos) addRaw(entry.pos);
+        if (aiDetail && Array.isArray(aiDetail.senses)) {
+            aiDetail.senses.forEach(s => { if (s && s.pos) addRaw(s.pos); });
+        }
+        return tags;
+    }
+
+    function renderHeaderPosPillsHTML(entry, aiDetail) {
+        const tags = buildCombinedPosTags(entry, aiDetail);
+        if (tags.length === 0) return '';
+        const MAX_VISIBLE = 3;
+        const visible = tags.slice(0, MAX_VISIBLE);
+        const hidden = tags.slice(MAX_VISIBLE);
+
+        const pills = visible.map(t =>
+            `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600">${escHtml(t)}</span>`
+        );
+        if (hidden.length > 0) {
+            pills.push(
+                `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 text-slate-500" title="Thêm: ${escHtml(hidden.join(', '))}">+${hidden.length}</span>`
+            );
+        }
+        return pills.join('');
+    }
+
+    function syncModalHeaderPosBadge(entry, aiDetail) {
+        const el = document.getElementById('va-wd-header-pos');
+        if (!el) return;
+        const html = renderHeaderPosPillsHTML(entry, aiDetail);
+        el.innerHTML = html;
+        el.className = html ? 'inline-flex items-center gap-1 flex-wrap' : 'hidden';
+    }
+
+    function formatSenseIpa(rawIpa) {
+        const clean = String(rawIpa || '').trim().replace(/^\/+|\/+$/g, '').trim();
+        return clean ? `/${clean}/` : '';
+    }
+
+    function normalizeIpaKey(rawIpa) {
+        return String(rawIpa || '').toLowerCase().replace(/[\/\[\]\s]/g, '');
+    }
 
     function buildWordRegex(word, flags = 'i') {
         const key = normalizeWord(word);
@@ -278,7 +344,30 @@
                     };
                 }
             }
-
+            // 4. Dự phòng tra trong Sổ tay cá nhân (va_vocab_bank) cho từ người dùng tự thêm ngoài kho 3K
+            try {
+                const bank = (global.VA_STORAGE && global.VA_STORAGE.vocab && typeof global.VA_STORAGE.vocab.getAll === 'function')
+                    ? global.VA_STORAGE.vocab.getAll()
+                    : JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
+                if (Array.isArray(bank)) {
+                    const saved = bank.find(v => v && normalizeWord(v.en) === key);
+                    if (saved) {
+                        return {
+                            term: saved.en,
+                            pos: saved.pos || '',
+                            level: saved.level || 'A2',
+                            ipa: saved.ipa || '',
+                            vi: saved.vi || '',
+                            example: saved.exampleEn || saved.userExampleEn || '',
+                            exampleIpa: '',
+                            exampleVi: saved.exampleVi || saved.userExampleVi || '',
+                            note: saved.note || '',
+                            topic: saved.topic || '',
+                            isUserVocabFallback: true
+                        };
+                    }
+                }
+            } catch (e) {}
             return null;
         },
 
@@ -379,7 +468,7 @@ Trả về DUY NHẤT một JSON hợp lệ (không thêm markdown) theo đúng 
 {
   "word": "${word}",
   "senses": [
-    { "pos": "n/v/adj/adv/phr.v...", "vi": "nghĩa tiếng Việt ngắn gọn", "enEx": "câu ví dụ tiếng Anh ngắn tự nhiên", "viEx": "dịch tiếng Việt" }
+    { "pos": "n/v/adj/adv/phr.v...", "ipa": "", "vi": "nghĩa tiếng Việt ngắn gọn", "enEx": "câu ví dụ tiếng Anh ngắn tự nhiên", "viEx": "dịch tiếng Việt" }
   ],
   "collocations": [
     { "en": "cụm từ hay đi kèm", "vi": "nghĩa tiếng Việt" }
@@ -389,11 +478,11 @@ Trả về DUY NHẤT một JSON hợp lệ (không thêm markdown) theo đúng 
   "usage_note": "1-2 câu lưu ý ngắn gọn giúp người Việt dùng tự nhiên và tránh lỗi hay mắc."
 }
 QUY TẮC BẮT BUỘC:
-1. "senses": tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các từ loại chính nếu có).
+1. "senses": tối đa 4 nghĩa phổ biến nhất (ưu tiên đủ các từ loại chính nếu có). Trường "ipa": CHỈ điền phiên âm IPA chuẩn giọng Mỹ (General American / US, dạng /.../, có âm /r/ cuối, không cần dấu chấm tách âm tiết; ví dụ record: /ˈrekərd/ và /rɪˈkɔːrd/) khi từ loại/nghĩa đó có cách đọc hoặc trọng âm KHÁC với cách đọc chính (như record, present, project, live, tear, read); nếu đọc giống nhau thì để chuỗi rỗng "".
 2. "collocations": tối đa 4 cụm từ thực tế hay đi kèm trong đời sống.
 3. "synonyms": CHỈ liệt kê từ đồng nghĩa thật sự có thể thay thế tương đương về sắc thái/ngữ nghĩa (tối đa 3 từ). TUYỆT ĐỐI KHÔNG lấy từ bao hàm hoặc tên nhóm chung cho danh từ chỉ vật cụ thể (ví dụ KHÔNG trả về "fruit" cho "apple", KHÔNG trả về "furniture" cho "table", KHÔNG trả về "animal" cho "dog"). Nếu từ đó không có từ đồng nghĩa tương đương tự nhiên, BẮT BUỘC trả về mảng rỗng [].
 4. "antonyms": CHỈ liệt kê từ trái nghĩa rõ ràng (tối đa 3 từ). Nếu không có (như danh từ chỉ đồ vật), trả về [].
-5. "usage_note": Viết chính xác, dễ hiểu cho người mới; TRÁNH khẳng định quy tắc ngữ pháp tuyệt đối hóa kiểu "luôn luôn phải..." hoặc "không bao giờ..." khi tiếng Anh vẫn có ngoại lệ (hãy dùng cách diễn đạt chính xác như "thường đi với...", "trong hầu hết trường hợp...").`;
+5. "usage_note": Viết chính xác, dễ hiểu cho người mới; nếu có trích dẫn phiên âm IPA trong ghi chú thì BẮT BUỘC dùng cùng chuẩn IPA giọng Mỹ (US) với mục "senses"; TRÁNH khẳng định quy tắc ngữ pháp tuyệt đối hóa kiểu "luôn luôn phải..." hoặc "không bao giờ..." khi tiếng Anh vẫn có ngoại lệ (hãy dùng cách diễn đạt chính xác như "thường đi với...", "trong hầu hết trường hợp...").`;
 
             let res = null;
             let lastStatus = 0;
@@ -425,7 +514,12 @@ QUY TẮC BẮT BUỘC:
 
             const normalized = {
                 word: parsed.word || word,
-                senses: Array.isArray(parsed.senses) ? parsed.senses.slice(0, 4) : [],
+                senses: Array.isArray(parsed.senses)
+                    ? parsed.senses.slice(0, 4).map(s => ({
+                        ...s,
+                        ipa: formatSenseIpa(s && s.ipa)
+                    }))
+                    : [],
                 collocations: Array.isArray(parsed.collocations) ? parsed.collocations.slice(0, 4) : [],
                 synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms.filter(Boolean).slice(0, 3) : [],
                 antonyms: Array.isArray(parsed.antonyms) ? parsed.antonyms.filter(Boolean).slice(0, 3) : [],
@@ -448,9 +542,12 @@ QUY TẮC BẮT BUỘC:
         }
     }
 
-    function renderDeepAnalysisHTML(detail, word) {
+   function renderDeepAnalysisHTML(detail, word, mainIpa = '') {
         if (!detail) return '';
         const encodedWord = encodeURIComponent(word || detail.word || '');
+        const mainIpaKey = normalizeIpaKey(mainIpa);
+        const senseIpaKeys = (detail.senses || []).map(s => normalizeIpaKey(s && s.ipa)).filter(Boolean);
+        const hasDistinctSenseIpas = new Set(senseIpaKeys).size > 1;
 
         const sensesHtml = (detail.senses || []).length > 0 ? `
             <div class="space-y-2">
@@ -467,10 +564,16 @@ QUY TẮC BẮT BUỘC:
                 <div class="space-y-2">
                     ${detail.senses.map(s => {
                         const encEx = encodeURIComponent(s.enEx || '');
+                        const senseIpa = formatSenseIpa(s.ipa);
+                        const senseIpaKey = normalizeIpaKey(senseIpa);
+                        const showSenseIpa = Boolean(
+                            senseIpa && (hasDistinctSenseIpas || (mainIpaKey && senseIpaKey !== mainIpaKey))
+                        );
                         return `
                             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     ${s.pos ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200/70">${escHtml(s.pos)}</span>` : ''}
+                                    ${showSenseIpa ? `<span class="font-mono text-[11px] font-semibold text-indigo-600 bg-white px-1.5 py-0.5 rounded border border-indigo-100">${escHtml(senseIpa)}</span>` : ''}
                                     <span class="text-sm font-extrabold text-slate-900">${escHtml(s.vi)}</span>
                                 </div>
                                 ${s.enEx ? `
@@ -643,10 +746,12 @@ QUY TẮC BẮT BUỘC:
 
         if (!forceRefresh) {
             const cached = await WordDetailService.getCached(word);
-            if (cached) {
-                container.innerHTML = renderDeepAnalysisHTML(cached, word);
-                return;
-            }
+        if (cached) {
+           const offlineEntry = WordDetailService.getOfflineEntry(word);
+           container.innerHTML = renderDeepAnalysisHTML(cached, word, offlineEntry ? offlineEntry.ipa : '');
+           syncModalHeaderPosBadge(offlineEntry, cached);
+           return;
+         }  
         }
 
         container.innerHTML = `
@@ -656,11 +761,12 @@ QUY TẮC BẮT BUỘC:
             </div>
         `;
 
-        try {
-            const offlineEntry = WordDetailService.getOfflineEntry(word);
-            const detail = await WordDetailService.fetchDeepDetailFromAI(word, offlineEntry);
-            container.innerHTML = renderDeepAnalysisHTML(detail, word);
-        } catch (err) {
+       try {
+       const offlineEntry = WordDetailService.getOfflineEntry(word);
+       const detail = await WordDetailService.fetchDeepDetailFromAI(word, offlineEntry);
+       container.innerHTML = renderDeepAnalysisHTML(detail, word, offlineEntry ? offlineEntry.ipa : '');
+       syncModalHeaderPosBadge(offlineEntry, detail);
+          } catch (err) {
             const msg = String((err && err.message) || '');
             const isNoKey = msg === 'NO_API_KEY';
             const isAuthErr = msg.includes('401') || msg.includes('403');
@@ -708,6 +814,7 @@ QUY TẮC BẮT BUỘC:
         const lessonMatches = WordDetailService.findLessonExamples(word, 12);
         const cachedAI = await WordDetailService.getCached(word);
         const isSaved = isWordSavedInBank(word);
+        const headerPosPillsHtml = renderHeaderPosPillsHTML(entry, cachedAI);
 
         const saveBtnHtml = isSaved
             ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`
@@ -723,7 +830,10 @@ QUY TẮC BẮT BUỘC:
         const encEntryExample = entry && entry.example ? encodeURIComponent(entry.example) : '';
         const offlineCardHtml = entry ? `
             <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/70 space-y-2">
-                <p class="text-sm sm:text-base font-extrabold text-emerald-700">${escHtml(entry.vi)}</p>
+                <div class="flex items-center gap-2 flex-wrap">
+                    ${entry.pos ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-white text-indigo-700 border border-indigo-200/80">${escHtml(entry.pos)}</span>` : ''}
+                    <p class="text-sm sm:text-base font-extrabold text-emerald-700">${escHtml(entry.vi)}</p>
+                </div>
                 ${entry.example ? `
                     <div class="flex items-start justify-between gap-2">
                         <div class="space-y-0.5 min-w-0">
@@ -772,9 +882,9 @@ QUY TẮC BẮT BUỘC:
             </div>
         ` : '';
 
-        const aiSectionHtml = cachedAI
-            ? renderDeepAnalysisHTML(cachedAI, word)
-            : `
+         const aiSectionHtml = cachedAI
+       ? renderDeepAnalysisHTML(cachedAI, word, entry ? entry.ipa : '')
+       : `
                 <button type="button" onclick="triggerDeepWordAI('${encoded}', false)"
                     class="w-full py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -796,7 +906,7 @@ QUY TẮC BẮT BUỘC:
                     <div class="min-w-0 space-y-1">
                         <div class="flex items-center gap-2 flex-wrap">
                             <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">${escHtml(word)}</h3>
-                            ${entry && entry.pos ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600">${escHtml(entry.pos)}</span>` : ''}
+                          <span id="va-wd-header-pos" class="${headerPosPillsHtml ? 'inline-flex items-center gap-1 flex-wrap' : 'hidden'}">${headerPosPillsHtml}</span>
                             ${entry && entry.level ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-50 text-indigo-700">${escHtml(entry.level)}</span>` : ''}
                             ${separableBadgeHtml}
                         </div>

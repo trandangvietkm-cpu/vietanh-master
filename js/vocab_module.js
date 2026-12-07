@@ -667,6 +667,7 @@
             en: cleanEn,
             vi: cleanVi || (dictEntry && dictEntry.vi) || "Từ vựng trọng tâm",
             ipa: ipaVal,
+            pos: (dictEntry && dictEntry.pos) ? dictEntry.pos : '',
             emoji: suggestVisualEmoji(cleanEn, cleanVi),
             imageUrl: "",
             level: level,
@@ -2563,15 +2564,33 @@ const masterPillHTML = !isAlreadyMastered ? `
         if (updated) renderVocabSection();
     }
 
-   const ONLINE_POS_MAP = {
+    const ONLINE_POS_MAP = {
         noun: 'n',
         verb: 'v',
         adjective: 'adj',
         adverb: 'adv',
-        preposition: 'prep'
+        preposition: 'prep',
+        conjunction: 'conj',
+        pronoun: 'pron',
+        determiner: 'det',
+        interjection: 'interj',
+        'phrasal verb': 'phr.v'
     };
 
-    // Tận dụng đúng lượt gọi dictionaryapi.dev (không cần API key) để lấy thêm Từ loại + Câu ví dụ
+    function setPosSelectSafe(selectEl, rawPos) {
+        if (!selectEl || !rawPos) return false;
+        const clean = String(rawPos).trim().toLowerCase();
+        const primary = clean.split(/[\/,|;]+/)[0].trim();
+        for (const val of [clean, primary]) {
+            if (val && Array.from(selectEl.options).some(o => o.value === val)) {
+                selectEl.value = val;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Tận dụng lượt gọi dictionaryapi.dev (không cần API key) — KHÓA CẶP pos + exampleEn đi cùng nhau
     async function fetchOnlineWordBundle(text) {
         const clean = String(text || '').trim();
         const words = clean.replace(/[.,?!;:"']/g, '').split(/\s+/).filter(Boolean);
@@ -2587,6 +2606,7 @@ const masterPillHTML = !isAlreadyMastered ? `
         let ipa = EXTRA_IPA_DICT[lower]
             ? `/${EXTRA_IPA_DICT[lower]}/`
             : (typeof IPA_DICT !== 'undefined' && IPA_DICT[lower] ? `/${IPA_DICT[lower]}/` : '');
+        let fallbackPos = '';
         let pos = '';
         let exampleEn = '';
 
@@ -2606,9 +2626,10 @@ const masterPillHTML = !isAlreadyMastered ? `
 
             if (Array.isArray(entry.meanings)) {
                 const candidates = [];
-                for (const m of entry.meanings) {
+                for (let mIdx = 0; mIdx < entry.meanings.length; mIdx++) {
+                    const m = entry.meanings[mIdx];
                     const mappedPos = ONLINE_POS_MAP[String(m.partOfSpeech || '').toLowerCase()] || '';
-                    if (!pos && mappedPos) pos = mappedPos;
+                    if (!fallbackPos && mappedPos) fallbackPos = mappedPos;
 
                     if (Array.isArray(m.definitions)) {
                         for (const def of m.definitions) {
@@ -2617,14 +2638,21 @@ const masterPillHTML = !isAlreadyMastered ? `
                             const hasWord = typeof containsTargetPhrase === 'function'
                                 ? containsTargetPhrase(ex, lower)
                                 : new RegExp(`\\b${lower}`, 'i').test(ex);
-                            if (hasWord) candidates.push(ex);
+                            if (hasWord) {
+                                candidates.push({ ex, pos: mappedPos, order: mIdx });
+                            }
                         }
                     }
                 }
+
                 if (candidates.length > 0) {
-                    // Ưu tiên câu ngắn gọn, dễ đọc (<= 85 ký tự)
-                    candidates.sort((a, b) => a.length - b.length);
-                    exampleEn = candidates.find(s => s.length <= 85) || candidates[0];
+                    // Ưu tiên câu ngắn gọn (<= 85 ký tự) theo thứ tự nghĩa phổ biến, và khóa chặt pos của ĐÚNG nhóm chứa câu đó
+                    const chosen = candidates.find(c => c.ex.length <= 85)
+                        || [...candidates].sort((a, b) => a.ex.length - b.ex.length)[0];
+                    exampleEn = chosen.ex;
+                    pos = chosen.pos || fallbackPos;
+                } else {
+                    pos = fallbackPos;
                 }
             }
             return { ipa, pos, exampleEn };
@@ -2697,9 +2725,8 @@ const masterPillHTML = !isAlreadyMastered ? `
                 viInput.dataset.autoFilled = '1';
             }
 
-            if (posSelect && coreEntry.pos && (!posSelect.value || posSelect.dataset.autoFilled === '1')) {
-                posSelect.value = coreEntry.pos;
-                posSelect.dataset.autoFilled = '1';
+          if (posSelect && coreEntry.pos && (!posSelect.value || posSelect.dataset.autoFilled === '1')) {
+                if (setPosSelectSafe(posSelect, coreEntry.pos)) posSelect.dataset.autoFilled = '1';
             }
 
             if (levelSelect && coreEntry.level && ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(coreEntry.level.toUpperCase())) {
@@ -2778,8 +2805,7 @@ const masterPillHTML = !isAlreadyMastered ? `
             if (bundle?.pos) {
                 const posEl = document.getElementById('custom-vocab-pos');
                 if (posEl && (!posEl.value || posEl.dataset.autoFilled === '1')) {
-                    posEl.value = bundle.pos;
-                    posEl.dataset.autoFilled = '1';
+                    if (setPosSelectSafe(posEl, bundle.pos)) posEl.dataset.autoFilled = '1';
                 }
             }
 
@@ -2901,15 +2927,17 @@ const masterPillHTML = !isAlreadyMastered ? `
                         </div>
                         <div class="col-span-4">
                             <label class="block text-xs font-bold text-slate-600 mb-1">Từ loại${lockIcon}</label>
-                            <select id="custom-vocab-pos" ${lockSelectAttr} class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${lockCls}">
+                           <select id="custom-vocab-pos" ${lockSelectAttr} class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${lockCls}">
                                 <option value="" ${posVal === '' ? 'selected' : ''}>-- Chọn --</option>
                                 <option value="n" ${posVal === 'n' ? 'selected' : ''}>n (Danh từ)</option>
                                 <option value="v" ${posVal === 'v' ? 'selected' : ''}>v (Động từ)</option>
                                 <option value="adj" ${posVal === 'adj' ? 'selected' : ''}>adj (Tính từ)</option>
                                 <option value="adv" ${posVal === 'adv' ? 'selected' : ''}>adv (Trạng từ)</option>
+                                <option value="phr.v" ${posVal === 'phr.v' ? 'selected' : ''}>phr.v (Cụm động từ)</option>
                                 <option value="phr" ${posVal === 'phr' ? 'selected' : ''}>phr (Cụm từ)</option>
                                 <option value="prep" ${posVal === 'prep' ? 'selected' : ''}>prep (Giới từ)</option>
                                 <option value="idiom" ${posVal === 'idiom' ? 'selected' : ''}>idiom (Thành ngữ)</option>
+                                ${posVal && !['n', 'v', 'adj', 'adv', 'phr.v', 'phr', 'prep', 'idiom'].includes(posVal) ? `<option value="${escHtml(posVal)}" selected>${escHtml(posVal)}</option>` : ''}
                             </select>
                         </div>
                         <div class="col-span-4">

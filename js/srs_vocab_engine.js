@@ -79,15 +79,37 @@
         return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
 
-    function normalizePos(pos) {
-        const p = String(pos || '').trim().toLowerCase();
+   function normalizeSinglePos(pos) {
+        const p = String(pos || '').trim().toLowerCase().replace(/\.$/, '');
         if (!p) return '';
-        if (p.startsWith('phr')) return 'phr.v';
-        if (p === 'noun') return 'n';
-        if (p === 'verb') return 'v';
-        if (p === 'adjective') return 'adj';
-        if (p === 'adverb') return 'adv';
+        if (p === 'phr.v' || p === 'phrv' || p === 'phrasal verb' || p === 'phr v' || p.startsWith('phr')) return 'phr.v';
+        if (p === 'noun' || p === 'n') return 'n';
+        if (p === 'verb' || p === 'v') return 'v';
+        if (p === 'adjective' || p === 'adj') return 'adj';
+        if (p === 'adverb' || p === 'adv') return 'adv';
+        if (p === 'preposition' || p === 'prep') return 'prep';
+        if (p === 'conjunction' || p === 'conj') return 'conj';
+        if (p === 'pronoun' || p === 'pron') return 'pron';
+        if (p === 'determiner' || p === 'det') return 'det';
+        if (p === 'interjection' || p === 'interj') return 'interj';
         return p;
+    }
+
+    function parsePosTags(pos) {
+        const raw = String(pos || '').trim();
+        if (!raw) return [];
+        const parts = raw.split(/[\/,|;]+/).map(normalizeSinglePos).filter(Boolean);
+        return Array.from(new Set(parts));
+    }
+
+    function normalizePos(pos) {
+        const tags = parsePosTags(pos);
+        return tags[0] || '';
+    }
+
+    function sharesPosTag(tagsA, tagsB) {
+        if (!tagsA.length || !tagsB.length) return false;
+        return tagsA.some(t => tagsB.includes(t));
     }
 
     function shuffleArray(arr) {
@@ -502,7 +524,7 @@
         const options = [];
         const targetLower = item.word.toLowerCase();
         const ansLower = item.exactAnswer.toLowerCase();
-        const targetPos = normalizePos(item.pos);
+        const targetPosTags = parsePosTags(item.pos);
 
         if (mode === 'meaning_quiz') {
             const poolVi = [];
@@ -521,7 +543,7 @@
             const distractors = shuffleArray([...new Set(poolVi)]).slice(0, 3);
             options.push(...shuffleArray([item.vi, ...distractors]));
         } else if (mode === 'cloze_quiz') {
-            const isPhrasal = targetPos === 'phr.v' || item.word.includes(' ');
+            const isPhrasal = targetPosTags.includes('phr.v') || item.word.includes(' ');
             const samePosPool = [];
             const fallbackPool = [];
 
@@ -545,8 +567,8 @@
                 (allVocab || []).forEach(v => {
                     if (!canUseWord(v.en) || String(v.en).includes(' ')) return;
                     const vLower = v.en.trim().toLowerCase();
-                    const vPos = normalizePos(v.pos || dictObj?.[vLower]?.pos);
-                    if (targetPos && vPos === targetPos) {
+                    const vPosTags = parsePosTags(v.pos || dictObj?.[vLower]?.pos);
+                    if (sharesPosTag(targetPosTags, vPosTags)) {
                         samePosPool.push(v.en.trim());
                     } else {
                         fallbackPool.push(v.en.trim());
@@ -554,9 +576,9 @@
                 });
 
                 // Nếu trong Sổ tay chưa đủ 3 từ cùng loại -> lấy bù từ Từ điển 3K cùng loại từ
-                if (samePosPool.length < 3 && targetPos) {
+                if (samePosPool.length < 3 && targetPosTags.length > 0) {
                     const dictSamePos = dictEntries.filter(([w, info]) =>
-                        canUseWord(w) && !w.includes(' ') && normalizePos(info?.pos) === targetPos
+                        canUseWord(w) && !w.includes(' ') && sharesPosTag(targetPosTags, parsePosTags(info?.pos))
                     );
                     shuffleArray(dictSamePos).slice(0, 12).forEach(([w]) => samePosPool.push(w));
                 }
@@ -714,6 +736,8 @@
         getBoxStats,
         buildReviewQuestion,
         evaluateAnswer,
-        buildTypingHint
+        buildTypingHint,
+        normalizePos,
+        parsePosTags
     };
 })(window);
