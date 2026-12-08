@@ -92,6 +92,18 @@
     }
 
     // Tạo danh sách phát (queue) theo chế độ đang chọn, bỏ qua bài chưa xuất MP3
+    const R2_AUDIO_BASE = 'https://audio.vietanhmaster.com';
+
+ function resolveAudioUrl(url) {
+     if (!url) return '';
+     if (/^https?:\/\//i.test(url)) return url;
+     const clean = String(url).replace(/^\.\//, '').replace(/^\/+/, '');
+     const isLocal = /^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname);
+     if (!isLocal && clean.startsWith('audio/')) {
+         return `${R2_AUDIO_BASE}/${clean}`;
+     }
+     return url;
+ }
     function buildQueue(mode) {
         const stories = getStoriesList();
         const items = [];
@@ -134,7 +146,7 @@
                 level: story.level || 'A1–A2',
                 titleEn,
                 titleVi,
-                audioUrl,
+                audioUrl: resolveAudioUrl(audioUrl),
                 segments,
                 durationSec
             });
@@ -541,13 +553,17 @@
     // --- SỰ KIỆN AUDIO ---
     audio.addEventListener('play', () => {
         state.isPlaying = true;
-        state.consecutiveErrors = 0;
+       
         audio.playbackRate = state.speed;
         if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
         updatePlaybackButtonsUI();
         updateHeaderPlayingDot();
         highlightActiveCard();
         updateMediaSessionPosition();
+    });
+
+    audio.addEventListener('playing', () => {
+     state.consecutiveErrors = 0;
     });
 
     audio.addEventListener('pause', () => {
@@ -578,7 +594,7 @@
         const track = getCurrentTrack();
         if (!state.queue.length) return;
         state.consecutiveErrors += 1;
-        if (state.consecutiveErrors >= state.queue.length) {
+        if (state.consecutiveErrors >= Math.min(3, state.queue.length)) {
             pausePlaylist();
             notify('Không tải được file âm thanh Podcast. Hãy kiểm tra thư mục ./audio/ministories/.', 'warning');
             return;
