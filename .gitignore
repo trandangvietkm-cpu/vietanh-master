@@ -8,3 +8,5 @@ docs/
 *.bak
 # Kho âm thanh đã chuyển lên Cloudflare R2 (giữ bản gốc cục bộ, không đẩy lên Git)
 audio/
+.expressions_audio_cache/
+.ministory_audio_cache/
