@@ -233,7 +233,8 @@ function resolveAudioUrl(url) {
             }
         } else {
             playItemViaTTS(item, onFinished);
-        }    
+        }
+        }     
 
     function playItemViaTTS(item, onFinished) {
         speakTextFallback(item.phrase, () => {
