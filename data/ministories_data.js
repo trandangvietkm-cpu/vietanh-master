@@ -8862,7 +8862,7 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
             }
         ]
     },
-                        {
+    {
         "id": "ms_warmup_week_11",
         "attachTo": "warmup_week_11",
         "week": 11,
@@ -8873,7 +8873,7 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
         "subtitle": "Tổng ôn phản xạ Ngày 71–77 • 28 từ cốt lõi & 14 Phrasal Verbs",
         "level": "B1",
         "isPro": false,
-        "audioReady": false,
+        "audioReady": true,
         "audioMainStory": "./audio/ministories/w11_story.mp3",
         "audioListenAnswer": "./audio/ministories/w11_qa.mp3",
         "pauseAfterQuestionSec": 3.0,
@@ -9179,56 +9179,56 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "role": "story",
                 "en": "Every quarter, Linh writes a short speech with a clear outline and goes over her script aloud in front of the mirror. She dresses up in a formal white shirt and rehearses until her slides look truly polished.",
                 "vi": "Mỗi quý, Linh viết một bài phát biểu ngắn có dàn ý rõ ràng và ôn kỹ kịch bản thành tiếng trước gương. Cô ăn mặc chỉnh tề với chiếc áo sơ mi trắng trang trọng rồi tập dượt đến khi trang chiếu thật chỉn chu.",
-                "start": 0,
-                "end": 0
+                "start": 0.0,
+                "end": 16.25
             },
             {
                 "id": "s2",
                 "role": "story",
                 "en": "Because she is naturally shy, seeing a big audience near the bright stage makes her feel frightened under pressure. Her palms turn cold, her hands tremble, and she holds back worry, afraid her mind will go blank and make her drop out!",
                 "vi": "Vì vốn tính nhút nhát, nhìn thấy đông khán giả quanh sân khấu sáng đèn khiến cô thấy sợ hãi dưới áp lực. Lòng bàn tay cô lạnh ngắt, đôi tay run rẩy và cô phải kìm nén nỗi lo, sợ đầu óc trống rỗng khiến mình rút lui!",
-                "start": 0,
-                "end": 0
+                "start": 17.0,
+                "end": 35.95
             },
             {
                 "id": "s3",
                 "role": "story",
                 "en": "Thankfully, Linh always relies on Nam for calm advice and figures on her friends' warm support in the front row. Nam reassures her with one simple tip: inhale slowly, exhale tension, find a familiar smile, and step forward with courage.",
                 "vi": "May thay, Linh luôn tin tưởng lời khuyên điềm tĩnh của Nam và trông cậy vào sự ủng hộ ấm áp của bạn bè ở hàng ghế đầu. Nam trấn an cô bằng một mẹo nhỏ: hít vào thật chậm, thở ra căng thẳng, tìm một nụ cười thân quen và bước lên đầy can đảm.",
-                "start": 0,
-                "end": 0
+                "start": 36.7,
+                "end": 59.27
             },
             {
                 "id": "s4",
                 "role": "story",
                 "en": "When the host announces her name, Linh stands up and calmly approaches the wooden podium under the spotlight. She smiles to greet the hall, speaks up with clear volume, and pronounces every word in a steady, distinct tone.",
                 "vi": "Khi người dẫn chương trình xướng tên, Linh đứng dậy và bình tĩnh tiến đến bục phát biểu gỗ dưới ánh đèn sân khấu. Cô mỉm cười chào cả hội trường, nói to rõ ràng và phát âm từng từ với giọng điệu vững vàng, rành mạch.",
-                "start": 0,
-                "end": 0
+                "start": 60.02,
+                "end": 78.18
             },
             {
                 "id": "s5",
                 "role": "story",
                 "en": "She keeps tall posture, holds up one clear photo to highlight her idea, and only glances briefly at her notes. Her natural gestures bring out an engaging story that conveys her message well, and listeners nod as her confident gaze sweeps the room.",
                 "vi": "Cô giữ tư thế đứng thẳng, giơ lên một bức ảnh rõ nét để nhấn mạnh ý chính và chỉ liếc nhanh ghi chú. Cử chỉ tự nhiên của cô làm nổi bật câu chuyện lôi cuốn truyền đạt trọn thông điệp, khiến khán giả gật đầu khi ánh nhìn tự tin của cô lướt khắp phòng.",
-                "start": 0,
-                "end": 0
+                "start": 78.93,
+                "end": 98.85
             },
             {
                 "id": "s6",
                 "role": "story",
                 "en": "Linh gets through every section smoothly with a fluent flow and emphasizes her main takeaway. When curious guests raise their hands, she calls out each person warmly, clarifies one step, responds with helpful examples, and smiles to conclude her talk.",
                 "vi": "Linh hoàn thành trọn vẹn từng phần một cách trôi chảy với mạch nói lưu loát và nhấn mạnh thông điệp cốt lõi. Khi những vị khách tò mò giơ tay, cô vui vẻ gọi tên từng người, làm rõ một bước, phản hồi bằng ví dụ hữu ích rồi mỉm cười khép lại bài nói.",
-                "start": 0,
-                "end": 0
+                "start": 99.6,
+                "end": 119.48
             },
             {
                 "id": "s7",
                 "role": "story",
                 "en": "Warm applause fills the hall while Lan claps the loudest! Afterwards, Linh gives out short summary cards for guests to fill out feedback, receives kind compliments and praise, and feels truly proud of overcoming her fear to reach a big personal growth milestone!",
                 "vi": "Tràng pháo tay ấm áp vang khắp hội trường trong khi Lan vỗ tay to nhất! Sau đó, Linh phát những thẻ tóm tắt ngắn để khách điền góp ý, đón nhận bao lời khen chân thành và thấy thật tự hào vì đã vượt qua nỗi sợ để chạm cột mốc trưởng thành lớn!",
-                "start": 0,
-                "end": 0
+                "start": 120.23,
+                "end": 142.2
             }
         ],
         "qaSegments": [
@@ -9237,8 +9237,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "role": "story",
                 "en": "Every quarter, Linh writes a short speech with a clear outline and goes over her script aloud in front of the mirror. She dresses up in a formal white shirt and rehearses until her slides look truly polished.",
                 "vi": "Mỗi quý, Linh viết một bài phát biểu ngắn có dàn ý rõ ràng và ôn kỹ kịch bản thành tiếng trước gương. Cô ăn mặc chỉnh tề với chiếc áo sơ mi trắng trang trọng rồi tập dượt đến khi trang chiếu thật chỉn chu.",
-                "start": 0,
-                "end": 0
+                "start": 0.0,
+                "end": 16.25
             },
             {
                 "id": "qa_02",
@@ -9246,17 +9246,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "How does Linh go over her script before the company event?",
                 "vi": "Linh ôn kỹ kịch bản bằng cách nào trước sự kiện công ty?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 17.0,
+                "end": 20.62,
+                "pauseEnd": 23.62
             },
             {
                 "id": "qa_03",
                 "role": "answer",
                 "en": "Aloud in front of the mirror! She goes over her script aloud in front of the mirror.",
                 "vi": "Đọc thành tiếng trước gương! Cô ôn kỹ kịch bản thành tiếng trước gương.",
-                "start": 0,
-                "end": 0
+                "start": 23.62,
+                "end": 28.87
             },
             {
                 "id": "qa_04",
@@ -9264,25 +9264,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Does she dress up in soft cotton pajamas for her formal speech?",
                 "vi": "Cô ấy có mặc đồ ngủ vải bông mềm cho bài phát biểu trang trọng không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 29.62,
+                "end": 33.85,
+                "pauseEnd": 36.85
             },
             {
                 "id": "qa_05",
                 "role": "answer",
                 "en": "Haha, no! Not pajamas! She dresses up in a formal white shirt.",
                 "vi": "Haha, không! Đâu phải đồ ngủ! Cô mặc chiếc áo sơ mi trắng trang trọng.",
-                "start": 0,
-                "end": 0
+                "start": 36.85,
+                "end": 42.75
             },
             {
                 "id": "qa_06",
                 "role": "story",
                 "en": "Because she is naturally shy, seeing a big audience near the bright stage makes her feel frightened under pressure. Her palms turn cold, her hands tremble, and she holds back worry, afraid her mind will go blank and make her drop out!",
                 "vi": "Vì vốn tính nhút nhát, nhìn thấy đông khán giả quanh sân khấu sáng đèn khiến cô thấy sợ hãi dưới áp lực. Lòng bàn tay cô lạnh ngắt, đôi tay run rẩy và cô phải kìm nén nỗi lo, sợ đầu óc trống rỗng khiến mình rút lui!",
-                "start": 0,
-                "end": 0
+                "start": 43.75,
+                "end": 62.7
             },
             {
                 "id": "qa_07",
@@ -9290,17 +9290,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Why does seeing a big audience make Linh feel frightened?",
                 "vi": "Vì sao nhìn thấy đông khán giả khiến Linh cảm thấy sợ hãi?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 63.45,
+                "end": 67.12,
+                "pauseEnd": 70.12
             },
             {
                 "id": "qa_08",
                 "role": "answer",
                 "en": "Because she is naturally shy and feels a lot of pressure near the bright stage.",
                 "vi": "Vì bản tính cô vốn nhút nhát và cảm thấy nhiều áp lực trước sân khấu sáng đèn.",
-                "start": 0,
-                "end": 0
+                "start": 70.12,
+                "end": 75.55
             },
             {
                 "id": "qa_09",
@@ -9308,25 +9308,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What is she afraid might happen to her mind on stage?",
                 "vi": "Cô ấy sợ điều gì có thể xảy ra với đầu óc mình trên sân khấu?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 76.3,
+                "end": 79.92,
+                "pauseEnd": 82.92
             },
             {
                 "id": "qa_10",
                 "role": "answer",
                 "en": "She is afraid her mind will go blank and make her drop out!",
                 "vi": "Cô sợ đầu óc mình sẽ trống rỗng và khiến cô phải rút lui!",
-                "start": 0,
-                "end": 0
+                "start": 82.92,
+                "end": 86.5
             },
             {
                 "id": "qa_11",
                 "role": "story",
                 "en": "Thankfully, Linh always relies on Nam for calm advice and figures on her friends' warm support in the front row. Nam reassures her with one simple tip: inhale slowly, exhale tension, find a familiar smile, and step forward with courage.",
                 "vi": "May thay, Linh luôn tin tưởng lời khuyên điềm tĩnh của Nam và trông cậy vào sự ủng hộ ấm áp của bạn bè ở hàng ghế đầu. Nam trấn an cô bằng một mẹo nhỏ: hít vào thật chậm, thở ra căng thẳng, tìm một nụ cười thân quen và bước lên đầy can đảm.",
-                "start": 0,
-                "end": 0
+                "start": 87.5,
+                "end": 110.07
             },
             {
                 "id": "qa_12",
@@ -9334,17 +9334,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Who does Linh always rely on for calm advice?",
                 "vi": "Linh luôn tin tưởng ai để xin lời khuyên điềm tĩnh?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 110.82,
+                "end": 114.26,
+                "pauseEnd": 117.26
             },
             {
                 "id": "qa_13",
                 "role": "answer",
                 "en": "Nam! She relies on Nam for calm advice and figures on her friends' support in the front row.",
                 "vi": "Nam! Cô tin tưởng lời khuyên điềm tĩnh của Nam và trông cậy vào sự ủng hộ của bạn bè ở hàng đầu.",
-                "start": 0,
-                "end": 0
+                "start": 117.26,
+                "end": 125.2
             },
             {
                 "id": "qa_14",
@@ -9352,25 +9352,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What simple tip does Nam use to reassure her?",
                 "vi": "Nam dùng mẹo đơn giản nào để trấn an cô ấy?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 125.95,
+                "end": 129.06,
+                "pauseEnd": 132.06
             },
             {
                 "id": "qa_15",
                 "role": "answer",
                 "en": "Inhale slowly, exhale tension, find a familiar smile, and step forward with courage!",
                 "vi": "Hít vào chậm rãi, thở ra căng thẳng, tìm một nụ cười thân quen và bước lên đầy can đảm!",
-                "start": 0,
-                "end": 0
+                "start": 132.06,
+                "end": 139.68
             },
             {
                 "id": "qa_16",
                 "role": "story",
                 "en": "When the host announces her name, Linh stands up and calmly approaches the wooden podium under the spotlight. She smiles to greet the hall, speaks up with clear volume, and pronounces every word in a steady, distinct tone.",
                 "vi": "Khi người dẫn chương trình xướng tên, Linh đứng dậy và bình tĩnh tiến đến bục phát biểu gỗ dưới ánh đèn sân khấu. Cô mỉm cười chào cả hội trường, nói to rõ ràng và phát âm từng từ với giọng điệu vững vàng, rành mạch.",
-                "start": 0,
-                "end": 0
+                "start": 140.68,
+                "end": 158.84
             },
             {
                 "id": "qa_17",
@@ -9378,17 +9378,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Does Linh run away when the host announces her name?",
                 "vi": "Linh có bỏ chạy khi người dẫn chương trình xướng tên mình không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 159.59,
+                "end": 163.17,
+                "pauseEnd": 166.17
             },
             {
                 "id": "qa_18",
                 "role": "answer",
                 "en": "No! She stands up and calmly approaches the wooden podium under the spotlight.",
                 "vi": "Không! Cô đứng dậy và bình tĩnh tiến đến bục gỗ dưới ánh đèn sân khấu.",
-                "start": 0,
-                "end": 0
+                "start": 166.17,
+                "end": 171.79
             },
             {
                 "id": "qa_19",
@@ -9396,25 +9396,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "How does she speak and pronounce every word?",
                 "vi": "Cô ấy nói và phát âm từng từ như thế nào?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 172.54,
+                "end": 175.09,
+                "pauseEnd": 178.09
             },
             {
                 "id": "qa_20",
                 "role": "answer",
                 "en": "She speaks up with clear volume and pronounces every word in a steady, distinct tone!",
                 "vi": "Cô nói to rõ âm lượng và phát âm từng từ với giọng vững vàng, rành mạch!",
-                "start": 0,
-                "end": 0
+                "start": 178.09,
+                "end": 184.36
             },
             {
                 "id": "qa_21",
                 "role": "story",
                 "en": "She keeps tall posture, holds up one clear photo to highlight her idea, and only glances briefly at her notes. Her natural gestures bring out an engaging story that conveys her message well, and listeners nod as her confident gaze sweeps the room.",
                 "vi": "Cô giữ tư thế đứng thẳng, giơ lên một bức ảnh rõ nét để nhấn mạnh ý chính và chỉ liếc nhanh ghi chú. Cử chỉ tự nhiên của cô làm nổi bật câu chuyện lôi cuốn truyền đạt trọn thông điệp, khiến khán giả gật đầu khi ánh nhìn tự tin của cô lướt khắp phòng.",
-                "start": 0,
-                "end": 0
+                "start": 185.36,
+                "end": 205.28
             },
             {
                 "id": "qa_22",
@@ -9422,17 +9422,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What does Linh hold up to highlight her idea?",
                 "vi": "Linh giơ thứ gì lên để nhấn mạnh ý tưởng của mình?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 206.03,
+                "end": 208.96,
+                "pauseEnd": 211.96
             },
             {
                 "id": "qa_23",
                 "role": "answer",
                 "en": "One clear photo! She holds up one clear photo and only glances briefly at her notes.",
                 "vi": "Một bức ảnh rõ nét! Cô giơ một bức ảnh rõ nét lên và chỉ liếc nhanh ghi chú.",
-                "start": 0,
-                "end": 0
+                "start": 211.96,
+                "end": 218.28
             },
             {
                 "id": "qa_24",
@@ -9440,25 +9440,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Do the listeners fall asleep during her engaging story?",
                 "vi": "Khán giả có ngủ gật trong lúc cô kể câu chuyện lôi cuốn không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 219.03,
+                "end": 222.75,
+                "pauseEnd": 225.75
             },
             {
                 "id": "qa_25",
                 "role": "answer",
                 "en": "Not at all! Listeners nod in agreement because her natural gestures bring out an engaging story!",
                 "vi": "Chẳng hề! Khán giả gật đầu đồng tình vì cử chỉ tự nhiên của cô làm câu chuyện thật lôi cuốn!",
-                "start": 0,
-                "end": 0
+                "start": 225.75,
+                "end": 235.32
             },
             {
                 "id": "qa_26",
                 "role": "story",
                 "en": "Linh gets through every section smoothly with a fluent flow and emphasizes her main takeaway. When curious guests raise their hands, she calls out each person warmly, clarifies one step, responds with helpful examples, and smiles to conclude her talk.",
                 "vi": "Linh hoàn thành trọn vẹn từng phần một cách trôi chảy với mạch nói lưu loát và nhấn mạnh thông điệp cốt lõi. Khi những vị khách tò mò giơ tay, cô vui vẻ gọi tên từng người, làm rõ một bước, phản hồi bằng ví dụ hữu ích rồi mỉm cười khép lại bài nói.",
-                "start": 0,
-                "end": 0
+                "start": 236.32,
+                "end": 256.2
             },
             {
                 "id": "qa_27",
@@ -9466,17 +9466,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Does Linh get through every section smoothly?",
                 "vi": "Linh có hoàn thành trọn vẹn từng phần một cách suôn sẻ không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 256.95,
+                "end": 259.64,
+                "pauseEnd": 262.64
             },
             {
                 "id": "qa_28",
                 "role": "answer",
                 "en": "Yes! She gets through every section smoothly with a fluent flow.",
                 "vi": "Có! Cô hoàn thành trọn vẹn từng phần rất suôn sẻ với mạch nói lưu loát.",
-                "start": 0,
-                "end": 0
+                "start": 262.64,
+                "end": 267.66
             },
             {
                 "id": "qa_29",
@@ -9484,25 +9484,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What does she do when curious guests raise their hands?",
                 "vi": "Cô ấy làm gì khi những vị khách tò mò giơ tay?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 268.41,
+                "end": 272.22,
+                "pauseEnd": 275.22
             },
             {
                 "id": "qa_30",
                 "role": "answer",
                 "en": "She calls out each person warmly, clarifies one step, and responds with helpful examples!",
                 "vi": "Cô vui vẻ gọi tên từng người, làm rõ một bước và phản hồi bằng những ví dụ hữu ích!",
-                "start": 0,
-                "end": 0
+                "start": 275.22,
+                "end": 282.88
             },
             {
                 "id": "qa_31",
                 "role": "story",
                 "en": "Warm applause fills the hall while Lan claps the loudest! Afterwards, Linh gives out short summary cards for guests to fill out feedback, receives kind compliments and praise, and feels truly proud of overcoming her fear to reach a big personal growth milestone!",
                 "vi": "Tràng pháo tay ấm áp vang khắp hội trường trong khi Lan vỗ tay to nhất! Sau đó, Linh phát những thẻ tóm tắt ngắn để khách điền góp ý, đón nhận bao lời khen chân thành và thấy thật tự hào vì đã vượt qua nỗi sợ để chạm cột mốc trưởng thành lớn!",
-                "start": 0,
-                "end": 0
+                "start": 283.88,
+                "end": 305.85
             },
             {
                 "id": "qa_32",
@@ -9510,21 +9510,21 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Why does Linh feel truly proud after receiving warm applause and compliments?",
                 "vi": "Vì sao Linh cảm thấy thật tự hào sau khi nhận tràng pháo tay ấm áp và nhiều lời khen?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 306.6,
+                "end": 312.96,
+                "pauseEnd": 315.96
             },
             {
                 "id": "qa_33",
                 "role": "answer",
                 "en": "Because she overcame her fear and reached a big personal growth milestone! Brilliant job!",
                 "vi": "Vì cô ấy đã vượt qua nỗi sợ và chạm tới cột mốc trưởng thành lớn! Xuất sắc lắm!",
-                "start": 0,
-                "end": 0
+                "start": 315.96,
+                "end": 323.11
             }
         ],
-        "storyDurationSec": 0,
-        "qaDurationSec": 0,
+        "storyDurationSec": 145.19,
+        "qaDurationSec": 326.08,
         "povs": [
             {
                 "key": "present",
@@ -9540,9 +9540,9 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "badge": "Thứ Sáu trước",
                 "timeMarker": "Last Friday",
                 "grammarNote": "Quá khứ đơn • Động từ chia V2/V-ed (wrote, went, held, stood, spoke, brought, got, gave...)",
-                "audioReady": false,
+                "audioReady": true,
                 "audio": "./audio/ministories/w11_pov_past.mp3",
-                "durationSec": 0,
+                "durationSec": 140.18,
                 "segments": [
                     {
                         "id": "p1",
@@ -9557,8 +9557,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "rehearsed",
                             "looked"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 0.0,
+                        "end": 14.77
                     },
                     {
                         "id": "p2",
@@ -9573,8 +9573,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "held back",
                             "would go"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 15.52,
+                        "end": 34.14
                     },
                     {
                         "id": "p3",
@@ -9586,8 +9586,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "figured on",
                             "reassured"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 34.89,
+                        "end": 56.67
                     },
                     {
                         "id": "p4",
@@ -9602,8 +9602,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "spoke up",
                             "pronounced"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 57.42,
+                        "end": 73.49
                     },
                     {
                         "id": "p5",
@@ -9619,8 +9619,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "nodded",
                             "swept"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 74.24,
+                        "end": 94.21
                     },
                     {
                         "id": "p6",
@@ -9636,8 +9636,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "responded",
                             "smiled"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 94.96,
+                        "end": 116.0
                     },
                     {
                         "id": "p7",
@@ -9651,8 +9651,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "received",
                             "felt"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 116.75,
+                        "end": 137.18
                     }
                 ]
             },
@@ -9662,9 +9662,9 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "badge": "Tháng tới",
                 "timeMarker": "Next month",
                 "grammarNote": "Tương lai đơn • will + động từ nguyên mẫu",
-                "audioReady": false,
+                "audioReady": true,
                 "audio": "./audio/ministories/w11_pov_future.mp3",
-                "durationSec": 0,
+                "durationSec": 142.87,
                 "segments": [
                     {
                         "id": "f1",
@@ -9678,8 +9678,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "will dress up",
                             "rehearse"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 0.0,
+                        "end": 15.05
                     },
                     {
                         "id": "f2",
@@ -9692,8 +9692,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "will tremble",
                             "will hold back"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 15.8,
+                        "end": 34.93
                     },
                     {
                         "id": "f3",
@@ -9705,8 +9705,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "figure on",
                             "will reassure"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 35.68,
+                        "end": 55.7
                     },
                     {
                         "id": "f4",
@@ -9720,8 +9720,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "speak up",
                             "pronounce"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 56.45,
+                        "end": 73.96
                     },
                     {
                         "id": "f5",
@@ -9735,8 +9735,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "will bring out",
                             "will nod"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 74.71,
+                        "end": 95.98
                     },
                     {
                         "id": "f6",
@@ -9751,8 +9751,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "respond",
                             "smile"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 96.73,
+                        "end": 117.26
                     },
                     {
                         "id": "f7",
@@ -9765,8 +9765,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "receive",
                             "feel"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 118.01,
+                        "end": 139.88
                     }
                 ]
             }
@@ -9783,7 +9783,7 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
         "subtitle": "Tổng ôn phản xạ Ngày 78–84 • 28 từ cốt lõi & 14 Phrasal Verbs",
         "level": "B1",
         "isPro": false,
-        "audioReady": false,
+        "audioReady": true,
         "audioMainStory": "./audio/ministories/w12_story.mp3",
         "audioListenAnswer": "./audio/ministories/w12_qa.mp3",
         "pauseAfterQuestionSec": 3.0,
@@ -10089,56 +10089,56 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "role": "story",
                 "en": "Whenever Alex visits Hanoi, Lan and Nam ask him out to explore authentic local cuisine. He happily comes along as they take him out through a lively, bustling alley to recommend their favorite specialty: bun cha!",
                 "vi": "Mỗi khi Alex ghé Hà Nội, Lan và Nam lại mời anh đi khám phá ẩm thực địa phương chuẩn vị. Anh vui vẻ đi cùng khi họ dẫn anh xuyên qua một con ngõ nhộn nhịp để giới thiệu món đặc sản yêu thích: bún chả!",
-                "start": 0,
-                "end": 0
+                "start": 0.0,
+                "end": 18.81
             },
             {
                 "id": "s2",
                 "role": "story",
                 "en": "Alex sits on a tiny blue plastic stool while the friendly vendor greets them warmly. He loves sharing where he comes from and how he grew up, and he truly appreciates the fascinating sidewalk culture, local customs, and warm hospitality.",
                 "vi": "Alex ngồi xuống chiếc ghế nhựa thấp màu xanh trong lúc cô chủ quán thân thiện niềm nở chào đón. Anh thích kể về nơi mình xuất thân và tuổi thơ lớn lên, đồng thời vô cùng trân trọng văn hóa vỉa hè lôi cuốn, tập quán địa phương và lòng hiếu khách ấm áp.",
-                "start": 0,
-                "end": 0
+                "start": 19.56,
+                "end": 39.9
             },
             {
                 "id": "s3",
                 "role": "story",
                 "en": "Right by the entrance, cooks grill fresh pork over hot charcoal until a rich, smoky aroma fills the street. The staff brings in generous portions of tender meat, fresh herbs, and pickled papaya, and Lan shows Alex how to dip soft noodles into the broth.",
                 "vi": "Ngay cạnh lối vào, đầu bếp nướng thịt heo tươi trên than hoa rực hồng tới khi mùi khói thơm ngào ngạt lan khắp phố. Nhân viên bưng ra những suất thịt mềm đầy đặn, rau thơm tươi cùng đu đủ muối chua ngọt, rồi Lan chỉ Alex cách nhúng bún mềm vào nước chấm.",
-                "start": 0,
-                "end": 0
+                "start": 40.65,
+                "end": 62.34
             },
             {
                 "id": "s4",
                 "role": "story",
                 "en": "Alex politely refuses a fork because he wants to show off his chopstick skills with the local utensil! At first his grip feels awkward, his clumsy fingers struggle to pinch the slippery noodles, and they slip right back into his bowl while Nam patiently demonstrates and Lan watches amused.",
                 "vi": "Alex lịch sự từ chối dùng dĩa vì muốn trổ tài cầm đũa theo dụng cụ bản địa! Lúc đầu cách cầm hơi gượng gạo, mấy ngón tay lóng ngóng loay hoay gắp sợi bún trơn tuột rơi ngược lại vào bát trong khi Nam kiên nhẫn làm mẫu còn Lan nhìn cười thích thú.",
-                "start": 0,
-                "end": 0
+                "start": 63.09,
+                "end": 86.22
             },
             {
                 "id": "s5",
                 "role": "story",
                 "en": "When Nam asks what he thinks of the mouthwatering food, Alex's wide smile immediately gives away his pure delight! The savory, tangy, mildly spicy broth and crunchy spring rolls satisfy his hunger so well that he becomes obsessed and craves bun cha every weekend.",
                 "vi": "Khi Nam hỏi anh cảm thấy món ăn hấp dẫn này thế nào, nụ cười tươi của Alex lập tức để lộ niềm thích thú trọn vẹn! Nước chấm đậm đà chua dịu hơi cay nhẹ cùng nem rán giòn rụm thỏa mãn cơn đói đến mức anh mê mẩn và cuối tuần nào cũng thèm bún chả.",
-                "start": 0,
-                "end": 0
+                "start": 86.97,
+                "end": 110.65
             },
             {
                 "id": "s6",
                 "role": "story",
                 "en": "Next, they visit Uncle Hung's cafe to try hot egg coffee, where strong dark coffee drips slowly beneath velvety, creamy foam made from whipped egg yolk. Alex gently swirls the rich layer, savors every sip like a warm dessert, and even buys a cup to take away before he hurries back home.",
                 "vi": "Tiếp đó, họ ghé quán chú Hùng thử cà phê trứng nóng, nơi cà phê đen đậm nhỏ giọt chậm rãi bên dưới lớp bọt kem mịn béo đánh từ lòng đỏ trứng. Alex khẽ khuấy đều lớp kem đậm đà, nhâm nhi từng ngụm như món tráng miệng ấm áp rồi mua thêm một ly mang đi trước khi vội quay về nhà.",
-                "start": 0,
-                "end": 0
+                "start": 111.4,
+                "end": 135.08
             },
             {
                 "id": "s7",
                 "role": "story",
                 "en": "Inspired by the unique taste, Alex takes apart his new silver phin filter to study the brewing technique and smells freshly roasted beans with sweet condensed milk. He decides to take up Vietnamese coffee brewing as a new passion, determined to master egg coffee and give back by brewing a cup for his friends!",
                 "vi": "Được truyền cảm hứng bởi hương vị độc đáo, Alex tháo rời chiếc phin bạc mới để tìm hiểu kỹ thuật pha và ngửi hạt cà phê mới rang cùng sữa đặc ngọt ngào. Anh quyết định bắt đầu niềm đam mê pha cà phê Việt, quyết tâm làm chủ món cà phê trứng để tự tay pha đáp lễ bạn bè!",
-                "start": 0,
-                "end": 0
+                "start": 135.83,
+                "end": 161.6
             }
         ],
         "qaSegments": [
@@ -10147,8 +10147,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "role": "story",
                 "en": "Whenever Alex visits Hanoi, Lan and Nam ask him out to explore authentic local cuisine. He happily comes along as they take him out through a lively, bustling alley to recommend their favorite specialty: bun cha!",
                 "vi": "Mỗi khi Alex ghé Hà Nội, Lan và Nam lại mời anh đi khám phá ẩm thực địa phương chuẩn vị. Anh vui vẻ đi cùng khi họ dẫn anh xuyên qua một con ngõ nhộn nhịp để giới thiệu món đặc sản yêu thích: bún chả!",
-                "start": 0,
-                "end": 0
+                "start": 0.0,
+                "end": 18.81
             },
             {
                 "id": "qa_02",
@@ -10156,17 +10156,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What do Lan and Nam ask Alex out to explore in Hanoi?",
                 "vi": "Lan và Nam mời Alex ra ngoài khám phá điều gì ở Hà Nội?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 19.56,
+                "end": 23.37,
+                "pauseEnd": 26.37
             },
             {
                 "id": "qa_03",
                 "role": "answer",
                 "en": "Authentic local cuisine! They take him out through a lively alley to recommend bun cha.",
                 "vi": "Ẩm thực địa phương chuẩn vị! Họ dẫn anh qua con ngõ nhộn nhịp để giới thiệu món bún chả.",
-                "start": 0,
-                "end": 0
+                "start": 26.37,
+                "end": 33.01
             },
             {
                 "id": "qa_04",
@@ -10174,25 +10174,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Do they take him to a quiet space station on the moon?",
                 "vi": "Họ có dẫn anh tới một trạm không gian yên tĩnh trên mặt trăng không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 33.76,
+                "end": 37.48,
+                "pauseEnd": 40.48
             },
             {
                 "id": "qa_05",
                 "role": "answer",
                 "en": "Haha, no! They take him through a lively, bustling alley for Hanoi's favorite specialty: bun cha!",
                 "vi": "Haha, không! Họ dẫn anh xuyên qua một con ngõ nhộn nhịp để ăn món đặc sản bún chả Hà Nội!",
-                "start": 0,
-                "end": 0
+                "start": 40.48,
+                "end": 49.72
             },
             {
                 "id": "qa_06",
                 "role": "story",
                 "en": "Alex sits on a tiny blue plastic stool while the friendly vendor greets them warmly. He loves sharing where he comes from and how he grew up, and he truly appreciates the fascinating sidewalk culture, local customs, and warm hospitality.",
                 "vi": "Alex ngồi xuống chiếc ghế nhựa thấp màu xanh trong lúc cô chủ quán thân thiện niềm nở chào đón. Anh thích kể về nơi mình xuất thân và tuổi thơ lớn lên, đồng thời vô cùng trân trọng văn hóa vỉa hè lôi cuốn, tập quán địa phương và lòng hiếu khách ấm áp.",
-                "start": 0,
-                "end": 0
+                "start": 50.72,
+                "end": 71.06
             },
             {
                 "id": "qa_07",
@@ -10200,17 +10200,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What does Alex sit on at the street food shop?",
                 "vi": "Alex ngồi lên cái gì tại quán ăn đường phố?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 71.81,
+                "end": 74.69,
+                "pauseEnd": 77.69
             },
             {
                 "id": "qa_08",
                 "role": "answer",
                 "en": "A tiny blue plastic stool! And the friendly vendor greets them warmly.",
                 "vi": "Một chiếc ghế nhựa thấp màu xanh! Và cô chủ quán thân thiện chào đón họ nồng nhiệt.",
-                "start": 0,
-                "end": 0
+                "start": 77.69,
+                "end": 84.1
             },
             {
                 "id": "qa_09",
@@ -10218,25 +10218,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Does Alex appreciate the sidewalk culture and warm hospitality?",
                 "vi": "Alex có trân trọng văn hóa vỉa hè và lòng hiếu khách ấm áp không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 84.85,
+                "end": 89.31,
+                "pauseEnd": 92.31
             },
             {
                 "id": "qa_10",
                 "role": "answer",
                 "en": "Yes! He truly appreciates the fascinating sidewalk culture, local customs, and warm hospitality.",
                 "vi": "Có! Anh vô cùng trân trọng văn hóa vỉa hè lôi cuốn, tập quán địa phương và lòng hiếu khách ấm áp.",
-                "start": 0,
-                "end": 0
+                "start": 92.31,
+                "end": 100.72
             },
             {
                 "id": "qa_11",
                 "role": "story",
                 "en": "Right by the entrance, cooks grill fresh pork over hot charcoal until a rich, smoky aroma fills the street. The staff brings in generous portions of tender meat, fresh herbs, and pickled papaya, and Lan shows Alex how to dip soft noodles into the broth.",
                 "vi": "Ngay cạnh lối vào, đầu bếp nướng thịt heo tươi trên than hoa rực hồng tới khi mùi khói thơm ngào ngạt lan khắp phố. Nhân viên bưng ra những suất thịt mềm đầy đặn, rau thơm tươi cùng đu đủ muối chua ngọt, rồi Lan chỉ Alex cách nhúng bún mềm vào nước chấm.",
-                "start": 0,
-                "end": 0
+                "start": 101.72,
+                "end": 123.41
             },
             {
                 "id": "qa_12",
@@ -10244,17 +10244,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "How do the cooks prepare the fresh pork by the entrance?",
                 "vi": "Đầu bếp chế biến thịt heo tươi ngay lối vào bằng cách nào?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 124.16,
+                "end": 127.83,
+                "pauseEnd": 130.83
             },
             {
                 "id": "qa_13",
                 "role": "answer",
                 "en": "They grill fresh pork over hot charcoal until a rich, smoky aroma fills the street!",
                 "vi": "Họ nướng thịt heo tươi trên than hoa rực hồng tới khi hương khói thơm ngào ngạt lan khắp phố!",
-                "start": 0,
-                "end": 0
+                "start": 130.83,
+                "end": 137.05
             },
             {
                 "id": "qa_14",
@@ -10262,25 +10262,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What does Lan show Alex how to do with the soft noodles?",
                 "vi": "Lan chỉ cho Alex làm gì với những sợi bún mềm?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 137.8,
+                "end": 141.7,
+                "pauseEnd": 144.7
             },
             {
                 "id": "qa_15",
                 "role": "answer",
                 "en": "How to dip them into the warm broth along with tender meat and fresh herbs!",
                 "vi": "Cách nhúng bún vào bát nước chấm ấm cùng thịt mềm và rau thơm tươi!",
-                "start": 0,
-                "end": 0
+                "start": 144.7,
+                "end": 151.2
             },
             {
                 "id": "qa_16",
                 "role": "story",
                 "en": "Alex politely refuses a fork because he wants to show off his chopstick skills with the local utensil! At first his grip feels awkward, his clumsy fingers struggle to pinch the slippery noodles, and they slip right back into his bowl while Nam patiently demonstrates and Lan watches amused.",
                 "vi": "Alex lịch sự từ chối dùng dĩa vì muốn trổ tài cầm đũa theo dụng cụ bản địa! Lúc đầu cách cầm hơi gượng gạo, mấy ngón tay lóng ngóng loay hoay gắp sợi bún trơn tuột rơi ngược lại vào bát trong khi Nam kiên nhẫn làm mẫu còn Lan nhìn cười thích thú.",
-                "start": 0,
-                "end": 0
+                "start": 152.2,
+                "end": 175.33
             },
             {
                 "id": "qa_17",
@@ -10288,17 +10288,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Why does Alex politely refuse a fork?",
                 "vi": "Tại sao Alex lịch sự từ chối dùng dĩa?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 176.08,
+                "end": 179.19,
+                "pauseEnd": 182.19
             },
             {
                 "id": "qa_18",
                 "role": "answer",
                 "en": "Because he wants to show off his chopstick skills with the local utensil!",
                 "vi": "Vì anh ấy muốn trổ tài cầm đũa theo dụng cụ ăn uống địa phương!",
-                "start": 0,
-                "end": 0
+                "start": 182.19,
+                "end": 186.83
             },
             {
                 "id": "qa_19",
@@ -10306,25 +10306,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Do the slippery noodles stay easily on his chopsticks at first?",
                 "vi": "Lúc đầu những sợi bún trơn có dễ nằm gọn trên đôi đũa của anh ấy không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 187.58,
+                "end": 191.85,
+                "pauseEnd": 194.85
             },
             {
                 "id": "qa_20",
                 "role": "answer",
                 "en": "Haha, no! They slip right back into his bowl while Nam patiently demonstrates!",
                 "vi": "Haha, không! Chúng tuột rơi ngược lại vào bát trong lúc Nam kiên nhẫn làm mẫu!",
-                "start": 0,
-                "end": 0
+                "start": 194.85,
+                "end": 201.96
             },
             {
                 "id": "qa_21",
                 "role": "story",
                 "en": "When Nam asks what he thinks of the mouthwatering food, Alex's wide smile immediately gives away his pure delight! The savory, tangy, mildly spicy broth and crunchy spring rolls satisfy his hunger so well that he becomes obsessed and craves bun cha every weekend.",
                 "vi": "Khi Nam hỏi anh cảm thấy món ăn hấp dẫn này thế nào, nụ cười tươi của Alex lập tức để lộ niềm thích thú trọn vẹn! Nước chấm đậm đà chua dịu hơi cay nhẹ cùng nem rán giòn rụm thỏa mãn cơn đói đến mức anh mê mẩn và cuối tuần nào cũng thèm bún chả.",
-                "start": 0,
-                "end": 0
+                "start": 202.96,
+                "end": 226.64
             },
             {
                 "id": "qa_22",
@@ -10332,17 +10332,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What immediately gives away Alex's pure delight?",
                 "vi": "Điều gì lập tức để lộ niềm thích thú trọn vẹn của Alex?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 227.39,
+                "end": 231.38,
+                "pauseEnd": 234.38
             },
             {
                 "id": "qa_23",
                 "role": "answer",
                 "en": "His wide smile! Alex's wide smile immediately gives away his pure delight.",
                 "vi": "Nụ cười rạng rỡ của anh! Nụ cười tươi lập tức để lộ niềm thích thú trọn vẹn của Alex.",
-                "start": 0,
-                "end": 0
+                "start": 234.38,
+                "end": 241.3
             },
             {
                 "id": "qa_24",
@@ -10350,25 +10350,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Does he dislike the savory broth and crunchy spring rolls?",
                 "vi": "Anh ấy có không thích nước chấm đậm đà và nem rán giòn rụm không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 242.05,
+                "end": 246.18,
+                "pauseEnd": 249.18
             },
             {
                 "id": "qa_25",
                 "role": "answer",
                 "en": "Not at all! He becomes obsessed and craves bun cha every weekend!",
                 "vi": "Chẳng hề! Anh ấy mê mẩn và cuối tuần nào cũng thèm bún chả!",
-                "start": 0,
-                "end": 0
+                "start": 249.18,
+                "end": 255.17
             },
             {
                 "id": "qa_26",
                 "role": "story",
                 "en": "Next, they visit Uncle Hung's cafe to try hot egg coffee, where strong dark coffee drips slowly beneath velvety, creamy foam made from whipped egg yolk. Alex gently swirls the rich layer, savors every sip like a warm dessert, and even buys a cup to take away before he hurries back home.",
                 "vi": "Tiếp đó, họ ghé quán chú Hùng thử cà phê trứng nóng, nơi cà phê đen đậm nhỏ giọt chậm rãi bên dưới lớp bọt kem mịn béo đánh từ lòng đỏ trứng. Alex khẽ khuấy đều lớp kem đậm đà, nhâm nhi từng ngụm như món tráng miệng ấm áp rồi mua thêm một ly mang đi trước khi vội quay về nhà.",
-                "start": 0,
-                "end": 0
+                "start": 256.17,
+                "end": 279.85
             },
             {
                 "id": "qa_27",
@@ -10376,17 +10376,17 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What is the velvety, creamy foam on top of egg coffee made from?",
                 "vi": "Lớp bọt kem mịn béo trên mặt cà phê trứng được làm từ gì?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 280.6,
+                "end": 284.97,
+                "pauseEnd": 287.97
             },
             {
                 "id": "qa_28",
                 "role": "answer",
                 "en": "Whipped egg yolk! And Alex savors every sip like a warm dessert.",
                 "vi": "Lòng đỏ trứng đánh bông! Và Alex nhâm nhi từng ngụm như một món tráng miệng ấm áp.",
-                "start": 0,
-                "end": 0
+                "start": 287.97,
+                "end": 293.64
             },
             {
                 "id": "qa_29",
@@ -10394,25 +10394,25 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "Does he buy an extra cup to take away before he hurries back home?",
                 "vi": "Anh ấy có mua thêm một ly mang đi trước khi vội về nhà không?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 294.39,
+                "end": 298.34,
+                "pauseEnd": 301.34
             },
             {
                 "id": "qa_30",
                 "role": "answer",
                 "en": "Yes! He loves it so much that he buys a cup to take away before hurrying back home!",
                 "vi": "Có! Anh thích đến mức mua thêm một ly mang đi trước khi vội quay về nhà!",
-                "start": 0,
-                "end": 0
+                "start": 301.34,
+                "end": 307.33
             },
             {
                 "id": "qa_31",
                 "role": "story",
                 "en": "Inspired by the unique taste, Alex takes apart his new silver phin filter to study the brewing technique and smells freshly roasted beans with sweet condensed milk. He decides to take up Vietnamese coffee brewing as a new passion, determined to master egg coffee and give back by brewing a cup for his friends!",
                 "vi": "Được truyền cảm hứng bởi hương vị độc đáo, Alex tháo rời chiếc phin bạc mới để tìm hiểu kỹ thuật pha và ngửi hạt cà phê mới rang cùng sữa đặc ngọt ngào. Anh quyết định bắt đầu niềm đam mê pha cà phê Việt, quyết tâm làm chủ món cà phê trứng để tự tay pha đáp lễ bạn bè!",
-                "start": 0,
-                "end": 0
+                "start": 308.33,
+                "end": 334.1
             },
             {
                 "id": "qa_32",
@@ -10420,21 +10420,21 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "en": "What new passion does Alex decide to take up?",
                 "vi": "Alex quyết định bắt đầu niềm đam mê mới nào?",
                 "pauseAfter": 3.0,
-                "start": 0,
-                "end": 0,
-                "pauseEnd": 0
+                "start": 334.85,
+                "end": 337.87,
+                "pauseEnd": 340.87
             },
             {
                 "id": "qa_33",
                 "role": "answer",
                 "en": "Vietnamese coffee brewing! He wants to master egg coffee and give back by brewing a cup for his friends! Wonderful job!",
                 "vi": "Pha cà phê Việt Nam! Anh muốn làm chủ món cà phê trứng và tự tay pha đáp lễ bạn bè! Tuyệt vời lắm!",
-                "start": 0,
-                "end": 0
+                "start": 340.87,
+                "end": 351.88
             }
         ],
-        "storyDurationSec": 0,
-        "qaDurationSec": 0,
+        "storyDurationSec": 164.61,
+        "qaDurationSec": 354.87,
         "povs": [
             {
                 "key": "present",
@@ -10450,9 +10450,9 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "badge": "Tối thứ Sáu trước",
                 "timeMarker": "Last Friday evening",
                 "grammarNote": "Quá khứ đơn • Động từ chia V2/V-ed (came, took, sat, brought, gave, became, bought...)",
-                "audioReady": false,
+                "audioReady": true,
                 "audio": "./audio/ministories/w12_pov_past.mp3",
-                "durationSec": 0,
+                "durationSec": 161.4,
                 "segments": [
                     {
                         "id": "p1",
@@ -10465,8 +10465,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "came along",
                             "took"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 0.0,
+                        "end": 18.76
                     },
                     {
                         "id": "p2",
@@ -10480,8 +10480,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "came from",
                             "appreciated"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 19.51,
+                        "end": 38.88
                     },
                     {
                         "id": "p3",
@@ -10494,8 +10494,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "brought in",
                             "showed"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 39.63,
+                        "end": 59.92
                     },
                     {
                         "id": "p4",
@@ -10511,8 +10511,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "demonstrated",
                             "watched"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 60.67,
+                        "end": 84.03
                     },
                     {
                         "id": "p5",
@@ -10527,8 +10527,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "became",
                             "craved"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 84.78,
+                        "end": 108.09
                     },
                     {
                         "id": "p6",
@@ -10543,8 +10543,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "bought",
                             "hurried back"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 108.84,
+                        "end": 132.52
                     },
                     {
                         "id": "p7",
@@ -10556,8 +10556,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "smelled",
                             "decided"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 133.27,
+                        "end": 158.39
                     }
                 ]
             },
@@ -10567,9 +10567,9 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                 "badge": "Tối thứ Sáu tới",
                 "timeMarker": "Next Friday evening",
                 "grammarNote": "Tương lai đơn • will + động từ nguyên mẫu",
-                "audioReady": false,
+                "audioReady": true,
                 "audio": "./audio/ministories/w12_pov_future.mp3",
-                "durationSec": 0,
+                "durationSec": 162.7,
                 "segments": [
                     {
                         "id": "f1",
@@ -10581,8 +10581,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "will ask",
                             "will happily come along"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 0.0,
+                        "end": 17.18
                     },
                     {
                         "id": "f2",
@@ -10594,8 +10594,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "will love",
                             "will truly appreciate"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 17.93,
+                        "end": 38.92
                     },
                     {
                         "id": "f3",
@@ -10607,8 +10607,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "will bring in",
                             "will show"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 39.67,
+                        "end": 61.5
                     },
                     {
                         "id": "f4",
@@ -10621,8 +10621,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "will struggle",
                             "will slip"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 62.25,
+                        "end": 85.05
                     },
                     {
                         "id": "f5",
@@ -10635,8 +10635,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "will become",
                             "crave"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 85.8,
+                        "end": 109.48
                     },
                     {
                         "id": "f6",
@@ -10649,8 +10649,8 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "savor",
                             "buy"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 110.23,
+                        "end": 133.91
                     },
                     {
                         "id": "f7",
@@ -10662,8 +10662,2557 @@ window.VA_MINISTORIES = /* VA_MINISTORIES_JSON_START */
                             "smell",
                             "will decide"
                         ],
-                        "start": 0,
-                        "end": 0
+                        "start": 134.66,
+                        "end": 159.69
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ms_warmup_week_13",
+        "attachTo": "warmup_week_13",
+        "week": 13,
+        "voiceId": "nf4MCGNSdM0hxM95ZBQR",
+        "voiceName": "Sarah Eve (American, Female)",
+        "title": "Lan's Midnight Flash Sale & Smart Pause",
+        "titleVi": "Đêm săn sale 50% & Cú dừng tay sáng suốt của Lan",
+        "subtitle": "Tổng ôn phản xạ Ngày 85–91 • 28 từ cốt lõi & 14 Phrasal Verbs",
+        "level": "B1",
+        "isPro": false,
+        "audioReady": true,
+        "audioMainStory": "./audio/ministories/w13_story.mp3",
+        "audioListenAnswer": "./audio/ministories/w13_qa.mp3",
+        "pauseAfterQuestionSec": 3.0,
+        "targetWords": [
+            {
+                "term": "strict",
+                "vi": "nghiêm ngặt, chặt chẽ",
+                "ipa": "/strɪkt/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "budget",
+                "vi": "ngân sách",
+                "ipa": "/ˈbʌdʒɪt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "savings",
+                "vi": "tiền tiết kiệm",
+                "ipa": "/ˈseɪvɪŋz/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "expense",
+                "vi": "khoản chi phí",
+                "ipa": "/ɪkˈspens/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "cut back",
+                "vi": "cắt giảm bớt (chi tiêu)",
+                "ipa": "/kʌt bæk/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "cut down",
+                "vi": "giảm bớt, hạn chế",
+                "ipa": "/kʌt daʊn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "midnight",
+                "vi": "nửa đêm (12 giờ đêm)",
+                "ipa": "/ˈmɪdnaɪt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "browse",
+                "vi": "lướt xem (sản phẩm, trang web)",
+                "ipa": "/braʊz/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "voucher",
+                "vi": "phiếu giảm giá",
+                "ipa": "/ˈvaʊtʃər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "go down",
+                "vi": "giảm xuống (giá cả)",
+                "ipa": "/ɡoʊ daʊn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "come down",
+                "vi": "hạ xuống, giảm giá",
+                "ipa": "/kʌm daʊn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "bargain",
+                "vi": "món hời, đồ mua giá rẻ",
+                "ipa": "/ˈbɑːrɡən/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "cart",
+                "vi": "giỏ hàng",
+                "ipa": "/kɑːrt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "temptation",
+                "vi": "sự cám dỗ",
+                "ipa": "/tempˈteɪʃn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "resist",
+                "vi": "cưỡng lại, kiềm chế",
+                "ipa": "/rɪˈzɪst/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "checkout",
+                "vi": "bước thanh toán",
+                "ipa": "/ˈtʃekaʊt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "give in",
+                "vi": "nhượng bộ, khuất phục (cám dỗ)",
+                "ipa": "/ɡɪv ɪn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "go back on",
+                "vi": "phá vỡ (lời hứa, cam kết)",
+                "ipa": "/ɡoʊ bæk ɑːn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "add up",
+                "vi": "cộng dồn lại, tăng dần lên",
+                "ipa": "/æd ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "total",
+                "vi": "tổng cộng, tổng số tiền",
+                "ipa": "/ˈtoʊtl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "trap",
+                "vi": "cái bẫy",
+                "ipa": "/træp/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "overspend",
+                "vi": "chi tiêu quá tay",
+                "ipa": "/ˌoʊvərˈspend/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "unnecessary",
+                "vi": "không cần thiết",
+                "ipa": "/ʌnˈnesəseri/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "watch out",
+                "vi": "cẩn thận, cảnh giác",
+                "ipa": "/wɑːtʃ aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "hesitate",
+                "vi": "do dự, chần chừ",
+                "ipa": "/ˈhezɪteɪt/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "reconsider",
+                "vi": "cân nhắc lại, suy nghĩ lại",
+                "ipa": "/ˌriːkənˈsɪdər/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "essential",
+                "vi": "thiết yếu, thật sự cần",
+                "ipa": "/ɪˈsenʃl/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "make up",
+                "vi": "bịa ra (cái cớ, lý do)",
+                "ipa": "/meɪk ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "excuse",
+                "vi": "cái cớ, lời biện minh",
+                "ipa": "/ɪkˈskjuːs/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "turn back",
+                "vi": "quay đầu lại, dừng bước kịp lúc",
+                "ipa": "/tɜːrn bæk/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "closet",
+                "vi": "tủ quần áo",
+                "ipa": "/ˈklɑːzɪt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "clutter",
+                "vi": "đồ đạc bừa bộn, dư thừa",
+                "ipa": "/ˈklʌtər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "get rid of",
+                "vi": "loại bỏ, dọn bỏ bớt",
+                "ipa": "/ɡet rɪd əv/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "donate",
+                "vi": "quyên góp, tặng lại",
+                "ipa": "/ˈdoʊneɪt/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "go back",
+                "vi": "quay trở lại",
+                "ipa": "/ɡoʊ bæk/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "quality",
+                "vi": "chất lượng",
+                "ipa": "/ˈkwɑːləti/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "debt",
+                "vi": "khoản nợ",
+                "ipa": "/det/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "pay back",
+                "vi": "trả lại tiền nợ",
+                "ipa": "/peɪ bæk/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "deposit",
+                "vi": "gửi tiền vào (tài khoản)",
+                "ipa": "/dɪˈpɑːzɪt/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "check up on",
+                "vi": "kiểm tra, theo sát lại",
+                "ipa": "/tʃek ʌp ɑːn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "priority",
+                "vi": "sự ưu tiên",
+                "ipa": "/praɪˈɔːrəti/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "fulfilled",
+                "vi": "trọn vẹn, mãn nguyện",
+                "ipa": "/fʊlˈfɪld/",
+                "pos": "adj",
+                "type": "word"
+            }
+        ],
+        "storySegments": [
+            {
+                "id": "s1",
+                "role": "story",
+                "en": "Every month, Lan sets a strict budget to grow her travel savings and track every daily expense. She tries to cut back on coffee deliveries and cut down on impulse spending so she can afford her dream Japan trip.",
+                "vi": "Mỗi tháng, Lan lập một ngân sách nghiêm ngặt để tăng tiền tiết kiệm du lịch và theo dõi mọi khoản chi hằng ngày. Cô cố gắng cắt giảm đơn giao cà phê và hạn chế chi tiêu bốc đồng để đủ tiền cho chuyến đi Nhật mơ ước.",
+                "start": 0.0,
+                "end": 16.67
+            },
+            {
+                "id": "s2",
+                "role": "story",
+                "en": "Still, whenever a huge flash promotion starts at midnight, Lan stays awake to browse online stores and collect free-shipping vouchers. She watches prices go down and waits for a fifty-percent jacket to come down into a tempting bargain!",
+                "vi": "Thế nhưng, mỗi khi đợt khuyến mãi chớp nhoáng lớn bắt đầu lúc nửa đêm, Lan lại thức canh lướt xem cửa hàng trực tuyến và lưu phiếu miễn phí vận chuyển. Cô nhìn giá giảm xuống và chờ chiếc áo khoác giảm năm mươi phần trăm hạ giá thành món hời khó cưỡng!",
+                "start": 17.42,
+                "end": 38.18
+            },
+            {
+                "id": "s3",
+                "role": "story",
+                "en": "Within twenty minutes, she fills her shopping cart with nine appealing items! Late-night temptation is hard to resist, and her thumb hovers right over the checkout button, nearly ready to give in and go back on her savings promise.",
+                "vi": "Chỉ trong hai mươi phút, cô chất đầy giỏ hàng với chín món đồ bắt mắt! Cám dỗ lúc nửa đêm thật khó cưỡng lại, và ngón cái của cô lơ lửng ngay trên nút thanh toán, suýt chút nữa đã nhượng bộ và phá vỡ lời hứa tiết kiệm.",
+                "start": 38.93,
+                "end": 55.23
+            },
+            {
+                "id": "s4",
+                "role": "story",
+                "en": "Suddenly, Lan notices how those small deals add up fast and push her cart total way too high! She realizes a big discount is a clever trap designed to make shoppers overspend on unnecessary things, so she tells herself to watch out.",
+                "vi": "Bỗng nhiên, Lan nhận ra mấy món hời nho nhỏ đó cộng dồn rất nhanh và đẩy tổng giỏ hàng lên cao ngất! Cô hiểu ra mức giảm giá lớn là cái bẫy khéo léo khiến người mua chi tiêu quá tay vào những thứ không cần thiết, nên cô tự nhắc mình phải cảnh giác.",
+                "start": 55.98,
+                "end": 74.93
+            },
+            {
+                "id": "s5",
+                "role": "story",
+                "en": "Lan hesitates and sends Nam a screenshot of her full cart. His practical text makes her reconsider whether each item is truly essential, so she stops making up silly excuses, chooses to turn back before checkout, and closes the app without regret!",
+                "vi": "Lan chần chừ rồi gửi cho Nam ảnh chụp giỏ hàng đầy ắp. Tin nhắn thực tế của anh khiến cô cân nhắc lại xem từng món có thật sự thiết yếu không, nên cô ngừng bịa mấy cái cớ ngộ nghĩnh, chọn dừng bước kịp lúc trước khi thanh toán và đóng ứng dụng mà chẳng chút hối tiếc!",
+                "start": 75.68,
+                "end": 96.62
+            },
+            {
+                "id": "s6",
+                "role": "story",
+                "en": "The next morning, Lan opens her packed closet to clear all the clutter and get rid of unused clothes with price tags still on. She packs two clean bags to donate to charity and decides to go back to a minimalist life focused on durable quality.",
+                "vi": "Sáng hôm sau, Lan mở tủ quần áo chật kín để dọn sạch đồ dư thừa và bỏ bớt những bộ đồ chưa từng mặc vẫn còn nguyên mác giá. Cô xếp hai túi sạch sẽ để quyên góp từ thiện rồi quyết định quay lại lối sống tối giản chú trọng chất lượng bền bỉ.",
+                "start": 97.37,
+                "end": 117.29
+            },
+            {
+                "id": "s7",
+                "role": "story",
+                "en": "Instead of falling into credit card debt and struggling to pay back a loan later, Lan deposits that saved money straight into her travel account! Every Sunday she checks up on her weekly spending, puts real memories as her top priority, and sleeps feeling light, wise, and truly fulfilled!",
+                "vi": "Thay vì rơi vào nợ thẻ tín dụng rồi chật vật trả nợ về sau, Lan gửi thẳng số tiền tiết kiệm được vào tài khoản du lịch! Mỗi Chủ nhật cô kiểm tra lại chi tiêu trong tuần, đặt những kỷ niệm thật làm ưu tiên hàng đầu và ngủ thật ngon với cảm giác nhẹ nhõm, sáng suốt và mãn nguyện!",
+                "start": 118.04,
+                "end": 141.72
+            }
+        ],
+        "qaSegments": [
+            {
+                "id": "qa_01",
+                "role": "story",
+                "en": "Every month, Lan sets a strict budget to grow her travel savings and track every daily expense. She tries to cut back on coffee deliveries and cut down on impulse spending so she can afford her dream Japan trip.",
+                "vi": "Mỗi tháng, Lan lập một ngân sách nghiêm ngặt để tăng tiền tiết kiệm du lịch và theo dõi mọi khoản chi hằng ngày. Cô cố gắng cắt giảm đơn giao cà phê và hạn chế chi tiêu bốc đồng để đủ tiền cho chuyến đi Nhật mơ ước.",
+                "start": 0.0,
+                "end": 16.67
+            },
+            {
+                "id": "qa_02",
+                "role": "question",
+                "en": "Why does Lan set a strict budget every month?",
+                "vi": "Vì sao mỗi tháng Lan lại lập một ngân sách nghiêm ngặt?",
+                "pauseAfter": 3.0,
+                "start": 17.42,
+                "end": 20.21,
+                "pauseEnd": 23.21
+            },
+            {
+                "id": "qa_03",
+                "role": "answer",
+                "en": "To grow her travel savings! She wants to afford her dream Japan trip.",
+                "vi": "Để tăng tiền tiết kiệm du lịch! Cô ấy muốn đủ tiền cho chuyến đi Nhật mơ ước.",
+                "start": 23.21,
+                "end": 28.83
+            },
+            {
+                "id": "qa_04",
+                "role": "question",
+                "en": "What does she try to cut back on and cut down on?",
+                "vi": "Cô ấy cố gắng cắt giảm và hạn chế những gì?",
+                "pauseAfter": 3.0,
+                "start": 29.58,
+                "end": 33.16,
+                "pauseEnd": 36.16
+            },
+            {
+                "id": "qa_05",
+                "role": "answer",
+                "en": "Coffee deliveries and impulse spending! She cuts back on coffee deliveries and cuts down on impulse spending.",
+                "vi": "Đơn giao cà phê và chi tiêu bốc đồng! Cô cắt giảm giao cà phê và hạn chế mua sắm bốc đồng.",
+                "start": 36.16,
+                "end": 43.96
+            },
+            {
+                "id": "qa_06",
+                "role": "story",
+                "en": "Still, whenever a huge flash promotion starts at midnight, Lan stays awake to browse online stores and collect free-shipping vouchers. She watches prices go down and waits for a fifty-percent jacket to come down into a tempting bargain!",
+                "vi": "Thế nhưng, mỗi khi đợt khuyến mãi chớp nhoáng lớn bắt đầu lúc nửa đêm, Lan lại thức canh lướt xem cửa hàng trực tuyến và lưu phiếu miễn phí vận chuyển. Cô nhìn giá giảm xuống và chờ chiếc áo khoác giảm năm mươi phần trăm hạ giá thành món hời khó cưỡng!",
+                "start": 44.96,
+                "end": 65.72
+            },
+            {
+                "id": "qa_07",
+                "role": "question",
+                "en": "What time does the huge flash promotion start?",
+                "vi": "Đợt khuyến mãi chớp nhoáng lớn bắt đầu lúc mấy giờ?",
+                "pauseAfter": 3.0,
+                "start": 66.47,
+                "end": 69.58,
+                "pauseEnd": 72.58
+            },
+            {
+                "id": "qa_08",
+                "role": "answer",
+                "en": "At midnight! Lan stays awake until midnight to browse online stores and collect vouchers.",
+                "vi": "Lúc nửa đêm! Lan thức tận nửa đêm để lướt xem cửa hàng trực tuyến và lưu phiếu giảm giá.",
+                "start": 72.58,
+                "end": 80.38
+            },
+            {
+                "id": "qa_09",
+                "role": "question",
+                "en": "Is she waiting for a giant yellow submarine to go down in price?",
+                "vi": "Cô ấy có đang chờ một chiếc tàu ngầm vàng khổng lồ giảm giá không?",
+                "pauseAfter": 3.0,
+                "start": 81.13,
+                "end": 86.05,
+                "pauseEnd": 89.05
+            },
+            {
+                "id": "qa_10",
+                "role": "answer",
+                "en": "Haha, no! She waits for a fifty-percent jacket to come down into a tempting bargain!",
+                "vi": "Haha, không! Cô ấy chờ một chiếc áo khoác giảm năm mươi phần trăm thành món hời!",
+                "start": 89.05,
+                "end": 96.53
+            },
+            {
+                "id": "qa_11",
+                "role": "story",
+                "en": "Within twenty minutes, she fills her shopping cart with nine appealing items! Late-night temptation is hard to resist, and her thumb hovers right over the checkout button, nearly ready to give in and go back on her savings promise.",
+                "vi": "Chỉ trong hai mươi phút, cô chất đầy giỏ hàng với chín món đồ bắt mắt! Cám dỗ lúc nửa đêm thật khó cưỡng lại, và ngón cái của cô lơ lửng ngay trên nút thanh toán, suýt chút nữa đã nhượng bộ và phá vỡ lời hứa tiết kiệm.",
+                "start": 97.53,
+                "end": 113.83
+            },
+            {
+                "id": "qa_12",
+                "role": "question",
+                "en": "How many appealing items does Lan add to her cart within twenty minutes?",
+                "vi": "Lan thêm bao nhiêu món đồ bắt mắt vào giỏ hàng chỉ trong hai mươi phút?",
+                "pauseAfter": 3.0,
+                "start": 114.58,
+                "end": 120.43,
+                "pauseEnd": 123.43
+            },
+            {
+                "id": "qa_13",
+                "role": "answer",
+                "en": "Nine items! She fills her shopping cart with nine appealing items!",
+                "vi": "Chín món đồ! Cô chất đầy giỏ hàng với chín món đồ bắt mắt!",
+                "start": 123.43,
+                "end": 129.23
+            },
+            {
+                "id": "qa_14",
+                "role": "question",
+                "en": "Is late-night temptation easy for her to resist?",
+                "vi": "Cám dỗ lúc nửa đêm có dễ để cô ấy cưỡng lại không?",
+                "pauseAfter": 3.0,
+                "start": 129.98,
+                "end": 133.42,
+                "pauseEnd": 136.42
+            },
+            {
+                "id": "qa_15",
+                "role": "answer",
+                "en": "No! It is hard to resist, and she nearly gives in and goes back on her promise!",
+                "vi": "Không! Rất khó cưỡng lại, và cô suýt nữa đã nhượng bộ và phá vỡ lời hứa!",
+                "start": 136.42,
+                "end": 142.32
+            },
+            {
+                "id": "qa_16",
+                "role": "story",
+                "en": "Suddenly, Lan notices how those small deals add up fast and push her cart total way too high! She realizes a big discount is a clever trap designed to make shoppers overspend on unnecessary things, so she tells herself to watch out.",
+                "vi": "Bỗng nhiên, Lan nhận ra mấy món hời nho nhỏ đó cộng dồn rất nhanh và đẩy tổng giỏ hàng lên cao ngất! Cô hiểu ra mức giảm giá lớn là cái bẫy khéo léo khiến người mua chi tiêu quá tay vào những thứ không cần thiết, nên cô tự nhắc mình phải cảnh giác.",
+                "start": 143.32,
+                "end": 162.27
+            },
+            {
+                "id": "qa_17",
+                "role": "question",
+                "en": "What happens to her cart total when those small deals add up?",
+                "vi": "Điều gì xảy ra với tổng giỏ hàng khi những món hời nhỏ cộng dồn lại?",
+                "pauseAfter": 3.0,
+                "start": 163.02,
+                "end": 166.97,
+                "pauseEnd": 169.97
+            },
+            {
+                "id": "qa_18",
+                "role": "answer",
+                "en": "They push her cart total way too high!",
+                "vi": "Chúng đẩy tổng số tiền giỏ hàng của cô lên cao ngất!",
+                "start": 169.97,
+                "end": 172.71
+            },
+            {
+                "id": "qa_19",
+                "role": "question",
+                "en": "What does Lan realize a big discount really is?",
+                "vi": "Lan nhận ra mức giảm giá lớn thực chất là gì?",
+                "pauseAfter": 3.0,
+                "start": 173.46,
+                "end": 176.94,
+                "pauseEnd": 179.94
+            },
+            {
+                "id": "qa_20",
+                "role": "answer",
+                "en": "A clever trap designed to make shoppers overspend on unnecessary things!",
+                "vi": "Một cái bẫy khéo léo khiến người mua chi tiêu quá tay vào những thứ không cần thiết!",
+                "start": 179.94,
+                "end": 185.19
+            },
+            {
+                "id": "qa_21",
+                "role": "story",
+                "en": "Lan hesitates and sends Nam a screenshot of her full cart. His practical text makes her reconsider whether each item is truly essential, so she stops making up silly excuses, chooses to turn back before checkout, and closes the app without regret!",
+                "vi": "Lan chần chừ rồi gửi cho Nam ảnh chụp giỏ hàng đầy ắp. Tin nhắn thực tế của anh khiến cô cân nhắc lại xem từng món có thật sự thiết yếu không, nên cô ngừng bịa mấy cái cớ ngộ nghĩnh, chọn dừng bước kịp lúc trước khi thanh toán và đóng ứng dụng mà chẳng chút hối tiếc!",
+                "start": 186.19,
+                "end": 207.13
+            },
+            {
+                "id": "qa_22",
+                "role": "question",
+                "en": "Who does Lan send a screenshot of her full cart to?",
+                "vi": "Lan gửi ảnh chụp màn hình giỏ hàng đầy ắp cho ai?",
+                "pauseAfter": 3.0,
+                "start": 207.88,
+                "end": 211.55,
+                "pauseEnd": 214.55
+            },
+            {
+                "id": "qa_23",
+                "role": "answer",
+                "en": "Nam! His practical text makes her reconsider whether each item is truly essential.",
+                "vi": "Nam! Tin nhắn thực tế của anh khiến cô cân nhắc lại xem từng món có thật sự thiết yếu không.",
+                "start": 214.55,
+                "end": 221.14
+            },
+            {
+                "id": "qa_24",
+                "role": "question",
+                "en": "Does Lan click checkout anyway, or does she turn back and close the app?",
+                "vi": "Lan vẫn bấm thanh toán hay cô ấy dừng lại kịp lúc và đóng ứng dụng?",
+                "pauseAfter": 3.0,
+                "start": 221.89,
+                "end": 227.14,
+                "pauseEnd": 230.14
+            },
+            {
+                "id": "qa_25",
+                "role": "answer",
+                "en": "She turns back before checkout and closes the app without regret!",
+                "vi": "Cô ấy dừng bước kịp lúc trước khi thanh toán và đóng ứng dụng mà chẳng chút hối tiếc!",
+                "start": 230.14,
+                "end": 234.46
+            },
+            {
+                "id": "qa_26",
+                "role": "story",
+                "en": "The next morning, Lan opens her packed closet to clear all the clutter and get rid of unused clothes with price tags still on. She packs two clean bags to donate to charity and decides to go back to a minimalist life focused on durable quality.",
+                "vi": "Sáng hôm sau, Lan mở tủ quần áo chật kín để dọn sạch đồ dư thừa và bỏ bớt những bộ đồ chưa từng mặc vẫn còn nguyên mác giá. Cô xếp hai túi sạch sẽ để quyên góp từ thiện rồi quyết định quay lại lối sống tối giản chú trọng chất lượng bền bỉ.",
+                "start": 235.46,
+                "end": 255.38
+            },
+            {
+                "id": "qa_27",
+                "role": "question",
+                "en": "What does Lan do with her packed closet the next morning?",
+                "vi": "Sáng hôm sau Lan làm gì với tủ quần áo chật kín của mình?",
+                "pauseAfter": 3.0,
+                "start": 256.13,
+                "end": 259.8,
+                "pauseEnd": 262.8
+            },
+            {
+                "id": "qa_28",
+                "role": "answer",
+                "en": "She clears all the clutter and gets rid of unused clothes with price tags still on!",
+                "vi": "Cô dọn sạch đồ dư thừa và bỏ bớt những bộ đồ chưa mặc còn nguyên mác giá!",
+                "start": 262.8,
+                "end": 268.0
+            },
+            {
+                "id": "qa_29",
+                "role": "question",
+                "en": "Where does she send two clean bags of clothes?",
+                "vi": "Cô ấy gửi hai túi quần áo sạch sẽ đi đâu?",
+                "pauseAfter": 3.0,
+                "start": 268.75,
+                "end": 271.91,
+                "pauseEnd": 274.91
+            },
+            {
+                "id": "qa_30",
+                "role": "answer",
+                "en": "To charity! She packs two clean bags to donate to charity.",
+                "vi": "Cho từ thiện! Cô xếp hai túi sạch sẽ để quyên góp cho tổ chức từ thiện.",
+                "start": 274.91,
+                "end": 279.69
+            },
+            {
+                "id": "qa_31",
+                "role": "story",
+                "en": "Instead of falling into credit card debt and struggling to pay back a loan later, Lan deposits that saved money straight into her travel account! Every Sunday she checks up on her weekly spending, puts real memories as her top priority, and sleeps feeling light, wise, and truly fulfilled!",
+                "vi": "Thay vì rơi vào nợ thẻ tín dụng rồi chật vật trả nợ về sau, Lan gửi thẳng số tiền tiết kiệm được vào tài khoản du lịch! Mỗi Chủ nhật cô kiểm tra lại chi tiêu trong tuần, đặt những kỷ niệm thật làm ưu tiên hàng đầu và ngủ thật ngon với cảm giác nhẹ nhõm, sáng suốt và mãn nguyện!",
+                "start": 280.69,
+                "end": 304.37
+            },
+            {
+                "id": "qa_32",
+                "role": "question",
+                "en": "Where does Lan deposit the money she saved from skipping the sale?",
+                "vi": "Lan gửi số tiền tiết kiệm được nhờ bỏ qua đợt sale vào đâu?",
+                "pauseAfter": 3.0,
+                "start": 305.12,
+                "end": 309.86,
+                "pauseEnd": 312.86
+            },
+            {
+                "id": "qa_33",
+                "role": "answer",
+                "en": "Straight into her travel account! She puts real memories as her top priority and feels truly fulfilled! Great job!",
+                "vi": "Thẳng vào tài khoản du lịch của cô! Cô đặt những kỷ niệm thật làm ưu tiên hàng đầu và cảm thấy vô cùng mãn nguyện! Tuyệt vời lắm!",
+                "start": 312.86,
+                "end": 322.19
+            }
+        ],
+        "storyDurationSec": 144.73,
+        "qaDurationSec": 325.2,
+        "povs": [
+            {
+                "key": "present",
+                "label": "Hiện tại",
+                "badge": "Thói quen",
+                "timeMarker": "Every month",
+                "grammarNote": "Hiện tại đơn • Động từ thêm -s/-es với ngôi She/Lan",
+                "useDefaultStory": true
+            },
+            {
+                "key": "past",
+                "label": "Quá khứ",
+                "badge": "Tháng trước",
+                "timeMarker": "Last month",
+                "grammarNote": "Quá khứ đơn • Động từ chia V2/V-ed (set, stayed, filled, told, sent, made, slept...)",
+                "audioReady": true,
+                "audio": "./audio/ministories/w13_pov_past.mp3",
+                "durationSec": 140.78,
+                "segments": [
+                    {
+                        "id": "p1",
+                        "role": "story",
+                        "en": "Last month, Lan set a strict budget to grow her travel savings and track every daily expense. She tried to cut back on coffee deliveries and cut down on impulse spending so she could afford her dream Japan trip.",
+                        "vi": "Tháng trước, Lan đã lập một ngân sách nghiêm ngặt để tăng tiền tiết kiệm du lịch và theo dõi mọi khoản chi hằng ngày. Cô cố cắt giảm đơn giao cà phê và hạn chế chi tiêu bốc đồng để đủ tiền đi Nhật.",
+                        "changes": [
+                            "Last month",
+                            "set",
+                            "tried",
+                            "could afford"
+                        ],
+                        "start": 0.0,
+                        "end": 15.98
+                    },
+                    {
+                        "id": "p2",
+                        "role": "story",
+                        "en": "Still, when a huge flash promotion started at midnight, Lan stayed awake to browse online stores and collect free-shipping vouchers. She watched prices go down and waited for a fifty-percent jacket to come down into a tempting bargain!",
+                        "vi": "Thế nhưng, khi một đợt khuyến mãi lớn bắt đầu lúc nửa đêm, Lan đã thức canh lướt xem cửa hàng trực tuyến và lưu phiếu miễn phí vận chuyển. Cô nhìn giá giảm và chờ chiếc áo khoác giảm năm mươi phần trăm thành món hời!",
+                        "changes": [
+                            "started",
+                            "stayed",
+                            "watched",
+                            "waited"
+                        ],
+                        "start": 16.73,
+                        "end": 35.68
+                    },
+                    {
+                        "id": "p3",
+                        "role": "story",
+                        "en": "Within twenty minutes, she filled her shopping cart with nine appealing items! Late-night temptation was hard to resist, and her thumb hovered right over the checkout button, nearly ready to give in and go back on her savings promise.",
+                        "vi": "Chỉ trong hai mươi phút, cô đã chất đầy giỏ hàng với chín món đồ bắt mắt! Cám dỗ nửa đêm thật khó cưỡng, ngón cái cô lơ lửng ngay trên nút thanh toán, suýt chút nữa nhượng bộ và phá vỡ lời hứa tiết kiệm.",
+                        "changes": [
+                            "filled",
+                            "was",
+                            "hovered"
+                        ],
+                        "start": 36.43,
+                        "end": 53.94
+                    },
+                    {
+                        "id": "p4",
+                        "role": "story",
+                        "en": "Suddenly, Lan noticed how those small deals added up fast and pushed her cart total way too high! She realized a big discount was a clever trap designed to make shoppers overspend on unnecessary things, so she told herself to watch out.",
+                        "vi": "Bỗng nhiên, Lan nhận ra những món hời nhỏ cộng dồn rất nhanh và đẩy tổng giỏ hàng lên quá cao! Cô hiểu mức giảm giá lớn là cái bẫy khiến người mua chi tiêu quá tay vào đồ không cần thiết, nên cô tự nhắc mình cảnh giác.",
+                        "changes": [
+                            "noticed",
+                            "added up",
+                            "pushed",
+                            "realized",
+                            "was",
+                            "told"
+                        ],
+                        "start": 54.69,
+                        "end": 74.8
+                    },
+                    {
+                        "id": "p5",
+                        "role": "story",
+                        "en": "Lan hesitated and sent Nam a screenshot of her full cart. His practical text made her reconsider whether each item was truly essential, so she stopped making up silly excuses, chose to turn back before checkout, and closed the app without regret!",
+                        "vi": "Lan chần chừ rồi gửi cho Nam ảnh chụp giỏ hàng đầy ắp. Tin nhắn thực tế của anh khiến cô cân nhắc lại xem từng món có thật sự thiết yếu không, nên cô ngừng bịa cớ, chọn dừng lại trước khi thanh toán và đóng ứng dụng không chút hối tiếc!",
+                        "changes": [
+                            "hesitated",
+                            "sent",
+                            "made",
+                            "was",
+                            "stopped",
+                            "chose",
+                            "closed"
+                        ],
+                        "start": 75.55,
+                        "end": 94.82
+                    },
+                    {
+                        "id": "p6",
+                        "role": "story",
+                        "en": "The next morning, Lan opened her packed closet to clear all the clutter and get rid of unused clothes with price tags still on. She packed two clean bags to donate to charity and decided to go back to a minimalist life focused on durable quality.",
+                        "vi": "Sáng hôm sau, Lan đã mở tủ quần áo chật kín để dọn sạch đồ dư thừa và bỏ bớt quần áo chưa mặc còn nguyên mác. Cô xếp hai túi sạch để quyên góp từ thiện và quyết định quay lại lối sống tối giản chú trọng chất lượng bền bỉ.",
+                        "changes": [
+                            "opened",
+                            "packed",
+                            "decided"
+                        ],
+                        "start": 95.57,
+                        "end": 113.59
+                    },
+                    {
+                        "id": "p7",
+                        "role": "story",
+                        "en": "Instead of falling into credit card debt and struggling to pay back a loan later, Lan deposited that saved money straight into her travel account! That Sunday she checked up on her weekly spending, put real memories as her top priority, and slept feeling light, wise, and truly fulfilled!",
+                        "vi": "Thay vì rơi vào nợ thẻ tín dụng rồi chật vật trả nợ, Lan đã gửi thẳng số tiền tiết kiệm vào tài khoản du lịch! Chủ nhật đó cô kiểm tra lại chi tiêu trong tuần, đặt kỷ niệm thật làm ưu tiên hàng đầu và ngủ thật ngon đầy mãn nguyện!",
+                        "changes": [
+                            "deposited",
+                            "checked up on",
+                            "put",
+                            "slept"
+                        ],
+                        "start": 114.34,
+                        "end": 137.79
+                    }
+                ]
+            },
+            {
+                "key": "future",
+                "label": "Tương lai",
+                "badge": "Tháng tới",
+                "timeMarker": "Next month",
+                "grammarNote": "Tương lai đơn • will + động từ nguyên mẫu",
+                "audioReady": true,
+                "audio": "./audio/ministories/w13_pov_future.mp3",
+                "durationSec": 144.92,
+                "segments": [
+                    {
+                        "id": "f1",
+                        "role": "story",
+                        "en": "Next month, Lan will set a strict budget to grow her travel savings and track every daily expense. She will cut back on coffee deliveries and cut down on impulse spending so she can afford her dream Japan trip.",
+                        "vi": "Tháng tới, Lan sẽ lập ngân sách nghiêm ngặt để tăng tiền tiết kiệm du lịch và theo dõi mọi khoản chi hằng ngày. Cô sẽ cắt giảm đơn giao cà phê và hạn chế chi tiêu bốc đồng để đủ tiền đi Nhật.",
+                        "changes": [
+                            "Next month",
+                            "will set",
+                            "will cut back",
+                            "cut down"
+                        ],
+                        "start": 0.0,
+                        "end": 15.23
+                    },
+                    {
+                        "id": "f2",
+                        "role": "story",
+                        "en": "Still, when a huge flash promotion starts at midnight, Lan will stay awake to browse online stores and collect free-shipping vouchers. She will watch prices go down and wait for a fifty-percent jacket to come down into a tempting bargain!",
+                        "vi": "Thế nhưng, khi một đợt khuyến mãi lớn bắt đầu lúc nửa đêm, Lan sẽ thức canh lướt xem cửa hàng trực tuyến và lưu phiếu miễn phí vận chuyển. Cô sẽ nhìn giá giảm và chờ chiếc áo khoác giảm năm mươi phần trăm thành món hời!",
+                        "changes": [
+                            "will stay",
+                            "will watch",
+                            "wait"
+                        ],
+                        "start": 15.98,
+                        "end": 36.18
+                    },
+                    {
+                        "id": "f3",
+                        "role": "story",
+                        "en": "Within twenty minutes, she will fill her shopping cart with nine appealing items! Late-night temptation will be hard to resist, and her thumb will hover right over the checkout button, nearly ready to give in and go back on her savings promise.",
+                        "vi": "Chỉ trong hai mươi phút, cô sẽ chất đầy giỏ hàng với chín món đồ bắt mắt! Cám dỗ nửa đêm sẽ khó cưỡng, ngón cái cô sẽ lơ lửng ngay trên nút thanh toán, suýt nhượng bộ và phá vỡ lời hứa tiết kiệm.",
+                        "changes": [
+                            "will fill",
+                            "will be",
+                            "will hover"
+                        ],
+                        "start": 36.93,
+                        "end": 54.21
+                    },
+                    {
+                        "id": "f4",
+                        "role": "story",
+                        "en": "Suddenly, Lan will notice how those small deals add up fast and push her cart total way too high! She will realize a big discount is a clever trap designed to make shoppers overspend on unnecessary things, so she will tell herself to watch out.",
+                        "vi": "Bỗng nhiên, Lan sẽ nhận ra mấy món hời nhỏ cộng dồn rất nhanh và đẩy tổng giỏ hàng lên quá cao! Cô sẽ hiểu giảm giá lớn là cái bẫy khiến người mua chi tiêu quá tay vào đồ không cần thiết, nên cô sẽ tự nhắc mình cảnh giác.",
+                        "changes": [
+                            "will notice",
+                            "will realize",
+                            "will tell"
+                        ],
+                        "start": 54.96,
+                        "end": 75.21
+                    },
+                    {
+                        "id": "f5",
+                        "role": "story",
+                        "en": "Lan will hesitate and send Nam a screenshot of her full cart. His practical text will make her reconsider whether each item is truly essential, so she will stop making up silly excuses, choose to turn back before checkout, and close the app without regret!",
+                        "vi": "Lan sẽ chần chừ rồi gửi cho Nam ảnh chụp giỏ hàng đầy ắp. Tin nhắn thực tế của anh sẽ khiến cô cân nhắc lại từng món có thiết yếu không, nên cô sẽ ngừng bịa cớ, dừng lại trước khi thanh toán và đóng ứng dụng không chút hối tiếc!",
+                        "changes": [
+                            "will hesitate",
+                            "will make",
+                            "will stop",
+                            "choose",
+                            "close"
+                        ],
+                        "start": 75.96,
+                        "end": 96.86
+                    },
+                    {
+                        "id": "f6",
+                        "role": "story",
+                        "en": "The next morning, Lan will open her packed closet to clear all the clutter and get rid of unused clothes with price tags still on. She will pack two clean bags to donate to charity and decide to go back to a minimalist life focused on durable quality.",
+                        "vi": "Sáng hôm sau, Lan sẽ mở tủ quần áo chật kín để dọn sạch đồ dư thừa và bỏ bớt quần áo chưa mặc còn nguyên mác. Cô sẽ xếp hai túi sạch quyên góp từ thiện rồi quyết định quay lại lối sống tối giản chú trọng chất lượng bền bỉ.",
+                        "changes": [
+                            "will open",
+                            "will pack",
+                            "decide"
+                        ],
+                        "start": 97.61,
+                        "end": 117.49
+                    },
+                    {
+                        "id": "f7",
+                        "role": "story",
+                        "en": "Instead of falling into credit card debt and struggling to pay back a loan later, Lan will deposit that saved money straight into her travel account! Every Sunday she will check up on her weekly spending, put real memories as her top priority, and sleep feeling light, wise, and truly fulfilled!",
+                        "vi": "Thay vì rơi vào nợ thẻ tín dụng rồi chật vật trả nợ, Lan sẽ gửi thẳng tiền tiết kiệm vào tài khoản du lịch! Mỗi Chủ nhật cô sẽ kiểm tra chi tiêu trong tuần, đặt kỷ niệm thật làm ưu tiên hàng đầu và ngủ thật ngon đầy mãn nguyện!",
+                        "changes": [
+                            "will deposit",
+                            "will check up on",
+                            "put",
+                            "sleep"
+                        ],
+                        "start": 118.24,
+                        "end": 141.92
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ms_warmup_week_14",
+        "attachTo": "warmup_week_14",
+        "week": 14,
+        "voiceId": "iP95p4xoKVk53GoZ742B",
+        "voiceName": "Chris (American, Male)",
+        "title": "Minh's Lakeside Walk & Creative Breakthrough",
+        "titleVi": "Buổi chiều ven hồ & Ý tưởng đột phá của Minh",
+        "subtitle": "Tổng ôn phản xạ Ngày 92–98 • 28 từ cốt lõi & 14 Phrasal Verbs",
+        "level": "B1",
+        "isPro": false,
+        "audioReady": true,
+        "audioMainStory": "./audio/ministories/w14_story.mp3",
+        "audioListenAnswer": "./audio/ministories/w14_qa.mp3",
+        "pauseAfterQuestionSec": 3.0,
+        "targetWords": [
+            {
+                "term": "proposal",
+                "vi": "bản đề xuất",
+                "ipa": "/prəˈpoʊzl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "hand in",
+                "vi": "nộp (bài, bản thảo)",
+                "ipa": "/hænd ɪn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "draft",
+                "vi": "bản thảo, bản nháp",
+                "ipa": "/dræft/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "postpone",
+                "vi": "hoãn lại, dời lịch",
+                "ipa": "/poʊˈspoʊn/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "call off",
+                "vi": "hủy bỏ (sự kiện, dự án)",
+                "ipa": "/kɔːl ɔːf/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "setback",
+                "vi": "trở ngại, bước lùi tạm thời",
+                "ipa": "/ˈsetbæk/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "frustrated",
+                "vi": "bực bội, nản lòng",
+                "ipa": "/ˈfrʌstreɪtɪd/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "disappointed",
+                "vi": "thất vọng",
+                "ipa": "/ˌdɪsəˈpɔɪntɪd/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "let down",
+                "vi": "làm thất vọng",
+                "ipa": "/let daʊn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "burnout",
+                "vi": "sự kiệt sức nghề nghiệp",
+                "ipa": "/ˈbɜːrnaʊt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "blow up",
+                "vi": "nổi nóng, bùng nổ cơn giận",
+                "ipa": "/bloʊ ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "temper",
+                "vi": "tính nóng nảy, cơn giận",
+                "ipa": "/ˈtempər/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "empathy",
+                "vi": "sự đồng cảm, thấu hiểu",
+                "ipa": "/ˈempəθi/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "patience",
+                "vi": "sự kiên nhẫn",
+                "ipa": "/ˈpeɪʃns/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "put out",
+                "vi": "dập tắt (cơn giận, ngọn lửa)",
+                "ipa": "/pʊt aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "get over",
+                "vi": "vượt qua (nỗi buồn, thất vọng)",
+                "ipa": "/ɡet ˈoʊvər/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "resilient",
+                "vi": "kiên cường, bền bỉ trước khó khăn",
+                "ipa": "/rɪˈzɪliənt/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "perspective",
+                "vi": "góc nhìn, cách nhìn nhận",
+                "ipa": "/pərˈspektɪv/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "show up",
+                "vi": "xuất hiện, có mặt",
+                "ipa": "/ʃoʊ ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "tranquil",
+                "vi": "tĩnh lặng, thanh bình",
+                "ipa": "/ˈtræŋkwəl/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "lakeside",
+                "vi": "bờ hồ, khu vực ven hồ",
+                "ipa": "/ˈleɪksaɪd/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "sunset",
+                "vi": "hoàng hôn",
+                "ipa": "/ˈsʌnset/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "put up",
+                "vi": "dựng lên, treo lên",
+                "ipa": "/pʊt ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "unwind",
+                "vi": "thả lỏng, xả hơi sau căng thẳng",
+                "ipa": "/ˌʌnˈwaɪnd/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "spark",
+                "vi": "tia sáng lóe lên, nguồn cảm hứng",
+                "ipa": "/spɑːrk/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "come up with",
+                "vi": "nghĩ ra, nảy ra (ý tưởng)",
+                "ipa": "/kʌm ʌp wɪð/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "concept",
+                "vi": "ý tưởng chủ đạo, khái niệm",
+                "ipa": "/ˈkɑːnsept/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "breakthrough",
+                "vi": "bước đột phá",
+                "ipa": "/ˈbreɪkθruː/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "work on",
+                "vi": "tập trung làm, trau chuốt",
+                "ipa": "/wɜːrk ɑːn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "refine",
+                "vi": "tinh chỉnh, trau chuốt cho hoàn hảo",
+                "ipa": "/rɪˈfaɪn/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "flexible",
+                "vi": "linh hoạt, mềm dẻo",
+                "ipa": "/ˈfleksəbl/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "adapt",
+                "vi": "thích nghi, thích ứng",
+                "ipa": "/əˈdæpt/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "call in",
+                "vi": "gọi hỗ trợ, mời phối hợp",
+                "ipa": "/kɔːl ɪn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "collaborate",
+                "vi": "hợp tác, phối hợp cùng làm",
+                "ipa": "/kəˈlæbəreɪt/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "make up for",
+                "vi": "bù đắp lại cho",
+                "ipa": "/meɪk ʌp fɔːr/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "approval",
+                "vi": "sự chấp thuận, phê duyệt",
+                "ipa": "/əˈpruːvl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "move out",
+                "vi": "rời bỏ đi, dọn ra ngoài",
+                "ipa": "/muːv aʊt/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "move in",
+                "vi": "bước vào, dọn vào",
+                "ipa": "/muːv ɪn/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "harmony",
+                "vi": "sự hài hòa, êm ấm",
+                "ipa": "/ˈhɑːrməni/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "sustainable",
+                "vi": "bền vững, duy trì được lâu dài",
+                "ipa": "/səˈsteɪnəbl/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "clarity",
+                "vi": "sự sáng suốt, rõ ràng trong tâm trí",
+                "ipa": "/ˈklærəti/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "thrive",
+                "vi": "phát triển mạnh mẽ, nở rộ",
+                "ipa": "/θraɪv/",
+                "pos": "v",
+                "type": "word"
+            }
+        ],
+        "storySegments": [
+            {
+                "id": "s1",
+                "role": "story",
+                "en": "Whenever Minh finishes a design proposal and prepares to hand in his second draft, a sudden client email sometimes asks to postpone the launch by two weeks! Luckily, they never call off the project completely, yet the unexpected delay still feels like a tough setback.",
+                "vi": "Mỗi khi Minh hoàn thiện bản đề xuất thiết kế và chuẩn bị nộp bản thảo thứ hai, một email bất ngờ từ khách hàng đôi khi lại đề nghị dời ngày ra mắt hai tuần! May mắn là họ chẳng bao giờ hủy dự án hẳn, nhưng sự chậm trễ bất ngờ vẫn giống như một trở ngại khó chịu.",
+                "start": 0.0,
+                "end": 21.13
+            },
+            {
+                "id": "s2",
+                "role": "story",
+                "en": "At first, Minh feels deeply frustrated and disappointed, like the sudden shift has let him down after two intense weeks near burnout. He lets out a long sigh, closes his laptop gently so he does not blow up or lose his temper, and steps outside.",
+                "vi": "Ban đầu, Minh thấy vô cùng bực bội và thất vọng, cứ như sự thay đổi đột ngột đã làm anh hụt hẫng sau hai tuần căng thẳng sát ngưỡng kiệt sức. Anh khẽ thở dài, nhẹ nhàng gập máy tính lại để không nổi nóng mất bình tĩnh rồi bước ra ngoài.",
+                "start": 21.88,
+                "end": 41.48
+            },
+            {
+                "id": "s3",
+                "role": "story",
+                "en": "Linh listens with quiet empathy and reminds him that great work grows with patience. Her calm words help him put out his anger, get over the disappointment, stay resilient, and see the extra time from a completely fresh perspective.",
+                "vi": "Linh lắng nghe đầy thấu hiểu và nhắc anh rằng thành quả tốt luôn lớn lên từ sự kiên nhẫn. Lời nói điềm tĩnh của cô giúp anh dập tắt cơn bực dọc, vượt qua nỗi thất vọng, giữ vững sự kiên cường và nhìn khoảng thời gian thêm từ một góc nhìn hoàn toàn mới.",
+                "start": 42.23,
+                "end": 60.34
+            },
+            {
+                "id": "s4",
+                "role": "story",
+                "en": "Later that afternoon, Linh shows up with warm tea and invites Minh for an unhurried walk along the tranquil lakeside path. As the orange sunset paints the sky and friendly vendors put up warm lanterns near the stone bridge, his tired mind finally starts to unwind.",
+                "vi": "Chiều hôm đó, Linh xuất hiện với bình trà ấm và rủ Minh đi dạo thong thả dọc con đường ven hồ tĩnh lặng. Khi hoàng hôn màu cam nhuộm rực bầu trời và các chủ quán thân thiện treo đèn lồng ấm áp gần cây cầu đá, tâm trí mệt mỏi của anh cuối cùng cũng bắt đầu thả lỏng.",
+                "start": 61.09,
+                "end": 82.87
+            },
+            {
+                "id": "s5",
+                "role": "story",
+                "en": "Watching golden ripples on the water gives Minh a sudden creative spark! He comes up with a brilliant new concept and a huge breakthrough, and realizes he now has two bonus weeks to work on the layout and refine every tiny detail.",
+                "vi": "Ngắm những gợn sóng ánh vàng trên mặt nước bất chợt mang lại cho Minh một tia cảm hứng sáng tạo! Anh nảy ra ý tưởng chủ đạo xuất sắc cùng bước đột phá lớn, rồi nhận ra mình có hẳn hai tuần tặng thêm để trau chuốt bố cục và tinh chỉnh từng chi tiết nhỏ.",
+                "start": 83.62,
+                "end": 102.71
+            },
+            {
+                "id": "s6",
+                "role": "story",
+                "en": "The next morning, Minh stays flexible, adapts his strategy quickly, and calls in Alex to collaborate on the revised homepage. Together they make up for the delay, enhance the user experience, and win instant client approval!",
+                "vi": "Sáng hôm sau, Minh giữ tinh thần linh hoạt, nhanh chóng điều chỉnh chiến lược và gọi Alex cùng phối hợp chỉnh sửa lại trang chủ. Cả hai cùng bù đắp lại tiến độ, nâng cao trải nghiệm người dùng và nhận ngay sự phê duyệt từ khách hàng!",
+                "start": 103.46,
+                "end": 122.59
+            },
+            {
+                "id": "s7",
+                "role": "story",
+                "en": "Through that quiet lesson, Minh lets rushed habits move out and lets a calm, intentional daily rhythm move in. Living in harmony with a sustainable pace brings mental clarity, protects his wellbeing, and helps both his work and life thrive!",
+                "vi": "Qua bài học nhẹ nhàng đó, Minh để những thói quen vội vã rời đi và đón một nhịp sinh hoạt điềm tĩnh, có chủ đích bước vào. Sống hài hòa với nhịp độ bền vững mang lại sự sáng suốt, bảo vệ sức khỏe tinh thần và giúp cả công việc lẫn cuộc sống của anh thăng hoa!",
+                "start": 123.34,
+                "end": 144.15
+            }
+        ],
+        "qaSegments": [
+            {
+                "id": "qa_01",
+                "role": "story",
+                "en": "Whenever Minh finishes a design proposal and prepares to hand in his second draft, a sudden client email sometimes asks to postpone the launch by two weeks! Luckily, they never call off the project completely, yet the unexpected delay still feels like a tough setback.",
+                "vi": "Mỗi khi Minh hoàn thiện bản đề xuất thiết kế và chuẩn bị nộp bản thảo thứ hai, một email bất ngờ từ khách hàng đôi khi lại đề nghị dời ngày ra mắt hai tuần! May mắn là họ chẳng bao giờ hủy dự án hẳn, nhưng sự chậm trễ bất ngờ vẫn giống như một trở ngại khó chịu.",
+                "start": 0.0,
+                "end": 21.13
+            },
+            {
+                "id": "qa_02",
+                "role": "question",
+                "en": "What does the sudden client email ask Minh to do?",
+                "vi": "Email bất ngờ từ khách hàng đề nghị Minh làm gì?",
+                "pauseAfter": 3.0,
+                "start": 21.88,
+                "end": 25.6,
+                "pauseEnd": 28.6
+            },
+            {
+                "id": "qa_03",
+                "role": "answer",
+                "en": "To postpone the launch by two weeks right when he prepares to hand in his second draft!",
+                "vi": "Dời ngày ra mắt lại hai tuần ngay lúc anh chuẩn bị nộp bản thảo thứ hai!",
+                "start": 28.6,
+                "end": 34.96
+            },
+            {
+                "id": "qa_04",
+                "role": "question",
+                "en": "Do they call off the project completely?",
+                "vi": "Họ có hủy bỏ hoàn toàn dự án không?",
+                "pauseAfter": 3.0,
+                "start": 35.71,
+                "end": 38.54,
+                "pauseEnd": 41.54
+            },
+            {
+                "id": "qa_05",
+                "role": "answer",
+                "en": "No! Luckily, they never call off the project, though the delay still feels like a tough setback.",
+                "vi": "Không! May mắn là họ không hủy dự án, dù sự chậm trễ vẫn giống một trở ngại khó chịu.",
+                "start": 41.54,
+                "end": 49.16
+            },
+            {
+                "id": "qa_06",
+                "role": "story",
+                "en": "At first, Minh feels deeply frustrated and disappointed, like the sudden shift has let him down after two intense weeks near burnout. He lets out a long sigh, closes his laptop gently so he does not blow up or lose his temper, and steps outside.",
+                "vi": "Ban đầu, Minh thấy vô cùng bực bội và thất vọng, cứ như sự thay đổi đột ngột đã làm anh hụt hẫng sau hai tuần căng thẳng sát ngưỡng kiệt sức. Anh khẽ thở dài, nhẹ nhàng gập máy tính lại để không nổi nóng mất bình tĩnh rồi bước ra ngoài.",
+                "start": 50.16,
+                "end": 69.76
+            },
+            {
+                "id": "qa_07",
+                "role": "question",
+                "en": "How does Minh feel at first after two intense weeks near burnout?",
+                "vi": "Ban đầu Minh cảm thấy thế nào sau hai tuần căng thẳng sát ngưỡng kiệt sức?",
+                "pauseAfter": 3.0,
+                "start": 70.51,
+                "end": 75.29,
+                "pauseEnd": 78.29
+            },
+            {
+                "id": "qa_08",
+                "role": "answer",
+                "en": "Deeply frustrated and disappointed, like the sudden shift has let him down!",
+                "vi": "Vô cùng bực bội và thất vọng, như thể sự thay đổi đột ngột đã làm anh hụt hẫng!",
+                "start": 78.29,
+                "end": 83.58
+            },
+            {
+                "id": "qa_09",
+                "role": "question",
+                "en": "Does Minh blow up and throw his laptop out the window?",
+                "vi": "Minh có nổi nóng rồi ném máy tính qua cửa sổ không?",
+                "pauseAfter": 3.0,
+                "start": 84.33,
+                "end": 88.09,
+                "pauseEnd": 91.09
+            },
+            {
+                "id": "qa_10",
+                "role": "answer",
+                "en": "Haha, no! He closes his laptop gently so he does not lose his temper, and steps outside.",
+                "vi": "Haha, không! Anh nhẹ nhàng gập máy tính để không mất bình tĩnh rồi bước ra ngoài.",
+                "start": 91.09,
+                "end": 99.03
+            },
+            {
+                "id": "qa_11",
+                "role": "story",
+                "en": "Linh listens with quiet empathy and reminds him that great work grows with patience. Her calm words help him put out his anger, get over the disappointment, stay resilient, and see the extra time from a completely fresh perspective.",
+                "vi": "Linh lắng nghe đầy thấu hiểu và nhắc anh rằng thành quả tốt luôn lớn lên từ sự kiên nhẫn. Lời nói điềm tĩnh của cô giúp anh dập tắt cơn bực dọc, vượt qua nỗi thất vọng, giữ vững sự kiên cường và nhìn khoảng thời gian thêm từ một góc nhìn hoàn toàn mới.",
+                "start": 100.03,
+                "end": 118.14
+            },
+            {
+                "id": "qa_12",
+                "role": "question",
+                "en": "How does Linh listen to Minh when he feels upset?",
+                "vi": "Linh lắng nghe Minh như thế nào khi anh cảm thấy buồn bực?",
+                "pauseAfter": 3.0,
+                "start": 118.89,
+                "end": 122.23,
+                "pauseEnd": 125.23
+            },
+            {
+                "id": "qa_13",
+                "role": "answer",
+                "en": "With quiet empathy! She reminds him that great work grows with patience.",
+                "vi": "Với sự đồng cảm nhẹ nhàng! Cô nhắc anh rằng thành quả tốt luôn lớn lên từ sự kiên nhẫn.",
+                "start": 125.23,
+                "end": 131.78
+            },
+            {
+                "id": "qa_14",
+                "role": "question",
+                "en": "Do her calm words help him put out his anger and get over the disappointment?",
+                "vi": "Lời nói điềm tĩnh của cô có giúp anh dập tắt cơn bực dọc và vượt qua nỗi thất vọng không?",
+                "pauseAfter": 3.0,
+                "start": 132.53,
+                "end": 138.29,
+                "pauseEnd": 141.29
+            },
+            {
+                "id": "qa_15",
+                "role": "answer",
+                "en": "Yes! They help him stay resilient and see the extra time from a fresh perspective!",
+                "vi": "Có! Chúng giúp anh giữ vững sự kiên cường và nhìn thời gian thêm từ góc nhìn mới mẻ!",
+                "start": 141.29,
+                "end": 147.28
+            },
+            {
+                "id": "qa_16",
+                "role": "story",
+                "en": "Later that afternoon, Linh shows up with warm tea and invites Minh for an unhurried walk along the tranquil lakeside path. As the orange sunset paints the sky and friendly vendors put up warm lanterns near the stone bridge, his tired mind finally starts to unwind.",
+                "vi": "Chiều hôm đó, Linh xuất hiện với bình trà ấm và rủ Minh đi dạo thong thả dọc con đường ven hồ tĩnh lặng. Khi hoàng hôn màu cam nhuộm rực bầu trời và các chủ quán thân thiện treo đèn lồng ấm áp gần cây cầu đá, tâm trí mệt mỏi của anh cuối cùng cũng bắt đầu thả lỏng.",
+                "start": 148.28,
+                "end": 170.06
+            },
+            {
+                "id": "qa_17",
+                "role": "question",
+                "en": "Where does Linh invite Minh to walk later that afternoon?",
+                "vi": "Chiều hôm đó Linh rủ Minh đi dạo ở đâu?",
+                "pauseAfter": 3.0,
+                "start": 170.81,
+                "end": 174.43,
+                "pauseEnd": 177.43
+            },
+            {
+                "id": "qa_18",
+                "role": "answer",
+                "en": "Along the tranquil lakeside path! She shows up with warm tea for an unhurried walk.",
+                "vi": "Dọc con đường ven hồ tĩnh lặng! Cô xuất hiện với trà ấm cho buổi đi dạo thong thả.",
+                "start": 177.43,
+                "end": 184.16
+            },
+            {
+                "id": "qa_19",
+                "role": "question",
+                "en": "What happens to Minh's tired mind as the orange sunset paints the sky?",
+                "vi": "Điều gì xảy ra với tâm trí mệt mỏi của Minh khi hoàng hôn cam nhuộm rực bầu trời?",
+                "pauseAfter": 3.0,
+                "start": 184.91,
+                "end": 191.09,
+                "pauseEnd": 194.09
+            },
+            {
+                "id": "qa_20",
+                "role": "answer",
+                "en": "It finally starts to unwind while friendly vendors put up warm lanterns near the bridge!",
+                "vi": "Nó cuối cùng cũng bắt đầu thả lỏng khi các chủ quán treo đèn lồng ấm áp gần cây cầu!",
+                "start": 194.09,
+                "end": 200.96
+            },
+            {
+                "id": "qa_21",
+                "role": "story",
+                "en": "Watching golden ripples on the water gives Minh a sudden creative spark! He comes up with a brilliant new concept and a huge breakthrough, and realizes he now has two bonus weeks to work on the layout and refine every tiny detail.",
+                "vi": "Ngắm những gợn sóng ánh vàng trên mặt nước bất chợt mang lại cho Minh một tia cảm hứng sáng tạo! Anh nảy ra ý tưởng chủ đạo xuất sắc cùng bước đột phá lớn, rồi nhận ra mình có hẳn hai tuần tặng thêm để trau chuốt bố cục và tinh chỉnh từng chi tiết nhỏ.",
+                "start": 201.96,
+                "end": 221.05
+            },
+            {
+                "id": "qa_22",
+                "role": "question",
+                "en": "What gives Minh a sudden creative spark?",
+                "vi": "Điều gì bất chợt mang lại cho Minh một tia cảm hứng sáng tạo?",
+                "pauseAfter": 3.0,
+                "start": 221.8,
+                "end": 224.49,
+                "pauseEnd": 227.49
+            },
+            {
+                "id": "qa_23",
+                "role": "answer",
+                "en": "Watching golden ripples on the water! He comes up with a brilliant new concept and a huge breakthrough!",
+                "vi": "Ngắm những gợn sóng ánh vàng trên mặt nước! Anh nảy ra ý tưởng xuất sắc và bước đột phá lớn!",
+                "start": 227.49,
+                "end": 235.34
+            },
+            {
+                "id": "qa_24",
+                "role": "question",
+                "en": "How will he use the two bonus weeks now?",
+                "vi": "Giờ anh ấy dùng hai tuần tặng thêm đó vào việc gì?",
+                "pauseAfter": 3.0,
+                "start": 236.09,
+                "end": 238.88,
+                "pauseEnd": 241.88
+            },
+            {
+                "id": "qa_25",
+                "role": "answer",
+                "en": "To work on the layout and refine every tiny detail without rushing!",
+                "vi": "Để trau chuốt bố cục và tinh chỉnh từng chi tiết nhỏ mà không phải vội vàng!",
+                "start": 241.88,
+                "end": 246.76
+            },
+            {
+                "id": "qa_26",
+                "role": "story",
+                "en": "The next morning, Minh stays flexible, adapts his strategy quickly, and calls in Alex to collaborate on the revised homepage. Together they make up for the delay, enhance the user experience, and win instant client approval!",
+                "vi": "Sáng hôm sau, Minh giữ tinh thần linh hoạt, nhanh chóng điều chỉnh chiến lược và gọi Alex cùng phối hợp chỉnh sửa lại trang chủ. Cả hai cùng bù đắp lại tiến độ, nâng cao trải nghiệm người dùng và nhận ngay sự phê duyệt từ khách hàng!",
+                "start": 247.76,
+                "end": 266.89
+            },
+            {
+                "id": "qa_27",
+                "role": "question",
+                "en": "Who does Minh call in to collaborate on the revised homepage?",
+                "vi": "Minh gọi ai cùng phối hợp chỉnh sửa lại trang chủ?",
+                "pauseAfter": 3.0,
+                "start": 267.64,
+                "end": 272.19,
+                "pauseEnd": 275.19
+            },
+            {
+                "id": "qa_28",
+                "role": "answer",
+                "en": "Alex! Together they make up for the delay and enhance the user experience.",
+                "vi": "Alex! Cả hai cùng bù đắp sự chậm trễ và nâng cao trải nghiệm người dùng.",
+                "start": 275.19,
+                "end": 281.32
+            },
+            {
+                "id": "qa_29",
+                "role": "question",
+                "en": "Does the client reject their revised homepage?",
+                "vi": "Khách hàng có từ chối trang chủ mới chỉnh sửa của họ không?",
+                "pauseAfter": 3.0,
+                "start": 282.07,
+                "end": 285.41,
+                "pauseEnd": 288.41
+            },
+            {
+                "id": "qa_30",
+                "role": "answer",
+                "en": "No! They win instant client approval!",
+                "vi": "Không! Họ nhận ngay sự phê duyệt tức thì từ khách hàng!",
+                "start": 288.41,
+                "end": 291.34
+            },
+            {
+                "id": "qa_31",
+                "role": "story",
+                "en": "Through that quiet lesson, Minh lets rushed habits move out and lets a calm, intentional daily rhythm move in. Living in harmony with a sustainable pace brings mental clarity, protects his wellbeing, and helps both his work and life thrive!",
+                "vi": "Qua bài học nhẹ nhàng đó, Minh để những thói quen vội vã rời đi và đón một nhịp sinh hoạt điềm tĩnh, có chủ đích bước vào. Sống hài hòa với nhịp độ bền vững mang lại sự sáng suốt, bảo vệ sức khỏe tinh thần và giúp cả công việc lẫn cuộc sống của anh thăng hoa!",
+                "start": 292.34,
+                "end": 313.15
+            },
+            {
+                "id": "qa_32",
+                "role": "question",
+                "en": "What does living in harmony with a sustainable pace bring to Minh?",
+                "vi": "Sống hài hòa với nhịp độ bền vững mang lại điều gì cho Minh?",
+                "pauseAfter": 3.0,
+                "start": 313.9,
+                "end": 318.5,
+                "pauseEnd": 321.5
+            },
+            {
+                "id": "qa_33",
+                "role": "answer",
+                "en": "Mental clarity! It protects his wellbeing and helps both his work and life thrive! Awesome work!",
+                "vi": "Sự sáng suốt trong tâm trí! Nó bảo vệ sức khỏe tinh thần và giúp cả công việc lẫn cuộc sống thăng hoa! Tuyệt vời lắm!",
+                "start": 321.5,
+                "end": 330.23
+            }
+        ],
+        "storyDurationSec": 147.14,
+        "qaDurationSec": 333.23,
+        "povs": [
+            {
+                "key": "present",
+                "label": "Hiện tại",
+                "badge": "Thói quen",
+                "timeMarker": "Whenever Minh finishes a proposal",
+                "grammarNote": "Hiện tại đơn • Động từ thêm -s/-es với ngôi He/She (Minh, Linh)",
+                "useDefaultStory": true
+            },
+            {
+                "key": "past",
+                "label": "Quá khứ",
+                "badge": "Tuần trước",
+                "timeMarker": "Last week",
+                "grammarNote": "Quá khứ đơn • Động từ chia V2/V-ed (felt, let, gave, came, made, won, brought...)",
+                "audioReady": true,
+                "audio": "./audio/ministories/w14_pov_past.mp3",
+                "durationSec": 145.89,
+                "segments": [
+                    {
+                        "id": "p1",
+                        "role": "story",
+                        "en": "Last week, when Minh finished a design proposal and prepared to hand in his second draft, a sudden client email asked to postpone the launch by two weeks! Luckily, they did not call off the project completely, yet the unexpected delay still felt like a tough setback.",
+                        "vi": "Tuần trước, khi Minh vừa xong bản đề xuất thiết kế và chuẩn bị nộp bản thảo thứ hai, một email bất ngờ của khách hàng đề nghị dời ngày ra mắt hai tuần! May là họ không hủy dự án, nhưng sự chậm trễ vẫn giống một trở ngại khó chịu.",
+                        "changes": [
+                            "Last week",
+                            "finished",
+                            "prepared",
+                            "asked",
+                            "did not call off",
+                            "felt"
+                        ],
+                        "start": 0.0,
+                        "end": 20.48
+                    },
+                    {
+                        "id": "p2",
+                        "role": "story",
+                        "en": "At first, Minh felt deeply frustrated and disappointed, like the sudden shift had let him down after two intense weeks near burnout. He let out a long sigh, closed his laptop gently so he would not blow up or lose his temper, and stepped outside.",
+                        "vi": "Ban đầu, Minh thấy vô cùng bực bội và thất vọng, cứ như sự thay đổi đột ngột đã làm anh hụt hẫng sau hai tuần căng thẳng sát ngưỡng kiệt sức. Anh thở dài, nhẹ nhàng gập máy tính lại để không nổi nóng rồi bước ra ngoài.",
+                        "changes": [
+                            "felt",
+                            "had let",
+                            "let out",
+                            "closed",
+                            "would not blow up",
+                            "stepped"
+                        ],
+                        "start": 21.23,
+                        "end": 39.62
+                    },
+                    {
+                        "id": "p3",
+                        "role": "story",
+                        "en": "Linh listened with quiet empathy and reminded him that great work grows with patience. Her calm words helped him put out his anger, get over the disappointment, stay resilient, and see the extra time from a completely fresh perspective.",
+                        "vi": "Linh đã lắng nghe đầy thấu hiểu và nhắc anh rằng thành quả tốt luôn lớn lên từ sự kiên nhẫn. Lời nói điềm tĩnh của cô giúp anh dập tắt cơn bực dọc, vượt qua thất vọng, giữ sự kiên cường và nhìn thời gian thêm từ góc nhìn mới.",
+                        "changes": [
+                            "listened",
+                            "reminded",
+                            "helped"
+                        ],
+                        "start": 40.37,
+                        "end": 59.5
+                    },
+                    {
+                        "id": "p4",
+                        "role": "story",
+                        "en": "Later that afternoon, Linh showed up with warm tea and invited Minh for an unhurried walk along the tranquil lakeside path. As the orange sunset painted the sky and friendly vendors put up warm lanterns near the stone bridge, his tired mind finally started to unwind.",
+                        "vi": "Chiều hôm đó, Linh xuất hiện với trà ấm và rủ Minh đi dạo thong thả dọc con đường ven hồ tĩnh lặng. Khi hoàng hôn cam nhuộm rực bầu trời và các chủ quán treo đèn lồng gần cầu đá, tâm trí mệt mỏi của anh cuối cùng cũng bắt đầu thả lỏng.",
+                        "changes": [
+                            "showed up",
+                            "invited",
+                            "painted",
+                            "started"
+                        ],
+                        "start": 60.25,
+                        "end": 81.24
+                    },
+                    {
+                        "id": "p5",
+                        "role": "story",
+                        "en": "Watching golden ripples on the water gave Minh a sudden creative spark! He came up with a brilliant new concept and a huge breakthrough, and realized he now had two bonus weeks to work on the layout and refine every tiny detail.",
+                        "vi": "Ngắm những gợn sóng vàng trên mặt nước đã mang lại cho Minh tia cảm hứng sáng tạo! Anh nảy ra ý tưởng xuất sắc cùng bước đột phá lớn, rồi nhận ra mình có thêm hai tuần để trau chuốt bố cục và tinh chỉnh từng chi tiết nhỏ.",
+                        "changes": [
+                            "gave",
+                            "came up with",
+                            "realized",
+                            "had"
+                        ],
+                        "start": 81.99,
+                        "end": 102.28
+                    },
+                    {
+                        "id": "p6",
+                        "role": "story",
+                        "en": "The next morning, Minh stayed flexible, adapted his strategy quickly, and called in Alex to collaborate on the revised homepage. Together they made up for the delay, enhanced the user experience, and won instant client approval!",
+                        "vi": "Sáng hôm sau, Minh giữ tinh thần linh hoạt, nhanh chóng điều chỉnh chiến lược và gọi Alex cùng phối hợp sửa trang chủ. Cả hai đã bù đắp lại tiến độ, nâng cao trải nghiệm người dùng và nhận ngay sự phê duyệt của khách hàng!",
+                        "changes": [
+                            "stayed",
+                            "adapted",
+                            "called in",
+                            "made up for",
+                            "enhanced",
+                            "won"
+                        ],
+                        "start": 103.03,
+                        "end": 121.65
+                    },
+                    {
+                        "id": "p7",
+                        "role": "story",
+                        "en": "Through that quiet lesson, Minh let rushed habits move out and let a calm, intentional daily rhythm move in. Living in harmony with a sustainable pace brought mental clarity, protected his wellbeing, and helped both his work and life thrive!",
+                        "vi": "Qua bài học nhẹ nhàng đó, Minh đã để thói quen vội vã rời đi và đón nhịp sinh hoạt điềm tĩnh có chủ đích bước vào. Sống hài hòa với nhịp độ bền vững mang lại sự sáng suốt, bảo vệ sức khỏe tinh thần và giúp công việc lẫn cuộc sống thăng hoa!",
+                        "changes": [
+                            "let",
+                            "brought",
+                            "protected",
+                            "helped"
+                        ],
+                        "start": 122.4,
+                        "end": 142.88
+                    }
+                ]
+            },
+            {
+                "key": "future",
+                "label": "Tương lai",
+                "badge": "Tháng tới",
+                "timeMarker": "Next month",
+                "grammarNote": "Tương lai đơn • will + động từ nguyên mẫu",
+                "audioReady": true,
+                "audio": "./audio/ministories/w14_pov_future.mp3",
+                "durationSec": 149.88,
+                "segments": [
+                    {
+                        "id": "f1",
+                        "role": "story",
+                        "en": "Next month, when Minh finishes a design proposal and prepares to hand in his second draft, a sudden client email will ask to postpone the launch by two weeks! Luckily, they will not call off the project completely, yet the unexpected delay will still feel like a tough setback.",
+                        "vi": "Tháng tới, khi Minh vừa xong bản đề xuất thiết kế và chuẩn bị nộp bản thảo thứ hai, một email bất ngờ của khách hàng sẽ đề nghị dời ngày ra mắt hai tuần! May là họ sẽ không hủy dự án, nhưng sự chậm trễ vẫn sẽ giống một trở ngại khó chịu.",
+                        "changes": [
+                            "Next month",
+                            "will ask",
+                            "will not call off",
+                            "will still feel"
+                        ],
+                        "start": 0.0,
+                        "end": 22.43
+                    },
+                    {
+                        "id": "f2",
+                        "role": "story",
+                        "en": "At first, Minh will feel deeply frustrated and disappointed, like the sudden shift has let him down after two intense weeks near burnout. He will let out a long sigh, close his laptop gently so he will not blow up or lose his temper, and step outside.",
+                        "vi": "Ban đầu, Minh sẽ thấy bực bội và thất vọng sau hai tuần căng thẳng sát ngưỡng kiệt sức. Anh sẽ khẽ thở dài, nhẹ nhàng gập máy tính lại để không nổi nóng rồi bước ra ngoài.",
+                        "changes": [
+                            "will feel",
+                            "will let out",
+                            "close",
+                            "will not blow up",
+                            "step"
+                        ],
+                        "start": 23.18,
+                        "end": 42.96
+                    },
+                    {
+                        "id": "f3",
+                        "role": "story",
+                        "en": "Linh will listen with quiet empathy and remind him that great work grows with patience. Her calm words will help him put out his anger, get over the disappointment, stay resilient, and see the extra time from a completely fresh perspective.",
+                        "vi": "Linh sẽ lắng nghe đầy thấu hiểu và nhắc anh rằng thành quả tốt luôn lớn lên từ sự kiên nhẫn. Lời nói điềm tĩnh của cô sẽ giúp anh dập tắt cơn bực dọc, vượt qua thất vọng, giữ sự kiên cường và nhìn thời gian thêm từ góc nhìn mới.",
+                        "changes": [
+                            "will listen",
+                            "remind",
+                            "will help"
+                        ],
+                        "start": 43.71,
+                        "end": 63.45
+                    },
+                    {
+                        "id": "f4",
+                        "role": "story",
+                        "en": "Later that afternoon, Linh will show up with warm tea and invite Minh for an unhurried walk along the tranquil lakeside path. As the orange sunset paints the sky and friendly vendors put up warm lanterns near the stone bridge, his tired mind will finally start to unwind.",
+                        "vi": "Chiều hôm đó, Linh sẽ xuất hiện với trà ấm và rủ Minh đi dạo thong thả dọc con đường ven hồ tĩnh lặng. Khi hoàng hôn cam nhuộm rực bầu trời và các chủ quán treo đèn lồng gần cầu đá, tâm trí mệt mỏi của anh cuối cùng sẽ bắt đầu thả lỏng.",
+                        "changes": [
+                            "will show up",
+                            "invite",
+                            "will finally start"
+                        ],
+                        "start": 64.2,
+                        "end": 86.26
+                    },
+                    {
+                        "id": "f5",
+                        "role": "story",
+                        "en": "Watching golden ripples on the water will give Minh a sudden creative spark! He will come up with a brilliant new concept and a huge breakthrough, and realize he now has two bonus weeks to work on the layout and refine every tiny detail.",
+                        "vi": "Ngắm những gợn sóng vàng trên mặt nước sẽ mang lại cho Minh tia cảm hứng sáng tạo! Anh sẽ nảy ra ý tưởng xuất sắc cùng bước đột phá lớn, rồi nhận ra mình có thêm hai tuần để trau chuốt bố cục và tinh chỉnh từng chi tiết nhỏ.",
+                        "changes": [
+                            "will give",
+                            "will come up with",
+                            "realize"
+                        ],
+                        "start": 87.01,
+                        "end": 106.79
+                    },
+                    {
+                        "id": "f6",
+                        "role": "story",
+                        "en": "The next morning, Minh will stay flexible, adapt his strategy quickly, and call in Alex to collaborate on the revised homepage. Together they will make up for the delay, enhance the user experience, and win instant client approval!",
+                        "vi": "Sáng hôm sau, Minh sẽ giữ tinh thần linh hoạt, nhanh chóng điều chỉnh chiến lược và gọi Alex cùng phối hợp sửa trang chủ. Cả hai sẽ bù đắp lại tiến độ, nâng cao trải nghiệm người dùng và nhận ngay sự phê duyệt của khách hàng!",
+                        "changes": [
+                            "will stay",
+                            "adapt",
+                            "call in",
+                            "will make up for",
+                            "enhance",
+                            "win"
+                        ],
+                        "start": 107.54,
+                        "end": 125.74
+                    },
+                    {
+                        "id": "f7",
+                        "role": "story",
+                        "en": "Through that quiet lesson, Minh will let rushed habits move out and let a calm, intentional daily rhythm move in. Living in harmony with a sustainable pace will bring mental clarity, protect his wellbeing, and help both his work and life thrive!",
+                        "vi": "Qua bài học nhẹ nhàng đó, Minh sẽ để thói quen vội vã rời đi và đón nhịp sinh hoạt điềm tĩnh có chủ đích bước vào. Sống hài hòa với nhịp độ bền vững sẽ mang lại sự sáng suốt, bảo vệ sức khỏe tinh thần và giúp công việc lẫn cuộc sống thăng hoa!",
+                        "changes": [
+                            "will let",
+                            "will bring",
+                            "protect",
+                            "help"
+                        ],
+                        "start": 126.49,
+                        "end": 146.88
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ms_warmup_week_15",
+        "attachTo": "warmup_week_15",
+        "week": 15,
+        "voiceId": "pqHfZKP75CvOlQylNhV4",
+        "voiceName": "Bill (American, Male)",
+        "title": "The 100-Day Celebration at Uncle Hung's Cafe",
+        "titleVi": "Tiệc kỷ niệm 100 ngày & Khởi đầu chặng mới tại quán chú Hùng",
+        "subtitle": "Tổng ôn phản xạ Ngày 99–100 • 20 từ cốt lõi & 4 Phrasal Verbs",
+        "level": "B1",
+        "isPro": false,
+        "audioReady": true,
+        "audioMainStory": "./audio/ministories/w15_story.mp3",
+        "audioListenAnswer": "./audio/ministories/w15_qa.mp3",
+        "pauseAfterQuestionSec": 3.0,
+        "targetWords": [
+            {
+                "term": "celebration",
+                "vi": "buổi tiệc kỷ niệm, sự ăn mừng",
+                "ipa": "/ˌselɪˈbreɪʃn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "take place",
+                "vi": "diễn ra, tổ chức",
+                "ipa": "/teɪk pleɪs/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "reunion",
+                "vi": "cuộc hội ngộ, sum họp",
+                "ipa": "/ˌriːˈjuːnjən/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "look back",
+                "vi": "nhìn lại, hồi tưởng lại",
+                "ipa": "/lʊk bæk/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "reflect",
+                "vi": "suy ngẫm, chiêm nghiệm lại",
+                "ipa": "/rɪˈflekt/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "remarkable",
+                "vi": "đáng nể, xuất sắc",
+                "ipa": "/rɪˈmɑːrkəbl/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "bring up",
+                "vi": "nhắc lại, gợi nhắc đến",
+                "ipa": "/brɪŋ ʌp/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "recall",
+                "vi": "nhớ lại, gợi nhớ",
+                "ipa": "/rɪˈkɔːl/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "gratitude",
+                "vi": "lòng biết ơn",
+                "ipa": "/ˈɡrætɪtuːd/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "consistency",
+                "vi": "sự đều đặn, nhất quán",
+                "ipa": "/kənˈsɪstənsi/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "dedication",
+                "vi": "sự tận tâm, kiên trì theo đuổi",
+                "ipa": "/ˌdedɪˈkeɪʃn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "perseverance",
+                "vi": "sự bền bỉ, không bỏ cuộc",
+                "ipa": "/ˌpɜːrsəˈvɪrəns/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "transformation",
+                "vi": "sự chuyển hóa, thay đổi ngoạn mục",
+                "ipa": "/ˌtrænsfərˈmeɪʃn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "cheer",
+                "vi": "reo hò, cổ vũ, chúc mừng",
+                "ipa": "/tʃɪr/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "steadfast",
+                "vi": "kiên định, vững vàng",
+                "ipa": "/ˈstedfæst/",
+                "pos": "adj",
+                "type": "word"
+            },
+            {
+                "term": "achievement",
+                "vi": "thành tựu, thành quả",
+                "ipa": "/əˈtʃiːvmənt/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "ambition",
+                "vi": "hoài bão, khát vọng",
+                "ipa": "/æmˈbɪʃn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "vision",
+                "vi": "tầm nhìn, hình dung tương lai",
+                "ipa": "/ˈvɪʒn/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "potential",
+                "vi": "tiềm năng",
+                "ipa": "/pəˈtenʃl/",
+                "pos": "n",
+                "type": "word"
+            },
+            {
+                "term": "flourish",
+                "vi": "nở rộ, phát triển rực rỡ",
+                "ipa": "/ˈflɜːrɪʃ/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "commit",
+                "vi": "cam kết, quyết tâm theo đuổi",
+                "ipa": "/kəˈmɪt/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "empower",
+                "vi": "trao sức mạnh, tiếp thêm tự tin",
+                "ipa": "/ɪmˈpaʊər/",
+                "pos": "v",
+                "type": "word"
+            },
+            {
+                "term": "look forward to",
+                "vi": "háo hức mong chờ",
+                "ipa": "/lʊk ˈfɔːrwərd tuː/",
+                "pos": "phr.v",
+                "type": "pv"
+            },
+            {
+                "term": "unstoppable",
+                "vi": "không thể cản bước, đầy nội lực",
+                "ipa": "/ʌnˈstɑːpəbl/",
+                "pos": "adj",
+                "type": "word"
+            }
+        ],
+        "storySegments": [
+            {
+                "id": "s1",
+                "role": "story",
+                "en": "Every hundred days, a joyful celebration takes place at Uncle Hung's sunny cafe! Minh, Linh, Lan, and Nam gather for a warm Sunday reunion, and even Alex joins carrying a fresh pot of homemade egg coffee.",
+                "vi": "Cứ sau mỗi một trăm ngày, một buổi tiệc kỷ niệm rộn ràng lại diễn ra tại quán cà phê ngập nắng của chú Hùng! Minh, Linh, Lan và Nam tụ họp trong buổi sum họp Chủ nhật ấm áp, và ngay cả Alex cũng góp mặt mang theo bình cà phê trứng tự pha thơm lừng.",
+                "start": 0.0,
+                "end": 18.53
+            },
+            {
+                "id": "s2",
+                "role": "story",
+                "en": "Sitting together by the window, the friends look back and reflect on their remarkable journey since Day One. They laugh as they bring up funny memories and recall Lan's yellow suitcase mix-up and that super salty hotpot!",
+                "vi": "Ngồi quây quần bên khung cửa sổ, nhóm bạn cùng nhìn lại và chiêm nghiệm chặng đường đáng nể kể từ Ngày đầu tiên. Họ bật cười khi nhắc lại những kỷ niệm hài hước và nhớ về vụ nhầm va-li màu vàng của Lan cùng nồi lẩu mặn chát năm nào!",
+                "start": 19.28,
+                "end": 36.65
+            },
+            {
+                "id": "s3",
+                "role": "story",
+                "en": "Minh smiles with warm gratitude and reminds everyone that ten minutes of daily consistency beats five hours once a month. Their quiet dedication and perseverance turn tiny daily habits into a truly amazing transformation.",
+                "vi": "Minh mỉm cười đầy lòng biết ơn và nhắc mọi người rằng mười phút đều đặn mỗi ngày luôn thắng năm tiếng học dồn mỗi tháng một lần. Sự kiên trì thầm lặng và bền bỉ của họ biến những thói quen nhỏ hằng ngày thành sự chuyển hóa thật đáng kinh ngạc.",
+                "start": 37.4,
+                "end": 57.65
+            },
+            {
+                "id": "s4",
+                "role": "story",
+                "en": "Lan raises her cup to cheer for every steadfast friend who stays brave on tired days. Mastering one thousand core words and two hundred phrasal verbs is a huge personal achievement worth celebrating!",
+                "vi": "Lan nâng ly chúc mừng từng người bạn kiên định vẫn giữ vững tinh thần ngay cả trong những ngày mệt mỏi. Làm chủ một nghìn từ cốt lõi và hai trăm cụm động từ là một thành tựu cá nhân to lớn rất đáng ăn mừng!",
+                "start": 58.4,
+                "end": 76.0
+            },
+            {
+                "id": "s5",
+                "role": "story",
+                "en": "Next, each friend shares one fresh ambition and a clear vision for the next hundred days ahead. Nam reminds them that unlocking their true English potential is only just beginning.",
+                "vi": "Tiếp đó, mỗi người bạn chia sẻ một khát vọng mới và tầm nhìn rõ ràng cho một trăm ngày tiếp theo. Nam nhắc cả nhóm rằng hành trình đánh thức tiềm năng tiếng Anh thực sự của họ mới chỉ vừa bắt đầu thôi.",
+                "start": 76.75,
+                "end": 91.47
+            },
+            {
+                "id": "s6",
+                "role": "story",
+                "en": "Linh says that just like her balcony plants, good habits flourish when you commit to showing up with daily care. One thousand core words empower everyone to speak English naturally with real confidence.",
+                "vi": "Linh chia sẻ rằng cũng như những chậu cây ban công của cô, thói quen tốt sẽ nở rộ khi bạn cam kết hiện diện và chăm chút mỗi ngày. Một nghìn từ cốt lõi trao cho mọi người sự tự tin thật sự để nói tiếng Anh một cách tự nhiên.",
+                "start": 92.22,
+                "end": 108.24
+            },
+            {
+                "id": "s7",
+                "role": "story",
+                "en": "As Uncle Hung brings out sweet cakes, the whole group looks forward to the exciting chapter ahead. With a calm heart and steady habits, every learner finishes Day One Hundred feeling proud, grateful, and completely unstoppable!",
+                "vi": "Khi chú Hùng bưng ra đĩa bánh ngọt, cả nhóm đều háo hức mong chờ chặng đường thú vị phía trước. Với tâm thế bình tĩnh và thói quen bền bỉ, mỗi người học khép lại Ngày thứ 100 trong niềm tự hào, biết ơn và tràn đầy nội lực không gì cản nổi!",
+                "start": 108.99,
+                "end": 127.15
+            }
+        ],
+        "qaSegments": [
+            {
+                "id": "qa_01",
+                "role": "story",
+                "en": "Every hundred days, a joyful celebration takes place at Uncle Hung's sunny cafe! Minh, Linh, Lan, and Nam gather for a warm Sunday reunion, and even Alex joins carrying a fresh pot of homemade egg coffee.",
+                "vi": "Cứ sau mỗi một trăm ngày, một buổi tiệc kỷ niệm rộn ràng lại diễn ra tại quán cà phê ngập nắng của chú Hùng! Minh, Linh, Lan và Nam tụ họp trong buổi sum họp Chủ nhật ấm áp, và ngay cả Alex cũng góp mặt mang theo bình cà phê trứng tự pha thơm lừng.",
+                "start": 0.0,
+                "end": 18.53
+            },
+            {
+                "id": "qa_02",
+                "role": "question",
+                "en": "Where does the joyful hundred-day celebration take place?",
+                "vi": "Buổi tiệc kỷ niệm 100 ngày rộn ràng diễn ra ở đâu?",
+                "pauseAfter": 3.0,
+                "start": 19.28,
+                "end": 23.32,
+                "pauseEnd": 26.32
+            },
+            {
+                "id": "qa_03",
+                "role": "answer",
+                "en": "At Uncle Hung's sunny cafe! Minh, Linh, Lan, and Nam gather there for a warm Sunday reunion.",
+                "vi": "Tại quán cà phê ngập nắng của chú Hùng! Minh, Linh, Lan và Nam tụ họp ở đó cho buổi sum họp Chủ nhật.",
+                "start": 26.32,
+                "end": 35.84
+            },
+            {
+                "id": "qa_04",
+                "role": "question",
+                "en": "What does Alex carry when he joins the reunion?",
+                "vi": "Alex mang theo thứ gì khi tham gia buổi hội ngộ?",
+                "pauseAfter": 3.0,
+                "start": 36.59,
+                "end": 39.75,
+                "pauseEnd": 42.75
+            },
+            {
+                "id": "qa_05",
+                "role": "answer",
+                "en": "A fresh pot of homemade egg coffee! He really mastered brewing Vietnamese coffee!",
+                "vi": "Một bình cà phê trứng tự pha thơm lừng! Anh ấy thực sự đã thành thạo pha cà phê Việt rồi!",
+                "start": 42.75,
+                "end": 49.86
+            },
+            {
+                "id": "qa_06",
+                "role": "story",
+                "en": "Sitting together by the window, the friends look back and reflect on their remarkable journey since Day One. They laugh as they bring up funny memories and recall Lan's yellow suitcase mix-up and that super salty hotpot!",
+                "vi": "Ngồi quây quần bên khung cửa sổ, nhóm bạn cùng nhìn lại và chiêm nghiệm chặng đường đáng nể kể từ Ngày đầu tiên. Họ bật cười khi nhắc lại những kỷ niệm hài hước và nhớ về vụ nhầm va-li màu vàng của Lan cùng nồi lẩu mặn chát năm nào!",
+                "start": 50.86,
+                "end": 68.23
+            },
+            {
+                "id": "qa_07",
+                "role": "question",
+                "en": "What do the friends look back and reflect on by the window?",
+                "vi": "Nhóm bạn nhìn lại và chiêm nghiệm điều gì bên khung cửa sổ?",
+                "pauseAfter": 3.0,
+                "start": 68.98,
+                "end": 72.6,
+                "pauseEnd": 75.6
+            },
+            {
+                "id": "qa_08",
+                "role": "answer",
+                "en": "Their remarkable journey since Day One!",
+                "vi": "Chặng đường đáng nể của họ kể từ Ngày đầu tiên!",
+                "start": 75.6,
+                "end": 78.29
+            },
+            {
+                "id": "qa_09",
+                "role": "question",
+                "en": "Which funny memories do they bring up and recall?",
+                "vi": "Họ nhắc lại và nhớ về những kỷ niệm hài hước nào?",
+                "pauseAfter": 3.0,
+                "start": 79.04,
+                "end": 82.38,
+                "pauseEnd": 85.38
+            },
+            {
+                "id": "qa_10",
+                "role": "answer",
+                "en": "Lan's yellow suitcase mix-up and that super salty hotpot!",
+                "vi": "Vụ nhầm chiếc va-li màu vàng của Lan và nồi lẩu mặn chát đó!",
+                "start": 85.38,
+                "end": 89.84
+            },
+            {
+                "id": "qa_11",
+                "role": "story",
+                "en": "Minh smiles with warm gratitude and reminds everyone that ten minutes of daily consistency beats five hours once a month. Their quiet dedication and perseverance turn tiny daily habits into a truly amazing transformation.",
+                "vi": "Minh mỉm cười đầy lòng biết ơn và nhắc mọi người rằng mười phút đều đặn mỗi ngày luôn thắng năm tiếng học dồn mỗi tháng một lần. Sự kiên trì thầm lặng và bền bỉ của họ biến những thói quen nhỏ hằng ngày thành sự chuyển hóa thật đáng kinh ngạc.",
+                "start": 90.84,
+                "end": 111.09
+            },
+            {
+                "id": "qa_12",
+                "role": "question",
+                "en": "According to Minh, what beats studying five hours once a month?",
+                "vi": "Theo Minh, điều gì thắng việc học dồn năm tiếng mỗi tháng một lần?",
+                "pauseAfter": 3.0,
+                "start": 111.84,
+                "end": 116.72,
+                "pauseEnd": 119.72
+            },
+            {
+                "id": "qa_13",
+                "role": "answer",
+                "en": "Ten minutes of daily consistency! Daily consistency always wins.",
+                "vi": "Mười phút đều đặn mỗi ngày! Sự đều đặn mỗi ngày luôn chiến thắng.",
+                "start": 119.72,
+                "end": 125.9
+            },
+            {
+                "id": "qa_14",
+                "role": "question",
+                "en": "What do their quiet dedication and perseverance turn tiny daily habits into?",
+                "vi": "Sự tận tâm thầm lặng và bền bỉ của họ biến thói quen nhỏ hằng ngày thành điều gì?",
+                "pauseAfter": 3.0,
+                "start": 126.65,
+                "end": 132.41,
+                "pauseEnd": 135.41
+            },
+            {
+                "id": "qa_15",
+                "role": "answer",
+                "en": "A truly amazing transformation!",
+                "vi": "Một sự chuyển hóa thật đáng kinh ngạc!",
+                "start": 135.41,
+                "end": 137.73
+            },
+            {
+                "id": "qa_16",
+                "role": "story",
+                "en": "Lan raises her cup to cheer for every steadfast friend who stays brave on tired days. Mastering one thousand core words and two hundred phrasal verbs is a huge personal achievement worth celebrating!",
+                "vi": "Lan nâng ly chúc mừng từng người bạn kiên định vẫn giữ vững tinh thần ngay cả trong những ngày mệt mỏi. Làm chủ một nghìn từ cốt lõi và hai trăm cụm động từ là một thành tựu cá nhân to lớn rất đáng ăn mừng!",
+                "start": 138.73,
+                "end": 156.33
+            },
+            {
+                "id": "qa_17",
+                "role": "question",
+                "en": "Who does Lan raise her cup to cheer for?",
+                "vi": "Lan nâng ly chúc mừng ai?",
+                "pauseAfter": 3.0,
+                "start": 157.08,
+                "end": 160.1,
+                "pauseEnd": 163.1
+            },
+            {
+                "id": "qa_18",
+                "role": "answer",
+                "en": "Every steadfast friend who stays brave on tired days!",
+                "vi": "Từng người bạn kiên định vẫn giữ vững tinh thần trong những ngày mệt mỏi!",
+                "start": 163.1,
+                "end": 168.02
+            },
+            {
+                "id": "qa_19",
+                "role": "question",
+                "en": "What huge personal achievement are they celebrating today?",
+                "vi": "Hôm nay họ đang ăn mừng thành tựu cá nhân to lớn nào?",
+                "pauseAfter": 3.0,
+                "start": 168.77,
+                "end": 172.72,
+                "pauseEnd": 175.72
+            },
+            {
+                "id": "qa_20",
+                "role": "answer",
+                "en": "Mastering one thousand core words and two hundred phrasal verbs!",
+                "vi": "Làm chủ một nghìn từ cốt lõi và hai trăm cụm động từ!",
+                "start": 175.72,
+                "end": 180.5
+            },
+            {
+                "id": "qa_21",
+                "role": "story",
+                "en": "Next, each friend shares one fresh ambition and a clear vision for the next hundred days ahead. Nam reminds them that unlocking their true English potential is only just beginning.",
+                "vi": "Tiếp đó, mỗi người bạn chia sẻ một khát vọng mới và tầm nhìn rõ ràng cho một trăm ngày tiếp theo. Nam nhắc cả nhóm rằng hành trình đánh thức tiềm năng tiếng Anh thực sự của họ mới chỉ vừa bắt đầu thôi.",
+                "start": 181.5,
+                "end": 196.22
+            },
+            {
+                "id": "qa_22",
+                "role": "question",
+                "en": "What does each friend share for the next hundred days ahead?",
+                "vi": "Mỗi người bạn chia sẻ điều gì cho một trăm ngày tiếp theo?",
+                "pauseAfter": 3.0,
+                "start": 196.97,
+                "end": 200.78,
+                "pauseEnd": 203.78
+            },
+            {
+                "id": "qa_23",
+                "role": "answer",
+                "en": "One fresh ambition and a clear vision for the next hundred days!",
+                "vi": "Một khát vọng mới và tầm nhìn rõ ràng cho một trăm ngày tới!",
+                "start": 203.78,
+                "end": 208.19
+            },
+            {
+                "id": "qa_24",
+                "role": "question",
+                "en": "Does Nam say their English journey is completely finished now?",
+                "vi": "Nam có bảo hành trình tiếng Anh của họ đến đây là hết hoàn toàn rồi không?",
+                "pauseAfter": 3.0,
+                "start": 208.94,
+                "end": 212.89,
+                "pauseEnd": 215.89
+            },
+            {
+                "id": "qa_25",
+                "role": "answer",
+                "en": "No! He reminds them that unlocking their true English potential is only just beginning!",
+                "vi": "Không! Anh nhắc họ rằng việc đánh thức tiềm năng tiếng Anh thực sự mới chỉ vừa bắt đầu thôi!",
+                "start": 215.89,
+                "end": 221.74
+            },
+            {
+                "id": "qa_26",
+                "role": "story",
+                "en": "Linh says that just like her balcony plants, good habits flourish when you commit to showing up with daily care. One thousand core words empower everyone to speak English naturally with real confidence.",
+                "vi": "Linh chia sẻ rằng cũng như những chậu cây ban công của cô, thói quen tốt sẽ nở rộ khi bạn cam kết hiện diện và chăm chút mỗi ngày. Một nghìn từ cốt lõi trao cho mọi người sự tự tin thật sự để nói tiếng Anh một cách tự nhiên.",
+                "start": 222.74,
+                "end": 238.76
+            },
+            {
+                "id": "qa_27",
+                "role": "question",
+                "en": "What does Linh compare good daily habits to?",
+                "vi": "Linh so sánh những thói quen tốt hằng ngày với thứ gì?",
+                "pauseAfter": 3.0,
+                "start": 239.51,
+                "end": 242.34,
+                "pauseEnd": 245.34
+            },
+            {
+                "id": "qa_28",
+                "role": "answer",
+                "en": "Her balcony plants! Good habits flourish when you commit to showing up with daily care.",
+                "vi": "Những chậu cây ban công của cô! Thói quen tốt sẽ nở rộ khi bạn cam kết chăm chút mỗi ngày.",
+                "start": 245.34,
+                "end": 251.47
+            },
+            {
+                "id": "qa_29",
+                "role": "question",
+                "en": "What do one thousand core words empower everyone to do?",
+                "vi": "Một nghìn từ cốt lõi tiếp thêm sức mạnh cho mọi người làm điều gì?",
+                "pauseAfter": 3.0,
+                "start": 252.22,
+                "end": 256.03,
+                "pauseEnd": 259.03
+            },
+            {
+                "id": "qa_30",
+                "role": "answer",
+                "en": "To speak English naturally with real confidence!",
+                "vi": "Nói tiếng Anh tự nhiên với sự tự tin thật sự!",
+                "start": 259.03,
+                "end": 262.23
+            },
+            {
+                "id": "qa_31",
+                "role": "story",
+                "en": "As Uncle Hung brings out sweet cakes, the whole group looks forward to the exciting chapter ahead. With a calm heart and steady habits, every learner finishes Day One Hundred feeling proud, grateful, and completely unstoppable!",
+                "vi": "Khi chú Hùng bưng ra đĩa bánh ngọt, cả nhóm đều háo hức mong chờ chặng đường thú vị phía trước. Với tâm thế bình tĩnh và thói quen bền bỉ, mỗi người học khép lại Ngày thứ 100 trong niềm tự hào, biết ơn và tràn đầy nội lực không gì cản nổi!",
+                "start": 263.23,
+                "end": 281.39
+            },
+            {
+                "id": "qa_32",
+                "role": "question",
+                "en": "How does every learner feel as they finish Day One Hundred?",
+                "vi": "Mỗi người học cảm thấy thế nào khi hoàn thành Ngày thứ 100?",
+                "pauseAfter": 3.0,
+                "start": 282.14,
+                "end": 285.9,
+                "pauseEnd": 288.9
+            },
+            {
+                "id": "qa_33",
+                "role": "answer",
+                "en": "Proud, grateful, and completely unstoppable! Congratulations on finishing all fifteen weeks—you did it!",
+                "vi": "Tự hào, biết ơn và tràn đầy nội lực không gì cản nổi! Chúc mừng bạn đã hoàn thành trọn vẹn 15 tuần—bạn làm được rồi!",
+                "start": 288.9,
+                "end": 300.32
+            }
+        ],
+        "storyDurationSec": 130.15,
+        "qaDurationSec": 303.32,
+        "povs": [
+            {
+                "key": "present",
+                "label": "Hiện tại",
+                "badge": "Thói quen",
+                "timeMarker": "Every hundred days",
+                "grammarNote": "Hiện tại đơn • Động từ thêm -s/-es với ngôi số ít (celebration, Minh, Lan, Linh, group...)",
+                "useDefaultStory": true
+            },
+            {
+                "key": "past",
+                "label": "Quá khứ",
+                "badge": "Chủ nhật vừa qua",
+                "timeMarker": "Last Sunday",
+                "grammarNote": "Quá khứ đơn • Động từ chia V2/V-ed (took, brought, turned, was, said, finished...)",
+                "audioReady": true,
+                "audio": "./audio/ministories/w15_pov_past.mp3",
+                "durationSec": 126.66,
+                "segments": [
+                    {
+                        "id": "p1",
+                        "role": "story",
+                        "en": "Last Sunday, a joyful celebration took place at Uncle Hung's sunny cafe! Minh, Linh, Lan, and Nam gathered for a warm reunion, and even Alex joined carrying a fresh pot of homemade egg coffee.",
+                        "vi": "Chủ nhật vừa qua, một buổi tiệc kỷ niệm rộn ràng đã diễn ra tại quán cà phê ngập nắng của chú Hùng! Minh, Linh, Lan và Nam tụ họp ấm áp, và ngay cả Alex cũng góp mặt mang theo bình cà phê trứng tự pha.",
+                        "changes": [
+                            "Last Sunday",
+                            "took place",
+                            "gathered",
+                            "joined"
+                        ],
+                        "start": 0.0,
+                        "end": 16.49
+                    },
+                    {
+                        "id": "p2",
+                        "role": "story",
+                        "en": "Sitting together by the window, the friends looked back and reflected on their remarkable journey since Day One. They laughed as they brought up funny memories and recalled Lan's yellow suitcase mix-up and that super salty hotpot!",
+                        "vi": "Ngồi quây quần bên cửa sổ, nhóm bạn đã nhìn lại và chiêm nghiệm chặng đường đáng nể từ Ngày đầu tiên. Họ bật cười khi nhắc lại những kỷ niệm vui và nhớ về vụ nhầm va-li màu vàng của Lan cùng nồi lẩu mặn chát!",
+                        "changes": [
+                            "looked back",
+                            "reflected",
+                            "laughed",
+                            "brought up",
+                            "recalled"
+                        ],
+                        "start": 17.24,
+                        "end": 34.28
+                    },
+                    {
+                        "id": "p3",
+                        "role": "story",
+                        "en": "Minh smiled with warm gratitude and reminded everyone that ten minutes of daily consistency beats five hours once a month. Their quiet dedication and perseverance turned tiny daily habits into a truly amazing transformation.",
+                        "vi": "Minh mỉm cười đầy biết ơn và nhắc mọi người rằng mười phút đều đặn mỗi ngày luôn thắng năm tiếng học dồn mỗi tháng một lần. Sự kiên trì thầm lặng và bền bỉ của họ đã biến thói quen nhỏ hằng ngày thành sự chuyển hóa đáng kinh ngạc.",
+                        "changes": [
+                            "smiled",
+                            "reminded",
+                            "turned"
+                        ],
+                        "start": 35.03,
+                        "end": 54.12
+                    },
+                    {
+                        "id": "p4",
+                        "role": "story",
+                        "en": "Lan raised her cup to cheer for every steadfast friend who stayed brave on tired days. Mastering one thousand core words and two hundred phrasal verbs was a huge personal achievement worth celebrating!",
+                        "vi": "Lan đã nâng ly chúc mừng từng người bạn kiên định vẫn giữ vững tinh thần trong những ngày mệt mỏi. Làm chủ một nghìn từ cốt lõi và hai trăm cụm động từ thực sự là thành tựu cá nhân to lớn rất đáng ăn mừng!",
+                        "changes": [
+                            "raised",
+                            "stayed",
+                            "was"
+                        ],
+                        "start": 54.87,
+                        "end": 71.96
+                    },
+                    {
+                        "id": "p5",
+                        "role": "story",
+                        "en": "Next, each friend shared one fresh ambition and a clear vision for the next hundred days ahead. Nam reminded them that unlocking their true English potential was only just beginning.",
+                        "vi": "Tiếp đó, mỗi người bạn đã chia sẻ một khát vọng mới và tầm nhìn rõ ràng cho một trăm ngày tới. Nam nhắc họ rằng việc đánh thức tiềm năng tiếng Anh thực sự mới chỉ vừa bắt đầu.",
+                        "changes": [
+                            "shared",
+                            "reminded",
+                            "was"
+                        ],
+                        "start": 72.71,
+                        "end": 86.5
+                    },
+                    {
+                        "id": "p6",
+                        "role": "story",
+                        "en": "Linh said that just like her balcony plants, good habits flourished when you committed to showing up with daily care. One thousand core words empowered everyone to speak English naturally with real confidence.",
+                        "vi": "Linh nói rằng cũng như những chậu cây ban công của cô, thói quen tốt đã nở rộ khi bạn cam kết chăm chút mỗi ngày. Một nghìn từ cốt lõi đã trao cho mọi người sự tự tin thật sự để nói tiếng Anh tự nhiên.",
+                        "changes": [
+                            "said",
+                            "flourished",
+                            "committed",
+                            "empowered"
+                        ],
+                        "start": 87.25,
+                        "end": 104.06
+                    },
+                    {
+                        "id": "p7",
+                        "role": "story",
+                        "en": "As Uncle Hung brought out sweet cakes, the whole group looked forward to the exciting chapter ahead. With a calm heart and steady habits, every learner finished Day One Hundred feeling proud, grateful, and completely unstoppable!",
+                        "vi": "Khi chú Hùng bưng đĩa bánh ngọt ra, cả nhóm đều háo hức mong chờ chặng đường thú vị phía trước. Với tâm thế bình tĩnh và thói quen bền bỉ, mỗi người học đã khép lại Ngày thứ 100 đầy tự hào, biết ơn và không gì cản nổi!",
+                        "changes": [
+                            "brought out",
+                            "looked forward to",
+                            "finished"
+                        ],
+                        "start": 104.81,
+                        "end": 123.66
+                    }
+                ]
+            },
+            {
+                "key": "future",
+                "label": "Tương lai",
+                "badge": "Chủ nhật tới",
+                "timeMarker": "Next Sunday",
+                "grammarNote": "Tương lai đơn • will + động từ nguyên mẫu",
+                "audioReady": true,
+                "audio": "./audio/ministories/w15_pov_future.mp3",
+                "durationSec": 132.01,
+                "segments": [
+                    {
+                        "id": "f1",
+                        "role": "story",
+                        "en": "Next Sunday, a joyful celebration will take place at Uncle Hung's sunny cafe! Minh, Linh, Lan, and Nam will gather for a warm reunion, and even Alex will join carrying a fresh pot of homemade egg coffee.",
+                        "vi": "Chủ nhật tới, một buổi tiệc kỷ niệm rộn ràng sẽ diễn ra tại quán cà phê ngập nắng của chú Hùng! Minh, Linh, Lan và Nam sẽ tụ họp ấm áp, và ngay cả Alex cũng sẽ góp mặt mang theo bình cà phê trứng tự pha.",
+                        "changes": [
+                            "Next Sunday",
+                            "will take place",
+                            "will gather",
+                            "will join"
+                        ],
+                        "start": 0.0,
+                        "end": 19.74
+                    },
+                    {
+                        "id": "f2",
+                        "role": "story",
+                        "en": "Sitting together by the window, the friends will look back and reflect on their remarkable journey since Day One. They will laugh as they bring up funny memories and recall Lan's yellow suitcase mix-up and that super salty hotpot!",
+                        "vi": "Ngồi quây quần bên cửa sổ, nhóm bạn sẽ nhìn lại và chiêm nghiệm chặng đường đáng nể từ Ngày đầu tiên. Họ sẽ bật cười khi nhắc lại những kỷ niệm vui và nhớ về vụ nhầm va-li màu vàng của Lan cùng nồi lẩu mặn chát!",
+                        "changes": [
+                            "will look back",
+                            "reflect",
+                            "will laugh"
+                        ],
+                        "start": 20.49,
+                        "end": 37.25
+                    },
+                    {
+                        "id": "f3",
+                        "role": "story",
+                        "en": "Minh will smile with warm gratitude and remind everyone that ten minutes of daily consistency beats five hours once a month. Their quiet dedication and perseverance will turn tiny daily habits into a truly amazing transformation.",
+                        "vi": "Minh sẽ mỉm cười đầy biết ơn và nhắc mọi người rằng mười phút đều đặn mỗi ngày luôn thắng năm tiếng học dồn mỗi tháng một lần. Sự kiên trì thầm lặng và bền bỉ sẽ biến thói quen nhỏ hằng ngày thành sự chuyển hóa đáng kinh ngạc.",
+                        "changes": [
+                            "will smile",
+                            "remind",
+                            "will turn"
+                        ],
+                        "start": 38.0,
+                        "end": 57.83
+                    },
+                    {
+                        "id": "f4",
+                        "role": "story",
+                        "en": "Lan will raise her cup to cheer for every steadfast friend who stays brave on tired days. Mastering one thousand core words and two hundred phrasal verbs will be a huge personal achievement worth celebrating!",
+                        "vi": "Lan sẽ nâng ly chúc mừng từng người bạn kiên định vẫn giữ vững tinh thần trong những ngày mệt mỏi. Làm chủ một nghìn từ cốt lõi và hai trăm cụm động từ sẽ là một thành tựu cá nhân to lớn rất đáng ăn mừng!",
+                        "changes": [
+                            "will raise",
+                            "will be"
+                        ],
+                        "start": 58.58,
+                        "end": 77.9
+                    },
+                    {
+                        "id": "f5",
+                        "role": "story",
+                        "en": "Next, each friend will share one fresh ambition and a clear vision for the next hundred days ahead. Nam will remind them that unlocking their true English potential is only just beginning.",
+                        "vi": "Tiếp đó, mỗi người bạn sẽ chia sẻ một khát vọng mới và tầm nhìn rõ ràng cho một trăm ngày tới. Nam sẽ nhắc cả nhóm rằng việc đánh thức tiềm năng tiếng Anh thực sự mới chỉ vừa bắt đầu.",
+                        "changes": [
+                            "will share",
+                            "will remind"
+                        ],
+                        "start": 78.65,
+                        "end": 93.09
+                    },
+                    {
+                        "id": "f6",
+                        "role": "story",
+                        "en": "Linh will say that just like her balcony plants, good habits will flourish when you commit to showing up with daily care. One thousand core words will empower everyone to speak English naturally with real confidence.",
+                        "vi": "Linh sẽ nói rằng cũng như những chậu cây ban công của cô, thói quen tốt sẽ nở rộ khi bạn cam kết chăm chút mỗi ngày. Một nghìn từ cốt lõi sẽ trao cho mọi người sự tự tin thật sự để nói tiếng Anh tự nhiên.",
+                        "changes": [
+                            "will say",
+                            "will flourish",
+                            "will empower"
+                        ],
+                        "start": 93.84,
+                        "end": 110.23
+                    },
+                    {
+                        "id": "f7",
+                        "role": "story",
+                        "en": "As Uncle Hung brings out sweet cakes, the whole group will look forward to the exciting chapter ahead. With a calm heart and steady habits, every learner will finish Day One Hundred feeling proud, grateful, and completely unstoppable!",
+                        "vi": "Khi chú Hùng bưng bánh ngọt ra, cả nhóm sẽ háo hức mong chờ chặng đường thú vị phía trước. Với tâm thế bình tĩnh và thói quen bền bỉ, mỗi người học sẽ khép lại Ngày thứ 100 đầy tự hào, biết ơn và không gì cản nổi!",
+                        "changes": [
+                            "will look forward to",
+                            "will finish"
+                        ],
+                        "start": 110.98,
+                        "end": 129.0
                     }
                 ]
             }
