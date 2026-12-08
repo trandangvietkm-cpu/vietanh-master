@@ -256,9 +256,9 @@
                                 <i class="fa-solid fa-puzzle-piece text-indigo-600"></i>
                                 <span>Điền từ ngữ cảnh</span>
                             </button>
-                            <button type="button" onclick="closeSystemMenuSheet(); if(typeof openGlobalSearchModal==='function') openGlobalSearchModal();" class="va-sheet-tile">
-                                <i class="fa-solid fa-magnifying-glass text-sky-500"></i>
-                                <span>Tìm bài học</span>
+                           <button type="button" onclick="closeSystemMenuSheet(); if(window.VA_PODCAST_HUB && typeof window.VA_PODCAST_HUB.open==='function') window.VA_PODCAST_HUB.open();" class="va-sheet-tile">
+                                 <i class="fa-solid fa-headphones text-violet-600"></i>
+                                 <span>Podcast / Truyện</span>
                             </button>
                         </div>
                     </div>

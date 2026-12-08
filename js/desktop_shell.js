@@ -55,8 +55,8 @@
                 <button type="button" class="va-ds-item" data-ds-key="cloze" onclick="vaDesktopNav('cloze')">
                     <i class="fa-solid fa-puzzle-piece"></i><span>Điền từ ngữ cảnh</span>
                 </button>
-                <button type="button" class="va-ds-item" data-ds-key="search" onclick="vaDesktopNav('search')">
-                    <i class="fa-solid fa-magnifying-glass"></i><span>Tìm bài học</span>
+                <button type="button" class="va-ds-item" data-ds-key="podcast" onclick="vaDesktopNav('podcast')">
+                  <i class="fa-solid fa-headphones"></i><span>Podcast / Truyện</span>
                 </button>
 
                 <div class="va-ds-group-label">THƯ VIỆN CÁ NHÂN</div>
@@ -244,8 +244,10 @@
             typeof switchTab === 'function' && switchTab('cloze');
         } else if (key === 'warmup') {
             typeof switchTab === 'function' && switchTab('warmup');    
-        } else if (key === 'search') {
-            typeof openGlobalSearchModal === 'function' && openGlobalSearchModal();
+        } else if (key === 'podcast') {
+            if (window.VA_PODCAST_HUB && typeof window.VA_PODCAST_HUB.open === 'function') {
+                window.VA_PODCAST_HUB.open();
+            }
         } else if (key === 'notebook') {
             typeof switchTab === 'function' && switchTab('notebook');
         } else if (key === 'review') {
@@ -299,6 +301,8 @@
         else if (isVisible('view-review')) activeKey = 'review';
         else if (isVisible('view-dictionary') || isVisible('view-vocab-library')) activeKey = 'dictionary';
         else if (isVisible('view-cloze')) activeKey = 'cloze';
+        else if (isVisible('view-podcast')) activeKey = 'podcast';
+        else if (isVisible('view-warmup')) activeKey = 'warmup';
         else if (isVisible('view-practice')) {
             activeKey = isVisible('topic-mode-container') ? 'topic' : 'roadmap';
         }
