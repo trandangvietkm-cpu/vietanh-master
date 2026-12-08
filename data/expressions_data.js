@@ -3,7 +3,7 @@
  * File: data/expressions_data.js
  * - Tách thuần JSON giữa 2 thẻ đánh dấu để build_expressions_audio.py đọc/ghi trực tiếp
  *   và dễ dàng chuyển thẳng sang src/data/expressions.json khi lên Next.js.
- * - Hiện đã nạp: Mẻ 1 (50 Collocations kinh điển MAKE vs. DO).
+ * - Hiện đã nạp: 300 Collocations và 100 CỤM PHẢN XẠ GIAO TIẾP
  */
 window.VA_EXPRESSIONS_BUNDLE = /* VA_EXPRESSIONS_JSON_START */
 {

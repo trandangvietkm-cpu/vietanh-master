@@ -12,6 +12,18 @@
     global.__VA_EXPRESSIONS_UI_LOADED__ = true;
 
     const SPEED_STEPS = [0.85, 1.0, 1.15];
+    const R2_AUDIO_BASE = 'https://audio.vietanhmaster.com';
+
+function resolveAudioUrl(url) {
+    if (!url) return '';
+    if (/^https?:\/\//i.test(url)) return url;
+    const clean = String(url).replace(/^\.\//, '').replace(/^\/+/, '');
+    const isLocal = /^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname);
+    if (!isLocal && clean.startsWith('audio/')) {
+        return `${R2_AUDIO_BASE}/${clean}`;
+    }
+    return url;
+}
 
     const audio = new Audio();
     audio.preload = 'auto';
@@ -196,24 +208,29 @@
             }
         };
 
-        if (item.audioReady && item.audio) {
-            try {
-                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            } catch (_) {}
-            audio.onended = onFinished;
-            audio.onerror = () => {
-                // Dự phòng tự động sang TTS nếu file MP3 chưa tồn tại trên đĩa
-                playItemViaTTS(item, onFinished);
-            };
-            audio.src = item.audio;
-            audio.playbackRate = ui.speed;
-            const p = audio.play();
-            if (p && typeof p.catch === 'function') {
-                p.catch(() => playItemViaTTS(item, onFinished));
-            }
-        } else {
-            playItemViaTTS(item, onFinished);
-        }
+    if (item.audioReady && item.audio) {
+         try {
+             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+         } catch (_) {}
+
+         let fellBack = false;
+         const triggerFallback = () => {
+             if (fellBack || ui.playingItemId !== item.id) return;
+             fellBack = true;
+             playItemViaTTS(item, onFinished);
+         };
+
+         audio.onended = onFinished;
+         audio.onerror = triggerFallback;
+         audio.src = resolveAudioUrl(item.audio);
+         audio.playbackRate = ui.speed;
+         const p = audio.play();
+         if (p && typeof p.catch === 'function') {
+             p.catch(triggerFallback);
+         }
+     } else {
+         playItemViaTTS(item, onFinished);
+     }   
     }
 
     function playItemViaTTS(item, onFinished) {
