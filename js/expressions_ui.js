@@ -209,29 +209,31 @@ function resolveAudioUrl(url) {
         };
 
     if (item.audioReady && item.audio) {
-         try {
-             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-         } catch (_) {}
+            try {
+                if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (_) {}
 
-         let fellBack = false;
-         const triggerFallback = () => {
-             if (fellBack || ui.playingItemId !== item.id) return;
-             fellBack = true;
-             playItemViaTTS(item, onFinished);
-         };
+            let fellBack = false;
+            const triggerFallback = () => {
+                if (fellBack || ui.playingItemId !== item.id) return;
+                fellBack = true;
+                playItemViaTTS(item, onFinished);
+            };
 
-         audio.onended = onFinished;
-         audio.onerror = triggerFallback;
-         audio.src = resolveAudioUrl(item.audio);
-         audio.playbackRate = ui.speed;
-         const p = audio.play();
-         if (p && typeof p.catch === 'function') {
-             p.catch(triggerFallback);
-         }
-     } else {
-         playItemViaTTS(item, onFinished);
-     }   
-    }
+            audio.onended = onFinished;
+            audio.onerror = triggerFallback;
+            audio.src = resolveAudioUrl(item.audio);
+            audio.playbackRate = ui.speed;
+            audio.load();
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(triggerFallback);
+            }
+        } else {
+            playItemViaTTS(item, onFinished);
+        }    
 
     function playItemViaTTS(item, onFinished) {
         speakTextFallback(item.phrase, () => {
