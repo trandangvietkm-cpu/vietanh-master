@@ -1,6 +1,8 @@
 /**
  * PODCAST / MINI-STORY HUB (js/ministory_hub.js)
  * Trang riêng tổng hợp toàn bộ Mini-Story & Trình phát Podcast nối tiếp toàn màn hình
+ * - Hỗ trợ phát file MP3 liền mạch theo từng tab (VA_PODCAST_MIX_MANIFEST) để phát xuyên khóa màn hình iOS/Android
+ * - Tự dự phòng về file lẻ từng tuần nếu chưa có manifest hoặc lỗi tải file gộp
  */
 (function () {
     if (window.__VA_PODCAST_HUB_LOADED__) return;
@@ -9,6 +11,7 @@
     const SPEED_STEPS = [0.8, 0.9, 1.0, 1.1, 1.25];
     const SLEEP_STEPS = [0, 15, 30, 45];
     const SPEED_STORAGE_KEY = 'va_podcast_playlist_speed';
+    const R2_AUDIO_BASE = 'https://audio.vietanhmaster.com';
 
     const MODE_META = {
         story: { label: 'Truyện gốc', short: 'Hiện tại', icon: 'fa-book-open' },
@@ -19,6 +22,7 @@
 
     const audio = new Audio();
     audio.preload = 'auto';
+    audio.setAttribute('playsinline', '');
 
     function loadSavedSpeed() {
         try {
@@ -49,7 +53,13 @@
         sleepEndAt: 0,
         sleepTimerId: null,
         lastSegIdx: -1,
-        consecutiveErrors: 0
+        consecutiveErrors: 0,
+        // Trạng thái file gộp liền mạch (Cách 1)
+        isMixMode: false,
+        mixUrl: '',
+        mixDuration: 0,
+        loadedMixUrl: '',
+        pendingSeekTime: null
     };
 
     function escapeHtml(str) {
@@ -74,6 +84,17 @@
         }
     }
 
+    function resolveAudioUrl(url) {
+        if (!url) return '';
+        if (/^https?:\/\//i.test(url)) return url;
+        const clean = String(url).replace(/^\.\//, '').replace(/^\/+/, '');
+        const isLocal = /^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname);
+        if (!isLocal && clean.startsWith('audio/')) {
+            return `${R2_AUDIO_BASE}/${clean}`;
+        }
+        return url;
+    }
+
     // 1. Lấy danh sách Mini-Story từ dữ liệu sẵn có (ministories_data.js)
     function getStoriesList() {
         const raw =
@@ -91,19 +112,14 @@
         return [];
     }
 
-    // Tạo danh sách phát (queue) theo chế độ đang chọn, bỏ qua bài chưa xuất MP3
-    const R2_AUDIO_BASE = 'https://audio.vietanhmaster.com';
+    function getMixManifestForMode(mode) {
+        const m = window.VA_PODCAST_MIX_MANIFEST;
+        if (!m || !m.modes || !m.modes[mode]) return null;
+        const entry = m.modes[mode];
+        if (!entry.audio || !Array.isArray(entry.chapters) || !entry.chapters.length) return null;
+        return entry;
+    }
 
- function resolveAudioUrl(url) {
-     if (!url) return '';
-     if (/^https?:\/\//i.test(url)) return url;
-     const clean = String(url).replace(/^\.\//, '').replace(/^\/+/, '');
-     const isLocal = /^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname);
-     if (!isLocal && clean.startsWith('audio/')) {
-         return `${R2_AUDIO_BASE}/${clean}`;
-     }
-     return url;
- }
     function buildQueue(mode) {
         const stories = getStoriesList();
         const items = [];
@@ -155,8 +171,101 @@
         return items;
     }
 
+    // Gắn mốc thời gian từ manifest vào queue nếu khớp đủ tuần
+    function prepareSessionForMode(mode) {
+        const items = buildQueue(mode);
+        const mixInfo = getMixManifestForMode(mode);
+
+        if (mixInfo && items.length > 0) {
+            const chapterByWeek = new Map();
+            mixInfo.chapters.forEach((ch) => chapterByWeek.set(Number(ch.week), ch));
+
+            const allMatched = items.every((it) => chapterByWeek.has(Number(it.week)));
+            if (allMatched) {
+                const enriched = items.map((it) => {
+                    const ch = chapterByWeek.get(Number(it.week));
+                    return {
+                        ...it,
+                        mixStart: Number(ch.start) || 0,
+                        mixEnd: Number(ch.end) || 0,
+                        mixDuration: Number(ch.duration) || it.durationSec || 0
+                    };
+                });
+                return {
+                    queue: enriched,
+                    isMixMode: true,
+                    mixUrl: resolveAudioUrl(mixInfo.audio),
+                    mixDuration: Number(mixInfo.totalDuration) || 0
+                };
+            }
+        }
+
+        return {
+            queue: items,
+            isMixMode: false,
+            mixUrl: '',
+            mixDuration: 0
+        };
+    }
+
     function getCurrentTrack() {
         return state.queue[state.currentIdx] || null;
+    }
+
+    function getLocalTime(track) {
+        const raw = Number(audio.currentTime) || 0;
+        if (state.isMixMode && track) {
+            const local = raw - (track.mixStart || 0);
+            const maxDur = track.mixDuration || track.durationSec || 0;
+            return maxDur > 0 ? Math.min(Math.max(0, local), maxDur) : Math.max(0, local);
+        }
+        return raw;
+    }
+
+    function getLocalDuration(track) {
+        if (state.isMixMode && track) {
+            return track.mixDuration || track.durationSec || 0;
+        }
+        return Number.isFinite(audio.duration) && audio.duration > 0
+            ? audio.duration
+            : (track ? track.durationSec : 0);
+    }
+
+    function findMixChapterIndex(t) {
+        if (!state.queue.length) return 0;
+        const time = Math.max(0, Number(t) || 0);
+        let found = 0;
+        for (let i = 0; i < state.queue.length; i++) {
+            if (time >= (state.queue[i].mixStart || 0) - 0.15) {
+                found = i;
+            } else {
+                break;
+            }
+        }
+        return found;
+    }
+
+    function syncMixChapterFromTime(forceRender = false) {
+        if (!state.isMixMode || !state.queue.length) return false;
+        const newIdx = findMixChapterIndex(audio.currentTime || 0);
+        if (newIdx !== state.currentIdx) {
+            state.currentIdx = newIdx;
+            state.lastSegIdx = -1;
+            const track = getCurrentTrack();
+            updateMediaSessionMetadata(track);
+            if (state.panelOpen) {
+                renderPlaylistPanel();
+            } else {
+                updatePlaybackButtonsUI();
+            }
+            highlightActiveCard();
+            return true;
+        }
+        if (forceRender && state.panelOpen) {
+            updateProgressUI();
+            updateTranscriptUI(true);
+        }
+        return false;
     }
 
     function syncBodyScroll() {
@@ -215,17 +324,14 @@
     function updateMediaSessionMetadata(track) {
         if (!('mediaSession' in navigator) || !track) return;
         try {
-            const logoImg = document.querySelector('img[src*="logo-va"]');
-            const artwork = logoImg && logoImg.src
-                ? [{ src: logoImg.src, sizes: '512x512', type: 'image/png' }]
-                : [];
+            const pngArtworkUrl = new URL('./icons/apple-touch-icon.png', location.href).href;
             const modeLabel = (MODE_META[state.mode] || MODE_META.story).short;
 
             navigator.mediaSession.metadata = new MediaMetadata({
                 title: `Tuần ${track.week}: ${track.titleEn}`,
                 artist: `ViệtAnh Master • ${modeLabel}`,
                 album: `Mini-Story Podcast (${state.currentIdx + 1}/${state.queue.length})`,
-                artwork
+                artwork: [{ src: pngArtworkUrl, sizes: '180x180', type: 'image/png' }]
             });
         } catch (_) {}
     }
@@ -257,8 +363,10 @@
         bind('seekto', (d) => {
             if (d && Number.isFinite(d.seekTime) && Number.isFinite(audio.duration)) {
                 audio.currentTime = Math.min(Math.max(0, d.seekTime), audio.duration);
-                updateProgressUI();
-                updateTranscriptUI(true);
+                if (!syncMixChapterFromTime(false)) {
+                    updateProgressUI();
+                    updateTranscriptUI(true);
+                }
                 updateMediaSessionPosition();
             }
         });
@@ -275,16 +383,42 @@
         const track = getCurrentTrack();
         if (!track) return;
 
-        audio.src = track.audioUrl;
-        audio.playbackRate = state.speed;
-        audio.load();
+        if (state.isMixMode && state.mixUrl) {
+            const targetTime = Math.max(0, Number(track.mixStart) || 0);
+            audio.loop = state.loopAll;
+
+            if (state.loadedMixUrl === state.mixUrl && audio.src) {
+                // Đang ở cùng 1 file gộp -> chỉ tua tới đúng tuần, KHÔNG đổi src / KHÔNG load()
+                if (audio.readyState >= 1) {
+                    audio.currentTime = targetTime;
+                    state.pendingSeekTime = null;
+                } else {
+                    state.pendingSeekTime = targetTime;
+                }
+                audio.playbackRate = state.speed;
+            } else {
+                state.loadedMixUrl = state.mixUrl;
+                state.pendingSeekTime = targetTime > 0 ? targetTime : null;
+                audio.src = state.mixUrl;
+                audio.playbackRate = state.speed;
+                audio.load();
+            }
+        } else {
+            state.loadedMixUrl = '';
+            state.pendingSeekTime = null;
+            audio.loop = false;
+            audio.src = track.audioUrl;
+            audio.playbackRate = state.speed;
+            audio.load();
+        }
 
         updateMediaSessionMetadata(track);
         renderPlaylistPanel();
         highlightActiveCard();
         updateHeaderPlayingDot();
+        updateMediaSessionPosition();
 
-        if (autoPlay) {
+        if (autoPlay && audio.paused) {
             const p = audio.play();
             if (p && typeof p.catch === 'function') {
                 p.catch(() => {
@@ -297,19 +431,23 @@
     }
 
     function startPlaylist(startWeek = null) {
-        const queue = buildQueue(state.mode);
-        if (!queue.length) {
+        const session = prepareSessionForMode(state.mode);
+        if (!session.queue.length) {
             notify('Chưa có file MP3 nào sẵn sàng cho chế độ này.', 'warning');
             return;
         }
-        state.queue = queue;
+
+        state.queue = session.queue;
+        state.isMixMode = session.isMixMode;
+        state.mixUrl = session.mixUrl;
+        state.mixDuration = session.mixDuration;
         state.panelOpen = true;
         state.consecutiveErrors = 0;
         syncBodyScroll();
 
         let targetIdx = 0;
         if (startWeek != null) {
-            const foundIdx = queue.findIndex((t) => Number(t.week) === Number(startWeek));
+            const foundIdx = session.queue.findIndex((t) => Number(t.week) === Number(startWeek));
             if (foundIdx === -1) {
                 state.panelOpen = false;
                 syncBodyScroll();
@@ -319,14 +457,26 @@
             targetIdx = foundIdx;
         }
 
+        if (state.isMixMode && state.loadedMixUrl === state.mixUrl && audio.src) {
+            const alreadyAtTarget = state.currentIdx === targetIdx && findMixChapterIndex(audio.currentTime || 0) === targetIdx;
+            if (alreadyAtTarget) {
+                renderPlaylistPanel();
+                if (audio.paused) resumePlaylist();
+                return;
+            }
+            loadTrack(targetIdx, true);
+            return;
+        }
+
         const currentTrack = getCurrentTrack();
-        const sameTrackLoaded =
+        const sameSingleTrack =
+            !state.isMixMode &&
             currentTrack &&
             audio.src &&
-            audio.src.includes(queue[targetIdx].audioUrl.replace(/^\.\//, '')) &&
+            audio.src.includes(session.queue[targetIdx].audioUrl.replace(/^\.\//, '')) &&
             state.currentIdx === targetIdx;
 
-        if (sameTrackLoaded) {
+        if (sameSingleTrack) {
             renderPlaylistPanel();
             if (audio.paused) resumePlaylist();
         } else {
@@ -420,10 +570,12 @@
 
     function prevTrack() {
         if (!state.queue.length) return;
-        if (audio.currentTime > 4) {
-            audio.currentTime = 0;
+        const track = getCurrentTrack();
+        if (getLocalTime(track) > 4) {
+            audio.currentTime = state.isMixMode && track ? (track.mixStart || 0) : 0;
             updateProgressUI();
             updateTranscriptUI(true);
+            updateMediaSessionPosition();
             return;
         }
         if (state.currentIdx > 0) {
@@ -431,15 +583,17 @@
         } else if (state.loopAll) {
             loadTrack(state.queue.length - 1, true);
         } else {
-            audio.currentTime = 0;
+            audio.currentTime = state.isMixMode && track ? (track.mixStart || 0) : 0;
         }
     }
 
     function seekBy(deltaSec) {
         if (!Number.isFinite(audio.duration)) return;
         audio.currentTime = Math.min(Math.max(0, (audio.currentTime || 0) + deltaSec), audio.duration);
-        updateProgressUI();
-        updateTranscriptUI(true);
+        if (!syncMixChapterFromTime(false)) {
+            updateProgressUI();
+            updateTranscriptUI(true);
+        }
         updateMediaSessionPosition();
     }
 
@@ -447,7 +601,8 @@
         const track = getCurrentTrack();
         if (!track || !track.segments || !track.segments[segIdx]) return;
         const seg = track.segments[segIdx];
-        const targetTime = Math.max(0, Number(seg.start) || 0);
+        const offset = Math.max(0, Number(seg.start) || 0);
+        const targetTime = state.isMixMode ? (track.mixStart || 0) + offset : offset;
         audio.currentTime = targetTime;
         if (audio.paused) resumePlaylist();
         updateProgressUI();
@@ -457,8 +612,8 @@
 
     function setMode(newMode) {
         if (!MODE_META[newMode] || newMode === state.mode) return;
-        const nextQueue = buildQueue(newMode);
-        if (!nextQueue.length) {
+        const session = prepareSessionForMode(newMode);
+        if (!session.queue.length) {
             notify(`Chưa có file MP3 sẵn sàng cho chế độ ${MODE_META[newMode].label}.`, 'warning');
             return;
         }
@@ -466,12 +621,15 @@
         const wasPlaying = !audio.paused;
 
         state.mode = newMode;
-        state.queue = nextQueue;
+        state.queue = session.queue;
+        state.isMixMode = session.isMixMode;
+        state.mixUrl = session.mixUrl;
+        state.mixDuration = session.mixDuration;
         state.consecutiveErrors = 0;
 
         let nextIdx = 0;
         if (prevTrackObj) {
-            const matchIdx = nextQueue.findIndex((t) => t.week === prevTrackObj.week);
+            const matchIdx = session.queue.findIndex((t) => t.week === prevTrackObj.week);
             if (matchIdx >= 0) nextIdx = matchIdx;
         }
 
@@ -489,6 +647,9 @@
 
     function toggleLoop() {
         state.loopAll = !state.loopAll;
+        if (state.isMixMode) {
+            audio.loop = state.loopAll;
+        }
         updateUtilityButtonsUI();
     }
 
@@ -543,7 +704,6 @@
         openStoryByWeek(track.week);
     }
 
-    // Phím ESC trên máy tính để đóng toàn màn hình quay lại Ảnh 1
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && state.panelOpen) {
             closePlayerPanel();
@@ -553,7 +713,6 @@
     // --- SỰ KIỆN AUDIO ---
     audio.addEventListener('play', () => {
         state.isPlaying = true;
-       
         audio.playbackRate = state.speed;
         if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
         updatePlaybackButtonsUI();
@@ -563,7 +722,7 @@
     });
 
     audio.addEventListener('playing', () => {
-     state.consecutiveErrors = 0;
+        state.consecutiveErrors = 0;
     });
 
     audio.addEventListener('pause', () => {
@@ -576,27 +735,55 @@
 
     audio.addEventListener('loadedmetadata', () => {
         audio.playbackRate = state.speed;
+        if (state.isMixMode && state.pendingSeekTime != null) {
+            const target = Math.min(Math.max(0, state.pendingSeekTime), Number(audio.duration) || state.pendingSeekTime);
+            state.pendingSeekTime = null;
+            try {
+                audio.currentTime = target;
+            } catch (_) {}
+        }
         updateProgressUI();
         updateTranscriptUI(true);
         updateMediaSessionPosition();
     });
 
     audio.addEventListener('timeupdate', () => {
+        if (state.isMixMode && !state.isSeeking) {
+            if (syncMixChapterFromTime(false)) return;
+        }
         updateProgressUI();
         updateTranscriptUI(false);
     });
 
     audio.addEventListener('ended', () => {
+        if (state.isMixMode) {
+            if (!state.loopAll) {
+                pausePlaylist();
+                notify('Đã phát trọn bộ danh sách Podcast!', 'success');
+            }
+            return;
+        }
         nextTrack(true);
     });
 
     audio.addEventListener('error', () => {
-        const track = getCurrentTrack();
         if (!state.queue.length) return;
+
+        // Dự phòng tự động về phát file lẻ nếu file gộp mix chưa lên R2 hoặc bị lỗi
+        if (state.isMixMode) {
+            state.isMixMode = false;
+            state.loadedMixUrl = '';
+            state.pendingSeekTime = null;
+            audio.loop = false;
+            loadTrack(state.currentIdx, true);
+            return;
+        }
+
+        const track = getCurrentTrack();
         state.consecutiveErrors += 1;
         if (state.consecutiveErrors >= Math.min(3, state.queue.length)) {
             pausePlaylist();
-            notify('Không tải được file âm thanh Podcast. Hãy kiểm tra thư mục ./audio/ministories/.', 'warning');
+            notify('Không tải được file âm thanh Podcast. Vui lòng kiểm tra kết nối mạng.', 'warning');
             return;
         }
         if (track) {
@@ -628,10 +815,8 @@
         const slider = document.getElementById('va-pl-slider');
         const track = getCurrentTrack();
 
-        const dur = Number.isFinite(audio.duration) && audio.duration > 0
-            ? audio.duration
-            : (track ? track.durationSec : 0);
-        const cur = audio.currentTime || 0;
+        const dur = getLocalDuration(track);
+        const cur = getLocalTime(track);
 
         if (curEl) curEl.textContent = formatTime(cur);
         if (durEl) durEl.textContent = formatTime(dur);
@@ -648,7 +833,7 @@
         const track = getCurrentTrack();
         if (!track || !track.segments.length) return;
 
-        const segIdx = getActiveSegmentIndex(track, audio.currentTime || 0);
+        const segIdx = getActiveSegmentIndex(track, getLocalTime(track));
         if (!force && segIdx === state.lastSegIdx) return;
 
         const prevEl = state.lastSegIdx >= 0
@@ -816,20 +1001,24 @@
                         <span class="text-4xl font-black leading-none mt-1">${track.week}</span>
                     </div>
                     <p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">Chế độ nghe thụ động (ẩn chữ)</p>
-                    <p class="text-sm text-slate-300 max-w-sm">Bạn có thể khóa màn hình điện thoại, Podcast sẽ tự động phát nối tiếp các tuần.</p>
+                    <p class="text-sm text-slate-300 max-w-sm">Bạn có thể khóa màn hình điện thoại, Podcast sẽ tự động phát liền mạch xuyên suốt các tuần.</p>
                 </div>
             `;
+
+        const statusBadgeLabel = state.isMixMode
+            ? `PHÁT LIỀN MẠCH • ${state.currentIdx + 1}/${state.queue.length}`
+            : `PHÁT NỐI TIẾP • ${state.currentIdx + 1}/${state.queue.length}`;
 
         overlay.innerHTML = `
             <div class="w-full max-w-2xl mx-auto h-full flex flex-col px-4 sm:px-6"
                 style="padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom));">
 
-                <!-- Thanh trên cùng: Trạng thái & Nút X quay lại Ảnh 1 -->
+                <!-- Thanh trên cùng -->
                 <div class="flex items-center justify-between gap-2 shrink-0">
                     <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white/15 text-indigo-100">
-                            <i class="fa-solid fa-list-ol text-[10px]"></i>
-                            <span>PHÁT NỐI TIẾP • ${state.currentIdx + 1}/${state.queue.length}</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${state.isMixMode ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/30' : 'bg-white/15 text-indigo-100'}">
+                            <i class="fa-solid ${state.isMixMode ? 'fa-wave-square' : 'fa-list-ol'} text-[10px]"></i>
+                            <span>${statusBadgeLabel}</span>
                         </span>
                         <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-slate-200">
                             Tuần ${track.week} • ${escapeHtml(track.days)}
@@ -877,7 +1066,7 @@
                         <span id="va-pl-cur-time" class="text-[11px] font-bold text-slate-300 w-9 text-right tabular-nums">0:00</span>
                         <input id="va-pl-slider" type="range" min="0" max="1000" value="0"
                             class="flex-1 h-1.5 accent-indigo-400 cursor-pointer rounded-lg" />
-                        <span id="va-pl-dur-time" class="text-[11px] font-bold text-slate-300 w-9 tabular-nums">${formatTime(track.durationSec)}</span>
+                        <span id="va-pl-dur-time" class="text-[11px] font-bold text-slate-300 w-9 tabular-nums">${formatTime(getLocalDuration(track))}</span>
                     </div>
 
                     <div class="mt-3 flex items-center justify-center gap-3">
@@ -938,16 +1127,19 @@
             </div>
         `;
 
-        // Gắn sự kiện kéo thanh tua mượt mà
+        // Gắn sự kiện kéo thanh tua mượt mà trong phạm vi tuần hiện tại
         const slider = document.getElementById('va-pl-slider');
         if (slider) {
             const startSeek = () => { state.isSeeking = true; };
             const endSeek = () => {
                 if (!state.isSeeking) return;
                 state.isSeeking = false;
-                const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
-                if (dur > 0) {
-                    audio.currentTime = (Number(slider.value) / 1000) * dur;
+                const localDur = getLocalDuration(track);
+                if (localDur > 0) {
+                    const localTarget = (Number(slider.value) / 1000) * localDur;
+                    audio.currentTime = state.isMixMode
+                        ? (track.mixStart || 0) + localTarget
+                        : localTarget;
                     updateProgressUI();
                     updateTranscriptUI(true);
                     updateMediaSessionPosition();
@@ -956,10 +1148,10 @@
             slider.addEventListener('pointerdown', startSeek);
             slider.addEventListener('touchstart', startSeek, { passive: true });
             slider.addEventListener('input', () => {
-                const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : track.durationSec;
+                const localDur = getLocalDuration(track);
                 const curEl = document.getElementById('va-pl-cur-time');
-                if (curEl && dur > 0) {
-                    curEl.textContent = formatTime((Number(slider.value) / 1000) * dur);
+                if (curEl && localDur > 0) {
+                    curEl.textContent = formatTime((Number(slider.value) / 1000) * localDur);
                 }
             });
             slider.addEventListener('change', endSeek);
@@ -988,7 +1180,7 @@
         return view;
     }
 
-    // 4. Vẽ nội dung trang Podcast / Mini-Story (Ảnh 1)
+    // 4. Vẽ nội dung trang Podcast / Mini-Story
     function renderPodcastHub() {
         const view = ensurePodcastView();
         if (!view) return;
