@@ -1,9 +1,9 @@
 /**
- * MODULE PLUGIN (TAB 5): TỰ KỂ LẠI — MỨC 1 (MICRO CHẤM TỪ KHÓA & CHIA THÌ) + MỨC 2 (GEMINI AI)
+ * MODULE PLUGIN (TAB 5): TỰ KỂ LẠI — MỨC 1 (WHISPER AI 1 LUỒNG CHẤM TỪ KHÓA & CHIA THÌ) + MỨC 2 (GEMINI AI)
  * File: js/ministory_retell.js
- * - Mức 1 (0 đồng): Thu giọng nói qua Web Speech API (theo từng cảnh hoặc thu trọn bài kèm đồng hồ 60s/90s),
- *   so khớp từ khóa bằng VA_WORD_MATCHER (nói trúng bật xanh chip), kiểm tra chia đúng thì qua seg.changes,
- *   tự tích xanh cảnh đạt >= 65% và thưởng riêng +15 XP cho mỗi thì hoàn thành.
+ * - Mức 1: Thu âm 1 luồng qua VA_STT (MediaRecorder -> Cloudflare Whisper AI) chạy ổn định trên iPhone/PWA,
+ *   có nút Nghe lại giọng vừa thu ở cả từng cảnh lẫn Thu trọn bài (60s/90s),
+ *   so khớp câu gốc theo thì, bật xanh chip từ khóa, tự tích xanh cảnh đạt >= 65% và thưởng +15 XP/thì.
  * - Mức 2 (Gemini AI): Gom toàn bộ bài kể để AI chấm thang 100 (Đủ ý / Đúng thì / Tự nhiên),
  *   chỉ rõ lỗi chia thì/ngữ pháp và gợi ý cách diễn đạt tự nhiên hơn (đạt >= 70/100 tự mở khóa +15 XP).
  */
@@ -14,8 +14,6 @@
     const XP_PER_POV = 15;
     const PASS_SCENE_SCORE = 65;
     const PASS_AI_SCORE = 70;
-
-    const SpeechRecCtor = global.SpeechRecognition || global.webkitSpeechRecognition || null;
 
     const FALLBACK_STOPWORDS = new Set([
         'a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'is', 'am', 'are', 'was', 'were', 'be',
@@ -31,14 +29,12 @@
         seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12'
     };
 
-    // Nhận chuẩn mốc thời gian & giờ giấc kể cả khi theo sau bởi dấu chấm/phẩy/chấm than (vd: six a.m., nine a.m.!)
     const TIME_CUE_REGEX = /(?:(?:\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})(?::\d{2})?\s*(?:a\.m\.|p\.m\.|am|pm))(?=$|[\s,.;:!?])|\b(?:every|yesterday|tomorrow|tonight|today|later|soon|never|always|usually|often|sometimes)\b)/gi;
 
     let ctxRef = null;
     let timerInterval = null;
-    let activeRec = null;
-    let recRestartTimer = null;
-    let recQuickFailCount = 0;
+    let activeSttSession = null;
+    let replayAudioEl = null;
 
     const state = {
         durationSec: 60,
@@ -50,20 +46,33 @@
         // Trạng thái theo từng thì (povKey)
         checkedByPov: {},      // { [povKey]: { [segIdx]: true } }
         revealedByPov: {},     // { [povKey]: { [segIdx]: true } }
-        sceneSpeechByPov: {},  // { [povKey]: { [segIdx]: { text, score, hitKeys, missedChanges, kwHits, kwTotal } } }
+        sceneSpeechByPov: {},  // { [povKey]: { [segIdx]: { text, score, hitKeys, missedChanges, ... } } }
+        sceneAudioByPov: {},   // { [povKey]: { [segIdx]: blobUrl } }
         typeBoxOpenByPov: {},  // { [povKey]: { [segIdx]: true } }
         fullSpeechByPov: {},   // { [povKey]: string }
+        fullAudioByPov: {},    // { [povKey]: blobUrl }
         aiResultByPov: {},     // { [povKey]: { loading, error, data } }
         keywordCache: {},
 
-        // Trạng thái micro đang thu
+        // Trạng thái thu âm & phát lại
         recTarget: null,       // null | { type: 'scene', segIdx, povKey } | { type: 'full', povKey }
-        recCarryText: '',
-        recFinalText: '',
-        recInterimText: ''
+        recPhase: 'idle',      // 'idle' | 'recording' | 'analyzing'
+        recElapsedSec: 0,
+        replayingKey: null     // null | 'full' | 'scene_0' | ...
     };
 
-   // ==================== LƯU TRỮ TIẾN ĐỘ & TÙY CHỌN (QUA VA_STORAGE) ====================
+    function hasMicSupport() {
+        if (global.VA_STT && typeof global.VA_STT.isSupported === 'function') {
+            return global.VA_STT.isSupported();
+        }
+        return Boolean(
+            navigator.mediaDevices &&
+            typeof navigator.mediaDevices.getUserMedia === 'function' &&
+            typeof global.MediaRecorder !== 'undefined'
+        );
+    }
+
+    // ==================== LƯU TRỮ TIẾN ĐỘ & TÙY CHỌN (QUA VA_STORAGE) ====================
     function loadStore() {
         const raw = global.VA_STORAGE
             ? global.VA_STORAGE.getJSON(RETELL_STORE_KEY, null)
@@ -98,7 +107,7 @@
         return true;
     }
 
-   function loadPrefs() {
+    function loadPrefs() {
         const raw = global.VA_STORAGE
             ? global.VA_STORAGE.getJSON(RETELL_PREF_KEY, null)
             : (() => { try { return JSON.parse(localStorage.getItem(RETELL_PREF_KEY)); } catch (e) { return null; } })();
@@ -160,12 +169,112 @@
         return bucket[povKey];
     }
 
+    function revokeUrlSafe(url) {
+        if (!url) return;
+        try { URL.revokeObjectURL(url); } catch (e) {}
+    }
+
+    function revokePovAudioUrls(povKey) {
+        if (state.fullAudioByPov[povKey]) {
+            revokeUrlSafe(state.fullAudioByPov[povKey]);
+            delete state.fullAudioByPov[povKey];
+        }
+        const sceneMap = state.sceneAudioByPov[povKey];
+        if (sceneMap && typeof sceneMap === 'object') {
+            Object.values(sceneMap).forEach(revokeUrlSafe);
+            state.sceneAudioByPov[povKey] = {};
+        }
+    }
+
+    function revokeAllAudioUrls() {
+        Object.keys(state.fullAudioByPov).forEach(k => revokeUrlSafe(state.fullAudioByPov[k]));
+        Object.keys(state.sceneAudioByPov).forEach(k => {
+            const m = state.sceneAudioByPov[k];
+            if (m && typeof m === 'object') Object.values(m).forEach(revokeUrlSafe);
+        });
+        state.fullAudioByPov = {};
+        state.sceneAudioByPov = {};
+    }
+
+    function stopReplayAudio(skipRender = false) {
+        if (replayAudioEl) {
+            try { replayAudioEl.pause(); } catch (e) {}
+            replayAudioEl = null;
+        }
+        const hadKey = Boolean(state.replayingKey);
+        state.replayingKey = null;
+        if (!skipRender && hadKey) renderAll();
+    }
+
+    function playRecordedBlobUrl(url, key, onUiRefresh) {
+        if (!url) return;
+        if (state.recPhase === 'recording') return;
+
+        if (state.replayingKey === key && replayAudioEl) {
+            stopReplayAudio(true);
+            onUiRefresh();
+            return;
+        }
+
+        if (ctxRef?.audio) ctxRef.audio.pausePlayback();
+        stopReplayAudio(true);
+
+        try {
+            const audio = new Audio(url);
+            audio.volume = 1.0;
+            audio.playsInline = true;
+            replayAudioEl = audio;
+            state.replayingKey = key;
+            onUiRefresh();
+
+            const reset = () => {
+                if (replayAudioEl === audio) {
+                    replayAudioEl = null;
+                    state.replayingKey = null;
+                    onUiRefresh();
+                }
+            };
+            audio.onended = reset;
+            audio.onerror = () => {
+                reset();
+                if (typeof global.showToast === 'function') {
+                    global.showToast('Không phát được bản thu này. Bạn hãy thu lại bản mới nhé!', 'warning');
+                }
+            };
+
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {
+                    reset();
+                    if (typeof global.showToast === 'function') {
+                        global.showToast('Trình duyệt đang chặn phát âm thanh. Hãy chạm lại nút Nghe lại nhé!', 'warning');
+                    }
+                });
+            }
+        } catch (e) {
+            state.replayingKey = null;
+            onUiRefresh();
+        }
+    }
+
+    function replaySceneAudio(segIdx) {
+        const povKey = getEffectivePovKey();
+        const url = getMap(state.sceneAudioByPov, povKey)[segIdx];
+        playRecordedBlobUrl(url, `scene_${segIdx}`, renderWorkspaceOnly);
+    }
+
+    function replayFullAudio() {
+        const povKey = getEffectivePovKey();
+        const url = state.fullAudioByPov[povKey];
+        playRecordedBlobUrl(url, 'full', renderTopOnly);
+    }
+
     // ==================== CHUẨN HÓA LỜI NÓI & TRÍCH XUẤT KHUNG TỪ KHÓA ====================
     function escapeRe(s) {
         return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-  const IRREGULAR_FAMILIES = [
+    const IRREGULAR_FAMILIES = [
         ['be', 'am', 'is', 'are', 'was', 'were', 'been', 'being'],
         ['wake', 'wakes', 'woke', 'woken', 'waking'],
         ['get', 'gets', 'got', 'gotten', 'getting'],
@@ -209,7 +318,6 @@
     function normalizeSpeechText(raw) {
         let s = String(raw || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         s = s.toLowerCase().replace(/[’‘`]/g, "'");
-        // Mở rộng dạng viết tắt hay gặp khi nhận diện giọng nói
         s = s.replace(/\b(he|she|it|i|we|you|they|minh|lan)'ll\b/g, '$1 will');
         s = s.replace(/\b(he|she|it)'s\b/g, '$1 is');
         s = s.replace(/\bi'm\b/g, 'i am');
@@ -222,7 +330,6 @@
         s = s.replace(/\bwasn't\b/g, 'was not');
         s = s.replace(/\baren't\b/g, 'are not');
         s = s.replace(/\bweren't\b/g, 'were not');
-        // Chuẩn hóa giờ giấc: "6:00 a.m." / "6am" / "6 a.m." / "six a.m." -> "6 am"
         s = s.replace(/\b(\d{1,2}):00\b/g, '$1');
         s = s.replace(/\b(\d{1,2})\s*(a\.?m\.?|p\.?m\.?)\b/gi, '$1 $2');
         s = s.replace(/\ba\.m\.?/gi, 'am').replace(/\bp\.m\.?/gi, 'pm');
@@ -357,7 +464,6 @@
         const targetWords = Array.isArray(ms.targetWords) ? ms.targetWords : [];
         const items = [];
 
-        // 1. Từ vựng mục tiêu & Phrasal Verb -> luôn hiện DẠNG NGUYÊN MẪU (Cách 1)
         let targetMatches = [];
         if (global.VA_WORD_MATCHER && typeof global.VA_WORD_MATCHER.findTargetMatches === 'function' && targetWords.length) {
             targetMatches = global.VA_WORD_MATCHER.findTargetMatches(sentence, targetWords);
@@ -375,7 +481,6 @@
             });
         });
 
-        // 2. Mốc thời gian & giờ giấc (Every, Yesterday, Tomorrow, six a.m., nine a.m., Later...)
         TIME_CUE_REGEX.lastIndex = 0;
         let cm;
         while ((cm = TIME_CUE_REGEX.exec(sentence)) !== null) {
@@ -395,7 +500,6 @@
             }
         }
 
-        // 3. Dự phòng nếu câu quá ít từ khóa
         if (items.length < 2) {
             const wordRe = /\b[A-Za-z]+(?:['’][A-Za-z]+)*\b/g;
             let wm;
@@ -444,14 +548,12 @@
             : spokenParsed.normTokens;
         const normScope = activeSpokenNorms.join(' ');
 
-        // 1. So khớp từng từ theo đúng thứ tự với câu gốc seg.en của thì đang chọn
         const alignment = alignTokenArrays(targetNorms, activeSpokenNorms);
         const totalWords = targetNorms.length;
         const matchedWords = alignment.targetStatuses.filter(st => st === 'exact').length;
         const tenseErrorWords = alignment.targetStatuses.filter(st => st === 'tense_error').length;
         const missingWords = Math.max(0, totalWords - matchedWords - tenseErrorWords);
 
-        // Gán màu trạng thái về từng từ hiển thị người dùng đã nói (chế độ nói từng cảnh)
         const spokenWordDiff = isFullRecording ? [] : spokenParsed.displayWords.map((dw, dispIdx) => {
             const statuses = [];
             spokenParsed.tokenToDisp.forEach((dIdx, tIdx) => {
@@ -464,7 +566,6 @@
             return { word: dw, status };
         });
 
-        // 2. Tập các điểm chia thì cần kiểm tra chặt ở CẢ 3 THÌ (gồm cả Hiện tại -s/-es)
         const hasWillInSpoken = /\bwill\b/i.test(normScope);
         const rawTenseTargets = [];
         if (!isDefaultPov && Array.isArray(seg.changes)) {
@@ -486,7 +587,6 @@
         function matchesTensePhrase(phrase) {
             const normCh = normalizeSpeechText(phrase);
             if (containsPhraseNormalized(normScope, phrase)) return true;
-            // Ở thì Tương lai, cho phép lược bớt "will" lặp ở vế sau nếu câu đã có "will"
             if (normCh.startsWith('will ') && hasWillInSpoken) {
                 return containsPhraseNormalized(normScope, normCh.slice(5));
             }
@@ -500,7 +600,6 @@
             else missedChanges.push(ch);
         });
 
-        // 3. Cập nhật trạng thái chip gợi ý (chỉ bật Xanh khi nói đúng dạng chia thì trong seg.en; nói nguyên mẫu -> bật Vàng ⚠)
         const hitKeys = {};
         const tenseWarnKeys = {};
         let kwHits = 0;
@@ -528,7 +627,6 @@
             }
         });
 
-        // 4. Tính điểm tổng: 75% độ khớp từng từ câu gốc + 25% độ chuẩn chia thì
         let score = 0;
         if (normScope.length > 0 && totalWords > 0) {
             const denom = isFullRecording
@@ -620,219 +718,164 @@
             grantPovRewardIfEligible(povKey, false);
         } else if (typeof global.showToast === 'function') {
             global.showToast(
-                `🎙️ Đã ghi nhận bài kể trọn mạch! Tự động đạt ${passedCount}/${segs.length} cảnh — bạn có thể bấm "Chấm chuyên sâu AI" bên dưới nhé.`,
+                `🎙️ Whisper đã chép xong bài kể trọn mạch! Tự động đạt ${passedCount}/${segs.length} cảnh — bạn có thể bấm "Chấm chuyên sâu AI" bên dưới nhé.`,
                 'info'
             );
         }
     }
 
-    // ==================== WEB SPEECH API (MICRO TRỰC TIẾP — TỰ DỪNG THỦ CÔNG) ====================
-    function clearRecRestartTimer() {
-        if (recRestartTimer) {
-            clearTimeout(recRestartTimer);
-            recRestartTimer = null;
-        }
-    }
-
-    function getCombinedLiveRecText() {
-        return [state.recCarryText, state.recFinalText, state.recInterimText]
-            .map(s => String(s || '').trim())
-            .filter(Boolean)
-            .join(' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-    }
-
-    function stopSpeechRecognition(applyCurrentText = false) {
-        clearRecRestartTimer();
-        recQuickFailCount = 0;
-
-        const target = state.recTarget;
-        const combined = getCombinedLiveRecText();
-
-        if (activeRec) {
-            const recRef = activeRec;
-            activeRec = null;
-            recRef.onresult = null;
-            recRef.onerror = null;
-            recRef.onend = null;
-            try { recRef.stop(); } catch (e) {}
+    // ==================== THU ÂM 1 LUỒNG QUA VA_STT (CLOUDFLARE WHISPER AI) ====================
+    function stopVoiceCapture(processAudio = false) {
+        if (!activeSttSession) {
+            state.recTarget = null;
+            state.recPhase = 'idle';
+            state.recElapsedSec = 0;
+            return;
         }
 
+        if (processAudio && state.recPhase === 'recording') {
+            activeSttSession.stop();
+            return;
+        }
+
+        const sessionRef = activeSttSession;
+        activeSttSession = null;
+        try { sessionRef.cancel(); } catch (e) {}
         state.recTarget = null;
-        state.recCarryText = '';
-        state.recFinalText = '';
-        state.recInterimText = '';
-
-        if (applyCurrentText && target) {
-            if (combined) {
-                if (target.type === 'scene') {
-                    applySceneEvaluation(target.segIdx, target.povKey, combined, true);
-                } else if (target.type === 'full') {
-                    applyFullStoryEvaluation(target.povKey, combined);
-                }
-            } else if (typeof global.showToast === 'function') {
-                global.showToast('Chưa thu được giọng nói — bạn bấm lại và nói gần micro hơn nhé!', 'info');
-            }
-        }
+        state.recPhase = 'idle';
+        state.recElapsedSec = 0;
     }
 
-    function updateLiveTranscriptDomOnly() {
-        const target = state.recTarget;
-        if (!target) return;
-        const text = getCombinedLiveRecText();
-
-        if (target.type === 'scene') {
-            const el = document.getElementById(`va-ms-retell-live-scene-${target.segIdx}`);
-            if (el) el.textContent = text || '🎙️ Đang thu... nói xong hãy bấm "Dừng & Chấm"!';
-        } else if (target.type === 'full') {
-            const el = document.getElementById('va-ms-retell-live-full');
-            if (el) el.textContent = text || '🎙️ Đang lắng nghe... hãy bắt đầu kể từ Cảnh #1!';
-        }
-    }
-
-    function spawnRecognizerInstance(targetObj) {
-        const rec = new SpeechRecCtor();
-        rec.lang = 'en-US';
-        rec.interimResults = true;
-        rec.maxAlternatives = 1;
-        // Bật thu liên tục cho cả từng cảnh lẫn trọn bài để không bị tự ngắt khi lấy hơi
-        rec.continuous = true;
-
-        activeRec = rec;
-        const startedAt = Date.now();
-
-        rec.onresult = (event) => {
-            if (activeRec !== rec) return;
-            recQuickFailCount = 0;
-            let finalPart = '';
-            let interimPart = '';
-            for (let i = 0; i < event.results.length; i++) {
-                const res = event.results[i];
-                const chunk = res[0]?.transcript || '';
-                if (res.isFinal) finalPart += chunk + ' ';
-                else interimPart += chunk;
-            }
-            state.recFinalText = finalPart.trim();
-            state.recInterimText = interimPart.trim();
-            updateLiveTranscriptDomOnly();
-        };
-
-        rec.onerror = (event) => {
-            if (activeRec !== rec) return;
-            const errCode = event?.error || '';
-            if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
-                if (typeof global.showToast === 'function') {
-                    global.showToast('Bạn chưa cấp quyền Micro cho trình duyệt. Hãy bật quyền Micro trên thanh địa chỉ rồi thử lại nhé!', 'warning');
-                }
-                stopSpeechRecognition(false);
-                renderAll();
-            } else if (errCode === 'audio-capture' || errCode === 'network') {
-                if (typeof global.showToast === 'function') {
-                    global.showToast(
-                        errCode === 'audio-capture'
-                            ? 'Không tìm thấy Micro đang hoạt động trên thiết bị.'
-                            : 'Mất kết nối mạng tới bộ nhận diện giọng nói.',
-                        'warning'
-                    );
-                }
-                stopSpeechRecognition(true);
-                renderAll();
-            }
-            // Với lỗi 'no-speech' khi người học đang ngập ngừng: bỏ qua để onend tự nối mic tiếp
-        };
-
-        rec.onend = () => {
-            if (activeRec !== rec) return;
-            activeRec = null;
-
-            // Nếu người dùng CHƯA bấm nút Dừng -> gộp chữ vừa thu vào recCarryText và tự nối mic tiếp
-            if (state.recTarget) {
-                const justCaptured = `${state.recFinalText} ${state.recInterimText}`.trim();
-                if (justCaptured) {
-                    state.recCarryText = [state.recCarryText, justCaptured].filter(Boolean).join(' ').trim();
-                }
-                state.recFinalText = '';
-                state.recInterimText = '';
-
-                if (Date.now() - startedAt < 800 && !justCaptured) {
-                    recQuickFailCount++;
-                    if (recQuickFailCount >= 3) {
-                        stopSpeechRecognition(true);
-                        renderAll();
-                        return;
-                    }
-                }
-
-                clearRecRestartTimer();
-                recRestartTimer = setTimeout(() => {
-                    if (!state.recTarget) return;
-                    try {
-                        spawnRecognizerInstance(targetObj);
-                    } catch (e) {
-                        stopSpeechRecognition(true);
-                        renderAll();
-                    }
-                }, 120);
-            }
-        };
-
-        rec.start();
-    }
-
-    function startSpeechRecognition(targetObj) {
-        if (!SpeechRecCtor) {
+    function startVoiceCapture(targetObj) {
+        if (!global.VA_STT || typeof global.VA_STT.createSession !== 'function') {
             if (typeof global.showToast === 'function') {
-                global.showToast('Trình duyệt này chưa hỗ trợ Micro nhận diện giọng nói. Bạn dùng nút "Gõ" hoặc mở bằng Chrome để chấm nói nhé!', 'warning');
+                global.showToast('Chưa nạp được lõi thu âm (js/stt_engine.js). Hãy tải lại trang rồi thử lại nhé!', 'warning');
             }
             return false;
         }
 
-        // Dừng audio mẫu nếu đang phát để micro không thu nhầm giọng máy
+        if (state.recPhase === 'analyzing') {
+            if (typeof global.showToast === 'function') {
+                global.showToast('AI Whisper đang phân tích bản thu vừa rồi, chờ 1–2 giây nhé!', 'info');
+            }
+            return false;
+        }
+
         if (ctxRef?.audio) ctxRef.audio.pausePlayback();
-        stopSpeechRecognition(false);
+        stopReplayAudio(true);
+        stopVoiceCapture(false);
 
-        state.recTarget = targetObj;
-        state.recCarryText = '';
-        state.recFinalText = '';
-        state.recInterimText = '';
-        recQuickFailCount = 0;
+        const isFull = targetObj.type === 'full';
+        const session = global.VA_STT.createSession({
+            maxDurationMs: isFull ? (state.durationSec + 5) * 1000 : 20000,
+            maxBytes: isFull ? 2_900_000 : 1_450_000,
+            autoStopSilence: !isFull,
+            silenceMs: 2200,
+            audioBitsPerSecond: 48000,
+            timeoutMs: isFull ? 35000 : 20000,
 
-        try {
-            spawnRecognizerInstance(targetObj);
-            renderAll();
-            return true;
-        } catch (e) {
-            stopSpeechRecognition(false);
-            if (typeof global.showToast === 'function') {
-                global.showToast('Không thể khởi động Micro lúc này. Hãy thử bấm lại nhé!', 'warning');
+            onStart() {
+                if (activeSttSession !== session) return;
+                state.recTarget = targetObj;
+                state.recPhase = 'recording';
+                state.recElapsedSec = 0;
+                if (isFull && !state.timerRunning) {
+                    startTimer();
+                }
+                renderAll();
+            },
+
+            onTick(sec) {
+                if (activeSttSession !== session || state.recPhase !== 'recording') return;
+                state.recElapsedSec = sec;
+                if (isFull) {
+                    const el = document.getElementById('va-ms-retell-live-full');
+                    if (el) el.textContent = `🎙️ Đang thu trọn bài (${sec}s)... Kể hết các cảnh rồi bấm "Dừng thu" để Whisper AI chấm!`;
+                } else {
+                    const el = document.getElementById(`va-ms-retell-live-scene-${targetObj.segIdx}`);
+                    if (el) el.textContent = `🎙️ Đang thu (${sec}s)... Đọc xong hãy bấm "Dừng & Chấm" (hoặc im lặng 2 giây để tự chấm)!`;
+                }
+            },
+
+            onRecorded(payload) {
+                if (activeSttSession !== session || !payload?.url) return;
+                if (isFull) {
+                    revokeUrlSafe(state.fullAudioByPov[targetObj.povKey]);
+                    state.fullAudioByPov[targetObj.povKey] = payload.url;
+                } else {
+                    const audioMap = getMap(state.sceneAudioByPov, targetObj.povKey);
+                    revokeUrlSafe(audioMap[targetObj.segIdx]);
+                    audioMap[targetObj.segIdx] = payload.url;
+                }
+            },
+
+            onTranscribing() {
+                if (activeSttSession !== session) return;
+                if (isFull && state.timerRunning) pauseTimer();
+                state.recPhase = 'analyzing';
+                renderAll();
+            },
+
+            onResult(payload) {
+                if (activeSttSession !== session) return;
+                const transcript = String(payload?.text || '').trim();
+                if (transcript) {
+                    if (isFull) {
+                        applyFullStoryEvaluation(targetObj.povKey, transcript);
+                    } else {
+                        applySceneEvaluation(targetObj.segIdx, targetObj.povKey, transcript, true);
+                    }
+                } else if (typeof global.showToast === 'function') {
+                    global.showToast('AI chưa nghe rõ câu tiếng Anh trong bản thu. Bạn bấm Nghe lại kiểm tra mic hoặc thử nói lại nhé!', 'info');
+                }
+            },
+
+            onError(msg) {
+                if (activeSttSession !== session) return;
+                if (isFull && state.timerRunning) pauseTimer();
+                if (typeof global.showToast === 'function') {
+                    global.showToast(msg || 'Không thể thu âm lúc này. Hãy thử lại nhé!', 'warning');
+                }
+            },
+
+            onEnd() {
+                if (activeSttSession !== session) return;
+                activeSttSession = null;
+                state.recTarget = null;
+                state.recPhase = 'idle';
+                state.recElapsedSec = 0;
+                renderAll();
             }
-            return false;
-        }
+        });
+
+        activeSttSession = session;
+        session.start();
+        return true;
     }
 
     function toggleSceneMic(segIdx) {
+        if (state.recPhase === 'analyzing') return;
         const povKey = getEffectivePovKey();
-        if (state.recTarget && state.recTarget.type === 'scene' && state.recTarget.segIdx === segIdx) {
-            stopSpeechRecognition(true);
-            renderAll();
+        if (state.recTarget && state.recTarget.type === 'scene' && state.recTarget.segIdx === segIdx && state.recPhase === 'recording') {
+            stopVoiceCapture(true);
             return;
         }
-        startSpeechRecognition({ type: 'scene', segIdx, povKey });
+        startVoiceCapture({ type: 'scene', segIdx, povKey });
     }
 
     function toggleFullMic() {
+        if (state.recPhase === 'analyzing') return;
         const povKey = getEffectivePovKey();
-        if (state.recTarget && state.recTarget.type === 'full') {
-            stopSpeechRecognition(true);
+        if (state.recTarget && state.recTarget.type === 'full' && state.recPhase === 'recording') {
             if (state.timerRunning) pauseTimer();
-            renderAll();
+            stopVoiceCapture(true);
             return;
         }
-        const ok = startSpeechRecognition({ type: 'full', povKey });
-        if (ok && !state.timerRunning) {
-            startTimer();
+        if (state.remainingSec <= 0) {
+            state.remainingSec = state.durationSec;
+            state.timerFinished = false;
         }
+        startVoiceCapture({ type: 'full', povKey });
     }
 
     // ==================== MỨC 2: CHẤM CHUYÊN SÂU GEMINI AI (QUA CỔNG CHUNG VA_GEMINI) ====================
@@ -901,8 +944,18 @@
 
     async function runAiEvaluation() {
         const povKey = getEffectivePovKey();
-        if (state.recTarget) {
-            stopSpeechRecognition(true);
+        if (state.recPhase === 'recording') {
+            stopVoiceCapture(true);
+            if (typeof global.showToast === 'function') {
+                global.showToast('Đang dừng thu và gửi Whisper chép lời — chờ 1–2 giây rồi bấm Chấm chuyên sâu AI nhé!', 'info');
+            }
+            return;
+        }
+        if (state.recPhase === 'analyzing') {
+            if (typeof global.showToast === 'function') {
+                global.showToast('AI Whisper đang chép lời bài kể của bạn — chờ 1–2 giây nhé!', 'info');
+            }
+            return;
         }
 
         const textareaEl = document.getElementById('va-ms-retell-ai-input');
@@ -975,7 +1028,6 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
 
             state.aiResultByPov[povKey] = { loading: false, error: '', data: normalizedData };
 
-            // Nếu tổng điểm AI >= 70/100 -> tự động công nhận hoàn thành thì này và thưởng +15 XP
             if (normalizedData.overallScore >= PASS_AI_SCORE) {
                 const checkedMap = getMap(state.checkedByPov, povKey);
                 segs.forEach((_, i) => { checkedMap[i] = true; });
@@ -1052,19 +1104,25 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                 state.timerFinished = true;
                 state.remainingSec = 0;
 
-                if (state.recTarget && state.recTarget.type === 'full') {
-                    stopSpeechRecognition(true);
+                const wasRecordingFull = Boolean(
+                    state.recTarget && state.recTarget.type === 'full' && state.recPhase === 'recording'
+                );
+                if (wasRecordingFull) {
+                    if (typeof global.showToast === 'function') {
+                        global.showToast(`⏰ Hết ${state.durationSec} giây! Đang gửi bản thu trọn bài sang Whisper AI chấm điểm...`, 'info');
+                    }
+                    stopVoiceCapture(true);
+                } else {
+                    const segs = getCurrentPovSegments();
+                    const checkedCount = segs.filter((_, i) => Boolean(getMap(state.checkedByPov)[i])).length;
+                    if (typeof global.showToast === 'function') {
+                        global.showToast(
+                            `⏰ Hết ${state.durationSec} giây! Bạn đã hoàn thành ${checkedCount}/${segs.length} cảnh — bạn có thể bấm Chấm chuyên sâu AI bên dưới nhé!`,
+                            'info'
+                        );
+                    }
+                    renderAll();
                 }
-
-                const segs = getCurrentPovSegments();
-                const checkedCount = segs.filter((_, i) => Boolean(getMap(state.checkedByPov)[i])).length;
-                if (typeof global.showToast === 'function') {
-                    global.showToast(
-                        `⏰ Hết ${state.durationSec} giây! Bạn đã hoàn thành ${checkedCount}/${segs.length} cảnh — bạn có thể bấm Chấm chuyên sâu AI bên dưới nhé!`,
-                        'info'
-                    );
-                }
-                renderAll();
             }
         }, 250);
 
@@ -1109,7 +1167,8 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
         if (!povs.some(p => p.key === key)) return;
         if (getEffectivePovKey() === key) return;
 
-        stopSpeechRecognition(false);
+        stopVoiceCapture(false);
+        stopReplayAudio(true);
         ctxRef.audio.pausePlayback();
         clearTimerInterval();
         state.timerRunning = false;
@@ -1177,10 +1236,11 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
 
     function playSample(segIdx) {
         if (!ctxRef) return;
-        if (state.recTarget) {
-            stopSpeechRecognition(false);
+        if (state.recPhase === 'recording') {
+            stopVoiceCapture(false);
             renderAll();
         }
+        stopReplayAudio(true);
         const segs = getCurrentPovSegments();
         const seg = segs[segIdx];
         if (!seg) return;
@@ -1192,9 +1252,11 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
 
     function restartRound() {
         if (!ctxRef) return;
-        stopSpeechRecognition(false);
+        stopVoiceCapture(false);
+        stopReplayAudio(true);
         ctxRef.audio.pausePlayback();
         const povKey = getEffectivePovKey();
+        revokePovAudioUrls(povKey);
         state.checkedByPov[povKey] = {};
         state.revealedByPov[povKey] = {};
         state.sceneSpeechByPov[povKey] = {};
@@ -1229,7 +1291,13 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
         const checkedCount = segs.filter((_, i) => Boolean(checkedMap[i])).length;
         const pct = Math.max(0, Math.min(100, (state.remainingSec / Math.max(1, state.durationSec)) * 100));
         const tone = getTimerColorState(state.remainingSec);
-        const isFullRecording = Boolean(state.recTarget && state.recTarget.type === 'full');
+
+        const isFullRecording = Boolean(state.recTarget && state.recTarget.type === 'full' && state.recPhase === 'recording');
+        const isFullAnalyzing = Boolean(state.recTarget && state.recTarget.type === 'full' && state.recPhase === 'analyzing');
+        const isBusyAnalyzing = state.recPhase === 'analyzing';
+        const fullAudioUrl = state.fullAudioByPov[povKey] || '';
+        const isReplayingFull = state.replayingKey === 'full';
+        const micAvailable = hasMicSupport();
 
         const povBarHtml = povs.length >= 2 ? `
             <div class="space-y-1">
@@ -1256,16 +1324,29 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
             </div>
         ` : '';
 
+        let fullMicBtnCls = 'bg-indigo-600 hover:bg-indigo-700 text-white';
+        let fullMicIcon = 'fa-microphone';
+        let fullMicLabel = 'Thu trọn bài';
+        if (isFullRecording) {
+            fullMicBtnCls = 'bg-rose-600 hover:bg-rose-700 text-white';
+            fullMicIcon = 'fa-stop';
+            fullMicLabel = 'Dừng thu';
+        } else if (isFullAnalyzing) {
+            fullMicBtnCls = 'bg-indigo-500 text-white opacity-90 cursor-wait';
+            fullMicIcon = 'fa-spinner fa-spin';
+            fullMicLabel = 'Đang chấm...';
+        }
+
         slot.innerHTML = `
             <div class="space-y-2">
                 ${povBarHtml}
 
                 <!-- Thanh Thử thách đồng hồ 60s / 90s + Thu trọn bài -->
-                <div class="p-2.5 sm:p-3 rounded-2xl bg-white border ${isFullRecording ? 'border-rose-300 ring-2 ring-rose-100' : 'border-slate-200/90'} shadow-2xs space-y-2">
+                <div class="p-2.5 sm:p-3 rounded-2xl bg-white border ${isFullRecording ? 'border-rose-300 ring-2 ring-rose-100' : (isFullAnalyzing ? 'border-indigo-300 ring-2 ring-indigo-100' : 'border-slate-200/90')} shadow-2xs space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
                             <span class="w-9 h-9 rounded-xl ${isFullRecording ? 'bg-rose-600 text-white animate-pulse' : (state.timerRunning ? 'bg-indigo-600 text-white' : 'bg-indigo-50 text-indigo-600')} flex items-center justify-center text-sm shrink-0 transition-colors">
-                                <i class="fa-solid ${isFullRecording ? 'fa-microphone-lines' : 'fa-stopwatch'}"></i>
+                                <i class="fa-solid ${isFullRecording ? 'fa-microphone-lines' : (isFullAnalyzing ? 'fa-spinner fa-spin' : 'fa-stopwatch')}"></i>
                             </span>
                             <div>
                                 <div class="flex items-center gap-2">
@@ -1284,19 +1365,29 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                                 </div>
                                 <p class="text-[10px] sm:text-[11px] font-semibold text-slate-400 leading-tight">
                                     ${isFullRecording
-                                        ? 'Đang thu giọng cả bài — kể hết 7 cảnh rồi bấm Dừng thu!'
-                                        : (state.timerFinished ? 'Đã hết giờ — bấm Chấm chuyên sâu AI bên dưới nhé!' : (state.timerRunning ? 'Đang tính giờ — nói to liền mạch nhé!' : 'Bấm Thu trọn bài hoặc bấm Micro trên từng cảnh'))}
+                                        ? 'Đang thu giọng cả bài — kể hết các cảnh rồi bấm Dừng thu!'
+                                        : (isFullAnalyzing
+                                            ? 'Whisper AI đang chép lời và chấm toàn bộ các cảnh...'
+                                            : (state.timerFinished ? 'Đã hết giờ — bấm Chấm chuyên sâu AI bên dưới nhé!' : (state.timerRunning ? 'Đang tính giờ — nói to liền mạch nhé!' : 'Bấm Thu trọn bài hoặc bấm Micro trên từng cảnh')))}
                                 </p>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-1.5">
-                            ${SpeechRecCtor ? `
-                                <button type="button" onclick="window.VA_MS_RETELL.toggleFullMic()"
-                                    class="h-9 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-2xs ${isFullRecording ? 'bg-rose-600 hover:bg-rose-700 text-white' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}"
-                                    title="Vừa chạy đồng hồ vừa thu âm trọn 7 cảnh để chấm điểm">
-                                    <i class="fa-solid ${isFullRecording ? 'fa-stop' : 'fa-microphone'} text-[11px]"></i>
-                                    <span>${isFullRecording ? 'Dừng thu' : 'Thu trọn bài'}</span>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${micAvailable ? `
+                                <button type="button" onclick="window.VA_MS_RETELL.toggleFullMic()" ${isBusyAnalyzing ? 'disabled' : ''}
+                                    class="h-9 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-2xs disabled:opacity-60 ${fullMicBtnCls}"
+                                    title="Vừa chạy đồng hồ vừa thu âm trọn bài gửi Whisper AI chấm điểm">
+                                    <i class="fa-solid ${fullMicIcon} text-[11px]"></i>
+                                    <span>${fullMicLabel}</span>
+                                </button>
+                            ` : ''}
+                            ${fullAudioUrl && !isFullRecording ? `
+                                <button type="button" onclick="window.VA_MS_RETELL.replayFullAudio()"
+                                    class="h-9 px-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1 border ${isReplayingFull ? 'bg-rose-50 text-rose-700 border-rose-300' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200'}"
+                                    title="Nghe lại bản thu trọn bài vừa ghi">
+                                    <i class="fa-solid ${isReplayingFull ? 'fa-stop' : 'fa-play'} text-[10px]"></i>
+                                    <span>${isReplayingFull ? 'Dừng' : 'Nghe lại'}</span>
                                 </button>
                             ` : ''}
                             <button type="button" onclick="window.VA_MS_RETELL.toggleTimer()"
@@ -1315,7 +1406,14 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
 
                     ${isFullRecording ? `
                         <div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-900">
-                            <span id="va-ms-retell-live-full">${esc(getCombinedLiveRecText() || '🎙️ Đang lắng nghe... hãy bắt đầu kể từ Cảnh #1!')}</span>
+                            <span id="va-ms-retell-live-full">🎙️ Đang thu trọn bài (${state.recElapsedSec}s)... Kể hết các cảnh rồi bấm "Dừng thu" để Whisper AI chấm!</span>
+                        </div>
+                    ` : ''}
+
+                    ${isFullAnalyzing ? `
+                        <div class="px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800 flex items-center gap-2">
+                            <i class="fa-solid fa-spinner fa-spin text-indigo-600"></i>
+                            <span>Đang gửi bản thu trọn bài sang Cloudflare Whisper AI để nhận diện &amp; chấm điểm...</span>
                         </div>
                     ` : ''}
 
@@ -1458,7 +1556,7 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <button type="button" onclick="window.VA_MS_RETELL.pullScenesToAiDraft()"
                         class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5"
-                        title="Gom toàn bộ các câu bạn vừa nói ở 7 cảnh trên vào khung này">
+                        title="Gom toàn bộ các câu bạn vừa nói ở các cảnh trên vào khung này">
                         <i class="fa-solid fa-arrows-down-to-line text-[11px]"></i>
                         <span>Gom từ các cảnh</span>
                     </button>
@@ -1495,7 +1593,10 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
         const checkedMap = getMap(state.checkedByPov, povKey);
         const revealedMap = getMap(state.revealedByPov, povKey);
         const speechMap = getMap(state.sceneSpeechByPov, povKey);
+        const sceneAudioMap = getMap(state.sceneAudioByPov, povKey);
         const typeBoxMap = getMap(state.typeBoxOpenByPov, povKey);
+        const micAvailable = hasMicSupport();
+        const isBusyAnalyzing = state.recPhase === 'analyzing';
 
         if (!segs.length) {
             slot.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">Chưa có dữ liệu câu chuyện để luyện tự kể.</div>`;
@@ -1543,8 +1644,11 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
         const cardsHtml = segs.map((seg, idx) => {
             const isChecked = Boolean(checkedMap[idx]);
             const isRevealed = Boolean(revealedMap[idx]);
-            const isRecordingThis = Boolean(state.recTarget && state.recTarget.type === 'scene' && state.recTarget.segIdx === idx);
+            const isRecordingThis = Boolean(state.recTarget && state.recTarget.type === 'scene' && state.recTarget.segIdx === idx && state.recPhase === 'recording');
+            const isAnalyzingThis = Boolean(state.recTarget && state.recTarget.type === 'scene' && state.recTarget.segIdx === idx && state.recPhase === 'analyzing');
             const speechRes = speechMap[idx] || null;
+            const sceneAudioUrl = sceneAudioMap[idx] || '';
+            const isReplayingThis = state.replayingKey === `scene_${idx}`;
             const typeBoxOpen = Boolean(typeBoxMap[idx]);
             const keywords = extractKeywordsForSegment(seg, idx, povKey);
             const povChanges = (!isDefaultPov && Array.isArray(seg.changes)) ? seg.changes : [];
@@ -1593,15 +1697,28 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                 </span>`;
             }).join('');
 
+            let sceneMicCls = 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 shadow-2xs';
+            let sceneMicIcon = 'fa-microphone';
+            let sceneMicLabel = 'Nói để chấm';
+            if (isRecordingThis) {
+                sceneMicCls = 'bg-rose-600 text-white border-rose-600 shadow-xs';
+                sceneMicIcon = 'fa-stop';
+                sceneMicLabel = 'Dừng & Chấm';
+            } else if (isAnalyzingThis) {
+                sceneMicCls = 'bg-indigo-500 text-white border-indigo-500 opacity-90 cursor-wait';
+                sceneMicIcon = 'fa-spinner fa-spin';
+                sceneMicLabel = 'Đang chấm...';
+            }
+
             return `
-                <div class="p-3.5 sm:p-4 rounded-2xl border transition-all space-y-2.5 ${isRecordingThis ? 'bg-rose-50/40 border-rose-300 ring-2 ring-rose-100' : (isChecked ? 'bg-emerald-50/45 border-emerald-300 ring-1 ring-emerald-200/70' : 'bg-white border-slate-200/90 shadow-2xs')}">
+                <div class="p-3.5 sm:p-4 rounded-2xl border transition-all space-y-2.5 ${isRecordingThis ? 'bg-rose-50/40 border-rose-300 ring-2 ring-rose-100' : (isAnalyzingThis ? 'bg-indigo-50/40 border-indigo-300 ring-2 ring-indigo-100' : (isChecked ? 'bg-emerald-50/45 border-emerald-300 ring-1 ring-emerald-200/70' : 'bg-white border-slate-200/90 shadow-2xs'))}">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider ${isChecked ? 'text-emerald-700' : 'text-slate-400'}">
                                 <span class="w-5 h-5 rounded-lg ${isChecked ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'} inline-flex items-center justify-center font-mono text-[10px]">${idx + 1}</span>
                                 <span>Cảnh #${idx + 1}</span>
                             </span>
-                          ${speechRes ? `
+                            ${speechRes ? `
                                 <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${scoreBadgeCls(speechRes.score)}">
                                     ${speechRes.score}% (${speechRes.matchedWords ?? speechRes.kwHits}/${speechRes.totalWords ?? speechRes.kwTotal} từ)
                                 </span>
@@ -1627,11 +1744,18 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                     ${isRecordingThis ? `
                         <div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-900 flex items-start gap-2">
                             <i class="fa-solid fa-microphone-lines text-rose-500 mt-0.5 animate-pulse shrink-0"></i>
-                           <span id="va-ms-retell-live-scene-${idx}">${esc(getCombinedLiveRecText() || '🎙️ Đang thu... nói xong hãy bấm "Dừng & Chấm"!')}</span>
+                            <span id="va-ms-retell-live-scene-${idx}">🎙️ Đang thu (${state.recElapsedSec}s)... Đọc xong hãy bấm "Dừng &amp; Chấm" (hoặc im lặng 2 giây để tự chấm)!</span>
                         </div>
                     ` : ''}
 
-                 ${!isRecordingThis && speechRes && speechRes.text ? `
+                    ${isAnalyzingThis ? `
+                        <div class="px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800 flex items-center gap-2">
+                            <i class="fa-solid fa-spinner fa-spin text-indigo-600 shrink-0"></i>
+                            <span>Whisper AI đang phân tích giọng đọc Cảnh #${idx + 1}...</span>
+                        </div>
+                    ` : ''}
+
+                    ${!isRecordingThis && !isAnalyzingThis && speechRes && speechRes.text ? `
                         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                             ${!speechRes.fromFullRecording ? `
                                 <p class="text-xs text-slate-700 leading-relaxed">
@@ -1689,13 +1813,21 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                     ` : ''}
 
                     <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-                        <div class="flex items-center gap-1.5">
-                            ${SpeechRecCtor ? `
-                                <button type="button" onclick="window.VA_MS_RETELL.toggleSceneMic(${idx})"
-                                    class="px-3 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 ${isRecordingThis ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 shadow-2xs'}"
-                                    title="Bấm nói tiếng Anh để máy tự chấm từ khóa và chia thì">
-                                    <i class="fa-solid ${isRecordingThis ? 'fa-stop' : 'fa-microphone'} text-[11px]"></i>
-                                  <span>${isRecordingThis ? 'Dừng & Chấm' : 'Nói để chấm'}</span>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${micAvailable ? `
+                                <button type="button" onclick="window.VA_MS_RETELL.toggleSceneMic(${idx})" ${isBusyAnalyzing ? 'disabled' : ''}
+                                    class="px-3 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60 ${sceneMicCls}"
+                                    title="Bấm nói tiếng Anh để Whisper AI chấm từ khóa và chia thì">
+                                    <i class="fa-solid ${sceneMicIcon} text-[11px]"></i>
+                                    <span>${sceneMicLabel}</span>
+                                </button>
+                            ` : ''}
+                            ${sceneAudioUrl && !isRecordingThis ? `
+                                <button type="button" onclick="window.VA_MS_RETELL.replaySceneAudio(${idx})"
+                                    class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1 ${isReplayingThis ? 'bg-rose-50 text-rose-700 border-rose-300' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200'}"
+                                    title="Nghe lại giọng bạn vừa thu cho cảnh này">
+                                    <i class="fa-solid ${isReplayingThis ? 'fa-stop' : 'fa-play'} text-[10px]"></i>
+                                    <span>${isReplayingThis ? 'Đang phát' : 'Giọng bạn'}</span>
                                 </button>
                             ` : ''}
                             <button type="button" onclick="window.VA_MS_RETELL.toggleSceneTypeBox(${idx})"
@@ -1754,7 +1886,9 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
     function onReset(ctx) {
         ctxRef = ctx;
         loadPrefs();
-        stopSpeechRecognition(false);
+        stopVoiceCapture(false);
+        stopReplayAudio(true);
+        revokeAllAudioUrls();
         clearTimerInterval();
         state.timerRunning = false;
         state.timerFinished = false;
@@ -1777,7 +1911,8 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
     }
 
     function onLeave() {
-        stopSpeechRecognition(false);
+        stopVoiceCapture(false);
+        stopReplayAudio(true);
         clearTimerInterval();
         state.timerRunning = false;
     }
@@ -1820,6 +1955,8 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
         restartRound,
         toggleSceneMic,
         toggleFullMic,
+        replaySceneAudio,
+        replayFullAudio,
         toggleSceneTypeBox,
         submitSceneTyped,
         onAiDraftInput,

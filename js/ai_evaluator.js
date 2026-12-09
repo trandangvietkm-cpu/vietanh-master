@@ -1939,12 +1939,17 @@ Yêu cầu trả về JSON gồm câu tiếng Việt tự nhiên (không sáo r�
             }
         }
 
-    // ==================== HỆ THỐNG LUYỆN NÓI & CHẤM ĐIỂM PHÁT ÂM TỪNG TỪ ====================
-        let speechRecognizer = null;
+        // ==================== HỆ THỐNG LUYỆN NÓI & CHẤM ĐIỂM PHÁT ÂM TỪNG TỪ (1 LUỒNG WHISPER AI) ====================
+        let activeSpeechSttSession = null;
         let isRecordingSpeech = false;
-        let mediaRecorder = null;
-        let audioChunks = [];
+        let isAnalyzingSpeech = false;
         let recordedAudioUrl = null;
+        let lastRecognizedTranscript = '';
+        let activeReplayPlayer = null;
+
+        const SPEAK_BTN_IDLE_CLS = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200/90 hover:border-rose-300 text-xs font-extrabold shadow-2xs transition-all";
+        const SPEAK_BTN_REC_CLS = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow-md animate-pulse transition-all";
+        const SPEAK_BTN_WAIT_CLS = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold shadow-sm opacity-90 cursor-wait transition-all";
 
         function renderWordByWordIPA(sentence) {
             const container = document.getElementById('word-by-word-ipa-box');
@@ -1967,145 +1972,215 @@ Yêu cầu trả về JSON gồm câu tiếng Việt tự nhiên (không sáo r�
             }).join('');
         }
 
-        function resetSpeechEvalPanel() {
-            const panel = document.getElementById('speech-eval-panel');
-            if (panel) panel.classList.add('hidden');
-            if (isRecordingSpeech) stopSpeechPractice();
-        }
-
-        let recordedAudioMime = '';
-        let lastRecognizedTranscript = '';
-        let activeReplayPlayer = null;
-
-        function getSupportedAudioMimeType() {
-            if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
-            const candidates = [
-                'audio/mp4',
-                'audio/aac',
-                'audio/webm;codecs=opus',
-                'audio/webm',
-                'audio/ogg;codecs=opus'
-            ];
-            for (const mime of candidates) {
-                if (MediaRecorder.isTypeSupported(mime)) return mime;
-            }
-            return '';
-        }
-
-        async function toggleSpeechPractice() {
-            if (isRecordingSpeech) {
-                stopSpeechPractice();
-                return;
-            }
-
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRecognition) {
-                showToast("Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Hãy mở bằng Chrome hoặc Safari nhé!", "warning");
-                return;
-            }
-
-            const targetSentence = document.getElementById('standard-target-sentence').innerText.trim();
-            if (!targetSentence) return;
-
-            isRecordingSpeech = true;
-            lastRecognizedTranscript = "";
+        function setSpeakPracticeBtnState(mode, labelText) {
             const btn = document.getElementById('practice-speak-btn');
             const icon = document.getElementById('practice-speak-icon');
             const text = document.getElementById('practice-speak-text');
-            const panel = document.getElementById('speech-eval-panel');
+            if (!btn || !icon || !text) return;
 
-            btn.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow-md animate-pulse transition-all";
-            icon.className = "fa-solid fa-stop";
-            text.innerText = "ĐANG NGHE... (BẤM ĐỂ DỪNG)";
-            panel.classList.remove('hidden');
-            document.getElementById('speech-heard-text').innerText = "Đang lắng nghe bạn đọc câu tiếng Anh...";
-
-            try {
-                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    audioChunks = [];
-                    recordedAudioMime = getSupportedAudioMimeType();
-                    mediaRecorder = recordedAudioMime
-                        ? new MediaRecorder(stream, { mimeType: recordedAudioMime })
-                        : new MediaRecorder(stream);
-
-                    mediaRecorder.ondataavailable = (e) => {
-                        if (e.data && e.data.size > 0) audioChunks.push(e.data);
-                    };
-                    mediaRecorder.onstop = () => {
-                        const actualMime = (mediaRecorder && mediaRecorder.mimeType) || recordedAudioMime || 'audio/mp4';
-                        if (audioChunks.length > 0) {
-                            const audioBlob = new Blob(audioChunks, { type: actualMime });
-                            if (recordedAudioUrl) URL.revokeObjectURL(recordedAudioUrl);
-                            recordedAudioUrl = URL.createObjectURL(audioBlob);
-                        }
-                        const replayBtn = document.getElementById('replay-record-btn');
-                        if (replayBtn) replayBtn.classList.remove('hidden');
-                        stream.getTracks().forEach(track => track.stop());
-                    };
-                    mediaRecorder.start(250);
-                }
-            } catch (err) {
-                const replayBtn = document.getElementById('replay-record-btn');
-                if (replayBtn) replayBtn.classList.remove('hidden');
+            if (mode === 'recording') {
+                btn.disabled = false;
+                btn.className = SPEAK_BTN_REC_CLS;
+                icon.className = "fa-solid fa-stop";
+                text.innerText = labelText || "ĐANG THU... (BẤM ĐỂ CHẤM)";
+            } else if (mode === 'analyzing') {
+                btn.disabled = true;
+                btn.className = SPEAK_BTN_WAIT_CLS;
+                icon.className = "fa-solid fa-spinner fa-spin";
+                text.innerText = labelText || "AI ĐANG CHẤM...";
+            } else {
+                btn.disabled = false;
+                btn.className = SPEAK_BTN_IDLE_CLS;
+                icon.className = "fa-solid fa-microphone text-rose-500";
+                text.innerText = labelText || "ĐỌC LẠI";
             }
+        }
 
-            speechRecognizer = new SpeechRecognition();
-            speechRecognizer.lang = 'en-US';
-            speechRecognizer.interimResults = true;
-            speechRecognizer.continuous = false;
+        function stopReplayVoicePlayer() {
+            if (activeReplayPlayer) {
+                try {
+                    activeReplayPlayer.pause();
+                    activeReplayPlayer.currentTime = 0;
+                } catch (e) {}
+                activeReplayPlayer = null;
+            }
+        }
 
-            speechRecognizer.onresult = (event) => {
-                let transcript = "";
-                for (let i = 0; i < event.results.length; i++) {
-                    transcript += event.results[i][0].transcript;
-                }
-                lastRecognizedTranscript = transcript.trim();
-                const replayBtn = document.getElementById('replay-record-btn');
-                if (replayBtn) replayBtn.classList.remove('hidden');
-                gradeSpokenSentence(targetSentence, transcript);
-            };
+        function resetSpeechEvalPanel() {
+            stopSpeechPractice();
+            stopReplayVoicePlayer();
+            if (recordedAudioUrl) {
+                try { URL.revokeObjectURL(recordedAudioUrl); } catch (e) {}
+                recordedAudioUrl = null;
+            }
+            lastRecognizedTranscript = '';
 
-            speechRecognizer.onerror = () => stopSpeechPractice();
-            speechRecognizer.onend = () => stopSpeechPractice();
-            speechRecognizer.start();
+            const panel = document.getElementById('speech-eval-panel');
+            if (panel) panel.classList.add('hidden');
+            const replayBtn = document.getElementById('replay-record-btn');
+            if (replayBtn) replayBtn.classList.add('hidden');
+            const scoresEl = document.getElementById('speech-word-scores');
+            if (scoresEl) scoresEl.innerHTML = '';
+            const pctEl = document.getElementById('speech-total-percent');
+            if (pctEl) pctEl.innerText = '0%';
+            const barEl = document.getElementById('speech-total-bar');
+            if (barEl) barEl.style.width = '0%';
+
+            setSpeakPracticeBtnState('idle', 'ĐỌC THỬ');
         }
 
         function stopSpeechPractice() {
+            if (activeSpeechSttSession) {
+                const s = activeSpeechSttSession;
+                activeSpeechSttSession = null;
+                try { s.cancel(); } catch (e) {}
+            }
             isRecordingSpeech = false;
-            const btn = document.getElementById('practice-speak-btn');
-            const icon = document.getElementById('practice-speak-icon');
-            const text = document.getElementById('practice-speak-text');
+            isAnalyzingSpeech = false;
+            setSpeakPracticeBtnState('idle', recordedAudioUrl ? 'ĐỌC LẠI' : 'ĐỌC THỬ');
+        }
 
-            if (btn) {
-                btn.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200/90 hover:border-rose-300 text-xs font-extrabold shadow-2xs transition-all";
-                icon.className = "fa-solid fa-microphone text-rose-500";
-                text.innerText = "ĐỌC LẠI";
+        function toggleSpeechPractice() {
+            if (isAnalyzingSpeech) return;
+
+            // Nếu đang thu âm -> bấm dừng để gửi bản thu sang Cloudflare Whisper AI chấm
+            if (isRecordingSpeech && activeSpeechSttSession) {
+                activeSpeechSttSession.stop();
+                return;
             }
 
-            if (speechRecognizer) {
-                try { speechRecognizer.stop(); } catch (e) {}
+            if (!window.VA_STT || typeof window.VA_STT.createSession !== 'function') {
+                showToast("Chưa nạp được lõi thu âm (js/stt_engine.js). Hãy tải lại trang rồi thử lại nhé!", "warning");
+                return;
             }
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-                try { mediaRecorder.stop(); } catch (e) {}
+
+            const targetEl = document.getElementById('standard-target-sentence');
+            const targetSentence = targetEl ? targetEl.innerText.trim() : '';
+            if (!targetSentence) return;
+
+            stopReplayVoicePlayer();
+            if (recordedAudioUrl) {
+                try { URL.revokeObjectURL(recordedAudioUrl); } catch (e) {}
+                recordedAudioUrl = null;
             }
+            lastRecognizedTranscript = '';
+
+            const replayBtn = document.getElementById('replay-record-btn');
+            if (replayBtn) replayBtn.classList.add('hidden');
+
+            const session = window.VA_STT.createSession({
+                maxDurationMs: 18000,
+                maxBytes: 1_450_000,
+                autoStopSilence: true,
+                silenceMs: 2200,
+                timeoutMs: 20000,
+
+                onStart() {
+                    if (activeSpeechSttSession !== session) return;
+                    isRecordingSpeech = true;
+                    isAnalyzingSpeech = false;
+                    setSpeakPracticeBtnState('recording', 'ĐANG THU... (BẤM ĐỂ CHẤM)');
+
+                    const panel = document.getElementById('speech-eval-panel');
+                    if (panel) panel.classList.remove('hidden');
+                    const heardEl = document.getElementById('speech-heard-text');
+                    if (heardEl) heardEl.innerText = 'Đang thu giọng đọc của bạn... Đọc xong bấm Dừng (hoặc im lặng 2 giây để tự chấm).';
+                    const scoresEl = document.getElementById('speech-word-scores');
+                    if (scoresEl) scoresEl.innerHTML = '';
+                    const pctEl = document.getElementById('speech-total-percent');
+                    if (pctEl) pctEl.innerText = '0%';
+                    const barEl = document.getElementById('speech-total-bar');
+                    if (barEl) barEl.style.width = '0%';
+                },
+
+                onTick(sec) {
+                    if (activeSpeechSttSession !== session || !isRecordingSpeech) return;
+                    const textEl = document.getElementById('practice-speak-text');
+                    if (textEl) textEl.innerText = `ĐANG THU ${sec}s... (BẤM ĐỂ CHẤM)`;
+                },
+
+                onRecorded(payload) {
+                    if (activeSpeechSttSession !== session || !payload?.url) return;
+                    if (recordedAudioUrl) {
+                        try { URL.revokeObjectURL(recordedAudioUrl); } catch (e) {}
+                    }
+                    recordedAudioUrl = payload.url;
+                    const rb = document.getElementById('replay-record-btn');
+                    if (rb) rb.classList.remove('hidden');
+                },
+
+                onTranscribing() {
+                    if (activeSpeechSttSession !== session) return;
+                    isRecordingSpeech = false;
+                    isAnalyzingSpeech = true;
+                    setSpeakPracticeBtnState('analyzing', 'AI ĐANG CHẤM...');
+                    const heardEl = document.getElementById('speech-heard-text');
+                    if (heardEl) heardEl.innerText = 'Đang gửi bản thu cho AI Whisper phân tích phát âm...';
+                },
+
+                onResult(payload) {
+                    if (activeSpeechSttSession !== session) return;
+                    const transcript = String(payload?.text || '').trim();
+                    if (transcript) {
+                        lastRecognizedTranscript = transcript;
+                        gradeSpokenSentence(targetSentence, transcript);
+                    } else {
+                        const heardEl = document.getElementById('speech-heard-text');
+                        if (heardEl) heardEl.innerText = 'AI chưa nghe rõ câu tiếng Anh. Bạn hãy bấm NGHE LẠI GIỌNG BẠN để kiểm tra hoặc bấm ĐỌC LẠI nhé!';
+                    }
+                },
+
+                onError(msg) {
+                    if (activeSpeechSttSession !== session) return;
+                    const panel = document.getElementById('speech-eval-panel');
+                    if (panel) panel.classList.remove('hidden');
+                    const heardEl = document.getElementById('speech-heard-text');
+                    if (heardEl) heardEl.innerText = msg || 'Không thể thu âm lúc này. Hãy thử bấm ĐỌC LẠI nhé!';
+                    if (typeof showToast === 'function') {
+                        showToast(msg || 'Không thể thu âm lúc này. Hãy thử lại nhé!', 'warning');
+                    }
+                },
+
+                onEnd() {
+                    if (activeSpeechSttSession !== session) return;
+                    activeSpeechSttSession = null;
+                    isRecordingSpeech = false;
+                    isAnalyzingSpeech = false;
+                    setSpeakPracticeBtnState('idle', recordedAudioUrl ? 'ĐỌC LẠI' : 'ĐỌC THỬ');
+                }
+            });
+
+            activeSpeechSttSession = session;
+            session.start();
         }
 
         function replayUserVoice() {
             const replayBtn = document.getElementById('replay-record-btn');
+            if (isRecordingSpeech) return;
+
+            if (activeReplayPlayer && !activeReplayPlayer.paused) {
+                stopReplayVoicePlayer();
+                return;
+            }
+
             if (recordedAudioUrl) {
                 try {
-                    if (activeReplayPlayer) {
-                        activeReplayPlayer.pause();
-                        activeReplayPlayer.currentTime = 0;
+                    if (window.VA_STT && typeof window.VA_STT.stopPageAudio === 'function') {
+                        window.VA_STT.stopPageAudio();
                     }
-                    activeReplayPlayer = new Audio(recordedAudioUrl);
-                    activeReplayPlayer.playsInline = true;
-                    const playPromise = activeReplayPlayer.play();
+                    stopReplayVoicePlayer();
+                    const audio = new Audio(recordedAudioUrl);
+                    audio.volume = 1.0;
+                    audio.playsInline = true;
+                    activeReplayPlayer = audio;
+                    audio.onended = () => {
+                        if (activeReplayPlayer === audio) activeReplayPlayer = null;
+                    };
+                    const playPromise = audio.play();
                     if (playPromise !== undefined) {
                         playPromise.catch(() => {
-                            const fallbackText = lastRecognizedTranscript || document.getElementById('standard-target-sentence')?.innerText || '';
-                            if (fallbackText) speakText(fallbackText, replayBtn, 0.9);
+                            if (activeReplayPlayer === audio) activeReplayPlayer = null;
+                            showToast("Trình duyệt đang chặn phát âm thanh. Hãy chạm lại nút NGHE LẠI GIỌNG BẠN!", "warning");
                         });
                     }
                     return;

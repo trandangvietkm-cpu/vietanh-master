@@ -998,7 +998,7 @@
                             <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                                 <div class="space-y-1">
                                     <span class="text-[11px] font-bold uppercase text-slate-400 block">SO KHỚP CÂU MẪU</span>
-                                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">AI SẴN SÀNG</span>
+                                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">WHISPER AI SẴN SÀNG</span>
                                 </div>
                                 <div class="text-right">
                                     <span class="text-[10px] font-bold uppercase text-slate-400 block">GIỐNG</span>
@@ -1676,7 +1676,7 @@
 
     <script>
   (function () {
-    const APP_VER = 'v34'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
+    const APP_VER = 'v35'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
     const scripts = [
       './data/data_registry.js',
       './data/stage_1.js',
@@ -1690,6 +1690,7 @@
       './js/storage_manager.js',
       './js/audio_engine.js',
       './js/word_form_matcher.js',
+      './js/stt_engine.js',
       './js/ai_evaluator.js',
       './js/station_milestone.js',
       './js/dashboard_roadmap.js',
@@ -1721,11 +1722,9 @@
       './js/pwa_install_guide.js',
       './js/ministory_retell.js',
       './js/natural_expr_module.js',
-      './js/natural_expr_module.js',
             './data/expressions_data.js',
             './js/expressions_engine.js',
             './js/expressions_ui.js',
-            './js/checkpoint_exam.js',
       './js/checkpoint_exam.js',
       './js/gemini_assistant.js',
       './js/ipa_studio.js'
