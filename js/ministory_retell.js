@@ -52,6 +52,7 @@
         fullSpeechByPov: {},   // { [povKey]: string }
         fullAudioByPov: {},    // { [povKey]: blobUrl }
         aiResultByPov: {},     // { [povKey]: { loading, error, data } }
+        aiDraftExpanded: false,
         keywordCache: {},
 
         // Trạng thái thu âm & phát lại
@@ -893,10 +894,45 @@
         return lines.join(' ');
     }
 
-    function onAiDraftInput(value) {
+    function syncAiTextareaHeight(el = null) {
+        const ta = el || document.getElementById('va-ms-retell-ai-input');
+        if (!ta) return;
+        const minH = state.aiDraftExpanded ? 240 : 92;
+        const maxH = state.aiDraftExpanded ? 480 : 240;
+        ta.style.height = 'auto';
+        const nextH = Math.max(minH, Math.min(ta.scrollHeight + 4, maxH));
+        ta.style.height = `${nextH}px`;
+    }
+
+    function toggleAiDraftExpand() {
+        state.aiDraftExpanded = !state.aiDraftExpanded;
+        const ta = document.getElementById('va-ms-retell-ai-input');
+        const btn = document.getElementById('va-ms-retell-expand-btn');
+        if (ta) {
+            syncAiTextareaHeight(ta);
+            if (state.aiDraftExpanded) {
+                ta.focus();
+                ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+        if (btn) {
+            btn.innerHTML = state.aiDraftExpanded
+                ? '<i class="fa-solid fa-compress text-[11px]"></i><span>Thu gọn</span>'
+                : '<i class="fa-solid fa-expand text-[11px]"></i><span>Mở rộng</span>';
+        }
+    }
+
+    function onAiDraftInput(value, el = null) {
         const povKey = getEffectivePovKey();
         state.fullSpeechByPov[povKey] = value;
+        syncAiTextareaHeight(el);
+        const countEl = document.getElementById('va-ms-retell-wordcount');
+        if (countEl) {
+            const words = String(value || '').trim().split(/\s+/).filter(Boolean).length;
+            countEl.textContent = `${words} từ`;
+        }
     }
+    
 
     function pullScenesToAiDraft() {
         const povKey = getEffectivePovKey();
@@ -1532,26 +1568,42 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
             `;
         }
 
+             const wordCount = combined ? combined.split(/\s+/).filter(Boolean).length : 0;
+
         return `
             <div class="p-4 rounded-3xl bg-gradient-to-br from-violet-50/70 via-white to-indigo-50/60 border border-indigo-200/90 shadow-xs space-y-3">
                 <div class="flex items-start justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
                         <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                         </span>
-                        <div>
+                        <div class="min-w-0">
                             <h4 class="text-sm font-extrabold text-slate-900">Chấm chuyên sâu Gemini AI</h4>
                             <p class="text-[11px] font-semibold text-slate-500">
                                 Chấm toàn bài theo thì <strong>${esc(activePov?.label || 'Hiện tại')}</strong> — chấp nhận cách diễn đạt khác của riêng bạn (≥ ${PASS_AI_SCORE}% tự thưởng +${XP_PER_POV} XP)
                             </p>
                         </div>
                     </div>
+                    <button id="va-ms-retell-expand-btn" type="button" onclick="window.VA_MS_RETELL.toggleAiDraftExpand()"
+                        class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold transition-all cursor-pointer inline-flex items-center gap-1 shrink-0"
+                        title="Mở rộng / Thu gọn khung chỉnh sửa bài kể">
+                        <i class="fa-solid ${state.aiDraftExpanded ? 'fa-compress' : 'fa-expand'} text-[11px]"></i>
+                        <span>${state.aiDraftExpanded ? 'Thu gọn' : 'Mở rộng'}</span>
+                    </button>
                 </div>
 
-                <textarea id="va-ms-retell-ai-input" rows="3" spellcheck="false"
-                    oninput="window.VA_MS_RETELL.onAiDraftInput(this.value)"
-                    placeholder="Bài kể của bạn sau khi bấm 'Thu trọn bài' hoặc nói từng cảnh sẽ tự gom vào đây (bạn cũng có thể tự gõ/chỉnh sửa trước khi nhờ AI chấm)..."
-                    class="w-full p-3 rounded-2xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 bg-white text-xs sm:text-sm font-semibold text-slate-800 outline-none resize-y leading-relaxed">${esc(combined)}</textarea>
+                <div class="space-y-1">
+                    <textarea id="va-ms-retell-ai-input" rows="${state.aiDraftExpanded ? 9 : 3}" spellcheck="false"
+                        onfocus="window.VA_MS_RETELL.syncAiTextareaHeight(this)"
+                        oninput="window.VA_MS_RETELL.onAiDraftInput(this.value, this)"
+                        placeholder="Bài kể của bạn sau khi bấm 'Thu trọn bài' hoặc nói từng cảnh sẽ tự gom vào đây (bạn cũng có thể tự gõ/chỉnh sửa trước khi nhờ AI chấm)..."
+                        class="w-full p-3 rounded-2xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 bg-white text-xs sm:text-sm font-semibold text-slate-800 outline-none resize-y overflow-y-auto transition-[height] duration-150 leading-relaxed">${esc(combined)}</textarea>
+                    <div class="flex items-center justify-between px-1 text-[11px] font-semibold text-slate-400">
+                        <span>Chạm vào ô để sửa trực tiếp — khung tự giãn theo nội dung</span>
+                        <span id="va-ms-retell-wordcount" class="font-bold text-indigo-600">${wordCount} từ</span>
+                    </div>
+                </div>   
+        
 
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <button type="button" onclick="window.VA_MS_RETELL.pullScenesToAiDraft()"
@@ -1865,6 +1917,7 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
             </div>
             ${renderAiPanelHtml(povKey, activePov, ctx)}
         `;
+            syncAiTextareaHeight();
     }
 
     function renderTopOnly() {
@@ -1900,6 +1953,7 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
         state.fullSpeechByPov = {};
         state.aiResultByPov = {};
         state.keywordCache = {};
+        state.aiDraftExpanded = false;
     }
 
     function onEnter(ctx) {
@@ -1960,6 +2014,8 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
         toggleSceneTypeBox,
         submitSceneTyped,
         onAiDraftInput,
+        toggleAiDraftExpand,     
+        syncAiTextareaHeight,     
         pullScenesToAiDraft,
         runAiEvaluation
     };

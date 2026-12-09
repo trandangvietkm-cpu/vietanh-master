@@ -2048,12 +2048,7 @@
 
     loadProgress();
 
-// ==================== 4. POPUP LUYỆN PHÁT ÂM CÂU VÍ DỤ (FULL MÀN HÌNH - 1 LUỒNG WHISPER AI) ====================
-    const STT_WORKER_URL = 'https://stt.vietanhmaster.com';
-    const STT_WORKER_BACKUP_URL = 'https://vietanh-stt.trandangvietkm.workers.dev';
-    const STT_MAX_RECORD_MS = 18000;   // Giới hạn 18 giây/câu để luôn gọn nhẹ < 1.5MB
-    const STT_REQUEST_TIMEOUT_MS = 18000;
-
+    // ==================== 4. POPUP LUYỆN PHÁT ÂM CÂU VÍ DỤ (DÙNG CHUNG LÕI VA_STT) ====================
     let speechModalState = {
         isOpen: false,
         day: 1,
@@ -2068,28 +2063,14 @@
         wordResults: [],
         totalPercent: 0,
         recordedAudioUrl: null,
-        recordedMime: '',
-        mediaRecorder: null,
-        mediaStream: null,
-        audioChunks: [],
-        replayPlayer: null,
-        recordTimer: null,
-        maxRecordTimer: null,
-        audioCtx: null,
-        vadRafId: null,
-        abortController: null,
-        sessionId: 0
+        activeSttSession: null,
+        replayPlayer: null
     };
 
     const SPEECH_NUM_MAP = {
         zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5',
         six: '6', seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12'
     };
-
-    function isIOSDevice() {
-        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    }
 
     function normalizeSpeechSentence(raw) {
         let s = String(raw || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -2176,40 +2157,12 @@
         return { wordResults, totalPercent };
     }
 
-    function clearSpeechTimersAndVad() {
-        if (speechModalState.recordTimer) {
-            clearInterval(speechModalState.recordTimer);
-            speechModalState.recordTimer = null;
-        }
-        if (speechModalState.maxRecordTimer) {
-            clearTimeout(speechModalState.maxRecordTimer);
-            speechModalState.maxRecordTimer = null;
-        }
-        if (speechModalState.vadRafId) {
-            cancelAnimationFrame(speechModalState.vadRafId);
-            speechModalState.vadRafId = null;
-        }
-        if (speechModalState.audioCtx) {
-            const ctx = speechModalState.audioCtx;
-            speechModalState.audioCtx = null;
-            try { ctx.close(); } catch (e) {}
-        }
-    }
-
-    function abortPendingSttRequest() {
-        if (speechModalState.abortController) {
-            try { speechModalState.abortController.abort(); } catch (e) {}
-            speechModalState.abortController = null;
-        }
-    }
-
     function stopActiveAudioBeforeMic() {
-        try { if (global.speechSynthesis) global.speechSynthesis.cancel(); } catch (e) {}
-        try {
-            document.querySelectorAll('audio').forEach(a => {
-                try { a.pause(); } catch (e) {}
-            });
-        } catch (e) {}
+        if (global.VA_STT && typeof global.VA_STT.stopPageAudio === 'function') {
+            global.VA_STT.stopPageAudio();
+        } else {
+            try { if (global.speechSynthesis) global.speechSynthesis.cancel(); } catch (e) {}
+        }
         if (speechModalState.replayPlayer) {
             try { speechModalState.replayPlayer.pause(); } catch (e) {}
             speechModalState.replayPlayer = null;
@@ -2217,32 +2170,15 @@
         }
     }
 
-    function releaseMediaStream(streamRef = null) {
-        const s = streamRef || speechModalState.mediaStream;
-        if (s) {
-            try { s.getTracks().forEach(t => t.stop()); } catch (e) {}
-            if (!streamRef || speechModalState.mediaStream === streamRef) {
-                speechModalState.mediaStream = null;
-            }
+    function cancelWarmupSttSession(skipRender = false) {
+        if (speechModalState.activeSttSession) {
+            const s = speechModalState.activeSttSession;
+            speechModalState.activeSttSession = null;
+            try { s.cancel(); } catch (e) {}
         }
-    }
-
-    function stopWarmupMic(skipRender = false) {
-        clearSpeechTimersAndVad();
         speechModalState.isRecording = false;
-
-        const mr = speechModalState.mediaRecorder;
-        if (mr && mr.state !== 'inactive') {
-            try {
-                mr.stop();
-            } catch (e) {
-                releaseMediaStream();
-                speechModalState.mediaRecorder = null;
-            }
-        } else {
-            releaseMediaStream();
-            speechModalState.mediaRecorder = null;
-        }
+        speechModalState.isAnalyzing = false;
+        speechModalState.recordSec = 0;
 
         if (!skipRender && speechModalState.isOpen) renderSpeechPracticeModal();
     }
@@ -2252,10 +2188,7 @@
     }
 
     function closeSpeechPractice() {
-        speechModalState.sessionId++;
-        abortPendingSttRequest();
-        speechModalState.isAnalyzing = false;
-        stopWarmupMic(true);
+        cancelWarmupSttSession(true);
         stopActiveAudioBeforeMic();
         if (speechModalState.recordedAudioUrl) {
             try { URL.revokeObjectURL(speechModalState.recordedAudioUrl); } catch (e) {}
@@ -2278,10 +2211,7 @@
     }
 
     function openSpeechPractice(day, audioId) {
-        speechModalState.sessionId++;
-        abortPendingSttRequest();
-        speechModalState.isAnalyzing = false;
-        stopWarmupMic(true);
+        cancelWarmupSttSession(true);
         stopActiveAudioBeforeMic();
         if (speechModalState.recordedAudioUrl) {
             try { URL.revokeObjectURL(speechModalState.recordedAudioUrl); } catch (e) {}
@@ -2319,151 +2249,9 @@
     function playWarmupSpeechSample(btnEl = null) {
         const { item } = getSpeechModalContext();
         if (!item || typeof global.speakText !== 'function') return;
-        if (speechModalState.isRecording) {
-            speechModalState.sessionId++;
-            stopWarmupMic();
-        }
+        if (speechModalState.isRecording) cancelWarmupSttSession();
         stopActiveAudioBeforeMic();
         global.speakText(item.example, btnEl, speechModalState.speed, { audioId: item.audioId });
-    }
-
-    function startSilenceAutoStop(stream, currentSessionId) {
-        try {
-            const AudioCtx = global.AudioContext || global.webkitAudioContext;
-            if (!AudioCtx) return;
-            const ctx = new AudioCtx();
-            speechModalState.audioCtx = ctx;
-            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-
-            const source = ctx.createMediaStreamSource(stream);
-            const analyser = ctx.createAnalyser();
-            analyser.fftSize = 1024;
-            source.connect(analyser);
-
-            const data = new Uint8Array(analyser.fftSize);
-            const startedAt = Date.now();
-            let speechFrames = 0;
-            let hasSpoken = false;
-            let silenceStart = 0;
-
-            const tick = () => {
-                if (!speechModalState.isRecording || speechModalState.sessionId !== currentSessionId) return;
-                analyser.getByteTimeDomainData(data);
-                let sum = 0;
-                for (let k = 0; k < data.length; k++) {
-                    const v = (data[k] - 128) / 128;
-                    sum += v * v;
-                }
-                const rms = Math.sqrt(sum / data.length);
-                const now = Date.now();
-
-                // Chỉ kích hoạt tự dừng sau khi đã nói rõ ràng ít nhất ~250ms và im lặng 2.2 giây
-                if (now - startedAt > 600) {
-                    if (rms > 0.022) {
-                        speechFrames++;
-                        if (speechFrames >= 8) hasSpoken = true;
-                        silenceStart = 0;
-                    } else if (hasSpoken && rms < 0.013) {
-                        if (!silenceStart) silenceStart = now;
-                        if (now - silenceStart >= 2200) {
-                            stopWarmupMic();
-                            return;
-                        }
-                    }
-                }
-                speechModalState.vadRafId = requestAnimationFrame(tick);
-            };
-            speechModalState.vadRafId = requestAnimationFrame(tick);
-        } catch (e) {
-            // Không ảnh hưởng nếu trình duyệt hạn chế AudioContext; người dùng vẫn bấm nút dừng bình thường
-        }
-    }
-
-    async function postAudioToWhisperWorker(url, blob, signal) {
-        const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': blob.type || 'application/octet-stream' },
-            body: blob,
-            signal
-        });
-        let data = null;
-        try { data = await res.json(); } catch (e) {}
-        if (!res.ok || !data || !data.ok) {
-            const err = new Error((data && data.error) ? data.error : `HTTP ${res.status}`);
-            err.status = res.status;
-            throw err;
-        }
-        return String(data.text || '').trim();
-    }
-
-    async function analyzeRecordedAudioWithWhisper(blob, currentSessionId, item) {
-        speechModalState.isAnalyzing = true;
-        speechModalState.errorMsg = '';
-        speechModalState.heardText = 'Đang gửi bản thu cho AI Whisper phân tích phát âm...';
-        if (speechModalState.isOpen) renderSpeechPracticeModal();
-
-        abortPendingSttRequest();
-        const controller = new AbortController();
-        speechModalState.abortController = controller;
-        const timeoutId = setTimeout(() => {
-            try { controller.abort(); } catch (e) {}
-        }, STT_REQUEST_TIMEOUT_MS);
-
-        try {
-            let transcript = '';
-            try {
-                transcript = await postAudioToWhisperWorker(STT_WORKER_URL, blob, controller.signal);
-            } catch (primaryErr) {
-                // Nếu lỗi mạng/DNS ở tên miền phụ thì tự thử lại qua đường link workers.dev dự phòng
-                if (!primaryErr.status && primaryErr.name !== 'AbortError') {
-                    transcript = await postAudioToWhisperWorker(STT_WORKER_BACKUP_URL, blob, controller.signal);
-                } else {
-                    throw primaryErr;
-                }
-            }
-
-            if (speechModalState.sessionId !== currentSessionId) return;
-
-            if (!transcript) {
-                speechModalState.heardText = '';
-                speechModalState.wordResults = [];
-                speechModalState.totalPercent = 0;
-                speechModalState.errorMsg = 'AI chưa nghe rõ câu tiếng Anh trong bản thu. Bạn có thể bấm NGHE LẠI GIỌNG BẠN để kiểm tra hoặc bấm ĐỌC THỬ lại nhé!';
-            } else {
-                const evalRes = evaluateWarmupSpeech(item.example, transcript);
-                speechModalState.heardText = transcript;
-                speechModalState.wordResults = evalRes.wordResults;
-                speechModalState.totalPercent = evalRes.totalPercent;
-                speechModalState.errorMsg = '';
-
-                const prevBest = Number(progress.speechBestScores[item.audioId]) || 0;
-                if (evalRes.totalPercent > prevBest) {
-                    progress.speechBestScores[item.audioId] = evalRes.totalPercent;
-                    saveProgress();
-                }
-            }
-        } catch (err) {
-            if (speechModalState.sessionId !== currentSessionId) return;
-            speechModalState.heardText = '';
-            if (err && err.name === 'AbortError') {
-                speechModalState.errorMsg = 'Kết nối tới máy chủ chấm phát âm quá lâu. Bạn hãy kiểm tra mạng và bấm ĐỌC LẠI nhé!';
-            } else if (!navigator.onLine) {
-                speechModalState.errorMsg = 'Thiết bị đang ngoại tuyến (Offline). Bạn vẫn nghe lại được bản ghi vừa thu; hãy bật mạng để AI chấm điểm.';
-            } else if (err && err.status === 413) {
-                speechModalState.errorMsg = 'Đoạn thu âm quá dài (vượt 1.5MB). Hãy đọc gọn câu mẫu trong dưới 15 giây nhé!';
-            } else {
-                speechModalState.errorMsg = 'Hệ thống AI chấm phát âm đang bận tạm thời. Bạn hãy thử bấm ĐỌC LẠI sau vài giây nhé!';
-            }
-        } finally {
-            clearTimeout(timeoutId);
-            if (speechModalState.abortController === controller) {
-                speechModalState.abortController = null;
-            }
-            if (speechModalState.sessionId === currentSessionId) {
-                speechModalState.isAnalyzing = false;
-                if (speechModalState.isOpen) renderSpeechPracticeModal();
-            }
-        }
     }
 
     function updateSpeechEvalDom() {
@@ -2511,13 +2299,13 @@
 
         if (statusEl) {
             if (speechModalState.isRecording) {
-                statusEl.className = 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-700';
-                statusEl.textContent = `ĐANG THU ÂM • ${speechModalState.recordSec}s`;
+                statusEl.className = 'inline-block whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-700';
+                statusEl.textContent = `ĐANG THU • ${speechModalState.recordSec}s`;
             } else if (speechModalState.isAnalyzing) {
-                statusEl.className = 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-700';
+                statusEl.className = 'inline-block whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-700';
                 statusEl.textContent = 'WHISPER AI ĐANG CHẤM...';
             } else {
-                statusEl.className = 'inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800';
+                statusEl.className = 'inline-block whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800';
                 statusEl.textContent = 'WHISPER AI SẴN SÀNG';
             }
         }
@@ -2535,7 +2323,7 @@
         if (replayWrap) {
             replayWrap.innerHTML = speechModalState.recordedAudioUrl ? `
                 <button type="button" onclick="window.VA_WARMUP.replayWarmupVoice(this)"
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${speechModalState.isReplaying ? 'bg-rose-100 text-rose-700' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700'}">
+                    class="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${speechModalState.isReplaying ? 'bg-rose-100 text-rose-700' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700'}">
                     <i class="fa-solid ${speechModalState.isReplaying ? 'fa-stop' : 'fa-play'} text-[10px]"></i>
                     <span>${speechModalState.isReplaying ? 'ĐANG PHÁT...' : 'NGHE LẠI GIỌNG BẠN'}</span>
                 </button>
@@ -2553,22 +2341,17 @@
         }
     }
 
-    async function toggleWarmupMic() {
+    function toggleWarmupMic() {
         if (speechModalState.isAnalyzing) return;
 
-        if (speechModalState.isRecording) {
-            stopWarmupMic();
+        // Đang thu âm -> bấm dừng để gửi bản thu sang Whisper AI chấm
+        if (speechModalState.isRecording && speechModalState.activeSttSession) {
+            speechModalState.activeSttSession.stop();
             return;
         }
 
-        if (window.location.protocol === 'file:') {
-            speechModalState.errorMsg = 'Bạn đang mở trực tiếp file HTML (file://). Hãy chạy qua http://localhost:8000 (hoặc bản web HTTPS) để trình duyệt cấp quyền Micro!';
-            renderSpeechPracticeModal();
-            return;
-        }
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-            speechModalState.errorMsg = 'Trình duyệt hiện tại chưa hỗ trợ ghi âm (MediaRecorder). Hãy mở bằng Safari mới nhất hoặc Chrome.';
+        if (!global.VA_STT || typeof global.VA_STT.createSession !== 'function') {
+            speechModalState.errorMsg = 'Chưa nạp được lõi thu âm (js/stt_engine.js). Hãy tải lại trang rồi thử lại nhé!';
             renderSpeechPracticeModal();
             return;
         }
@@ -2577,151 +2360,105 @@
         if (!item) return;
 
         stopActiveAudioBeforeMic();
-        abortPendingSttRequest();
         if (speechModalState.recordedAudioUrl) {
             try { URL.revokeObjectURL(speechModalState.recordedAudioUrl); } catch (e) {}
             speechModalState.recordedAudioUrl = null;
         }
 
-        const currentSessionId = ++speechModalState.sessionId;
         speechModalState.errorMsg = '';
         speechModalState.wordResults = [];
         speechModalState.totalPercent = 0;
         speechModalState.recordSec = 0;
 
-        let stream = null;
-        try {
-            try {
-                stream = await navigator.mediaDevices.getUserMedia({
-                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-                });
-            } catch (constraintErr) {
-                // Dự phòng cho các thiết bị không chấp nhận cấu hình lọc âm nâng cao
-                if (constraintErr && (constraintErr.name === 'OverconstrainedError' || constraintErr.name === 'TypeError')) {
-                    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                } else {
-                    throw constraintErr;
-                }
-            }
-        } catch (err) {
-            if (speechModalState.sessionId !== currentSessionId) return;
-            const name = err?.name || '';
-            if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-                speechModalState.errorMsg = 'Ứng dụng chưa được cấp quyền Micro. Hãy vào Cài đặt Safari/Trình duyệt → Micro → chọn Cho phép rồi thử lại.';
-            } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-                speechModalState.errorMsg = 'Không tìm thấy Micro trên thiết bị.';
-            } else {
-                speechModalState.errorMsg = 'Không thể mở Micro lúc này (có thể ứng dụng khác đang dùng mic). Hãy thử bấm ĐỌC THỬ lại!';
-            }
-            if (speechModalState.isOpen) renderSpeechPracticeModal();
-            return;
-        }
+        const session = global.VA_STT.createSession({
+            maxDurationMs: 18000,
+            maxBytes: 1_450_000,
+            autoStopSilence: true,
+            silenceMs: 2200,
+            timeoutMs: 20000,
 
-        // Nếu người dùng đã đóng popup hoặc đổi câu trong lúc chờ cấp quyền mic
-        if (!speechModalState.isOpen || speechModalState.sessionId !== currentSessionId) {
-            releaseMediaStream(stream);
-            return;
-        }
-
-        speechModalState.mediaStream = stream;
-        speechModalState.audioChunks = [];
-
-        const mimeCandidates = isIOSDevice()
-            ? ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm']
-            : ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-
-        const pickedMime = typeof MediaRecorder.isTypeSupported === 'function'
-            ? (mimeCandidates.find(t => MediaRecorder.isTypeSupported(t)) || '')
-            : '';
-
-        let mr;
-        try {
-            mr = pickedMime ? new MediaRecorder(stream, { mimeType: pickedMime }) : new MediaRecorder(stream);
-        } catch (e) {
-            mr = new MediaRecorder(stream);
-        }
-
-        speechModalState.mediaRecorder = mr;
-        speechModalState.isRecording = true;
-        speechModalState.heardText = 'Đang thu giọng đọc của bạn... Đọc xong hãy bấm Dừng (hoặc im lặng 2 giây để tự chấm).';
-
-        mr.ondataavailable = (ev) => {
-            if (ev.data && ev.data.size > 0) speechModalState.audioChunks.push(ev.data);
-        };
-
-        mr.onstop = () => {
-            clearSpeechTimersAndVad();
-            releaseMediaStream(stream);
-            if (speechModalState.mediaRecorder === mr) speechModalState.mediaRecorder = null;
-            speechModalState.isRecording = false;
-
-            // Nếu đã chuyển câu hoặc đóng popup thì bỏ qua không gửi chấm
-            if (!speechModalState.isOpen || speechModalState.sessionId !== currentSessionId) return;
-
-            const finalMime = mr.mimeType || pickedMime || (isIOSDevice() ? 'audio/mp4' : 'audio/webm');
-            const blob = new Blob(speechModalState.audioChunks, { type: finalMime });
-
-            if (!blob || blob.size < 500) {
-                speechModalState.heardText = '';
-                speechModalState.errorMsg = 'Đoạn thu âm quá ngắn — hãy bấm ĐỌC THỬ, đọc to rõ trọn câu rồi mới bấm dừng nhé!';
+            onStart() {
+                if (speechModalState.activeSttSession !== session || !speechModalState.isOpen) return;
+                speechModalState.isRecording = true;
+                speechModalState.isAnalyzing = false;
+                speechModalState.recordSec = 0;
+                speechModalState.heardText = 'Đang thu giọng đọc của bạn... Đọc xong hãy bấm Dừng (hoặc im lặng 2 giây để tự chấm).';
                 renderSpeechPracticeModal();
-                return;
-            }
+            },
 
-            if (speechModalState.recordedAudioUrl) {
-                try { URL.revokeObjectURL(speechModalState.recordedAudioUrl); } catch (e) {}
-            }
-            speechModalState.recordedAudioUrl = URL.createObjectURL(blob);
-            speechModalState.recordedMime = finalMime;
-
-            if (blob.size > 1_450_000) {
-                speechModalState.heardText = '';
-                speechModalState.errorMsg = 'Bản thu vượt quá 1.5MB. Bạn vẫn nghe lại được ở nút trên; hãy bấm ĐỌC LẠI ngắn gọn hơn để AI chấm nhé!';
-                renderSpeechPracticeModal();
-                return;
-            }
-
-            analyzeRecordedAudioWithWhisper(blob, currentSessionId, item);
-        };
-
-        mr.onerror = () => {
-            if (speechModalState.sessionId !== currentSessionId) return;
-            speechModalState.errorMsg = 'Có lỗi nhỏ trong lúc thu âm. Hãy bấm ĐỌC THỬ lại nhé!';
-            stopWarmupMic();
-        };
-
-        try {
-            // Không truyền timeslice để iOS Safari xuất trọn 1 file MP4 hoàn chỉnh, không bị vỡ âm
-            mr.start();
-            renderSpeechPracticeModal();
-
-            // Đếm giây thu âm trên nút & tự dừng an toàn ở mốc 18 giây
-            speechModalState.recordTimer = setInterval(() => {
-                if (!speechModalState.isRecording || speechModalState.sessionId !== currentSessionId) return;
-                speechModalState.recordSec++;
+            onTick(sec) {
+                if (speechModalState.activeSttSession !== session || !speechModalState.isRecording) return;
+                speechModalState.recordSec = sec;
                 const lbl = document.getElementById('va-wu-sp-mic-label');
-                if (lbl) lbl.textContent = `ĐANG THU ${speechModalState.recordSec}s... (BẤM ĐỂ CHẤM)`;
+                if (lbl) lbl.textContent = `ĐANG THU ${sec}s... (BẤM ĐỂ CHẤM)`;
                 const statusEl = document.getElementById('va-wu-sp-status');
-                if (statusEl) statusEl.textContent = `ĐANG THU ÂM • ${speechModalState.recordSec}s`;
-            }, 1000);
+                if (statusEl) statusEl.textContent = `ĐANG THU • ${sec}s`;
+            },
 
-            speechModalState.maxRecordTimer = setTimeout(() => {
-                if (speechModalState.isRecording && speechModalState.sessionId === currentSessionId) {
-                    stopWarmupMic();
+            onRecorded(payload) {
+                if (speechModalState.activeSttSession !== session || !payload?.url) return;
+                if (speechModalState.recordedAudioUrl) {
+                    try { URL.revokeObjectURL(speechModalState.recordedAudioUrl); } catch (e) {}
                 }
-            }, STT_MAX_RECORD_MS);
+                speechModalState.recordedAudioUrl = payload.url;
+                if (speechModalState.isOpen) updateSpeechEvalDom();
+            },
 
-            // Tự động phát hiện im lặng ~2.2s sau khi người học đọc xong
-            startSilenceAutoStop(stream, currentSessionId);
-        } catch (e) {
-            releaseMediaStream(stream);
-            speechModalState.isRecording = false;
-            speechModalState.errorMsg = 'Không khởi động được bộ ghi âm. Hãy thử bấm ĐỌC THỬ lại nhé!';
-            renderSpeechPracticeModal();
-        }
+            onTranscribing() {
+                if (speechModalState.activeSttSession !== session || !speechModalState.isOpen) return;
+                speechModalState.isRecording = false;
+                speechModalState.isAnalyzing = true;
+                speechModalState.errorMsg = '';
+                speechModalState.heardText = 'Đang gửi bản thu cho AI Whisper phân tích phát âm...';
+                renderSpeechPracticeModal();
+            },
+
+            onResult(payload) {
+                if (speechModalState.activeSttSession !== session) return;
+                const transcript = String(payload?.text || '').trim();
+                if (!transcript) {
+                    speechModalState.heardText = '';
+                    speechModalState.wordResults = [];
+                    speechModalState.totalPercent = 0;
+                    speechModalState.errorMsg = 'AI chưa nghe rõ câu tiếng Anh trong bản thu. Bạn có thể bấm NGHE LẠI GIỌNG BẠN để kiểm tra hoặc bấm ĐỌC THỬ lại nhé!';
+                } else {
+                    const evalRes = evaluateWarmupSpeech(item.example, transcript);
+                    speechModalState.heardText = transcript;
+                    speechModalState.wordResults = evalRes.wordResults;
+                    speechModalState.totalPercent = evalRes.totalPercent;
+                    speechModalState.errorMsg = '';
+
+                    const prevBest = Number(progress.speechBestScores[item.audioId]) || 0;
+                    if (evalRes.totalPercent > prevBest) {
+                        progress.speechBestScores[item.audioId] = evalRes.totalPercent;
+                        saveProgress();
+                    }
+                }
+            },
+
+            onError(msg) {
+                if (speechModalState.activeSttSession !== session) return;
+                speechModalState.heardText = '';
+                speechModalState.errorMsg = msg || 'Không thể thu âm lúc này. Hãy thử bấm ĐỌC THỬ lại nhé!';
+            },
+
+            onEnd() {
+                if (speechModalState.activeSttSession !== session) return;
+                speechModalState.activeSttSession = null;
+                speechModalState.isRecording = false;
+                speechModalState.isAnalyzing = false;
+                speechModalState.recordSec = 0;
+                if (speechModalState.isOpen) renderSpeechPracticeModal();
+            }
+        });
+
+        speechModalState.activeSttSession = session;
+        session.start();
     }
 
     function replayWarmupVoice() {
+        if (speechModalState.isRecording) return;
+
         if (speechModalState.isReplaying && speechModalState.replayPlayer) {
             try { speechModalState.replayPlayer.pause(); } catch (e) {}
             speechModalState.replayPlayer = null;
@@ -2870,7 +2607,7 @@
                         </p>
 
                         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs space-y-4">
-                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                 <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                                     KẾT QUẢ PHÁT ÂM (AI):
@@ -2886,15 +2623,15 @@
                                 Hệ thống nghe thành: <strong id="va-wu-sp-heard" class="text-indigo-700 not-italic"></strong>
                             </div>
 
-                            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                                <div class="space-y-1">
+                            <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                                <div class="space-y-1 min-w-0">
                                     <span class="text-[11px] font-bold uppercase text-slate-400 block">SO KHỚP CÂU MẪU</span>
-                                    <div class="flex items-center gap-1.5">
-                                        <span id="va-wu-sp-status" class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">WHISPER AI SẴN SÀNG</span>
-                                        <span id="va-wu-sp-best" class="hidden inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-700"></span>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span id="va-wu-sp-status" class="inline-block whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">WHISPER AI SẴN SÀNG</span>
+                                        <span id="va-wu-sp-best" class="hidden inline-block whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-700"></span>
                                     </div>
                                 </div>
-                                <div class="text-right">
+                                <div class="text-right shrink-0">
                                     <span class="text-[10px] font-bold uppercase text-slate-400 block">GIỐNG</span>
                                     <span id="va-wu-sp-pct" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">0%</span>
                                     <div class="w-28 h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1 ml-auto">
@@ -2923,6 +2660,7 @@
 
         updateSpeechEvalDom();
     }
+
 
     global.VA_WARMUP = {
         renderAll,
