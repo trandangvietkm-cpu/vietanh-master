@@ -156,3 +156,18 @@ body.va-in-topic-practice main { padding-bottom: 136px !important; }
   transition: background-color 0.2s ease;
 }
 .va-daily-seg.active { background: var(--va-accent); }
+/* Ẩn thanh cuộn trên điện thoại (vẫn vuốt bình thường) */
+@media (max-width: 768px) {
+    html, body, * {
+        scrollbar-width: none !important;       /* Chrome/Firefox mới */
+        -ms-overflow-style: none !important;    /* Edge cũ */
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        background: transparent !important;
+    }
+}

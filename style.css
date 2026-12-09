@@ -124,13 +124,6 @@ body {
   animation: pulse-ring 1.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--va-canvas); }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-html.va-dark ::-webkit-scrollbar-thumb { background: #334155; }
-html.va-dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
-
 /* ================= 3. KHÓA HIỂN THỊ THEO THIẾT BỊ & FOCUS MODE ================= */
 #va-mobile-bottom-nav,
 #va-desktop-sidebar,
@@ -343,44 +336,47 @@ body {
 input, textarea, [contenteditable="true"] {
     -webkit-touch-callout: default;
 }
-/* === THANH CUỘN (SCROLLBAR) MÀU CHỦ ĐẠO INDIGO === */
-/* Cho Firefox & trình duyệt chuẩn mới */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: #6366f1 #eef2ff;
-}
+/* === THANH CUỘN (SCROLLBAR) MÀU CHỦ ĐẠO INDIGO (CHỈ HIỆN TRÊN MÁY TÍNH) === */
+@media (min-width: 769px) {
+    /* Cho Firefox & trình duyệt chuẩn mới */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #6366f1 #eef2ff;
+    }
 
-/* Cho Chrome, Edge, Safari */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
+    /* Cho Chrome, Edge, Safari */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
 
-::-webkit-scrollbar-track {
-    background: #eef2ff; /* indigo-50 */
-    border-radius: 9999px;
-}
+    ::-webkit-scrollbar-track {
+        background: #eef2ff; /* indigo-50 */
+        border-radius: 9999px;
+    }
 
-::-webkit-scrollbar-thumb {
-    background: #6366f1; /* indigo-500 */
-    border-radius: 9999px;
-    border: 2px solid #eef2ff;
-}
+    ::-webkit-scrollbar-thumb {
+        background: #6366f1; /* indigo-500 */
+        border-radius: 9999px;
+        border: 2px solid #eef2ff;
+    }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #4f46e5; /* indigo-600 */
-}
+    ::-webkit-scrollbar-thumb:hover {
+        background: #4f46e5; /* indigo-600 */
+    }
 
-/* Tương thích chế độ tối (Dark Mode) */
-html.va-dark * {
-    scrollbar-color: #6366f1 #1e293b;
+    /* Tương thích chế độ tối (Dark Mode) */
+    html.va-dark * {
+        scrollbar-color: #6366f1 #1e293b;
+    }
+    html.va-dark ::-webkit-scrollbar-track {
+        background: #1e293b;
+    }
+    html.va-dark ::-webkit-scrollbar-thumb {
+        border-color: #1e293b;
+    }
 }
-html.va-dark ::-webkit-scrollbar-track {
-    background: #1e293b;
-}
-html.va-dark ::-webkit-scrollbar-thumb {
-    border-color: #1e293b;
-}/* ==================== VÁ TƯƠNG PHẢN CHẾ ĐỘ TỐI (DARK MODE PATCH) ==================== */
+/* ==================== VÁ TƯƠNG PHẢN CHẾ ĐỘ TỐI (DARK MODE PATCH) ==================== */
 
 /* 1. Khung gradient nền sáng (như hộp Giải thích chi tiết từ Gemini AI) */
 html.va-dark [class*="bg-gradient-"][class*="from-white"],

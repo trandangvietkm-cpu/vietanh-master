@@ -1125,12 +1125,20 @@
                             ${saveBtn}
                         </div>
                     </div>
-                    ${item.example ? `
-                        <div class="text-xs bg-white/90 px-2.5 py-2 rounded-xl border border-slate-200/70 leading-relaxed space-y-0.5">
+                   ${item.example ? `
+                    <div class="text-xs bg-white/90 px-2.5 py-2 rounded-xl border border-slate-200/70 leading-relaxed flex items-start justify-between gap-2">
+                        <div class="min-w-0 space-y-0.5">
                             <p class="text-slate-700 italic">"${escHtml(item.example)}"</p>
                             ${item.exampleVi ? `<p class="text-[11px] text-slate-500">${escHtml(item.exampleVi)}</p>` : ''}
                         </div>
-                    ` : ''}
+                        <button type="button"
+                            onclick="event.stopPropagation(); typeof speakText === 'function' && speakText(decodeURIComponent('${encodeURIComponent(item.example).replace(/'/g, '%27')}'), this, 0.9)"
+                            class="w-7 h-7 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                            title="Nghe câu ví dụ">
+                            <i class="fa-solid fa-volume-high text-[11px]"></i>
+                        </button>
+                    </div>
+                ` : ''}
                 </div>
             `;
         }).join('');
