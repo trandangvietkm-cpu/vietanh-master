@@ -275,10 +275,7 @@
                                 <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
                                 <span>Cài đặt Gemini AI</span>
                             </button>
-                            <button type="button" onclick="closeSystemMenuSheet(); if(typeof openBackupRestoreSection==='function') openBackupRestoreSection(); else if(typeof switchTab==='function') switchTab('profile');" class="va-sheet-tile">
-                                <i class="fa-solid fa-download text-teal-600"></i>
-                                <span>Sao lưu &amp; Khôi phục</span>
-                            </button>
+                           
                             <button type="button" onclick="closeSystemMenuSheet(); if(typeof openOnboardingGuide==='function') openOnboardingGuide();" class="va-sheet-tile">
                                 <i class="fa-solid fa-compass text-blue-600"></i>
                                 <span>Hướng dẫn học</span>

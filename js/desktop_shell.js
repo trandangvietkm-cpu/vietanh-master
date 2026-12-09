@@ -68,9 +68,7 @@
                     <i class="fa-solid fa-brain"></i><span>Hộp ôn tập</span>
                     <span id="va-ds-review-badge" class="va-ds-badge va-ds-badge-rose" style="display:none;">0</span>
                 </button>
-                <button type="button" class="va-ds-item" data-ds-key="backup" onclick="vaDesktopNav('backup')">
-                    <i class="fa-solid fa-download"></i><span>Sao lưu & Khôi phục</span>
-                </button>
+               
                 <button type="button" class="va-ds-item" onclick="typeof openOnboardingGuide === 'function' && openOnboardingGuide()">
                      <i class="fa-solid fa-compass"></i><span>Hướng dẫn học</span>
                 </button>
@@ -252,12 +250,7 @@
             typeof switchTab === 'function' && switchTab('notebook');
         } else if (key === 'review') {
             typeof switchTab === 'function' && switchTab('review');
-        } else if (key === 'backup') {
-            if (typeof openBackupRestoreSection === 'function') {
-                openBackupRestoreSection();
-            } else if (typeof switchTab === 'function') {
-                switchTab('profile');
-            }
+       
         } else if (key === 'profile') {
             typeof switchTab === 'function' && switchTab('profile');
         }
