@@ -1674,7 +1674,7 @@
 
     <script>
   (function () {
-    const APP_VER = 'v31'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
+    const APP_VER = 'v32'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
     const scripts = [
       './data/data_registry.js',
       './data/stage_1.js',
@@ -2144,6 +2144,75 @@
             }
         }
     });
+</script>
+        <!-- GA4 SPA Tracker: Đo lượt mở từng mục học trên ViệtAnh Master -->
+<script>
+(function () {
+    const TAB_LABELS = {
+        home: 'Trang chủ',
+        practice: 'Sơ đồ học',
+        roadmap: 'Sơ đồ học',
+        topic: 'Chủ đề tự do',
+        'natural-expr': 'Diễn đạt tự nhiên',
+        dictionary: 'Từ điển 3K',
+        warmup: '1000 từ cốt lõi',
+        quiz60: 'Phản xạ 60s',
+        cloze: 'Điền từ ngữ cảnh',
+        podcast: 'Podcast / Truyện',
+        notebook: 'Sổ tay',
+        review: 'Hộp ôn tập',
+        profile: 'Hồ sơ học viên',
+        'ai-settings': 'Cài đặt Gemini AI'
+    };
+
+    let lastKey = '';
+    let lastTime = 0;
+
+    function trackSection(key) {
+        if (typeof window.gtag !== 'function' || !key) return;
+        const cleanKey = String(key).trim().toLowerCase();
+        const now = Date.now();
+        // Tránh gửi trùng nếu switchTab và onTabChanged cùng chạy liên tiếp
+        if (cleanKey === lastKey && now - lastTime < 400) return;
+        lastKey = cleanKey;
+        lastTime = now;
+
+        const title = TAB_LABELS[cleanKey] || cleanKey;
+        window.gtag('event', 'page_view', {
+            page_title: `ViệtAnh Master - ${title}`,
+            page_path: `/${cleanKey}`,
+            page_location: `${location.origin}/#${cleanKey}`
+        });
+    }
+
+    function wrapFn(obj, name, getKey) {
+        if (!obj || typeof obj[name] !== 'function' || obj[name].__vaGaWrapped) return;
+        const orig = obj[name];
+        const wrapped = function () {
+            const res = orig.apply(this, arguments);
+            try {
+                const k = getKey.apply(this, arguments);
+                if (k) trackSection(k);
+            } catch (_) {}
+            return res;
+        };
+        wrapped.__vaGaWrapped = true;
+        obj[name] = wrapped;
+    }
+
+    window.addEventListener('load', function () {
+        setTimeout(function () {
+            wrapFn(window, 'switchTab', (tab) => tab);
+            wrapFn(window, 'onTabChanged', (tab) => tab);
+            wrapFn(window, 'switchPracticeMode', (mode) => (mode === 'topic' ? 'topic' : 'roadmap'));
+            wrapFn(window, 'openVocabQuizModal', () => 'quiz60');
+            wrapFn(window, 'openGeminiFromShell', () => 'ai-settings');
+            if (window.VA_NATURAL_EXPR) {
+                wrapFn(window.VA_NATURAL_EXPR, 'openPage', () => 'natural-expr');
+            }
+        }, 500);
+    });
+})();
 </script>
 </body>
 </html>
