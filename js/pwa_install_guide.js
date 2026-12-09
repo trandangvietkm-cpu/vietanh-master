@@ -416,13 +416,109 @@
         }
     });
 
+    function closeMobileMenuSheet(sheet) {
+        if (!sheet) return;
+        const closeIcon = sheet.querySelector('.fa-xmark, .fa-times');
+        const closeBtn = closeIcon ? closeIcon.closest('button') : null;
+        if (closeBtn) {
+            closeBtn.click();
+            return;
+        }
+        if (typeof window.closeMobileSystemMenu === 'function') {
+            window.closeMobileSystemMenu();
+            return;
+        }
+        if (typeof window.closeMobileMenu === 'function') {
+            window.closeMobileMenu();
+            return;
+        }
+        sheet.classList.add('hidden');
+    }
+
+    function findMobileMenuContainer() {
+        const byId = document.getElementById('va-system-menu-sheet');
+        if (byId) return byId;
+
+        // Dự phòng tự dò sheet Menu điện thoại nếu ID khác tên (loại trừ Sidebar máy tính)
+        const btns = Array.from(document.querySelectorAll('button, a'));
+        for (const b of btns) {
+            if (b.closest('#va-desktop-sidebar, aside, #va-pwa-install-modal')) continue;
+            if (!(b.textContent || '').toLowerCase().includes('hướng dẫn học')) continue;
+            let cur = b.parentElement;
+            for (let d = 0; cur && cur !== document.body && d < 6; d++, cur = cur.parentElement) {
+                const txt = (cur.textContent || '').toLowerCase();
+                if (txt.includes('sao lưu') || txt.includes('tâm sự tác giả')) {
+                    return cur;
+                }
+            }
+        }
+        return null;
+    }
+
+    function mountMobileMenuShortcut() {
+        const sheet = findMobileMenuContainer();
+        if (!sheet) return;
+        if (sheet.querySelector('[data-va-pwa-menu-shortcut="1"]')) return;
+
+        const buttons = Array.from(sheet.querySelectorAll('button, a'));
+        const refBtn =
+            buttons.find((b) => (b.textContent || '').toLowerCase().includes('hướng dẫn học')) ||
+            buttons.find((b) => (b.textContent || '').toLowerCase().includes('tâm sự tác giả'));
+        if (!refBtn || !refBtn.parentNode) return;
+
+        // Nhân bản ô sẵn có để giữ khớp 100% bo góc, màu sắc và lưới của mobile_shell.js
+        const shortcut = refBtn.cloneNode(true);
+        shortcut.removeAttribute('id');
+        shortcut.removeAttribute('onclick');
+        shortcut.dataset.vaPwaMenuShortcut = '1';
+        shortcut.title = 'Hướng dẫn cài ViệtAnh Master ra màn hình chính điện thoại';
+
+        // Đổi icon sang điện thoại nhưng giữ nguyên cỡ chữ & màu sắc gốc của theme
+        const icon = shortcut.querySelector('i');
+        if (icon) {
+            const keepClasses = Array.from(icon.classList).filter(
+                (c) =>
+                    !c.startsWith('fa-') ||
+                    /^(fa-solid|fa-regular|fa-brands|fa-fw|fa-xs|fa-sm|fa-lg|fa-xl|fa-2xl)$/.test(c)
+            );
+            if (!keepClasses.includes('fa-solid')) keepClasses.unshift('fa-solid');
+            keepClasses.push('fa-mobile-screen-button');
+            icon.className = keepClasses.join(' ');
+        }
+
+        // Đổi chữ tiêu đề (và dòng mô tả phụ nếu ô có 2 dòng)
+        const textEls = Array.from(shortcut.querySelectorAll('span, p, div')).filter(
+            (el) => el.children.length === 0 && (el.textContent || '').trim().length > 0
+        );
+        if (textEls.length > 0) {
+            textEls[0].textContent = 'Cài app ra màn hình';
+            if (textEls.length > 1) {
+                textEls[1].textContent = 'Thêm ra MH chính iPhone / Android';
+            }
+        } else {
+            shortcut.innerHTML =
+                '<i class="fa-solid fa-mobile-screen-button"></i> <span>Cài app ra màn hình</span>';
+        }
+
+        shortcut.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMobileMenuSheet(sheet);
+            setTimeout(() => openPwaInstallGuide({ fromOnboarding: false }), 60);
+        });
+
+        refBtn.insertAdjacentElement('afterend', shortcut);
+    }
+
     function init() {
         hookOnboardingOpener();
         patchOnboardingButton();
+        mountMobileMenuShortcut();
 
-        // Theo dõi khi modal chào mừng được render lần đầu
+        // Theo dõi khi modal chào mừng hoặc Menu điện thoại được render
         const observer = new MutationObserver(() => {
             patchOnboardingButton();
+            mountMobileMenuShortcut();
         });
         observer.observe(document.body, { childList: true, subtree: true });
     }
