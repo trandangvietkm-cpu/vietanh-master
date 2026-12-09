@@ -6,6 +6,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  const isPwa = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  gtag('event', 'app_launch', { launch_mode: isPwa ? 'pwa_homescreen' : 'web_browser' });
 </script>
     
     <meta charset="UTF-8">
@@ -1674,7 +1676,7 @@
 
     <script>
   (function () {
-    const APP_VER = 'v32'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
+    const APP_VER = 'v33'; // Đổi cùng số với CACHE_NAME trong sw.js mỗi lần đẩy bản mới
     const scripts = [
       './data/data_registry.js',
       './data/stage_1.js',
