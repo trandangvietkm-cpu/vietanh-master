@@ -3313,7 +3313,10 @@ const masterPillHTML = !isAlreadyMastered ? `
             return;
         }
 
-        const en = document.getElementById('custom-vocab-en').value.trim();
+        const rawEnInput = document.getElementById('custom-vocab-en').value.trim();
+        const en = (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.cleanDisplayTerm === 'function')
+            ? (window.VA_LEMMA_RESOLVER.cleanDisplayTerm(rawEnInput) || rawEnInput)
+            : rawEnInput;
         const rawIpa = document.getElementById('custom-vocab-ipa')?.value.trim() || '';
         const vi = document.getElementById('custom-vocab-vi').value.trim();
         const level = document.getElementById('custom-vocab-level')?.value || 'A2';
