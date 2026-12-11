@@ -2056,7 +2056,7 @@
                             <span class="font-extrabold ${tone === 'amber' ? 'text-amber-700 bg-amber-50 border-amber-200/80' : 'text-indigo-700 bg-indigo-50 border-indigo-200/80'} px-2 py-0.5 rounded-lg border truncate">${escHtml(it.to || '')}</span>
                         </div>
                     `).join('')}
-                    ${opts.extraCount > 0 ? `<p class="text-[11px] text-slate-500 text-center pt-1 font-medium">...v? ${opts.extraCount} thẻ khác</p>` : ''}
+                    ${opts.extraCount > 0 ? `<p class="text-[11px] text-slate-500 text-center pt-1 font-medium">...và ${opts.extraCount} thẻ khác</p>` : ''}
                 </div>
             ` : '';
 
@@ -2105,7 +2105,7 @@
     }
     window.vaConfirmModal = showVaConfirmModal;
 
-   window.runVocabBankCleanupFromUI = function () {
+    window.runVocabBankCleanupFromUI = function () {
         if (!window.VA_STORAGE || !window.VA_STORAGE.vocab || typeof window.VA_STORAGE.vocab.auditAndCleanupBank !== 'function') {
             return;
         }
@@ -2118,22 +2118,25 @@
         const existingModal = document.getElementById('va-vocab-cleanup-modal');
         if (existingModal) existingModal.remove();
 
-        const count = preview.changes.length;
-        const rowsHTML = preview.changes.slice(0, 12).map(c => {
-            const targetText = c.type === 'merged_duplicate' ? c.into : c.to;
+        const changes = preview.changes;
+        const count = changes.length;
+
+        const rowsHTML = changes.map((c, i) => {
+            const cardId = String(c.id || `chg_${i}`);
+            const targetText = c.type === 'merged_duplicate' ? (c.into || c.to) : c.to;
             const badgeText = c.type === 'merged_duplicate' ? `Gộp → ${targetText}` : targetText;
             return `
-                <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/80 text-sm">
-                    <span class="font-extrabold text-slate-800 truncate">${escHtml(c.from)}</span>
-                    <i class="fa-solid fa-arrow-right text-slate-400 text-xs shrink-0"></i>
-                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-extrabold text-xs shrink-0">${escHtml(badgeText)}</span>
-                </div>
+                <label class="va-cleanup-row flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-amber-300 cursor-pointer select-none transition-all">
+                    <input type="checkbox" checked value="${escHtml(cardId)}"
+                        class="va-cleanup-chk w-4 h-4 rounded accent-amber-600 shrink-0 cursor-pointer" />
+                    <div class="flex-1 min-w-0 flex items-center justify-between gap-2 text-sm">
+                        <span class="font-extrabold text-slate-800 truncate">${escHtml(c.from)}</span>
+                        <i class="fa-solid fa-arrow-right text-slate-400 text-xs shrink-0"></i>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-extrabold text-xs shrink-0">${escHtml(badgeText)}</span>
+                    </div>
+                </label>
             `;
         }).join('');
-
-        const moreHTML = count > 12
-            ? `<p class="text-[11px] font-semibold text-slate-400 text-center pt-1">...và ${count - 12} thẻ khác</p>`
-            : '';
 
         const modal = document.createElement('div');
         modal.id = 'va-vocab-cleanup-modal';
@@ -2144,28 +2147,41 @@
 
         modal.innerHTML = `
             <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-fade-in">
-                <div class="px-5 py-4 text-white flex items-center gap-3"
+                <div class="px-5 py-4 text-white flex items-center justify-between gap-3"
                      style="background: linear-gradient(120deg, #f59e0b 0%, #ea580c 100%);">
-                    <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-broom text-sm"></i>
-                    </span>
-                    <h3 class="font-extrabold text-base sm:text-lg leading-snug">
-                        Chuẩn hóa ${count} thẻ trong Sổ tay?
-                    </h3>
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-broom text-sm"></i>
+                        </span>
+                        <h3 class="font-extrabold text-base sm:text-lg leading-snug truncate">
+                            Chuẩn hóa ${count} thẻ trong Sổ tay?
+                        </h3>
+                    </div>
+                    <button type="button" onclick="document.getElementById('va-vocab-cleanup-modal')?.remove()"
+                        class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 cursor-pointer" title="Đóng">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
                 </div>
 
-                <div class="p-5 space-y-4">
-                    <p class="text-sm font-semibold text-slate-700 leading-relaxed">
-                        Các thẻ biến thể hoặc viết hoa đầu câu dưới đây sẽ được đưa về dạng chuẩn:
-                    </p>
-
-                    <div class="max-h-56 overflow-y-auto space-y-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                        ${rowsHTML}
-                        ${moreHTML}
+                <div class="p-5 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-semibold text-slate-700 leading-snug">
+                            Tích chọn thẻ muốn chuẩn hóa (bỏ tích để giữ nguyên):
+                        </p>
+                        ${count > 1 ? `
+                            <button id="va-cleanup-toggle-all" type="button"
+                                class="shrink-0 text-[11px] font-extrabold text-amber-700 hover:underline cursor-pointer">
+                                Bỏ chọn hết
+                            </button>
+                        ` : ''}
                     </div>
 
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
-                        Hệ thống tự giữ Hộp SRS cao nhất, đồng bộ IPA chuẩn và giữ nguyên câu tự đặt của bạn.
+                    <div class="max-h-60 overflow-y-auto space-y-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        ${rowsHTML}
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                        Hệ thống tự giữ Hộp SRS cao nhất, đồng bộ IPA chuẩn và giữ nguyên câu tự đặt của bạn. Thẻ bị bỏ tích sẽ được giữ nguyên và không nhắc lại.
                     </div>
 
                     <div class="flex items-center justify-end gap-2.5 pt-1">
@@ -2175,7 +2191,7 @@
                         </button>
                         <button id="va-vocab-cleanup-confirm-btn" type="button"
                             class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-amber-600 hover:bg-amber-700 shadow-sm transition-all cursor-pointer">
-                            Dọn &amp; Gộp ngay
+                            Dọn &amp; Gộp (${count} thẻ)
                         </button>
                     </div>
                 </div>
@@ -2184,13 +2200,56 @@
 
         document.body.appendChild(modal);
 
-        document.getElementById('va-vocab-cleanup-confirm-btn')?.addEventListener('click', () => {
+        const checkboxes = Array.from(modal.querySelectorAll('.va-cleanup-chk'));
+        const confirmBtn = document.getElementById('va-vocab-cleanup-confirm-btn');
+        const toggleAllBtn = document.getElementById('va-cleanup-toggle-all');
+
+        const syncSelectionUI = () => {
+            const checkedCount = checkboxes.filter(cb => cb.checked).length;
+            checkboxes.forEach(cb => {
+                const row = cb.closest('.va-cleanup-row');
+                if (row) row.classList.toggle('opacity-55', !cb.checked);
+            });
+            if (toggleAllBtn) {
+                toggleAllBtn.textContent = checkedCount === checkboxes.length ? 'Bỏ chọn hết' : 'Chọn tất cả';
+            }
+            if (confirmBtn) {
+                if (checkedCount === 0) {
+                    confirmBtn.textContent = 'Giữ nguyên & Ẩn nhắc nhở';
+                    confirmBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-slate-600 hover:bg-slate-700 shadow-sm transition-all cursor-pointer';
+                } else {
+                    confirmBtn.textContent = `Dọn & Gộp (${checkedCount} thẻ)`;
+                    confirmBtn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-amber-600 hover:bg-amber-700 shadow-sm transition-all cursor-pointer';
+                }
+            }
+        };
+
+        checkboxes.forEach(cb => cb.addEventListener('change', syncSelectionUI));
+        toggleAllBtn?.addEventListener('click', () => {
+            const allChecked = checkboxes.every(cb => cb.checked);
+            checkboxes.forEach(cb => { cb.checked = !allChecked; });
+            syncSelectionUI();
+        });
+
+        confirmBtn?.addEventListener('click', () => {
+            const selectedIds = checkboxes.filter(cb => cb.checked).map(cb => cb.value);
+            const skipUnselectedIds = checkboxes.filter(cb => !cb.checked).map(cb => cb.value);
             modal.remove();
-            const applied = window.VA_STORAGE.vocab.auditAndCleanupBank(false);
+
+            const applied = window.VA_STORAGE.vocab.auditAndCleanupBank(false, {
+                selectedIds,
+                skipUnselectedIds
+            });
             updateCombinedNotebookBadge();
             renderVocabSection();
             if (typeof showToast === 'function') {
-                showToast(`✅ Đã chuẩn hóa ${applied.normalizedCount} thẻ & gộp ${applied.mergedCount} thẻ trùng!`, 'success');
+                if (selectedIds.length === 0) {
+                    showToast(`👍 Đã giữ nguyên ${skipUnselectedIds.length} thẻ và ẩn nhắc nhở chuẩn hóa.`, 'info');
+                } else if (skipUnselectedIds.length > 0) {
+                    showToast(`✅ Đã chuẩn hóa/gộp ${applied.normalizedCount + applied.mergedCount} thẻ & giữ nguyên ${skipUnselectedIds.length} thẻ!`, 'success');
+                } else {
+                    showToast(`✅ Đã chuẩn hóa ${applied.normalizedCount} thẻ & gộp ${applied.mergedCount} thẻ trùng!`, 'success');
+                }
             }
         });
     };
@@ -2732,15 +2791,25 @@ const masterPillHTML = !isAlreadyMastered ? `
                                     <h3 class="text-lg sm:text-xl font-extrabold text-indigo-950 leading-snug">${escHtml(item.en)}</h3>
                                     ${item.ipa ? `<p class="font-mono text-xs text-indigo-500 mt-0.5">${escHtml(item.ipa)}</p>` : ''}
                                     <p class="text-sm font-bold text-emerald-700 mt-1">${escHtml(item.vi)}</p>
-                                    ${Array.isArray(item.linkedForms) && item.linkedForms.length > 0 ? `
-                                        <div class="flex flex-wrap items-center gap-1 mt-1.5">
-                                            ${item.linkedForms.slice(0, 3).map(lf => {
-                                                const fTxt = typeof lf === 'string' ? lf : (lf && lf.form) || '';
-                                                const fIpa = (lf && lf.ipa) ? ` <span class="font-mono text-indigo-500">${escHtml(lf.ipa)}</span>` : '';
-                                                return fTxt ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 text-[10px] font-bold text-slate-600">Biến thể: ${escHtml(fTxt)}${fIpa}</span>` : '';
-                                            }).join('')}
-                                        </div>
-                                    ` : ''}
+                                    ${(() => {
+                                        const enLow = String(item.en || '').trim().toLowerCase();
+                                        const validForms = Array.isArray(item.linkedForms)
+                                            ? item.linkedForms.filter(lf => {
+                                                const fTxt = String(typeof lf === 'string' ? lf : (lf && lf.form) || '').trim();
+                                                return fTxt && fTxt.toLowerCase() !== enLow;
+                                            }).slice(0, 3)
+                                            : [];
+                                        if (validForms.length === 0) return '';
+                                        return `
+                                            <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                                                ${validForms.map(lf => {
+                                                    const fTxt = typeof lf === 'string' ? lf : (lf && lf.form) || '';
+                                                    const fIpa = (lf && lf.ipa) ? `<span class="font-mono text-indigo-500">${escHtml(lf.ipa)}</span>` : '';
+                                                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 text-[10px] font-bold text-slate-600"><span>Biến thể: ${escHtml(fTxt)}</span>${fIpa}</span>`;
+                                                }).join('')}
+                                            </div>
+                                        `;
+                                    })()}
                                 </div>
 
                                 ${item.exampleEn ? `
@@ -3405,9 +3474,15 @@ const masterPillHTML = !isAlreadyMastered ? `
                     }
                     return;
                 }
-                const ok = confirm(
-                    `Từ "${existingDup.en}" đã có sẵn từ hệ thống (7 trường gốc được khóa).\n\nBạn có muốn bổ sung "Câu tiếng Anh của tôi" / "Mẹo ghi chú" vào thẻ cũ (vẫn giữ nguyên tiến độ ôn tập) không?`
-                );
+                const ok = await showVaConfirmModal({
+                    tone: 'indigo',
+                    icon: 'fa-bookmark',
+                    title: `Từ "${existingDup.en}" đã có sẵn`,
+                    message: `Thẻ "${existingDup.en}" thuộc hệ thống (7 trường gốc được khóa). Bạn có muốn bổ sung "Câu tiếng Anh của tôi" / "Mẹo ghi chú" vào thẻ cũ không?`,
+                    note: 'Tiến độ ôn tập SRS hiện tại của thẻ sẽ được giữ nguyên.',
+                    confirmText: 'Bổ sung vào thẻ cũ',
+                    cancelText: 'Hủy'
+                });
                 if (!ok) return;
 
                 const updatedSystemItem = {
@@ -3427,9 +3502,15 @@ const masterPillHTML = !isAlreadyMastered ? `
                 return;
             }
 
-            const ok = confirm(
-                `Từ tự thêm "${en}" đã có sẵn trong Sổ tay.\n\nBạn có muốn cập nhật thông tin mới vào thẻ cũ (vẫn giữ nguyên tiến độ ôn tập) không?`
-            );
+            const ok = await showVaConfirmModal({
+                tone: 'indigo',
+                icon: 'fa-pen-to-square',
+                title: `Từ "${existingDup.en}" đã có sẵn`,
+                message: `Từ tự thêm "${existingDup.en}" đã tồn tại trong Sổ tay. Bạn có muốn cập nhật thông tin mới vào thẻ cũ không?`,
+                note: 'Tiến độ ôn tập SRS hiện tại của thẻ sẽ được giữ nguyên.',
+                confirmText: 'Cập nhật thẻ cũ',
+                cancelText: 'Hủy'
+            });
             if (!ok) return;
 
             saveLearnedViMeaningCache(en, vi);
@@ -3631,22 +3712,25 @@ const masterPillHTML = !isAlreadyMastered ? `
         const targetWord = (resolvedClick && resolvedClick.autoNormalizeOnSave) ? resolvedClick.canonical : cleanWord;
 
         const list = getVocabBank();
-        const existing = list.find(item => (item.en || '').toLowerCase() === cleanWord.toLowerCase());
+        const matchObj = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.findMatch === 'function')
+            ? window.VA_STORAGE.vocab.findMatch(targetWord)
+            : { card: list.find(item => (item.en || '').toLowerCase() === targetWord.toLowerCase() || (item.en || '').toLowerCase() === cleanWord.toLowerCase()) };
+        const existing = matchObj && matchObj.card;
         if (existing) {
             if (typeof showToast === 'function') {
-                showToast(`Từ "${cleanWord}" đã có trong Sổ tay! Bạn có thể xem hoặc chỉnh sửa tại đây.`, 'info');
+                showToast(`Từ "${existing.en}" đã có trong Sổ tay! Bạn có thể xem hoặc chỉnh sửa tại đây.`, 'info');
             }
             window.openQuickAddVocabModal(existing.id);
             return;
         }
 
         const currentQ = (typeof getActiveQuestionObject === 'function') ? getActiveQuestionObject() : null;
-        const dictEntry = lookupCoreDictionary(cleanWord);
-        const pickedEx = pickMatchedExampleForWord(cleanWord, currentQ, dictEntry);
+        const dictEntry = lookupCoreDictionary(targetWord) || lookupCoreDictionary(cleanWord);
+        const pickedEx = pickMatchedExampleForWord(cleanWord, currentQ, dictEntry, targetWord);
         const exampleEn = pickedEx.exampleEn;
         const exampleVi = pickedEx.exampleVi;
         const level = currentQ && typeof normalizeCEFRLevel === 'function' ? normalizeCEFRLevel(currentQ.level) : 'A2';
-        const exactVi = lookupOfflineVietnameseMeaning(cleanWord);
+        const exactVi = lookupOfflineVietnameseMeaning(targetWord) || lookupOfflineVietnameseMeaning(cleanWord);
 
         window.openQuickAddVocabModal(null);
 
@@ -3664,7 +3748,7 @@ const masterPillHTML = !isAlreadyMastered ? `
         }
 
         if (enInput) enInput.value = targetWord;
-        if (ipaInput) ipaInput.value = getPhraseIPA(cleanWord);
+        if (ipaInput) ipaInput.value = getPhraseIPA(targetWord);
         if (viInput) {
             viInput.value = exactVi || 'Đang tra nghĩa chuẩn...';
             viInput.dataset.autoFilled = '1';

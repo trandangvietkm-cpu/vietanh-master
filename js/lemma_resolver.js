@@ -481,15 +481,21 @@
             };
         }
 
+        // Nhóm động từ nguyên mẫu độc lập đồng âm với V2/V3 của động từ khác
+        // (VD: lay [v: đặt, để, đẻ trứng] vs V2 của lie [nằm]; ground, wound, bore, saw, found)
+        const HOMOGRAPH_BASE_VERBS = new Set(['lay', 'ground', 'wound', 'bore', 'saw', 'found']);
+
         // 2. Động từ bất quy tắc (meant -> mean, bought -> buy, went -> go...)
         const irrVerb = (data.IRREGULAR_VERBS || {})[lower];
         if (irrVerb) {
             const lemmaDisplay = formatDisplayForLemma(irrVerb.lemma);
             const lemmaEntry = dict[irrVerb.lemma] || null;
             const exactEntry = dict[lower] || null;
-            // Nếu từ vừa là V2/V3 vừa là mục từ tách nghĩa đã có sẵn trong Từ điển lõi (VD: left [adj], lost [adj], thought [n])
-            // và không ép pos='v' -> giữ độc lập mặc định, vẫn đính kèm thông tin liên kết động từ gốc
-            const isStandaloneLex = sets.lexicalized.has(lower) && Boolean(exactEntry) && posHint !== 'v';
+            // Nhóm động từ nguyên mẫu đồng âm có mục từ riêng trong Từ điển lõi 3K (như "lay" = đặt/để)
+            // -> luôn giữ độc lập kể cả khi posHint === 'v' (chỉ đính kèm relatedLemma để tham khảo).
+            // Các từ tách nghĩa khác (left [adj], lost [adj], thought [n]) -> giữ độc lập nếu không ép pos='v'.
+            const isHomographHeadword = HOMOGRAPH_BASE_VERBS.has(lower) && Boolean(exactEntry);
+            const isStandaloneLex = isHomographHeadword || (sets.lexicalized.has(lower) && Boolean(exactEntry) && posHint !== 'v');
             if (isStandaloneLex) {
                 return {
                     raw,

@@ -378,19 +378,19 @@ input, textarea, [contenteditable="true"] {
 }
 /* ==================== VÁ TƯƠNG PHẢN CHẾ ĐỘ TỐI (DARK MODE PATCH) ==================== */
 
-/* 1. Khung gradient nền sáng (như hộp Giải thích chi tiết từ Gemini AI) */
+/* 1. Khung gradient nền sáng (như hộp Giải thích chi tiết từ Gemini AI — tránh khớp nhầm from-*-500!) */
 html.va-dark [class*="bg-gradient-"][class*="from-white"],
 html.va-dark [class*="bg-gradient-"][class*="via-white"],
 html.va-dark [class*="bg-gradient-"][class*="to-white"],
-html.va-dark [class*="bg-gradient-"][class*="from-indigo-50"],
-html.va-dark [class*="bg-gradient-"][class*="from-purple-50"],
-html.va-dark [class*="bg-gradient-"][class*="from-violet-50"],
-html.va-dark [class*="bg-gradient-"][class*="from-sky-50"],
-html.va-dark [class*="bg-gradient-"][class*="from-blue-50"],
-html.va-dark [class*="bg-gradient-"][class*="from-slate-50"],
-html.va-dark [class*="bg-gradient-"][class*="from-emerald-50"],
-html.va-dark [class*="bg-gradient-"][class*="from-amber-50"],
-html.va-dark [class*="bg-gradient-"][class*="from-rose-50"] {
+html.va-dark [class*="bg-gradient-"].from-indigo-50, html.va-dark [class*="bg-gradient-"][class*="from-indigo-50/"],
+html.va-dark [class*="bg-gradient-"].from-purple-50, html.va-dark [class*="bg-gradient-"][class*="from-purple-50/"],
+html.va-dark [class*="bg-gradient-"].from-violet-50, html.va-dark [class*="bg-gradient-"][class*="from-violet-50/"],
+html.va-dark [class*="bg-gradient-"].from-sky-50, html.va-dark [class*="bg-gradient-"][class*="from-sky-50/"],
+html.va-dark [class*="bg-gradient-"].from-blue-50, html.va-dark [class*="bg-gradient-"][class*="from-blue-50/"],
+html.va-dark [class*="bg-gradient-"].from-slate-50, html.va-dark [class*="bg-gradient-"][class*="from-slate-50/"],
+html.va-dark [class*="bg-gradient-"].from-emerald-50, html.va-dark [class*="bg-gradient-"][class*="from-emerald-50/"],
+html.va-dark [class*="bg-gradient-"].from-amber-50, html.va-dark [class*="bg-gradient-"][class*="from-amber-50/"],
+html.va-dark [class*="bg-gradient-"].from-rose-50, html.va-dark [class*="bg-gradient-"][class*="from-rose-50/"] {
     background-image: none !important;
     background-color: var(--va-card) !important;
     border-color: var(--va-border) !important;
@@ -457,74 +457,101 @@ html.va-dark [class^="text-fuchsia-700"], html.va-dark [class*=" text-fuchsia-70
     color: #f0abfc !important;
 }
 
-/* 3. Khử nền sáng bị sót ở các nút lọc lỗi, ô Phụ âm IPA & khung ghi chú */
+/* 3. Khử nền sáng bị sót ở các nút lọc lỗi, ô Phụ âm IPA & khung ghi chú (KHÔNG đè nhầm các màu đậm -500!) */
 html.va-dark [class^="bg-white/70"], html.va-dark [class*=" bg-white/70"],
 html.va-dark [class^="bg-white/80"], html.va-dark [class*=" bg-white/80"],
 html.va-dark [class^="bg-white/90"], html.va-dark [class*=" bg-white/90"],
 html.va-dark [class^="bg-white/95"], html.va-dark [class*=" bg-white/95"],
-html.va-dark [class^="bg-slate-100"], html.va-dark [class*=" bg-slate-100"],
-html.va-dark [class^="bg-slate-200"], html.va-dark [class*=" bg-slate-200"],
-html.va-dark [class^="bg-gray-50"], html.va-dark [class*=" bg-gray-50"],
-html.va-dark [class^="bg-gray-100"], html.va-dark [class*=" bg-gray-100"],
-html.va-dark [class^="bg-gray-200"], html.va-dark [class*=" bg-gray-200"],
-html.va-dark [class^="bg-zinc-50"], html.va-dark [class*=" bg-zinc-50"],
-html.va-dark [class^="bg-zinc-100"], html.va-dark [class*=" bg-zinc-100"],
-html.va-dark [class^="bg-stone-50"], html.va-dark [class*=" bg-stone-50"] {
+html.va-dark .bg-slate-100, html.va-dark [class^="bg-slate-100/"], html.va-dark [class*=" bg-slate-100/"],
+html.va-dark .bg-slate-200, html.va-dark [class^="bg-slate-200/"], html.va-dark [class*=" bg-slate-200/"],
+html.va-dark .bg-gray-50, html.va-dark [class^="bg-gray-50/"], html.va-dark [class*=" bg-gray-50/"],
+html.va-dark .bg-gray-100, html.va-dark [class^="bg-gray-100/"], html.va-dark [class*=" bg-gray-100/"],
+html.va-dark .bg-gray-200, html.va-dark [class^="bg-gray-200/"], html.va-dark [class*=" bg-gray-200/"],
+html.va-dark .bg-zinc-50, html.va-dark [class^="bg-zinc-50/"], html.va-dark [class*=" bg-zinc-50/"],
+html.va-dark .bg-zinc-100, html.va-dark [class^="bg-zinc-100/"], html.va-dark [class*=" bg-zinc-100/"],
+html.va-dark .bg-stone-50, html.va-dark [class^="bg-stone-50/"], html.va-dark [class*=" bg-stone-50/"] {
     background-color: var(--va-inner) !important;
     border-color: var(--va-border) !important;
 }
 
-/* Các nền pastel nhạt (-50 / -100, gồm cả bản có độ mờ /70, /80) */
-html.va-dark [class^="bg-sky-50"], html.va-dark [class*=" bg-sky-50"],
-html.va-dark [class^="bg-sky-100"], html.va-dark [class*=" bg-sky-100"],
-html.va-dark [class^="bg-blue-50"], html.va-dark [class*=" bg-blue-50"],
-html.va-dark [class^="bg-blue-100"], html.va-dark [class*=" bg-blue-100"],
-html.va-dark [class^="bg-cyan-50"], html.va-dark [class*=" bg-cyan-50"],
-html.va-dark [class^="bg-cyan-100"], html.va-dark [class*=" bg-cyan-100"] {
+/* Chống hover nền trắng gắt trên Dark Mode & iOS Safari sticky hover (như tab Gợi ý 3 mức) */
+html.va-dark .hover\:bg-white\/70:hover,
+html.va-dark .hover\:bg-white\/80:hover,
+html.va-dark .hover\:bg-white:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Các nền pastel nhạt (-50 / -100, gồm cả bản có độ mờ /70, /80 — không bao giờ khớp nhầm -500!) */
+html.va-dark .bg-sky-50, html.va-dark [class^="bg-sky-50/"], html.va-dark [class*=" bg-sky-50/"],
+html.va-dark .bg-sky-100, html.va-dark [class^="bg-sky-100/"], html.va-dark [class*=" bg-sky-100/"],
+html.va-dark .bg-blue-50, html.va-dark [class^="bg-blue-50/"], html.va-dark [class*=" bg-blue-50/"],
+html.va-dark .bg-blue-100, html.va-dark [class^="bg-blue-100/"], html.va-dark [class*=" bg-blue-100/"],
+html.va-dark .bg-cyan-50, html.va-dark [class^="bg-cyan-50/"], html.va-dark [class*=" bg-cyan-50/"],
+html.va-dark .bg-cyan-100, html.va-dark [class^="bg-cyan-100/"], html.va-dark [class*=" bg-cyan-100/"] {
     background-color: rgba(56, 189, 248, 0.14) !important;
     border-color: rgba(56, 189, 248, 0.28) !important;
 }
 
-html.va-dark [class^="bg-amber-50"], html.va-dark [class*=" bg-amber-50"],
-html.va-dark [class^="bg-amber-100"], html.va-dark [class*=" bg-amber-100"],
-html.va-dark [class^="bg-orange-50"], html.va-dark [class*=" bg-orange-50"],
-html.va-dark [class^="bg-orange-100"], html.va-dark [class*=" bg-orange-100"],
-html.va-dark [class^="bg-yellow-50"], html.va-dark [class*=" bg-yellow-50"],
-html.va-dark [class^="bg-yellow-100"], html.va-dark [class*=" bg-yellow-100"] {
+html.va-dark .bg-amber-50, html.va-dark [class^="bg-amber-50/"], html.va-dark [class*=" bg-amber-50/"],
+html.va-dark .bg-amber-100, html.va-dark [class^="bg-amber-100/"], html.va-dark [class*=" bg-amber-100/"],
+html.va-dark .bg-orange-50, html.va-dark [class^="bg-orange-50/"], html.va-dark [class*=" bg-orange-50/"],
+html.va-dark .bg-orange-100, html.va-dark [class^="bg-orange-100/"], html.va-dark [class*=" bg-orange-100/"],
+html.va-dark .bg-yellow-50, html.va-dark [class^="bg-yellow-50/"], html.va-dark [class*=" bg-yellow-50/"],
+html.va-dark .bg-yellow-100, html.va-dark [class^="bg-yellow-100/"], html.va-dark [class*=" bg-yellow-100/"] {
     background-color: rgba(245, 158, 11, 0.14) !important;
     border-color: rgba(245, 158, 11, 0.28) !important;
 }
 
-html.va-dark [class^="bg-indigo-50"], html.va-dark [class*=" bg-indigo-50"],
-html.va-dark [class^="bg-indigo-100"], html.va-dark [class*=" bg-indigo-100"],
-html.va-dark [class^="bg-violet-50"], html.va-dark [class*=" bg-violet-50"],
-html.va-dark [class^="bg-violet-100"], html.va-dark [class*=" bg-violet-100"],
-html.va-dark [class^="bg-purple-50"], html.va-dark [class*=" bg-purple-50"],
-html.va-dark [class^="bg-purple-100"], html.va-dark [class*=" bg-purple-100"] {
+html.va-dark .bg-indigo-50, html.va-dark [class^="bg-indigo-50/"], html.va-dark [class*=" bg-indigo-50/"],
+html.va-dark .bg-indigo-100, html.va-dark [class^="bg-indigo-100/"], html.va-dark [class*=" bg-indigo-100/"],
+html.va-dark .bg-violet-50, html.va-dark [class^="bg-violet-50/"], html.va-dark [class*=" bg-violet-50/"],
+html.va-dark .bg-violet-100, html.va-dark [class^="bg-violet-100/"], html.va-dark [class*=" bg-violet-100/"],
+html.va-dark .bg-purple-50, html.va-dark [class^="bg-purple-50/"], html.va-dark [class*=" bg-purple-50/"],
+html.va-dark .bg-purple-100, html.va-dark [class^="bg-purple-100/"], html.va-dark [class*=" bg-purple-100/"] {
     background-color: rgba(99, 102, 241, 0.16) !important;
     border-color: rgba(129, 140, 248, 0.30) !important;
 }
 
-html.va-dark [class^="bg-rose-50"], html.va-dark [class*=" bg-rose-50"],
-html.va-dark [class^="bg-rose-100"], html.va-dark [class*=" bg-rose-100"],
-html.va-dark [class^="bg-red-50"], html.va-dark [class*=" bg-red-50"],
-html.va-dark [class^="bg-red-100"], html.va-dark [class*=" bg-red-100"],
-html.va-dark [class^="bg-pink-50"], html.va-dark [class*=" bg-pink-50"],
-html.va-dark [class^="bg-pink-100"], html.va-dark [class*=" bg-pink-100"],
-html.va-dark [class^="bg-fuchsia-50"], html.va-dark [class*=" bg-fuchsia-50"],
-html.va-dark [class^="bg-fuchsia-100"], html.va-dark [class*=" bg-fuchsia-100"] {
+html.va-dark .bg-rose-50, html.va-dark [class^="bg-rose-50/"], html.va-dark [class*=" bg-rose-50/"],
+html.va-dark .bg-rose-100, html.va-dark [class^="bg-rose-100/"], html.va-dark [class*=" bg-rose-100/"],
+html.va-dark .bg-red-50, html.va-dark [class^="bg-red-50/"], html.va-dark [class*=" bg-red-50/"],
+html.va-dark .bg-red-100, html.va-dark [class^="bg-red-100/"], html.va-dark [class*=" bg-red-100/"],
+html.va-dark .bg-pink-50, html.va-dark [class^="bg-pink-50/"], html.va-dark [class*=" bg-pink-50/"],
+html.va-dark .bg-pink-100, html.va-dark [class^="bg-pink-100/"], html.va-dark [class*=" bg-pink-100/"],
+html.va-dark .bg-fuchsia-50, html.va-dark [class^="bg-fuchsia-50/"], html.va-dark [class*=" bg-fuchsia-50/"],
+html.va-dark .bg-fuchsia-100, html.va-dark [class^="bg-fuchsia-100/"], html.va-dark [class*=" bg-fuchsia-100/"] {
     background-color: rgba(244, 63, 94, 0.14) !important;
     border-color: rgba(251, 113, 133, 0.28) !important;
 }
 
-html.va-dark [class^="bg-emerald-50"], html.va-dark [class*=" bg-emerald-50"],
-html.va-dark [class^="bg-emerald-100"], html.va-dark [class*=" bg-emerald-100"],
-html.va-dark [class^="bg-teal-50"], html.va-dark [class*=" bg-teal-50"],
-html.va-dark [class^="bg-teal-100"], html.va-dark [class*=" bg-teal-100"],
-html.va-dark [class^="bg-green-50"], html.va-dark [class*=" bg-green-50"],
-html.va-dark [class^="bg-green-100"], html.va-dark [class*=" bg-green-100"] {
+html.va-dark .bg-emerald-50, html.va-dark [class^="bg-emerald-50/"], html.va-dark [class*=" bg-emerald-50/"],
+html.va-dark .bg-emerald-100, html.va-dark [class^="bg-emerald-100/"], html.va-dark [class*=" bg-emerald-100/"],
+html.va-dark .bg-teal-50, html.va-dark [class^="bg-teal-50/"], html.va-dark [class*=" bg-teal-50/"],
+html.va-dark .bg-teal-100, html.va-dark [class^="bg-teal-100/"], html.va-dark [class*=" bg-teal-100/"],
+html.va-dark .bg-green-50, html.va-dark [class^="bg-green-50/"], html.va-dark [class*=" bg-green-50/"],
+html.va-dark .bg-green-100, html.va-dark [class^="bg-green-100/"], html.va-dark [class*=" bg-green-100/"] {
     background-color: rgba(16, 185, 129, 0.14) !important;
     border-color: rgba(52, 211, 153, 0.28) !important;
+}
+
+/* Đảm bảo 3 tab Gợi ý (Từ vựng / Ngữ pháp / Tạo câu) hiển thị đúng tab đang chọn ở Dark Mode */
+html.va-dark #hints-popup-modal #hint-btn-1.bg-amber-500 {
+    background-color: #d97706 !important;
+    color: #ffffff !important;
+}
+html.va-dark #hints-popup-modal #hint-btn-2.bg-blue-600 {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+}
+html.va-dark #hints-popup-modal #hint-btn-3.bg-purple-600 {
+    background-color: #7c3aed !important;
+    color: #ffffff !important;
+}
+html.va-dark #hints-popup-modal #hint-btn-1.bg-amber-500 > span:first-child,
+html.va-dark #hints-popup-modal #hint-btn-2.bg-blue-600 > span:first-child,
+html.va-dark #hints-popup-modal #hint-btn-3.bg-purple-600 > span:first-child {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
 }
 /* ==================== THẺ SỔ TAY 2 MẶT XOAY 3D ==================== */
 .va-card-3d-wrap {

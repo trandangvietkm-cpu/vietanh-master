@@ -151,13 +151,29 @@
             }
         }
 
-        function mergeLinkedForms(existingForms, newFormObj) {
-            const list = Array.isArray(existingForms) ? existingForms.slice() : [];
+        function sanitizeLinkedForms(existingForms, primaryEn = '') {
+            const primLow = String(primaryEn || '').trim().toLowerCase();
+            const list = Array.isArray(existingForms) ? existingForms : [];
+            const seen = new Set();
+            const clean = [];
+            for (const f of list) {
+                const fStr = String((f && typeof f === 'object' ? f.form : f) || '').trim();
+                const fLow = fStr.toLowerCase();
+                if (!fLow || (primLow && fLow === primLow) || seen.has(fLow)) continue;
+                seen.add(fLow);
+                clean.push(typeof f === 'object' ? { ...f, form: fStr } : { form: fStr, type: 'inflected', ipa: '' });
+            }
+            return clean;
+        }
+
+        function mergeLinkedForms(existingForms, newFormObj, primaryEn = '') {
+            const list = sanitizeLinkedForms(existingForms, primaryEn);
             if (!newFormObj || !newFormObj.form) return list;
             const target = String(newFormObj.form).trim().toLowerCase();
-            if (!target) return list;
+            const primLow = String(primaryEn || '').trim().toLowerCase();
+            if (!target || (primLow && target === primLow)) return list;
             if (!list.some(f => String(f && (f.form || f) || '').trim().toLowerCase() === target)) {
-                list.push(newFormObj);
+                list.push({ ...newFormObj, form: String(newFormObj.form).trim() });
             }
             return list;
         }
@@ -294,7 +310,7 @@
 
                     if (newLinkedForm) {
                         const beforeLen = Array.isArray(existing.linkedForms) ? existing.linkedForms.length : 0;
-                        existing.linkedForms = mergeLinkedForms(existing.linkedForms, newLinkedForm);
+                        existing.linkedForms = mergeLinkedForms(existing.linkedForms, newLinkedForm, existing.en || finalEn);
                         if (existing.linkedForms.length > beforeLen) changed = true;
                     }
                     if (!existing.lemma && finalLemma) {
@@ -393,93 +409,239 @@
                 };
             },
             /**
-             * Quét và dọn dẹp dữ liệu Sổ tay cũ (chuẩn hóa Meant -> mean/meant, managers -> manager, gộp trùng bảo toàn SRS cao nhất).
-             * @param {boolean} dryRun true = chỉ báo cáo trước, false = áp dụng ghi đè
+             * Đánh dấu bỏ qua chuẩn hóa vĩnh viễn cho các thẻ người dùng muốn giữ nguyên.
              */
-            auditAndCleanupBank(dryRun = true) {
+            markSkipNormalize(cardIds = []) {
+                const idSet = new Set(Array.isArray(cardIds) ? cardIds.map(String) : [String(cardIds || '')]);
+                if (idSet.size === 0) return 0;
                 const bank = this.getAll();
-                const byKey = new Map();
-                const changes = [];
-                const cleanedList = [];
+                let count = 0;
+                const updated = bank.map(card => {
+                    if (!card || !idSet.has(String(card.id))) return card;
+                    count++;
+                    return {
+                        ...card,
+                        skipNormalize: true,
+                        linkedForms: sanitizeLinkedForms(card.linkedForms, card.en)
+                    };
+                });
+                if (count > 0) {
+                    this.saveAll(updated);
+                }
+                return count;
+            },
+            /**
+             * Quét và dọn dẹp dữ liệu Sổ tay cũ (chuẩn hóa Meant -> mean, coworkers -> coworker, gộp trùng bảo toàn SRS cao nhất).
+             * - Hai lượt duyệt: luôn ưu tiên giữ thẻ nguyên mẫu thật (VD: "lie", "manager") làm thẻ gốc chính, không bao giờ báo ngược "lie -> Gộp -> lie".
+             * - Hỗ trợ chọn từng thẻ qua options: { selectedIds?: string[], skipUnselectedIds?: string[] }
+             * - Tự bỏ qua các thẻ đã gắn cờ card.skipNormalize === true và lọc sạch linkedForms tự trỏ chính mình.
+             */
+            auditAndCleanupBank(dryRun = true, options = null) {
+                const bank = this.getAll();
+                const hasSelectedFilter = Boolean(options && Array.isArray(options.selectedIds));
+                const selectedSet = hasSelectedFilter ? new Set(options.selectedIds.map(String)) : null;
+                const skipSet = (options && Array.isArray(options.skipUnselectedIds))
+                    ? new Set(options.skipUnselectedIds.map(String))
+                    : new Set();
 
-                for (const card of bank) {
-                    if (!card || !card.en) continue;
+                // Bước 1: Phân tích từng thẻ (bảo vệ thẻ đã được người dùng đánh dấu skipNormalize)
+                const analyzed = bank.map((card, idx) => {
+                    if (!card || !card.en) return null;
+                    const cardId = String(card.id || `idx_${idx}`);
                     const rawEn = String(card.en).trim();
+                    const isSkipped = Boolean(card.skipNormalize) || (!dryRun && skipSet.has(cardId));
+
+                    if (isSkipped) {
+                        return {
+                            idx,
+                            cardId,
+                            card,
+                            rawEn,
+                            resolved: null,
+                            targetEn: rawEn,
+                            targetKey: rawEn.toLowerCase(),
+                            renamed: false,
+                            isSkipped: true,
+                            isAlreadyCanonical: true
+                        };
+                    }
+
                     const resolved = resolveTermSafe(rawEn, { pos: card.pos || '' });
                     const shouldNormalize = resolved.autoNormalizeOnSave || resolved.recommendMergeToLemma;
                     const targetEn = shouldNormalize ? resolved.canonical : resolved.cleaned;
                     const targetKey = targetEn.toLowerCase();
-                    const dictTarget = resolved.lemmaDictEntry || resolved.dictEntry || null;
                     const renamed = targetEn !== rawEn;
 
-                    if (byKey.has(targetKey)) {
-                        const primary = byKey.get(targetKey);
-                        // Bảo toàn chỉ số SRS tốt nhất
-                        primary.reviewStage = Math.max(Number(primary.reviewStage) || 0, Number(card.reviewStage) || 0);
-                        primary.mastered = Boolean(primary.mastered || card.mastered);
-                        primary.foreverMastered = Boolean(primary.foreverMastered || card.foreverMastered);
-                        primary.starred = Boolean(primary.starred || card.starred);
-                        if (!primary.userExampleEn && card.userExampleEn) {
-                            primary.userExampleEn = card.userExampleEn;
-                            primary.userExampleVi = card.userExampleVi || primary.userExampleVi || '';
-                        }
-                        if (!primary.exampleEn && card.exampleEn) {
-                            primary.exampleEn = card.exampleEn;
-                            primary.exampleVi = card.exampleVi || primary.exampleVi || '';
-                        }
-                        if (rawEn.toLowerCase() !== targetKey) {
-                            primary.linkedForms = mergeLinkedForms(primary.linkedForms, {
-                                form: resolved.cleaned,
-                                type: resolved.formType || 'inflected',
-                                ipa: resolved.formIpa || ''
-                            });
-                        }
-                        changes.push({ type: 'merged_duplicate', from: rawEn, into: targetEn });
+                    return {
+                        idx,
+                        cardId,
+                        card,
+                        rawEn,
+                        resolved,
+                        targetEn,
+                        targetKey,
+                        renamed,
+                        isSkipped: false,
+                        isAlreadyCanonical: !renamed
+                    };
+                }).filter(Boolean);
+
+                // Bước 2: Tìm chủ sở hữu gốc (ưu tiên tuyệt đối thẻ đã ở dạng nguyên mẫu chuẩn trước thẻ biến thể)
+                const primaryByKey = new Map();
+                for (const item of analyzed) {
+                    if (item.isAlreadyCanonical && !primaryByKey.has(item.targetKey)) {
+                        primaryByKey.set(item.targetKey, item.cardId);
+                    }
+                }
+                for (const item of analyzed) {
+                    if (!primaryByKey.has(item.targetKey)) {
+                        primaryByKey.set(item.targetKey, item.cardId);
+                    }
+                }
+
+                // Bước 3: Chạy hợp nhất / chuẩn hóa bảo toàn thứ tự hiển thị
+                const primaryObjByKey = new Map();
+                const changes = [];
+                const cleanedList = [];
+                let anySelfLinkedCleaned = false;
+
+                // Khởi tạo trước tất cả các thẻ chủ sở hữu gốc (primary)
+                for (const item of analyzed) {
+                    if (primaryByKey.get(item.targetKey) !== item.cardId) continue;
+
+                    const origLinkedLen = Array.isArray(item.card.linkedForms) ? item.card.linkedForms.length : 0;
+                    const cleanLinked = sanitizeLinkedForms(item.card.linkedForms, item.card.en);
+                    if (cleanLinked.length !== origLinkedLen) anySelfLinkedCleaned = true;
+
+                    // Nếu người dùng bỏ chọn thẻ này (hoặc không nằm trong selectedSet) -> giữ nguyên thẻ gốc
+                    const allowApply = !hasSelectedFilter || selectedSet.has(item.cardId);
+                    const shouldMarkSkip = !dryRun && skipSet.has(item.cardId);
+
+                    if (item.isSkipped || !item.renamed || !allowApply) {
+                        const kept = {
+                            ...item.card,
+                            linkedForms: cleanLinked,
+                            ...(shouldMarkSkip ? { skipNormalize: true } : {})
+                        };
+                        primaryObjByKey.set(item.targetKey, kept);
+                        cleanedList.push({ order: item.idx, card: kept });
                         continue;
                     }
 
+                    // Thẻ primary này bản thân nó cần đổi tên (VD: coworkers -> coworker, Lay -> lay)
+                    const dictTarget = item.resolved.lemmaDictEntry || item.resolved.dictEntry || null;
                     const updated = {
-                        ...card,
+                        ...item.card,
                         schemaVersion: 2,
-                        en: targetEn,
-                        lemma: resolved.lemma || targetEn,
-                        normalizedKey: targetKey,
-                        linkedForms: Array.isArray(card.linkedForms) ? card.linkedForms.slice() : []
+                        en: item.targetEn,
+                        lemma: item.resolved.lemma || item.targetEn,
+                        normalizedKey: item.targetKey,
+                        linkedForms: sanitizeLinkedForms(cleanLinked, item.targetEn)
                     };
 
-                    if (renamed) {
-                        if (targetEn.toLowerCase() !== resolved.cleaned.toLowerCase()) {
-                            updated.linkedForms = mergeLinkedForms(updated.linkedForms, {
-                                form: resolved.cleaned,
-                                type: resolved.formType || 'inflected',
-                                ipa: resolved.formIpa || ''
-                            });
-                            if (dictTarget) {
-                                if (dictTarget.ipa) updated.ipa = dictTarget.ipa;
-                                if (dictTarget.vi) updated.vi = dictTarget.vi;
-                                if (dictTarget.pos) updated.pos = dictTarget.pos;
-                            }
-                            if (resolved.inflections && !updated.inflections) {
-                                updated.inflections = resolved.inflections;
-                            }
+                    if (item.targetEn.toLowerCase() !== item.resolved.cleaned.toLowerCase()) {
+                        updated.linkedForms = mergeLinkedForms(updated.linkedForms, {
+                            form: item.resolved.cleaned,
+                            type: item.resolved.formType || 'inflected',
+                            ipa: item.resolved.formIpa || ''
+                        }, item.targetEn);
+                        if (dictTarget) {
+                            if (dictTarget.ipa) updated.ipa = dictTarget.ipa;
+                            if (dictTarget.vi) updated.vi = dictTarget.vi;
+                            if (dictTarget.pos) updated.pos = dictTarget.pos;
                         }
-                        changes.push({ type: 'normalized', from: rawEn, to: targetEn });
+                        if (item.resolved.inflections && !updated.inflections) {
+                            updated.inflections = item.resolved.inflections;
+                        }
                     }
 
-                    byKey.set(targetKey, updated);
-                    cleanedList.push(updated);
+                    changes.push({
+                        id: item.cardId,
+                        type: 'normalized',
+                        from: item.rawEn,
+                        to: item.targetEn
+                    });
+
+                    primaryObjByKey.set(item.targetKey, updated);
+                    cleanedList.push({ order: item.idx, card: updated });
                 }
 
-                if (!dryRun && changes.length > 0) {
-                    this.saveAll(cleanedList);
+                // Xử lý các thẻ trùng họ (merge vào primary đã khởi tạo)
+                for (const item of analyzed) {
+                    if (primaryByKey.get(item.targetKey) === item.cardId) continue;
+
+                    const origLinkedLen = Array.isArray(item.card.linkedForms) ? item.card.linkedForms.length : 0;
+                    const cleanLinked = sanitizeLinkedForms(item.card.linkedForms, item.card.en);
+                    if (cleanLinked.length !== origLinkedLen) anySelfLinkedCleaned = true;
+
+                    const allowApply = !hasSelectedFilter || selectedSet.has(item.cardId);
+                    const shouldMarkSkip = !dryRun && skipSet.has(item.cardId);
+
+                    if (item.isSkipped || !allowApply) {
+                        const kept = {
+                            ...item.card,
+                            linkedForms: cleanLinked,
+                            ...(shouldMarkSkip ? { skipNormalize: true } : {})
+                        };
+                        cleanedList.push({ order: item.idx, card: kept });
+                        continue;
+                    }
+
+                    const primary = primaryObjByKey.get(item.targetKey);
+                    if (!primary) {
+                        cleanedList.push({ order: item.idx, card: { ...item.card, linkedForms: cleanLinked } });
+                        continue;
+                    }
+
+                    // Bảo toàn chỉ số SRS & nội dung cá nhân tốt nhất
+                    primary.reviewStage = Math.max(Number(primary.reviewStage) || 0, Number(item.card.reviewStage) || 0);
+                    primary.mastered = Boolean(primary.mastered || item.card.mastered);
+                    primary.foreverMastered = Boolean(primary.foreverMastered || item.card.foreverMastered);
+                    primary.starred = Boolean(primary.starred || item.card.starred);
+                    if (!primary.userExampleEn && item.card.userExampleEn) {
+                        primary.userExampleEn = item.card.userExampleEn;
+                        primary.userExampleVi = item.card.userExampleVi || primary.userExampleVi || '';
+                        primary.userExampleVerified = Boolean(item.card.userExampleVerified);
+                    }
+                    if (!primary.exampleEn && item.card.exampleEn) {
+                        primary.exampleEn = item.card.exampleEn;
+                        primary.exampleVi = item.card.exampleVi || primary.exampleVi || '';
+                    }
+                    if (!primary.note && item.card.note) {
+                        primary.note = item.card.note;
+                    }
+                    if (item.resolved && item.rawEn.toLowerCase() !== item.targetKey) {
+                        primary.linkedForms = mergeLinkedForms(primary.linkedForms, {
+                            form: item.resolved.cleaned,
+                            type: item.resolved.formType || 'inflected',
+                            ipa: item.resolved.formIpa || ''
+                        }, primary.en);
+                    }
+                    primary.linkedForms = sanitizeLinkedForms(primary.linkedForms, primary.en);
+
+                    changes.push({
+                        id: item.cardId,
+                        type: 'merged_duplicate',
+                        from: item.rawEn,
+                        to: primary.en,
+                        into: primary.en
+                    });
+                }
+
+                cleanedList.sort((a, b) => a.order - b.order);
+                const finalCards = cleanedList.map(x => x.card);
+
+                if (!dryRun && (changes.length > 0 || skipSet.size > 0 || anySelfLinkedCleaned)) {
+                    this.saveAll(finalCards);
                     syncVocabBadgesAndXP({ syncUI: true, xp: 0 });
                 }
 
                 return {
                     totalBefore: bank.length,
-                    totalAfter: cleanedList.length,
+                    totalAfter: finalCards.length,
                     normalizedCount: changes.filter(c => c.type === 'normalized').length,
                     mergedCount: changes.filter(c => c.type === 'merged_duplicate').length,
+                    skippedCount: skipSet.size,
                     changes
                 };
             },
