@@ -505,6 +505,9 @@
     }
 
     function isChunkInVocabBank(term) {
+        if (global.VA_STORAGE?.vocab?.has) {
+            return global.VA_STORAGE.vocab.has(term);
+        }
         const key = String(term || '').trim().toLowerCase();
         if (!key) return false;
         try {
@@ -522,44 +525,39 @@
         const chunk = rec.result.chunks[chunkIdx];
         if (!chunk || !chunk.en) return;
 
-        try {
-            let bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
-            if (!Array.isArray(bank)) bank = [];
-            const exists = bank.some(v => String(v?.en || '').trim().toLowerCase() === chunk.en.toLowerCase());
-            if (exists) {
-                notify(`Cụm "${chunk.en}" đã có sẵn trong Sổ tay từ vựng của bạn rồi!`, 'info');
-                return;
-            }
+        const chunkType = String(chunk.type || 'Collocation').trim();
+        const isPhrasal = /phrasal/i.test(chunkType);
 
-            const chunkType = String(chunk.type || 'Collocation').trim();
-            const isPhrasal = /phrasal/i.test(chunkType);
-
-            const newVocab = {
+        if (global.VA_STORAGE?.vocab?.saveNormalized) {
+            const res = global.VA_STORAGE.vocab.saveNormalized({
                 id: 'ne_v_' + Date.now() + '_' + chunkIdx,
                 en: chunk.en,
                 vi: chunk.vi || '',
                 ipa: chunk.ipa || '',
                 pos: isPhrasal ? 'phr.v' : 'phr',
+                emoji: isPhrasal ? '🔥' : '💎',
                 level: rec.tone === 'simple' ? 'A2' : 'B1',
+                topic: 'Diễn đạt tự nhiên',
                 exampleEn: chunk.exampleEn || rec.result.naturalEn || '',
                 exampleVi: chunk.exampleVi || rec.vi || '',
                 note: `${chunkType} • Lưu từ Diễn đạt tự nhiên`,
                 source: 'natural_expr',
-                reviewStage: 0,
-                nextReviewDue: new Date().toISOString(),
-                addedAt: new Date().toISOString()
-            };
+                nextReviewDue: new Date().toISOString()
+            }, { xp: 2, syncUI: true });
 
-            bank.unshift(newVocab);
-            localStorage.setItem('va_vocab_bank', JSON.stringify(bank));
-
-            if (typeof global.updateNotebookBadge === 'function') global.updateNotebookBadge();
-            if (typeof global.updateSrsVocabBadges === 'function') global.updateSrsVocabBadges();
-            notify(`Đã lưu "${chunk.en}" vào Sổ tay từ vựng để ôn SRS!`, 'success');
+            const savedEn = (res.card && res.card.en) || chunk.en;
+            if (res.added) {
+                notify(`Đã lưu "${savedEn}" vào Sổ tay từ vựng để ôn SRS (+2 XP)!`, 'success');
+            } else if (res.merged) {
+                notify(`Đã gộp biến thể vào thẻ "${savedEn}" trong Sổ tay từ vựng!`, 'success');
+            } else {
+                notify(`Cụm "${savedEn}" đã có sẵn trong Sổ tay từ vựng của bạn rồi!`, 'info');
+            }
             renderPage();
-        } catch (e) {
-            notify('Chưa lưu được vào Sổ tay từ vựng lúc này.', 'warning');
+            return;
         }
+
+        notify('Chưa lưu được vào Sổ tay từ vựng lúc này.', 'warning');
     }
 
     function deleteHistoryRecord(recordId) {

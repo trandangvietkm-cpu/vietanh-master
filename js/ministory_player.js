@@ -548,14 +548,6 @@
         const wordObj = (ms.targetWords || []).find(w => w.term.toLowerCase() === String(term || '').toLowerCase());
         if (!wordObj) return;
 
-        if (isWordSavedInBank(wordObj.term)) {
-            if (typeof global.showToast === 'function') {
-                global.showToast(`"${wordObj.term}" đã có sẵn trong Sổ tay từ vựng rồi nhé!`, 'info');
-            }
-            renderWordInspector();
-            return;
-        }
-
         const low = wordObj.term.toLowerCase();
         const seg = (ms.storySegments || []).find(s => s.en.toLowerCase().includes(low.split(' ')[0])) || ms.storySegments?.[0];
         const entry = {
@@ -573,27 +565,22 @@
             source: 'ministory'
         };
 
-        let saved = false;
-        if (global.VA_STORAGE?.vocab) {
-            saved = global.VA_STORAGE.vocab.add(entry);
-        } else {
-            try {
-                let bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
-                if (!Array.isArray(bank)) bank = [];
-                bank.unshift({ ...entry, imageUrl: '', starred: false, mastered: false, foreverMastered: false, reviewStage: 0, nextReviewDue: null, addedAt: new Date().toISOString() });
-                localStorage.setItem('va_vocab_bank', JSON.stringify(bank));
-                saved = true;
-            } catch (e) {}
-        }
+        const res = (global.VA_STORAGE?.vocab?.saveNormalized)
+            ? global.VA_STORAGE.vocab.saveNormalized(entry, { xp: 2, syncUI: true })
+            : { added: Boolean(global.VA_STORAGE?.vocab?.add(entry)), merged: false, card: { en: wordObj.term } };
 
-        if (!saved) return;
-
-        if (typeof global.addXP === 'function') global.addXP(2);
-        if (typeof global.updateNotebookBadge === 'function') global.updateNotebookBadge();
-        if (typeof global.syncSrsVocabTabInReview === 'function') global.syncSrsVocabTabInReview();
-        if (typeof global.updateSrsVocabBadges === 'function') global.updateSrsVocabBadges();
+        const savedEn = (res.card && res.card.en) || wordObj.term;
         if (typeof global.showToast === 'function') {
-            global.showToast(`✨ Đã lưu "${wordObj.term}" vào Sổ tay SRS (+2 XP)!`, 'success');
+            if (res.added) {
+                const msg = res.switchedToLemma
+                    ? `✨ Đã lưu nguyên mẫu "${savedEn}" (từ "${wordObj.term}") vào Sổ tay SRS (+2 XP)!`
+                    : `✨ Đã lưu "${savedEn}" vào Sổ tay SRS (+2 XP)!`;
+                global.showToast(msg, 'success');
+            } else if (res.merged) {
+                global.showToast(`🔗 Đã gộp biến thể "${wordObj.term}" vào thẻ gốc "${savedEn}" trong Sổ tay!`, 'success');
+            } else {
+                global.showToast(`"${savedEn}" đã có sẵn trong Sổ tay từ vựng rồi nhé!`, 'info');
+            }
         }
         renderWordInspector();
     }

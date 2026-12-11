@@ -47,9 +47,30 @@
                         ipa: "/aɪ wəz ˈrɪəli ˈtaɪərd ˈæftər wɜːrk ˈjestərdeɪ/",
                         grammarHint: "Dùng 'I was + tính từ (tired)' và đặt mốc thời gian 'yesterday' ở cuối câu.",
                         hints: [
-                            { en: "really tired", vi: "rất mệt" },
-                            { en: "after work", vi: "sau giờ làm" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "really tired",
+                                "vi": "rất mệt",
+                                "hintForm": "really tired",
+                                "lemma": "really tired",
+                                "hintVi": "rất mệt",
+                                "lemmaVi": "rất mệt"
+                            },
+                            {
+                                "en": "after work",
+                                "vi": "sau giờ làm",
+                                "hintForm": "after work",
+                                "lemma": "after work",
+                                "hintVi": "sau giờ làm",
+                                "lemmaVi": "sau giờ làm"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I was exhausted after work yesterday." }
@@ -82,9 +103,30 @@
                         ipa: "/ʃiː wəz æt ði ˈɒfɪs ˈɜːrli ðɪs ˈmɔːrnɪŋ/",
                         grammarHint: "Dùng 'She was at the office' + 'early this morning' (sáng nay khi buổi sáng đã qua).",
                         hints: [
-                            { en: "at the office", vi: "ở văn phòng" },
-                            { en: "early", vi: "sớm" },
-                            { en: "this morning", vi: "sáng nay" }
+                            {
+                                "en": "at the office",
+                                "vi": "ở văn phòng",
+                                "hintForm": "at the office",
+                                "lemma": "at the office",
+                                "hintVi": "ở văn phòng",
+                                "lemmaVi": "ở văn phòng"
+                            },
+                            {
+                                "en": "early",
+                                "vi": "sớm",
+                                "hintForm": "early",
+                                "lemma": "early",
+                                "hintVi": "sớm",
+                                "lemmaVi": "sớm"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She was in the office really early this morning." }
@@ -117,8 +159,22 @@
                         ipa: "/wiː wɜːr ɪn dɑː næŋ læst ˈwiːkend/",
                         grammarHint: "Chủ ngữ 'We' đi với 'were' + giới từ 'in' trước tên thành phố.",
                         hints: [
-                            { en: "in Da Nang", vi: "ở Đà Nẵng" },
-                            { en: "last weekend", vi: "cuối tuần trước" }
+                            {
+                                "en": "in Da Nang",
+                                "vi": "ở Đà Nẵng",
+                                "hintForm": "in Da Nang",
+                                "lemma": "in Da Nang",
+                                "hintVi": "ở Đà Nẵng",
+                                "lemmaVi": "ở Đà Nẵng"
+                            },
+                            {
+                                "en": "last weekend",
+                                "vi": "cuối tuần trước",
+                                "hintForm": "last weekend",
+                                "lemma": "last weekend",
+                                "hintVi": "cuối tuần trước",
+                                "lemmaVi": "cuối tuần trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We were down in Da Nang last weekend." }
@@ -151,9 +207,30 @@
                         ipa: "/ðə fuːd æt ðæt ˈrestrɒnt wəz əˈmeɪzɪŋ/",
                         grammarHint: "'The food' là danh từ không đếm được (số ít) nên chia với 'was'.",
                         hints: [
-                            { en: "The food", vi: "đồ ăn" },
-                            { en: "at that restaurant", vi: "ở nhà hàng đó" },
-                            { en: "amazing", vi: "tuyệt vời" }
+                            {
+                                "en": "The food",
+                                "vi": "đồ ăn",
+                                "hintForm": "The food",
+                                "lemma": "food",
+                                "hintVi": "đồ ăn",
+                                "lemmaVi": "đồ ăn, thực phẩm"
+                            },
+                            {
+                                "en": "at that restaurant",
+                                "vi": "ở nhà hàng đó",
+                                "hintForm": "at that restaurant",
+                                "lemma": "at that restaurant",
+                                "hintVi": "ở nhà hàng đó",
+                                "lemmaVi": "ở nhà hàng đó"
+                            },
+                            {
+                                "en": "amazing",
+                                "vi": "tuyệt vời",
+                                "hintForm": "amazing",
+                                "lemma": "amazing",
+                                "hintVi": "tuyệt vời",
+                                "lemmaVi": "tuyệt vời"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The food at that place was so good." }
@@ -186,8 +263,22 @@
                         ipa: "/ɪt wəz ˈsʌni ənd wɔːrm ˈjestərdeɪ/",
                         grammarHint: "Thời tiết quá khứ dùng 'It was' + hai tính từ 'sunny and warm'.",
                         hints: [
-                            { en: "sunny and warm", vi: "nắng và ấm áp" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "sunny and warm",
+                                "vi": "nắng và ấm áp",
+                                "hintForm": "sunny and warm",
+                                "lemma": "sunny and warm",
+                                "hintVi": "nắng và ấm áp",
+                                "lemmaVi": "nắng và ấm áp"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "It was really sunny and warm yesterday." }
@@ -219,9 +310,30 @@
                         ipa: "/aɪ ˈwʌznt æt hoʊm æt eɪt læst naɪt/",
                         grammarHint: "Phủ định của 'I was' là 'I wasn't' + 'at home' + 'at eight last night'.",
                         hints: [
-                            { en: "at home", vi: "ở nhà" },
-                            { en: "at eight", vi: "lúc 8 giờ" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "at home",
+                                "vi": "ở nhà",
+                                "hintForm": "at home",
+                                "lemma": "at home",
+                                "hintVi": "ở nhà",
+                                "lemmaVi": "ở nhà"
+                            },
+                            {
+                                "en": "at eight",
+                                "vi": "lúc 8 giờ",
+                                "hintForm": "at eight",
+                                "lemma": "at eight",
+                                "hintVi": "lúc 8 giờ",
+                                "lemmaVi": "lúc 8 giờ"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I wasn't home at eight last night." }
@@ -254,9 +366,30 @@
                         ipa: "/ðə ˈmiːtɪŋ ðɪs ˈmɔːrnɪŋ ˈwʌznt ˈveri lɔːŋ/",
                         grammarHint: "Chủ ngữ 'The meeting this morning' (số ít) + 'wasn't very long'.",
                         hints: [
-                            { en: "The meeting", vi: "cuộc họp" },
-                            { en: "this morning", vi: "sáng nay" },
-                            { en: "very long", vi: "rất dài" }
+                            {
+                                "en": "The meeting",
+                                "vi": "cuộc họp",
+                                "hintForm": "The meeting",
+                                "lemma": "meeting",
+                                "hintVi": "cuộc họp",
+                                "lemmaVi": "cuộc họp"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            },
+                            {
+                                "en": "very long",
+                                "vi": "rất dài",
+                                "hintForm": "very long",
+                                "lemma": "very long",
+                                "hintVi": "rất dài",
+                                "lemmaVi": "rất dài"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Our meeting this morning was pretty short." }
@@ -289,9 +422,30 @@
                         ipa: "/ðə ˈtɪkɪts wɜːrnt æz ɪkˈspensɪv æz aɪ θɔːt/",
                         grammarHint: "Danh từ số nhiều 'The tickets' đi với 'weren't' + cấu trúc 'as expensive as I thought'.",
                         hints: [
-                            { en: "The tickets", vi: "những chiếc vé" },
-                            { en: "as expensive as", vi: "đắt như" },
-                            { en: "thought", vi: "đã nghĩ" }
+                            {
+                                "en": "The tickets",
+                                "vi": "những chiếc vé",
+                                "hintForm": "The tickets",
+                                "lemma": "ticket",
+                                "hintVi": "những chiếc vé",
+                                "lemmaVi": "vé"
+                            },
+                            {
+                                "en": "as expensive as",
+                                "vi": "đắt như",
+                                "hintForm": "as expensive as",
+                                "lemma": "as expensive as",
+                                "hintVi": "đắt như",
+                                "lemmaVi": "đắt như"
+                            },
+                            {
+                                "en": "thought",
+                                "vi": "đã nghĩ",
+                                "hintForm": "thought",
+                                "lemma": "thought",
+                                "hintVi": "đã nghĩ",
+                                "lemmaVi": "đã nghĩ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The tickets weren't that expensive." }
@@ -324,9 +478,30 @@
                         ipa: "/ðeɪ wɜːrnt ˈhæpi wɪð ðə hoʊˈtel ruːm læst naɪt/",
                         grammarHint: "Dùng 'They weren't happy with...' (không hài lòng với cái gì).",
                         hints: [
-                            { en: "happy with", vi: "hài lòng với" },
-                            { en: "the hotel room", vi: "phòng khách sạn" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "happy with",
+                                "vi": "hài lòng với",
+                                "hintForm": "happy with",
+                                "lemma": "happy with",
+                                "hintVi": "hài lòng với",
+                                "lemmaVi": "hài lòng với"
+                            },
+                            {
+                                "en": "the hotel room",
+                                "vi": "phòng khách sạn",
+                                "hintForm": "the hotel room",
+                                "lemma": "the hotel room",
+                                "hintVi": "phòng khách sạn",
+                                "lemmaVi": "phòng khách sạn"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They weren't satisfied with the hotel room." }
@@ -359,8 +534,22 @@
                         ipa: "/wɜːr juː ˈveri ˈbɪzi ˈjestərdeɪ/",
                         grammarHint: "Đảo 'Were' lên trước 'you' + 'very busy yesterday?'.",
                         hints: [
-                            { en: "very busy", vi: "rất bận" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "very busy",
+                                "vi": "rất bận",
+                                "hintForm": "very busy",
+                                "lemma": "very busy",
+                                "hintVi": "rất bận",
+                                "lemmaVi": "rất bận"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Were you super busy yesterday?" }
@@ -393,8 +582,22 @@
                         ipa: "/haʊ wəz jʊr trɪp tə dʒəˈpæn/",
                         grammarHint: "Mẫu câu hỏi cảm nhận kinh điển: 'How was + sự kiện/chuyến đi?'.",
                         hints: [
-                            { en: "How was", vi: "... thế nào?" },
-                            { en: "trip to Japan", vi: "chuyến đi Nhật Bản" }
+                            {
+                                "en": "How was",
+                                "vi": "... thế nào?",
+                                "hintForm": "How was",
+                                "lemma": "how was",
+                                "hintVi": "... thế nào?",
+                                "lemmaVi": "... thế nào?"
+                            },
+                            {
+                                "en": "trip to Japan",
+                                "vi": "chuyến đi Nhật Bản",
+                                "hintForm": "trip to Japan",
+                                "lemma": "trip to Japan",
+                                "hintVi": "chuyến đi Nhật Bản",
+                                "lemmaVi": "chuyến đi Nhật Bản"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How was your vacation in Japan?" }
@@ -427,9 +630,30 @@
                         ipa: "/wer wɜːr juː æt naɪn læst naɪt/",
                         grammarHint: "Cấu trúc: 'Where + were + you' + thời gian 'at nine last night?'.",
                         hints: [
-                            { en: "Where were you", vi: "bạn đã ở đâu" },
-                            { en: "at nine", vi: "lúc 9 giờ" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "Where were you",
+                                "vi": "bạn đã ở đâu",
+                                "hintForm": "Where were you",
+                                "lemma": "where were you",
+                                "hintVi": "bạn đã ở đâu",
+                                "lemmaVi": "bạn đã ở đâu"
+                            },
+                            {
+                                "en": "at nine",
+                                "vi": "lúc 9 giờ",
+                                "hintForm": "at nine",
+                                "lemma": "at nine",
+                                "hintVi": "lúc 9 giờ",
+                                "lemmaVi": "lúc 9 giờ"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Where were you around nine last night?" }
@@ -462,9 +686,30 @@
                         ipa: "/wəz hiː leɪt fər ðə ˈmiːtɪŋ ðɪs ˈmɔːrnɪŋ/",
                         grammarHint: "Đảo 'Was' lên đầu + cụm 'late for the meeting' (muộn buổi họp).",
                         hints: [
-                            { en: "late for", vi: "muộn (việc gì)" },
-                            { en: "the meeting", vi: "buổi họp" },
-                            { en: "this morning", vi: "sáng nay" }
+                            {
+                                "en": "late for",
+                                "vi": "muộn (việc gì)",
+                                "hintForm": "late for",
+                                "lemma": "late for",
+                                "hintVi": "muộn (việc gì)",
+                                "lemmaVi": "muộn (việc gì)"
+                            },
+                            {
+                                "en": "the meeting",
+                                "vi": "buổi họp",
+                                "hintForm": "the meeting",
+                                "lemma": "meeting",
+                                "hintVi": "buổi họp",
+                                "lemmaVi": "cuộc họp"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Was he late to the meeting this morning?" }
@@ -497,10 +742,38 @@
                         ipa: "/ðer wɜːr soʊ ˈmeni ˈpiːpl ɪn ði oʊld ˈkwɔːrtər læst ˈwiːkend/",
                         grammarHint: "Quá khứ của 'There are' là 'There were' + 'so many people' (rất nhiều người).",
                         hints: [
-                            { en: "There were", vi: "đã có (số nhiều)" },
-                            { en: "so many people", vi: "rất nhiều người" },
-                            { en: "in the Old Quarter", vi: "ở phố cổ" },
-                            { en: "last weekend", vi: "cuối tuần trước" }
+                            {
+                                "en": "There were",
+                                "vi": "đã có (số nhiều)",
+                                "hintForm": "There were",
+                                "lemma": "there were",
+                                "hintVi": "đã có (số nhiều)",
+                                "lemmaVi": "đã có (số nhiều)"
+                            },
+                            {
+                                "en": "so many people",
+                                "vi": "rất nhiều người",
+                                "hintForm": "so many people",
+                                "lemma": "so many people",
+                                "hintVi": "rất nhiều người",
+                                "lemmaVi": "rất nhiều người"
+                            },
+                            {
+                                "en": "in the Old Quarter",
+                                "vi": "ở phố cổ",
+                                "hintForm": "in the Old Quarter",
+                                "lemma": "in the old quarter",
+                                "hintVi": "ở phố cổ",
+                                "lemmaVi": "ở phố cổ"
+                            },
+                            {
+                                "en": "last weekend",
+                                "vi": "cuối tuần trước",
+                                "hintForm": "last weekend",
+                                "lemma": "last weekend",
+                                "hintVi": "cuối tuần trước",
+                                "lemmaVi": "cuối tuần trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The Old Quarter was super crowded last weekend." }
@@ -533,8 +806,22 @@
                         ipa: "/aɪ wəz ə tiːm ˈliːdər æt maɪ ˈpriːviəs ˈkʌmpəni/",
                         grammarHint: "Nhớ mạo từ 'a' trước nghề nghiệp/chức danh ('a team leader') và dùng 'previous company'.",
                         hints: [
-                            { en: "team leader", vi: "trưởng nhóm" },
-                            { en: "previous company", vi: "công ty cũ / trước đây" }
+                            {
+                                "en": "team leader",
+                                "vi": "trưởng nhóm",
+                                "hintForm": "team leader",
+                                "lemma": "team leader",
+                                "hintVi": "trưởng nhóm",
+                                "lemmaVi": "trưởng nhóm"
+                            },
+                            {
+                                "en": "previous company",
+                                "vi": "công ty cũ / trước đây",
+                                "hintForm": "previous company",
+                                "lemma": "previous company",
+                                "hintVi": "công ty cũ / trước đây",
+                                "lemmaVi": "công ty cũ / trước đây"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I used to be a team leader at my last company." }
@@ -591,10 +878,38 @@
                         ipa: "/aɪ wɒtʃt ə ɡreɪt ˈmuːvi wɪð maɪ ˈfæməli læst naɪt/",
                         grammarHint: "Thêm '-ed' vào 'watch' thành 'watched' và đặt 'last night' ở cuối câu.",
                         hints: [
-                            { en: "watched", vi: "đã xem" },
-                            { en: "a great movie", vi: "một bộ phim hay" },
-                            { en: "with my family", vi: "với gia đình mình" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "watched",
+                                "vi": "đã xem",
+                                "hintForm": "watched",
+                                "lemma": "watch",
+                                "hintVi": "đã xem",
+                                "lemmaVi": "xem, theo dõi"
+                            },
+                            {
+                                "en": "a great movie",
+                                "vi": "một bộ phim hay",
+                                "hintForm": "a great movie",
+                                "lemma": "a great movie",
+                                "hintVi": "một bộ phim hay",
+                                "lemmaVi": "một bộ phim hay"
+                            },
+                            {
+                                "en": "with my family",
+                                "vi": "với gia đình mình",
+                                "hintForm": "with my family",
+                                "lemma": "with my family",
+                                "hintVi": "với gia đình mình",
+                                "lemmaVi": "với gia đình mình"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I watched a really good movie with my family last night." }
@@ -627,9 +942,30 @@
                         ipa: "/aɪ ˈfɪnɪʃt ðə rɪˈpɔːrt bɪˈfɔːr lʌntʃ/",
                         grammarHint: "Dùng 'finished' (đuôi -ed đọc là /t/) + 'the report before lunch'.",
                         hints: [
-                            { en: "finished", vi: "đã hoàn thành" },
-                            { en: "the report", vi: "bản báo cáo" },
-                            { en: "before lunch", vi: "trước bữa trưa" }
+                            {
+                                "en": "finished",
+                                "vi": "đã hoàn thành",
+                                "hintForm": "finished",
+                                "lemma": "finished",
+                                "hintVi": "đã hoàn thành",
+                                "lemmaVi": "đã hoàn thành"
+                            },
+                            {
+                                "en": "the report",
+                                "vi": "bản báo cáo",
+                                "hintForm": "the report",
+                                "lemma": "report",
+                                "hintVi": "bản báo cáo",
+                                "lemmaVi": "báo cáo, tường thuật"
+                            },
+                            {
+                                "en": "before lunch",
+                                "vi": "trước bữa trưa",
+                                "hintForm": "before lunch",
+                                "lemma": "before lunch",
+                                "hintVi": "trước bữa trưa",
+                                "lemmaVi": "trước bữa trưa"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I completed the report before lunch." }
@@ -662,10 +998,38 @@
                         ipa: "/ʃiː bɔːt sʌm freʃ fruːt æt ðə ˈmɑːrkɪt ðɪs ˈmɔːrnɪŋ/",
                         grammarHint: "Quá khứ của 'buy' là 'bought' (không chia 'buyed'); 'fruit' dùng số ít không đếm được.",
                         hints: [
-                            { en: "bought", vi: "đã mua" },
-                            { en: "fresh fruit", vi: "trái cây tươi" },
-                            { en: "at the market", vi: "ở chợ" },
-                            { en: "this morning", vi: "sáng nay" }
+                            {
+                                "en": "bought",
+                                "vi": "đã mua",
+                                "hintForm": "bought",
+                                "lemma": "buy",
+                                "hintVi": "đã mua",
+                                "lemmaVi": "mua"
+                            },
+                            {
+                                "en": "fresh fruit",
+                                "vi": "trái cây tươi",
+                                "hintForm": "fresh fruit",
+                                "lemma": "fresh fruit",
+                                "hintVi": "trái cây tươi",
+                                "lemmaVi": "trái cây tươi"
+                            },
+                            {
+                                "en": "at the market",
+                                "vi": "ở chợ",
+                                "hintForm": "at the market",
+                                "lemma": "at the market",
+                                "hintVi": "ở chợ",
+                                "lemmaVi": "ở chợ"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She picked up some fresh fruit at the market this morning." }
@@ -698,9 +1062,30 @@
                         ipa: "/wiː went tə ðə biːtʃ læst ˈwiːkend/",
                         grammarHint: "Quá khứ của 'go' là 'went' + giới từ 'to' ('went to the beach').",
                         hints: [
-                            { en: "went to", vi: "đã đi đến" },
-                            { en: "the beach", vi: "bãi biển" },
-                            { en: "last weekend", vi: "cuối tuần trước" }
+                            {
+                                "en": "went to",
+                                "vi": "đã đi đến",
+                                "hintForm": "went to",
+                                "lemma": "went to",
+                                "hintVi": "đã đi đến",
+                                "lemmaVi": "đã đi đến"
+                            },
+                            {
+                                "en": "the beach",
+                                "vi": "bãi biển",
+                                "hintForm": "the beach",
+                                "lemma": "beach",
+                                "hintVi": "bãi biển",
+                                "lemmaVi": "bãi biển"
+                            },
+                            {
+                                "en": "last weekend",
+                                "vi": "cuối tuần trước",
+                                "hintForm": "last weekend",
+                                "lemma": "last weekend",
+                                "hintVi": "cuối tuần trước",
+                                "lemmaVi": "cuối tuần trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We headed to the beach last weekend." }
@@ -733,10 +1118,38 @@
                         ipa: "/ðeɪ eɪt fʌ æt ə smɔːl ˈrestrɒnt ˈnɪrbaɪ ˈjestərdeɪ/",
                         grammarHint: "Quá khứ của 'eat' là 'ate' (/eɪt/) + trạng từ 'nearby' (gần đây).",
                         hints: [
-                            { en: "ate", vi: "đã ăn" },
-                            { en: "small restaurant", vi: "quán ăn nhỏ" },
-                            { en: "nearby", vi: "gần đây" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "ate",
+                                "vi": "đã ăn",
+                                "hintForm": "ate",
+                                "lemma": "eat",
+                                "hintVi": "đã ăn",
+                                "lemmaVi": "ăn"
+                            },
+                            {
+                                "en": "small restaurant",
+                                "vi": "quán ăn nhỏ",
+                                "hintForm": "small restaurant",
+                                "lemma": "small restaurant",
+                                "hintVi": "quán ăn nhỏ",
+                                "lemmaVi": "quán ăn nhỏ"
+                            },
+                            {
+                                "en": "nearby",
+                                "vi": "gần đây",
+                                "hintForm": "nearby",
+                                "lemma": "nearby",
+                                "hintVi": "gần đây",
+                                "lemmaVi": "gần đây"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They had pho at a little restaurant nearby yesterday." }
@@ -769,10 +1182,38 @@
                         ipa: "/hiː kɔːld ðə ˈklaɪənt tə kənˈfɜːrm ðə ˈskedʒuːl ˈjestərdeɪ ˌæftərˈnuːn/",
                         grammarHint: "Không dùng giới từ 'for/to' sau 'called' — nói thẳng 'called the client to confirm...'.",
                         hints: [
-                            { en: "called", vi: "đã gọi điện" },
-                            { en: "the client", vi: "khách hàng" },
-                            { en: "confirm the schedule", vi: "xác nhận lịch trình" },
-                            { en: "yesterday afternoon", vi: "chiều hôm qua" }
+                            {
+                                "en": "called",
+                                "vi": "đã gọi điện",
+                                "hintForm": "called",
+                                "lemma": "called",
+                                "hintVi": "đã gọi điện",
+                                "lemmaVi": "đã gọi điện"
+                            },
+                            {
+                                "en": "the client",
+                                "vi": "khách hàng",
+                                "hintForm": "the client",
+                                "lemma": "client",
+                                "hintVi": "khách hàng",
+                                "lemmaVi": "khách hàng"
+                            },
+                            {
+                                "en": "confirm the schedule",
+                                "vi": "xác nhận lịch trình",
+                                "hintForm": "confirm the schedule",
+                                "lemma": "confirm the schedule",
+                                "hintVi": "xác nhận lịch trình",
+                                "lemmaVi": "xác nhận lịch trình"
+                            },
+                            {
+                                "en": "yesterday afternoon",
+                                "vi": "chiều hôm qua",
+                                "hintForm": "yesterday afternoon",
+                                "lemma": "yesterday afternoon",
+                                "hintVi": "chiều hôm qua",
+                                "lemmaVi": "chiều hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He gave the client a call yesterday afternoon to confirm the schedule." }
@@ -805,10 +1246,38 @@
                         ipa: "/aɪ met ən oʊld frend æt ə ˈkɒfi ʃɒp læst naɪt/",
                         grammarHint: "Quá khứ của 'meet' là 'met' (bỏ bớt 1 chữ 'e', đọc là /met/).",
                         hints: [
-                            { en: "met", vi: "đã gặp" },
-                            { en: "an old friend", vi: "một người bạn cũ" },
-                            { en: "coffee shop", vi: "quán cà phê" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "met",
+                                "vi": "đã gặp",
+                                "hintForm": "met",
+                                "lemma": "meet",
+                                "hintVi": "đã gặp",
+                                "lemmaVi": "gặp gỡ, đáp ứng"
+                            },
+                            {
+                                "en": "an old friend",
+                                "vi": "một người bạn cũ",
+                                "hintForm": "an old friend",
+                                "lemma": "an old friend",
+                                "hintVi": "một người bạn cũ",
+                                "lemmaVi": "một người bạn cũ"
+                            },
+                            {
+                                "en": "coffee shop",
+                                "vi": "quán cà phê",
+                                "hintForm": "coffee shop",
+                                "lemma": "coffee shop",
+                                "hintVi": "quán cà phê",
+                                "lemmaVi": "quán cà phê"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I caught up with an old friend at a cafe last night." }
@@ -841,10 +1310,38 @@
                         ipa: "/wiː bʊkt ˈaʊər hoʊˈtel ruːm ˌɒnˈlaɪn læst wiːk/",
                         grammarHint: "'book' (đặt phòng/vé) thêm '-ed' thành 'booked' (/bʊkt/) + trạng từ 'online' (không cần 'on').",
                         hints: [
-                            { en: "booked", vi: "đã đặt chỗ" },
-                            { en: "hotel room", vi: "phòng khách sạn" },
-                            { en: "online", vi: "trực tuyến, trên mạng" },
-                            { en: "last week", vi: "tuần trước" }
+                            {
+                                "en": "booked",
+                                "vi": "đã đặt chỗ",
+                                "hintForm": "booked",
+                                "lemma": "book",
+                                "hintVi": "đã đặt chỗ",
+                                "lemmaVi": "sách, đặt chỗ"
+                            },
+                            {
+                                "en": "hotel room",
+                                "vi": "phòng khách sạn",
+                                "hintForm": "hotel room",
+                                "lemma": "hotel room",
+                                "hintVi": "phòng khách sạn",
+                                "lemmaVi": "phòng khách sạn"
+                            },
+                            {
+                                "en": "online",
+                                "vi": "trực tuyến, trên mạng",
+                                "hintForm": "online",
+                                "lemma": "online",
+                                "hintVi": "trực tuyến, trên mạng",
+                                "lemmaVi": "trực tuyến, trên mạng"
+                            },
+                            {
+                                "en": "last week",
+                                "vi": "tuần trước",
+                                "hintForm": "last week",
+                                "lemma": "last week",
+                                "hintVi": "tuần trước",
+                                "lemmaVi": "tuần trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We reserved our hotel room online last week." }
@@ -877,9 +1374,30 @@
                         ipa: "/wiː əˈraɪvd æt ði ˈerpɔːrt ən ˈaʊər ˈɜːrli/",
                         grammarHint: "Dùng 'arrived at' (không dùng 'arrived to') + 'an hour early' (sớm một tiếng).",
                         hints: [
-                            { en: "arrived at", vi: "đã đến (địa điểm)" },
-                            { en: "the airport", vi: "sân bay" },
-                            { en: "an hour early", vi: "sớm một tiếng" }
+                            {
+                                "en": "arrived at",
+                                "vi": "đã đến (địa điểm)",
+                                "hintForm": "arrived at",
+                                "lemma": "arrived at",
+                                "hintVi": "đã đến (địa điểm)",
+                                "lemmaVi": "đã đến (địa điểm)"
+                            },
+                            {
+                                "en": "the airport",
+                                "vi": "sân bay",
+                                "hintForm": "the airport",
+                                "lemma": "airport",
+                                "hintVi": "sân bay",
+                                "lemmaVi": "sân bay"
+                            },
+                            {
+                                "en": "an hour early",
+                                "vi": "sớm một tiếng",
+                                "hintForm": "an hour early",
+                                "lemma": "an hour early",
+                                "hintVi": "sớm một tiếng",
+                                "lemmaVi": "sớm một tiếng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We got to the airport an hour early." }
@@ -912,10 +1430,38 @@
                         ipa: "/ʃiː sent ɔːl ðə faɪlz tə ðə tiːm ðɪs ˈmɔːrnɪŋ/",
                         grammarHint: "Quá khứ của 'send' đổi chữ 'd' thành 't' -> 'sent', kết hợp cấu trúc 'sent sth to sb'.",
                         hints: [
-                            { en: "sent", vi: "đã gửi" },
-                            { en: "all the files", vi: "toàn bộ tệp tin" },
-                            { en: "to the team", vi: "cho cả nhóm" },
-                            { en: "this morning", vi: "sáng nay" }
+                            {
+                                "en": "sent",
+                                "vi": "đã gửi",
+                                "hintForm": "sent",
+                                "lemma": "send",
+                                "hintVi": "đã gửi",
+                                "lemmaVi": "gửi"
+                            },
+                            {
+                                "en": "all the files",
+                                "vi": "toàn bộ tệp tin",
+                                "hintForm": "all the files",
+                                "lemma": "all the files",
+                                "hintVi": "toàn bộ tệp tin",
+                                "lemmaVi": "toàn bộ tệp tin"
+                            },
+                            {
+                                "en": "to the team",
+                                "vi": "cho cả nhóm",
+                                "hintForm": "to the team",
+                                "lemma": "to the team",
+                                "hintVi": "cho cả nhóm",
+                                "lemmaVi": "cho cả nhóm"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She sent the team all the files this morning." }
@@ -948,10 +1494,38 @@
                         ipa: "/wiː tʊk ə lɒt əv ɡreɪt ˈfoʊtoʊz ˈdjʊrɪŋ ðə trɪp/",
                         grammarHint: "Quá khứ của 'take' là 'took'; chụp ảnh luôn dùng 'take/took photos' (không dùng 'shoot/make').",
                         hints: [
-                            { en: "took", vi: "đã chụp (ảnh)" },
-                            { en: "a lot of", vi: "rất nhiều" },
-                            { en: "great photos", vi: "những bức ảnh đẹp" },
-                            { en: "during the trip", vi: "trong suốt chuyến đi" }
+                            {
+                                "en": "took",
+                                "vi": "đã chụp (ảnh)",
+                                "hintForm": "took",
+                                "lemma": "take",
+                                "hintVi": "đã chụp (ảnh)",
+                                "lemmaVi": "lấy, cầm, đưa"
+                            },
+                            {
+                                "en": "a lot of",
+                                "vi": "rất nhiều",
+                                "hintForm": "a lot of",
+                                "lemma": "a lot of",
+                                "hintVi": "rất nhiều",
+                                "lemmaVi": "rất nhiều"
+                            },
+                            {
+                                "en": "great photos",
+                                "vi": "những bức ảnh đẹp",
+                                "hintForm": "great photos",
+                                "lemma": "great photos",
+                                "hintVi": "những bức ảnh đẹp",
+                                "lemmaVi": "những bức ảnh đẹp"
+                            },
+                            {
+                                "en": "during the trip",
+                                "vi": "trong suốt chuyến đi",
+                                "hintForm": "during the trip",
+                                "lemma": "during the trip",
+                                "hintVi": "trong suốt chuyến đi",
+                                "lemmaVi": "trong suốt chuyến đi"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We took tons of great pictures on the trip." }
@@ -984,10 +1558,38 @@
                         ipa: "/aɪ woʊk ʌp ˈɜːrli ənd went fər ə rʌn ðɪs ˈmɔːrnɪŋ/",
                         grammarHint: "Cả hai động từ đều chia quá khứ bất quy tắc: 'wake up -> woke up' và 'go -> went for a run'.",
                         hints: [
-                            { en: "woke up", vi: "đã thức dậy" },
-                            { en: "early", vi: "sớm" },
-                            { en: "went for a run", vi: "đã đi chạy bộ" },
-                            { en: "this morning", vi: "sáng nay" }
+                            {
+                                "en": "woke up",
+                                "vi": "đã thức dậy",
+                                "hintForm": "woke up",
+                                "lemma": "woke up",
+                                "hintVi": "đã thức dậy",
+                                "lemmaVi": "đã thức dậy"
+                            },
+                            {
+                                "en": "early",
+                                "vi": "sớm",
+                                "hintForm": "early",
+                                "lemma": "early",
+                                "hintVi": "sớm",
+                                "lemmaVi": "sớm"
+                            },
+                            {
+                                "en": "went for a run",
+                                "vi": "đã đi chạy bộ",
+                                "hintForm": "went for a run",
+                                "lemma": "went for a run",
+                                "hintVi": "đã đi chạy bộ",
+                                "lemmaVi": "đã đi chạy bộ"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I got up early and went jogging this morning." }
@@ -1020,9 +1622,30 @@
                         ipa: "/wiː traɪd ə njuː ˈloʊkl dɪʃ læst naɪt/",
                         grammarHint: "'try' kết thúc bằng phụ âm 'r' + 'y' -> đổi 'y' thành 'i' rồi thêm '-ed' thành 'tried'.",
                         hints: [
-                            { en: "tried", vi: "đã thử" },
-                            { en: "a new local dish", vi: "một món ăn địa phương mới" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "tried",
+                                "vi": "đã thử",
+                                "hintForm": "tried",
+                                "lemma": "try",
+                                "hintVi": "đã thử",
+                                "lemmaVi": "thử, cố gắng"
+                            },
+                            {
+                                "en": "a new local dish",
+                                "vi": "một món ăn địa phương mới",
+                                "hintForm": "a new local dish",
+                                "lemma": "a new local dish",
+                                "hintVi": "một món ăn địa phương mới",
+                                "lemmaVi": "một món ăn địa phương mới"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We tried a new local specialty last night." }
@@ -1055,9 +1678,30 @@
                         ipa: "/ˈaʊər tiːm hæd ə kwɪk ˈmiːtɪŋ əˈbaʊt ðə ˈprɒdʒekt ˈjestərdeɪ/",
                         grammarHint: "Quá khứ của 'have a meeting' là 'had a quick meeting' + 'about the project'.",
                         hints: [
-                            { en: "had a quick meeting", vi: "đã có một cuộc họp nhanh" },
-                            { en: "about the project", vi: "về dự án" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "had a quick meeting",
+                                "vi": "đã có một cuộc họp nhanh",
+                                "hintForm": "had a quick meeting",
+                                "lemma": "had a quick meeting",
+                                "hintVi": "đã có một cuộc họp nhanh",
+                                "lemmaVi": "đã có một cuộc họp nhanh"
+                            },
+                            {
+                                "en": "about the project",
+                                "vi": "về dự án",
+                                "hintForm": "about the project",
+                                "lemma": "about the project",
+                                "hintVi": "về dự án",
+                                "lemmaVi": "về dự án"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We had a short team meeting about the project yesterday." }
@@ -1090,9 +1734,30 @@
                         ipa: "/aɪ wɜːrkt fər ə dɪˈzaɪn ˈkʌmpəni fər θriː jɪrz/",
                         grammarHint: "Công việc đã kết thúc dùng Quá khứ đơn 'worked for...' (không dùng Hiện tại hoàn thành).",
                         hints: [
-                            { en: "worked for", vi: "đã làm việc cho" },
-                            { en: "design company", vi: "công ty thiết kế" },
-                            { en: "for three years", vi: "trong ba năm" }
+                            {
+                                "en": "worked for",
+                                "vi": "đã làm việc cho",
+                                "hintForm": "worked for",
+                                "lemma": "worked for",
+                                "hintVi": "đã làm việc cho",
+                                "lemmaVi": "đã làm việc cho"
+                            },
+                            {
+                                "en": "design company",
+                                "vi": "công ty thiết kế",
+                                "hintForm": "design company",
+                                "lemma": "design company",
+                                "hintVi": "công ty thiết kế",
+                                "lemmaVi": "công ty thiết kế"
+                            },
+                            {
+                                "en": "for three years",
+                                "vi": "trong ba năm",
+                                "hintForm": "for three years",
+                                "lemma": "for three years",
+                                "hintVi": "trong ba năm",
+                                "lemmaVi": "trong ba năm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I worked at a design company for three years." }
@@ -1149,9 +1814,30 @@
                         ipa: "/aɪ ˈdɪdnt sliːp ˈveri wel læst naɪt/",
                         grammarHint: "Sau 'didn't' giữ nguyên mẫu 'sleep' (không dùng 'slept') + trạng từ 'very well'.",
                         hints: [
-                            { en: "sleep", vi: "ngủ" },
-                            { en: "very well", vi: "ngon, tốt lắm" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "sleep",
+                                "vi": "ngủ",
+                                "hintForm": "sleep",
+                                "lemma": "sleep",
+                                "hintVi": "ngủ",
+                                "lemmaVi": "ngủ"
+                            },
+                            {
+                                "en": "very well",
+                                "vi": "ngon, tốt lắm",
+                                "hintForm": "very well",
+                                "lemma": "very well",
+                                "hintVi": "ngon, tốt lắm",
+                                "lemmaVi": "ngon, tốt lắm"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I didn't get much sleep last night." }
@@ -1184,9 +1870,30 @@
                         ipa: "/aɪ ˈdɪdnt siː jʊr ˈiːmeɪl ðɪs ˈmɔːrnɪŋ/",
                         grammarHint: "Sau 'didn't' dùng nguyên mẫu 'see' (không chia 'saw').",
                         hints: [
-                            { en: "see", vi: "nhìn thấy" },
-                            { en: "email", vi: "thư điện tử, email" },
-                            { en: "this morning", vi: "sáng nay" }
+                            {
+                                "en": "see",
+                                "vi": "nhìn thấy",
+                                "hintForm": "see",
+                                "lemma": "see",
+                                "hintVi": "nhìn thấy",
+                                "lemmaVi": "nhìn thấy"
+                            },
+                            {
+                                "en": "email",
+                                "vi": "thư điện tử, email",
+                                "hintForm": "email",
+                                "lemma": "email",
+                                "hintVi": "thư điện tử, email",
+                                "lemmaVi": "thư điện tử, email"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I missed your email this morning." }
@@ -1219,9 +1926,30 @@
                         ipa: "/ʃiː ˈdɪdnt baɪ ðæt ˈdʒækɪt ˈjestərdeɪ/",
                         grammarHint: "Dùng 'didn't buy' cho cả ngôi 'She' (không chia 'doesn't' hay 'didn't bought').",
                         hints: [
-                            { en: "buy", vi: "mua" },
-                            { en: "jacket", vi: "áo khoác" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "buy",
+                                "vi": "mua",
+                                "hintForm": "buy",
+                                "lemma": "buy",
+                                "hintVi": "mua",
+                                "lemmaVi": "mua"
+                            },
+                            {
+                                "en": "jacket",
+                                "vi": "áo khoác",
+                                "hintForm": "jacket",
+                                "lemma": "jacket",
+                                "hintVi": "áo khoác",
+                                "lemmaVi": "áo khoác"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She didn't end up buying that jacket yesterday." }
@@ -1253,9 +1981,30 @@
                         ipa: "/wiː ˈdɪdnt hæv ɪˈnʌf taɪm fər lʌntʃ təˈdeɪ/",
                         grammarHint: "Phủ định của 'had' là 'didn't have' (không nói 'hadn't') + 'enough time for lunch'.",
                         hints: [
-                            { en: "enough time", vi: "đủ thời gian" },
-                            { en: "for lunch", vi: "cho bữa trưa" },
-                            { en: "today", vi: "hôm nay" }
+                            {
+                                "en": "enough time",
+                                "vi": "đủ thời gian",
+                                "hintForm": "enough time",
+                                "lemma": "enough time",
+                                "hintVi": "đủ thời gian",
+                                "lemmaVi": "đủ thời gian"
+                            },
+                            {
+                                "en": "for lunch",
+                                "vi": "cho bữa trưa",
+                                "hintForm": "for lunch",
+                                "lemma": "for lunch",
+                                "hintVi": "cho bữa trưa",
+                                "lemmaVi": "cho bữa trưa"
+                            },
+                            {
+                                "en": "today",
+                                "vi": "hôm nay",
+                                "hintForm": "today",
+                                "lemma": "today",
+                                "hintVi": "hôm nay",
+                                "lemmaVi": "hôm nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We didn't have enough time to grab lunch today." }
@@ -1288,9 +2037,30 @@
                         ipa: "/hiː ˈdɪdnt dʒɔɪn ðə tiːm ˈmiːtɪŋ ˈjestərdeɪ/",
                         grammarHint: "Dùng 'didn't join' (bỏ '-ed') và không thêm giới từ 'in' trước 'the team meeting'.",
                         hints: [
-                            { en: "join", vi: "tham gia" },
-                            { en: "team meeting", vi: "cuộc họp nhóm" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "join",
+                                "vi": "tham gia",
+                                "hintForm": "join",
+                                "lemma": "join",
+                                "hintVi": "tham gia",
+                                "lemmaVi": "tham gia"
+                            },
+                            {
+                                "en": "team meeting",
+                                "vi": "cuộc họp nhóm",
+                                "hintForm": "team meeting",
+                                "lemma": "team meeting",
+                                "hintVi": "cuộc họp nhóm",
+                                "lemmaVi": "cuộc họp nhóm"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He didn't attend the team meeting yesterday." }
@@ -1323,10 +2093,38 @@
                         ipa: "/ðeɪ ˈdɪdnt ɡoʊ aʊt læst naɪt bɪˈkɒz əv ðə ˈhevi reɪn/",
                         grammarHint: "Dùng 'didn't go out' (không dùng 'went') và 'because of + cụm danh từ (the heavy rain)'.",
                         hints: [
-                            { en: "go out", vi: "ra ngoài đi chơi" },
-                            { en: "last night", vi: "tối qua" },
-                            { en: "because of", vi: "vì, bởi vì (+ danh từ)" },
-                            { en: "heavy rain", vi: "mưa to" }
+                            {
+                                "en": "go out",
+                                "vi": "ra ngoài đi chơi",
+                                "hintForm": "go out",
+                                "lemma": "go out",
+                                "hintVi": "ra ngoài đi chơi",
+                                "lemmaVi": "ra ngoài đi chơi"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            },
+                            {
+                                "en": "because of",
+                                "vi": "vì, bởi vì (+ danh từ)",
+                                "hintForm": "because of",
+                                "lemma": "because of",
+                                "hintVi": "vì, bởi vì (+ danh từ)",
+                                "lemmaVi": "vì, bởi vì (+ danh từ)"
+                            },
+                            {
+                                "en": "heavy rain",
+                                "vi": "mưa to",
+                                "hintForm": "heavy rain",
+                                "lemma": "heavy rain",
+                                "hintVi": "mưa to",
+                                "lemmaVi": "mưa to"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They stayed in last night because it rained heavily." }
@@ -1359,8 +2157,22 @@
                         ipa: "/dɪd juː ɡoʊ ˈeniwer læst ˈwiːkend/",
                         grammarHint: "Đưa 'Did' lên đầu câu, giữ nguyên mẫu 'go' và dùng 'anywhere' trong câu hỏi.",
                         hints: [
-                            { en: "go anywhere", vi: "đi đâu đó (trong câu hỏi)" },
-                            { en: "last weekend", vi: "cuối tuần trước" }
+                            {
+                                "en": "go anywhere",
+                                "vi": "đi đâu đó (trong câu hỏi)",
+                                "hintForm": "go anywhere",
+                                "lemma": "go anywhere",
+                                "hintVi": "đi đâu đó (trong câu hỏi)",
+                                "lemmaVi": "đi đâu đó (trong câu hỏi)"
+                            },
+                            {
+                                "en": "last weekend",
+                                "vi": "cuối tuần trước",
+                                "hintForm": "last weekend",
+                                "lemma": "last weekend",
+                                "hintVi": "cuối tuần trước",
+                                "lemmaVi": "cuối tuần trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Did you go anywhere fun last weekend?" }
@@ -1393,9 +2205,30 @@
                         ipa: "/dɪd juː laɪk ðə fuːd æt ðæt ˈrestrɒnt/",
                         grammarHint: "Dùng 'Did you like...' + 'the food at that restaurant?'.",
                         hints: [
-                            { en: "like", vi: "thích" },
-                            { en: "the food", vi: "đồ ăn" },
-                            { en: "restaurant", vi: "nhà hàng" }
+                            {
+                                "en": "like",
+                                "vi": "thích",
+                                "hintForm": "like",
+                                "lemma": "like",
+                                "hintVi": "thích",
+                                "lemmaVi": "thích"
+                            },
+                            {
+                                "en": "the food",
+                                "vi": "đồ ăn",
+                                "hintForm": "the food",
+                                "lemma": "food",
+                                "hintVi": "đồ ăn",
+                                "lemmaVi": "đồ ăn, thực phẩm"
+                            },
+                            {
+                                "en": "restaurant",
+                                "vi": "nhà hàng",
+                                "hintForm": "restaurant",
+                                "lemma": "restaurant",
+                                "hintVi": "nhà hàng",
+                                "lemmaVi": "nhà hàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Did you enjoy the food at that place?" }
@@ -1428,10 +2261,38 @@
                         ipa: "/dɪd juː send ðə rɪˈpɔːrt tuː ˈaʊər ˈmænɪdʒər ˈjestərdeɪ/",
                         grammarHint: "Sau 'Did you' dùng nguyên mẫu 'send' (không chia 'sent') + 'to our manager'.",
                         hints: [
-                            { en: "send", vi: "gửi" },
-                            { en: "report", vi: "bản báo cáo" },
-                            { en: "manager", vi: "người quản lý" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "send",
+                                "vi": "gửi",
+                                "hintForm": "send",
+                                "lemma": "send",
+                                "hintVi": "gửi",
+                                "lemmaVi": "gửi"
+                            },
+                            {
+                                "en": "report",
+                                "vi": "bản báo cáo",
+                                "hintForm": "report",
+                                "lemma": "report",
+                                "hintVi": "bản báo cáo",
+                                "lemmaVi": "bản báo cáo"
+                            },
+                            {
+                                "en": "manager",
+                                "vi": "người quản lý",
+                                "hintForm": "manager",
+                                "lemma": "manager",
+                                "hintVi": "người quản lý",
+                                "lemmaVi": "người quản lý"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Did you email our manager the report yesterday?" }
@@ -1464,9 +2325,30 @@
                         ipa: "/dɪd ðeɪ kætʃ ðer flaɪt ðɪs ˈmɔːrnɪŋ/",
                         grammarHint: "Sau 'Did they' giữ nguyên mẫu 'catch' (không dùng 'caught') + 'their flight'.",
                         hints: [
-                            { en: "catch", vi: "bắt kịp (chuyến bay/xe)" },
-                            { en: "flight", vi: "chuyến bay" },
-                            { en: "this morning", vi: "sáng nay" }
+                            {
+                                "en": "catch",
+                                "vi": "bắt kịp (chuyến bay/xe)",
+                                "hintForm": "catch",
+                                "lemma": "catch",
+                                "hintVi": "bắt kịp (chuyến bay/xe)",
+                                "lemmaVi": "bắt kịp (chuyến bay/xe)"
+                            },
+                            {
+                                "en": "flight",
+                                "vi": "chuyến bay",
+                                "hintForm": "flight",
+                                "lemma": "flight",
+                                "hintVi": "chuyến bay",
+                                "lemmaVi": "chuyến bay"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Did they make their flight this morning?" }
@@ -1499,9 +2381,30 @@
                         ipa: "/wɒt dɪd juː iːt fər ˈdɪnər læst naɪt/",
                         grammarHint: "Trật tự chuẩn: 'What + did + you + eat' (nguyên mẫu, không dùng 'ate') + 'for dinner last night?'.",
                         hints: [
-                            { en: "eat", vi: "ăn" },
-                            { en: "for dinner", vi: "cho bữa tối" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "eat",
+                                "vi": "ăn",
+                                "hintForm": "eat",
+                                "lemma": "eat",
+                                "hintVi": "ăn",
+                                "lemmaVi": "ăn"
+                            },
+                            {
+                                "en": "for dinner",
+                                "vi": "cho bữa tối",
+                                "hintForm": "for dinner",
+                                "lemma": "for dinner",
+                                "hintVi": "cho bữa tối",
+                                "lemmaVi": "cho bữa tối"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What did you have for dinner last night?" }
@@ -1534,9 +2437,30 @@
                         ipa: "/wer dɪd juː steɪ ˈdjʊrɪŋ ðæt trɪp/",
                         grammarHint: "Dùng 'Where + did + you + stay' (nguyên mẫu, không thêm '-ed') + 'during that trip?'.",
                         hints: [
-                            { en: "stay", vi: "ở lại, lưu trú" },
-                            { en: "during", vi: "trong suốt" },
-                            { en: "that trip", vi: "chuyến đi đó" }
+                            {
+                                "en": "stay",
+                                "vi": "ở lại, lưu trú",
+                                "hintForm": "stay",
+                                "lemma": "stay",
+                                "hintVi": "ở lại, lưu trú",
+                                "lemmaVi": "ở lại, lưu trú"
+                            },
+                            {
+                                "en": "during",
+                                "vi": "trong suốt",
+                                "hintForm": "during",
+                                "lemma": "during",
+                                "hintVi": "trong suốt",
+                                "lemmaVi": "trong suốt"
+                            },
+                            {
+                                "en": "that trip",
+                                "vi": "chuyến đi đó",
+                                "hintForm": "that trip",
+                                "lemma": "that trip",
+                                "hintVi": "chuyến đi đó",
+                                "lemmaVi": "chuyến đi đó"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Where did you stay on that trip?" }
@@ -1569,9 +2493,30 @@
                         ipa: "/haʊ mʌtʃ dɪd juː peɪ fər ðæt ˈlæptɑːp/",
                         grammarHint: "Cụm hỏi giá quá khứ: 'How much + did you + pay for + món đồ?' (giữ nguyên 'pay', không dùng 'paid').",
                         hints: [
-                            { en: "How much", vi: "bao nhiêu tiền" },
-                            { en: "pay for", vi: "trả tiền cho" },
-                            { en: "laptop", vi: "máy tính xách tay" }
+                            {
+                                "en": "How much",
+                                "vi": "bao nhiêu tiền",
+                                "hintForm": "How much",
+                                "lemma": "how much",
+                                "hintVi": "bao nhiêu tiền",
+                                "lemmaVi": "bao nhiêu tiền"
+                            },
+                            {
+                                "en": "pay for",
+                                "vi": "trả tiền cho",
+                                "hintForm": "pay for",
+                                "lemma": "pay for",
+                                "hintVi": "trả tiền cho",
+                                "lemmaVi": "trả tiền cho"
+                            },
+                            {
+                                "en": "laptop",
+                                "vi": "máy tính xách tay",
+                                "hintForm": "laptop",
+                                "lemma": "laptop",
+                                "hintVi": "máy tính xách tay",
+                                "lemmaVi": "máy tính xách tay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How much did that laptop cost?" }
@@ -1604,10 +2549,38 @@
                         ipa: "/waɪ dɪd hiː liːv ði ˈɒfɪs soʊ ˈɜːrli ˈjestərdeɪ/",
                         grammarHint: "Sau 'Why did he' giữ nguyên mẫu 'leave' (không chia 'left') + 'so early yesterday?'.",
                         hints: [
-                            { en: "leave", vi: "rời khỏi" },
-                            { en: "the office", vi: "văn phòng" },
-                            { en: "so early", vi: "sớm thế" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "leave",
+                                "vi": "rời khỏi",
+                                "hintForm": "leave",
+                                "lemma": "leave",
+                                "hintVi": "rời khỏi",
+                                "lemmaVi": "rời khỏi"
+                            },
+                            {
+                                "en": "the office",
+                                "vi": "văn phòng",
+                                "hintForm": "the office",
+                                "lemma": "office",
+                                "hintVi": "văn phòng",
+                                "lemmaVi": "văn phòng, cơ quan"
+                            },
+                            {
+                                "en": "so early",
+                                "vi": "sớm thế",
+                                "hintForm": "so early",
+                                "lemma": "so early",
+                                "hintVi": "sớm thế",
+                                "lemmaVi": "sớm thế"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Why did he leave work so early yesterday?" }
@@ -1640,9 +2613,30 @@
                         ipa: "/waɪ dɪd juː dɪˈsaɪd tə liːv jʊr ˈpriːviəs dʒɒb/",
                         grammarHint: "Sau 'Why did you' giữ nguyên 'decide' (không thêm '-d') + 'to leave your previous job?'.",
                         hints: [
-                            { en: "decide to", vi: "quyết định làm gì" },
-                            { en: "leave", vi: "rời bỏ, nghỉ việc" },
-                            { en: "previous job", vi: "công việc trước đây" }
+                            {
+                                "en": "decide to",
+                                "vi": "quyết định làm gì",
+                                "hintForm": "decide to",
+                                "lemma": "decide to",
+                                "hintVi": "quyết định làm gì",
+                                "lemmaVi": "quyết định làm gì"
+                            },
+                            {
+                                "en": "leave",
+                                "vi": "rời bỏ, nghỉ việc",
+                                "hintForm": "leave",
+                                "lemma": "leave",
+                                "hintVi": "rời bỏ, nghỉ việc",
+                                "lemmaVi": "rời bỏ, nghỉ việc"
+                            },
+                            {
+                                "en": "previous job",
+                                "vi": "công việc trước đây",
+                                "hintForm": "previous job",
+                                "lemma": "previous job",
+                                "hintVi": "công việc trước đây",
+                                "lemmaVi": "công việc trước đây"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Why did you decide to leave your last job?" }
@@ -1699,8 +2693,22 @@
                         ipa: "/aɪ hæd lʌntʃ tuː ˈaʊərz əˈɡoʊ/",
                         grammarHint: "Đặt 'ago' ở cuối cụm thời gian: 'two hours ago' (không thêm 'before').",
                         hints: [
-                            { en: "had lunch", vi: "đã ăn trưa" },
-                            { en: "two hours ago", vi: "cách đây hai tiếng" }
+                            {
+                                "en": "had lunch",
+                                "vi": "đã ăn trưa",
+                                "hintForm": "had lunch",
+                                "lemma": "had lunch",
+                                "hintVi": "đã ăn trưa",
+                                "lemmaVi": "đã ăn trưa"
+                            },
+                            {
+                                "en": "two hours ago",
+                                "vi": "cách đây hai tiếng",
+                                "hintForm": "two hours ago",
+                                "lemma": "two hours ago",
+                                "hintVi": "cách đây hai tiếng",
+                                "lemmaVi": "cách đây hai tiếng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I ate lunch two hours ago." }
@@ -1733,9 +2741,30 @@
                         ipa: "/maɪ ˈfæməli muːvd tə ðɪs ˈsɪti faɪv jɪrz əˈɡoʊ/",
                         grammarHint: "Dùng 'moved to this city' + mốc thời gian 'five years ago' ở cuối câu.",
                         hints: [
-                            { en: "moved to", vi: "đã chuyển đến" },
-                            { en: "this city", vi: "thành phố này" },
-                            { en: "five years ago", vi: "năm năm trước" }
+                            {
+                                "en": "moved to",
+                                "vi": "đã chuyển đến",
+                                "hintForm": "moved to",
+                                "lemma": "moved to",
+                                "hintVi": "đã chuyển đến",
+                                "lemmaVi": "đã chuyển đến"
+                            },
+                            {
+                                "en": "this city",
+                                "vi": "thành phố này",
+                                "hintForm": "this city",
+                                "lemma": "this city",
+                                "hintVi": "thành phố này",
+                                "lemmaVi": "thành phố này"
+                            },
+                            {
+                                "en": "five years ago",
+                                "vi": "năm năm trước",
+                                "hintForm": "five years ago",
+                                "lemma": "five years ago",
+                                "hintVi": "năm năm trước",
+                                "lemmaVi": "năm năm trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "My family relocated to this city five years ago." }
@@ -1768,9 +2797,30 @@
                         ipa: "/ʃiː ˈstɑːrtɪd hɜːr njuː dʒɒb læst mʌnθ/",
                         grammarHint: "Thêm '-ed' vào 'start' thành 'started' (/ˈstɑːrtɪd/) và nói thẳng 'last month' (không dùng 'in last month').",
                         hints: [
-                            { en: "started", vi: "đã bắt đầu" },
-                            { en: "new job", vi: "công việc mới" },
-                            { en: "last month", vi: "tháng trước" }
+                            {
+                                "en": "started",
+                                "vi": "đã bắt đầu",
+                                "hintForm": "started",
+                                "lemma": "start",
+                                "hintVi": "đã bắt đầu",
+                                "lemmaVi": "bắt đầu"
+                            },
+                            {
+                                "en": "new job",
+                                "vi": "công việc mới",
+                                "hintForm": "new job",
+                                "lemma": "new job",
+                                "hintVi": "công việc mới",
+                                "lemmaVi": "công việc mới"
+                            },
+                            {
+                                "en": "last month",
+                                "vi": "tháng trước",
+                                "hintForm": "last month",
+                                "lemma": "last month",
+                                "hintVi": "tháng trước",
+                                "lemmaVi": "tháng trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She began her new job last month." }
@@ -1803,8 +2853,22 @@
                         ipa: "/wiː ˈvɪzɪtɪd dɑː lɑːt læst ˈsʌmər/",
                         grammarHint: "Dùng 'visited' (không thêm 'to' sau 'visit') + 'last summer' (không thêm 'in').",
                         hints: [
-                            { en: "visited", vi: "đã đi thăm" },
-                            { en: "last summer", vi: "mùa hè năm ngoái" }
+                            {
+                                "en": "visited",
+                                "vi": "đã đi thăm",
+                                "hintForm": "visited",
+                                "lemma": "visit",
+                                "hintVi": "đã đi thăm",
+                                "lemmaVi": "ghé thăm, thăm"
+                            },
+                            {
+                                "en": "last summer",
+                                "vi": "mùa hè năm ngoái",
+                                "hintForm": "last summer",
+                                "lemma": "last summer",
+                                "hintVi": "mùa hè năm ngoái",
+                                "lemmaVi": "mùa hè năm ngoái"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We went to Da Lat last summer." }
@@ -1837,9 +2901,30 @@
                         ipa: "/aɪ bɔːt ðɪs foʊn ə fjuː deɪz əˈɡoʊ/",
                         grammarHint: "Dùng quá khứ 'bought' + cụm thời gian 'a few days ago' ('days' có '-s').",
                         hints: [
-                            { en: "bought", vi: "đã mua" },
-                            { en: "phone", vi: "điện thoại" },
-                            { en: "a few days ago", vi: "cách đây vài ngày" }
+                            {
+                                "en": "bought",
+                                "vi": "đã mua",
+                                "hintForm": "bought",
+                                "lemma": "buy",
+                                "hintVi": "đã mua",
+                                "lemmaVi": "mua"
+                            },
+                            {
+                                "en": "phone",
+                                "vi": "điện thoại",
+                                "hintForm": "phone",
+                                "lemma": "phone",
+                                "hintVi": "điện thoại",
+                                "lemmaVi": "điện thoại"
+                            },
+                            {
+                                "en": "a few days ago",
+                                "vi": "cách đây vài ngày",
+                                "hintForm": "a few days ago",
+                                "lemma": "a few days ago",
+                                "hintVi": "cách đây vài ngày",
+                                "lemmaVi": "cách đây vài ngày"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I got this phone a few days ago." }
@@ -1872,9 +2957,30 @@
                         ipa: "/hiː left ði ˈɒfɪs ten ˈmɪnɪts əˈɡoʊ/",
                         grammarHint: "Quá khứ của 'leave' là 'left' (không thêm 'from') + 'ten minutes ago'.",
                         hints: [
-                            { en: "left", vi: "đã rời khỏi" },
-                            { en: "the office", vi: "văn phòng" },
-                            { en: "ten minutes ago", vi: "cách đây mười phút" }
+                            {
+                                "en": "left",
+                                "vi": "đã rời khỏi",
+                                "hintForm": "left",
+                                "lemma": "left",
+                                "hintVi": "đã rời khỏi",
+                                "lemmaVi": "đã rời khỏi"
+                            },
+                            {
+                                "en": "the office",
+                                "vi": "văn phòng",
+                                "hintForm": "the office",
+                                "lemma": "office",
+                                "hintVi": "văn phòng",
+                                "lemmaVi": "văn phòng, cơ quan"
+                            },
+                            {
+                                "en": "ten minutes ago",
+                                "vi": "cách đây mười phút",
+                                "hintForm": "ten minutes ago",
+                                "lemma": "ten minutes ago",
+                                "hintVi": "cách đây mười phút",
+                                "lemmaVi": "cách đây mười phút"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He just left the office ten minutes ago." }
@@ -1907,9 +3013,30 @@
                         ipa: "/aɪ traɪd ˈsuːʃi fər ðə fɜːrst taɪm læst mʌnθ/",
                         grammarHint: "Cụm cố định 'for the first time' (lần đầu tiên) đứng trước mốc thời gian 'last month'.",
                         hints: [
-                            { en: "tried", vi: "đã thử" },
-                            { en: "for the first time", vi: "lần đầu tiên" },
-                            { en: "last month", vi: "tháng trước" }
+                            {
+                                "en": "tried",
+                                "vi": "đã thử",
+                                "hintForm": "tried",
+                                "lemma": "try",
+                                "hintVi": "đã thử",
+                                "lemmaVi": "thử, cố gắng"
+                            },
+                            {
+                                "en": "for the first time",
+                                "vi": "lần đầu tiên",
+                                "hintForm": "for the first time",
+                                "lemma": "for the first time",
+                                "hintVi": "lần đầu tiên",
+                                "lemmaVi": "lần đầu tiên"
+                            },
+                            {
+                                "en": "last month",
+                                "vi": "tháng trước",
+                                "hintForm": "last month",
+                                "lemma": "last month",
+                                "hintVi": "tháng trước",
+                                "lemmaVi": "tháng trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I had sushi for the first time last month." }
@@ -1942,9 +3069,30 @@
                         ipa: "/ʃiː ˈtrævld baɪ pleɪn fər ðə fɜːrst taɪm læst jɪr/",
                         grammarHint: "Dùng 'traveled by plane' (không thêm 'a/the' giữa 'by' và 'plane') + 'for the first time last year'.",
                         hints: [
-                            { en: "traveled by plane", vi: "đã đi bằng máy bay" },
-                            { en: "for the first time", vi: "lần đầu tiên" },
-                            { en: "last year", vi: "năm ngoái" }
+                            {
+                                "en": "traveled by plane",
+                                "vi": "đã đi bằng máy bay",
+                                "hintForm": "traveled by plane",
+                                "lemma": "traveled by plane",
+                                "hintVi": "đã đi bằng máy bay",
+                                "lemmaVi": "đã đi bằng máy bay"
+                            },
+                            {
+                                "en": "for the first time",
+                                "vi": "lần đầu tiên",
+                                "hintForm": "for the first time",
+                                "lemma": "for the first time",
+                                "hintVi": "lần đầu tiên",
+                                "lemmaVi": "lần đầu tiên"
+                            },
+                            {
+                                "en": "last year",
+                                "vi": "năm ngoái",
+                                "hintForm": "last year",
+                                "lemma": "last year",
+                                "hintVi": "năm ngoái",
+                                "lemmaVi": "năm ngoái"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She flew on a plane for the first time last year." }
@@ -1977,9 +3125,30 @@
                         ipa: "/ðə fɜːrst taɪm aɪ went əˈbrɔːd wəz θriː jɪrz əˈɡoʊ/",
                         grammarHint: "Chủ ngữ là cả cụm 'The first time I went abroad' (số ít) -> nối bằng 'was' + 'three years ago'.",
                         hints: [
-                            { en: "The first time", vi: "lần đầu tiên" },
-                            { en: "went abroad", vi: "đã đi nước ngoài" },
-                            { en: "three years ago", vi: "cách đây ba năm" }
+                            {
+                                "en": "The first time",
+                                "vi": "lần đầu tiên",
+                                "hintForm": "The first time",
+                                "lemma": "the first time",
+                                "hintVi": "lần đầu tiên",
+                                "lemmaVi": "lần đầu tiên"
+                            },
+                            {
+                                "en": "went abroad",
+                                "vi": "đã đi nước ngoài",
+                                "hintForm": "went abroad",
+                                "lemma": "went abroad",
+                                "hintVi": "đã đi nước ngoài",
+                                "lemmaVi": "đã đi nước ngoài"
+                            },
+                            {
+                                "en": "three years ago",
+                                "vi": "cách đây ba năm",
+                                "hintForm": "three years ago",
+                                "lemma": "three years ago",
+                                "hintVi": "cách đây ba năm",
+                                "lemmaVi": "cách đây ba năm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I went abroad for the first time three years ago." }
@@ -2012,9 +3181,30 @@
                         ipa: "/ðə læst taɪm aɪ sɔː hɪm wəz læst wiːk/",
                         grammarHint: "Dùng 'The last time I saw him' (quá khứ của 'see' là 'saw') + 'was last week'.",
                         hints: [
-                            { en: "The last time", vi: "lần cuối cùng / gần nhất" },
-                            { en: "saw him", vi: "đã gặp anh ấy" },
-                            { en: "last week", vi: "tuần trước" }
+                            {
+                                "en": "The last time",
+                                "vi": "lần cuối cùng / gần nhất",
+                                "hintForm": "The last time",
+                                "lemma": "the last time",
+                                "hintVi": "lần cuối cùng / gần nhất",
+                                "lemmaVi": "lần cuối cùng / gần nhất"
+                            },
+                            {
+                                "en": "saw him",
+                                "vi": "đã gặp anh ấy",
+                                "hintForm": "saw him",
+                                "lemma": "saw him",
+                                "hintVi": "đã gặp anh ấy",
+                                "lemmaVi": "đã gặp anh ấy"
+                            },
+                            {
+                                "en": "last week",
+                                "vi": "tuần trước",
+                                "hintForm": "last week",
+                                "lemma": "last week",
+                                "hintVi": "tuần trước",
+                                "lemmaVi": "tuần trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I last saw him last week." }
@@ -2047,10 +3237,38 @@
                         ipa: "/ðə læst taɪm wiː eɪt æt ðæt ˈrestrɒnt wəz tuː mʌnθs əˈɡoʊ/",
                         grammarHint: "Nối mệnh đề 'The last time we ate at that restaurant' với động từ 'was' + 'two months ago'.",
                         hints: [
-                            { en: "The last time", vi: "lần cuối cùng" },
-                            { en: "ate", vi: "đã ăn" },
-                            { en: "restaurant", vi: "nhà hàng" },
-                            { en: "two months ago", vi: "hai tháng trước" }
+                            {
+                                "en": "The last time",
+                                "vi": "lần cuối cùng",
+                                "hintForm": "The last time",
+                                "lemma": "the last time",
+                                "hintVi": "lần cuối cùng",
+                                "lemmaVi": "lần cuối cùng"
+                            },
+                            {
+                                "en": "ate",
+                                "vi": "đã ăn",
+                                "hintForm": "ate",
+                                "lemma": "eat",
+                                "hintVi": "đã ăn",
+                                "lemmaVi": "ăn"
+                            },
+                            {
+                                "en": "restaurant",
+                                "vi": "nhà hàng",
+                                "hintForm": "restaurant",
+                                "lemma": "restaurant",
+                                "hintVi": "nhà hàng",
+                                "lemmaVi": "nhà hàng"
+                            },
+                            {
+                                "en": "two months ago",
+                                "vi": "hai tháng trước",
+                                "hintForm": "two months ago",
+                                "lemma": "two months ago",
+                                "hintVi": "hai tháng trước",
+                                "lemmaVi": "hai tháng trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We last ate at that restaurant two months ago." }
@@ -2082,8 +3300,22 @@
                         ipa: "/wen dɪd juː send ðə ˈfaɪnl dɪˈzaɪn/",
                         grammarHint: "Dùng 'When did you + send' (nguyên mẫu, không chia 'sent') + 'the final design?'.",
                         hints: [
-                            { en: "send", vi: "gửi" },
-                            { en: "final design", vi: "bản thiết kế cuối cùng" }
+                            {
+                                "en": "send",
+                                "vi": "gửi",
+                                "hintForm": "send",
+                                "lemma": "send",
+                                "hintVi": "gửi",
+                                "lemmaVi": "gửi"
+                            },
+                            {
+                                "en": "final design",
+                                "vi": "bản thiết kế cuối cùng",
+                                "hintForm": "final design",
+                                "lemma": "final design",
+                                "hintVi": "bản thiết kế cuối cùng",
+                                "lemmaVi": "bản thiết kế cuối cùng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "When did you send over the final design?" }
@@ -2116,8 +3348,22 @@
                         ipa: "/wen wəz ðə læst taɪm juː tʊk ə deɪ ɒf/",
                         grammarHint: "Khung cố định 'When was the last time you + V2' (lưu ý: chia quá khứ 'took', không dùng nguyên mẫu 'take').",
                         hints: [
-                            { en: "the last time", vi: "lần cuối cùng / gần nhất" },
-                            { en: "took a day off", vi: "đã nghỉ một ngày" }
+                            {
+                                "en": "the last time",
+                                "vi": "lần cuối cùng / gần nhất",
+                                "hintForm": "the last time",
+                                "lemma": "the last time",
+                                "hintVi": "lần cuối cùng / gần nhất",
+                                "lemmaVi": "lần cuối cùng / gần nhất"
+                            },
+                            {
+                                "en": "took a day off",
+                                "vi": "đã nghỉ một ngày",
+                                "hintForm": "took a day off",
+                                "lemma": "took a day off",
+                                "hintVi": "đã nghỉ một ngày",
+                                "lemmaVi": "đã nghỉ một ngày"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "When did you last take a day off?" }
@@ -2150,9 +3396,30 @@
                         ipa: "/wen wəz ðə læst taɪm juː went ɒn ə trɪp wɪð jʊr frendz/",
                         grammarHint: "Sau 'When was the last time you' dùng quá khứ 'went on a trip' (không dùng 'go').",
                         hints: [
-                            { en: "the last time", vi: "lần cuối cùng" },
-                            { en: "went on a trip", vi: "đã đi du lịch / đi chơi xa" },
-                            { en: "with your friends", vi: "với bạn bè của bạn" }
+                            {
+                                "en": "the last time",
+                                "vi": "lần cuối cùng",
+                                "hintForm": "the last time",
+                                "lemma": "the last time",
+                                "hintVi": "lần cuối cùng",
+                                "lemmaVi": "lần cuối cùng"
+                            },
+                            {
+                                "en": "went on a trip",
+                                "vi": "đã đi du lịch / đi chơi xa",
+                                "hintForm": "went on a trip",
+                                "lemma": "went on a trip",
+                                "hintVi": "đã đi du lịch / đi chơi xa",
+                                "lemmaVi": "đã đi du lịch / đi chơi xa"
+                            },
+                            {
+                                "en": "with your friends",
+                                "vi": "với bạn bè của bạn",
+                                "hintForm": "with your friends",
+                                "lemma": "with your friends",
+                                "hintVi": "với bạn bè của bạn",
+                                "lemmaVi": "với bạn bè của bạn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "When was the last time you traveled with your friends?" }
@@ -2185,10 +3452,38 @@
                         ipa: "/ðə fɜːrst taɪm aɪ led ə bɪɡ ˈprɒdʒekt wəz tuː jɪrz əˈɡoʊ/",
                         grammarHint: "Quá khứ bất quy tắc của 'lead' (dẫn dắt) là 'led' (/led/), nối mệnh đề bằng 'was two years ago'.",
                         hints: [
-                            { en: "The first time", vi: "lần đầu tiên" },
-                            { en: "led", vi: "đã dẫn dắt" },
-                            { en: "big project", vi: "dự án lớn" },
-                            { en: "two years ago", vi: "cách đây hai năm" }
+                            {
+                                "en": "The first time",
+                                "vi": "lần đầu tiên",
+                                "hintForm": "The first time",
+                                "lemma": "the first time",
+                                "hintVi": "lần đầu tiên",
+                                "lemmaVi": "lần đầu tiên"
+                            },
+                            {
+                                "en": "led",
+                                "vi": "đã dẫn dắt",
+                                "hintForm": "led",
+                                "lemma": "lead",
+                                "hintVi": "đã dẫn dắt",
+                                "lemmaVi": "dẫn dắt, lãnh đạo"
+                            },
+                            {
+                                "en": "big project",
+                                "vi": "dự án lớn",
+                                "hintForm": "big project",
+                                "lemma": "big project",
+                                "hintVi": "dự án lớn",
+                                "lemmaVi": "dự án lớn"
+                            },
+                            {
+                                "en": "two years ago",
+                                "vi": "cách đây hai năm",
+                                "hintForm": "two years ago",
+                                "lemma": "two years ago",
+                                "hintVi": "cách đây hai năm",
+                                "lemmaVi": "cách đây hai năm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I led a big project for the first time two years ago." }
@@ -2245,10 +3540,38 @@
                         ipa: "/aɪ felt ˈrɪəli rɪˈlækst ˈæftər ðə wɔːk læst naɪt/",
                         grammarHint: "Quá khứ của 'feel' là 'felt' + tính từ cảm xúc 'relaxed' (đuôi '-ed' đọc là /t/).",
                         hints: [
-                            { en: "felt", vi: "đã cảm thấy" },
-                            { en: "relaxed", vi: "thư giãn, thoải mái" },
-                            { en: "after the walk", vi: "sau buổi đi dạo" },
-                            { en: "last night", vi: "tối qua" }
+                            {
+                                "en": "felt",
+                                "vi": "đã cảm thấy",
+                                "hintForm": "felt",
+                                "lemma": "feel",
+                                "hintVi": "đã cảm thấy",
+                                "lemmaVi": "cảm thấy"
+                            },
+                            {
+                                "en": "relaxed",
+                                "vi": "thư giãn, thoải mái",
+                                "hintForm": "relaxed",
+                                "lemma": "relaxed",
+                                "hintVi": "thư giãn, thoải mái",
+                                "lemmaVi": "thư giãn, thoải mái"
+                            },
+                            {
+                                "en": "after the walk",
+                                "vi": "sau buổi đi dạo",
+                                "hintForm": "after the walk",
+                                "lemma": "after the walk",
+                                "hintVi": "sau buổi đi dạo",
+                                "lemmaVi": "sau buổi đi dạo"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I felt so relaxed after my walk last night." }
@@ -2281,8 +3604,22 @@
                         ipa: "/ðæt trɪp wəz ˈrɪəli ɪkˈsaɪtɪŋ/",
                         grammarHint: "Chủ ngữ là sự việc ('That trip') nên dùng tính từ đuôi '-ing' ('exciting', không dùng 'excited').",
                         hints: [
-                            { en: "trip", vi: "chuyến đi" },
-                            { en: "really exciting", vi: "thật sự rất thú vị" }
+                            {
+                                "en": "trip",
+                                "vi": "chuyến đi",
+                                "hintForm": "trip",
+                                "lemma": "trip",
+                                "hintVi": "chuyến đi",
+                                "lemmaVi": "chuyến đi"
+                            },
+                            {
+                                "en": "really exciting",
+                                "vi": "thật sự rất thú vị",
+                                "hintForm": "really exciting",
+                                "lemma": "really exciting",
+                                "hintVi": "thật sự rất thú vị",
+                                "lemmaVi": "thật sự rất thú vị"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "That trip was so exciting." }
@@ -2314,8 +3651,22 @@
                         ipa: "/wiː wɜːr ˈsuːpər ɪkˈsaɪtɪd əˈbaʊt ðə veɪˈkeɪʃn/",
                         grammarHint: "Cảm xúc của người ('We') dùng đuôi '-ed' ('excited') đi kèm giới từ 'about'.",
                         hints: [
-                            { en: "excited about", vi: "hào hứng về" },
-                            { en: "the vacation", vi: "kỳ nghỉ" }
+                            {
+                                "en": "excited about",
+                                "vi": "hào hứng về",
+                                "hintForm": "excited about",
+                                "lemma": "excited about",
+                                "hintVi": "hào hứng về",
+                                "lemmaVi": "hào hứng về"
+                            },
+                            {
+                                "en": "the vacation",
+                                "vi": "kỳ nghỉ",
+                                "hintForm": "the vacation",
+                                "lemma": "vacation",
+                                "hintVi": "kỳ nghỉ",
+                                "lemmaVi": "kỳ nghỉ, kỳ nghỉ hè"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We were really excited about the trip." }
@@ -2348,9 +3699,30 @@
                         ipa: "/ðə ˈmuːvi læst naɪt wəz ˈprɪti ˈbɔːrɪŋ/",
                         grammarHint: "Đánh giá bộ phim dùng 'boring' (đuôi '-ing') + 'pretty' (khá là) trước tính từ.",
                         hints: [
-                            { en: "movie", vi: "bộ phim" },
-                            { en: "last night", vi: "tối qua" },
-                            { en: "pretty boring", vi: "khá nhàm chán" }
+                            {
+                                "en": "movie",
+                                "vi": "bộ phim",
+                                "hintForm": "movie",
+                                "lemma": "movie",
+                                "hintVi": "bộ phim",
+                                "lemmaVi": "bộ phim"
+                            },
+                            {
+                                "en": "last night",
+                                "vi": "tối qua",
+                                "hintForm": "last night",
+                                "lemma": "last night",
+                                "hintVi": "tối qua",
+                                "lemmaVi": "tối qua"
+                            },
+                            {
+                                "en": "pretty boring",
+                                "vi": "khá nhàm chán",
+                                "hintForm": "pretty boring",
+                                "lemma": "pretty boring",
+                                "hintVi": "khá nhàm chán",
+                                "lemmaVi": "khá nhàm chán"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The movie last night was kind of boring." }
@@ -2383,10 +3755,38 @@
                         ipa: "/ʃiː felt ə bɪt bɔːrd ˈdjʊrɪŋ ðə lɔːŋ ˈmiːtɪŋ təˈdeɪ/",
                         grammarHint: "Dùng 'felt + a bit bored' (cảm xúc người -> '-ed') + 'during the long meeting'.",
                         hints: [
-                            { en: "felt", vi: "đã cảm thấy" },
-                            { en: "a bit bored", vi: "hơi chán" },
-                            { en: "during", vi: "trong suốt" },
-                            { en: "long meeting", vi: "cuộc họp dài" }
+                            {
+                                "en": "felt",
+                                "vi": "đã cảm thấy",
+                                "hintForm": "felt",
+                                "lemma": "feel",
+                                "hintVi": "đã cảm thấy",
+                                "lemmaVi": "cảm thấy"
+                            },
+                            {
+                                "en": "a bit bored",
+                                "vi": "hơi chán",
+                                "hintForm": "a bit bored",
+                                "lemma": "a bit bored",
+                                "hintVi": "hơi chán",
+                                "lemmaVi": "hơi chán"
+                            },
+                            {
+                                "en": "during",
+                                "vi": "trong suốt",
+                                "hintForm": "during",
+                                "lemma": "during",
+                                "hintVi": "trong suốt",
+                                "lemmaVi": "trong suốt"
+                            },
+                            {
+                                "en": "long meeting",
+                                "vi": "cuộc họp dài",
+                                "hintForm": "long meeting",
+                                "lemma": "long meeting",
+                                "hintVi": "cuộc họp dài",
+                                "lemmaVi": "cuộc họp dài"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She got a little bored during the long meeting today." }
@@ -2419,8 +3819,22 @@
                         ipa: "/ðə ten ˈaʊər flaɪt wəz ˈrɪəli ˈtaɪərɪŋ/",
                         grammarHint: "Tính từ ghép có gạch nối không thêm '-s' ('ten-hour', không nói 'ten-hours') và chuyến bay là sự việc nên dùng 'tiring'.",
                         hints: [
-                            { en: "ten-hour flight", vi: "chuyến bay 10 tiếng" },
-                            { en: "really tiring", vi: "thật sự rất mệt mỏi" }
+                            {
+                                "en": "ten-hour flight",
+                                "vi": "chuyến bay 10 tiếng",
+                                "hintForm": "ten-hour flight",
+                                "lemma": "ten-hour flight",
+                                "hintVi": "chuyến bay 10 tiếng",
+                                "lemmaVi": "chuyến bay 10 tiếng"
+                            },
+                            {
+                                "en": "really tiring",
+                                "vi": "thật sự rất mệt mỏi",
+                                "hintForm": "really tiring",
+                                "lemma": "really tiring",
+                                "hintVi": "thật sự rất mệt mỏi",
+                                "lemmaVi": "thật sự rất mệt mỏi"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The ten-hour flight was exhausting." }
@@ -2453,9 +3867,30 @@
                         ipa: "/aɪ wəz sərˈpraɪzd baɪ ðə fæst ˈsɜːrvɪs æt ðæt kæˈfeɪ ˈjestərdeɪ/",
                         grammarHint: "Cảm giác bất ngờ của bản thân dùng 'surprised' + giới từ 'by' (hoặc 'at').",
                         hints: [
-                            { en: "surprised by", vi: "bất ngờ bởi" },
-                            { en: "fast service", vi: "dịch vụ nhanh" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "surprised by",
+                                "vi": "bất ngờ bởi",
+                                "hintForm": "surprised by",
+                                "lemma": "surprised by",
+                                "hintVi": "bất ngờ bởi",
+                                "lemmaVi": "bất ngờ bởi"
+                            },
+                            {
+                                "en": "fast service",
+                                "vi": "dịch vụ nhanh",
+                                "hintForm": "fast service",
+                                "lemma": "fast service",
+                                "hintVi": "dịch vụ nhanh",
+                                "lemmaVi": "dịch vụ nhanh"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I was pleasantly surprised by how fast the service was." }
@@ -2488,9 +3923,30 @@
                         ipa: "/ðə fuːd ˈkwɒləti æt ðæt ˈrestrɒnt wəz ˌdɪsəˈpɔɪntɪŋ/",
                         grammarHint: "Chủ ngữ chính là 'The food quality' (số ít, sự vật) -> dùng 'was disappointing'.",
                         hints: [
-                            { en: "food quality", vi: "chất lượng đồ ăn" },
-                            { en: "restaurant", vi: "nhà hàng" },
-                            { en: "disappointing", vi: "đáng thất vọng" }
+                            {
+                                "en": "food quality",
+                                "vi": "chất lượng đồ ăn",
+                                "hintForm": "food quality",
+                                "lemma": "food quality",
+                                "hintVi": "chất lượng đồ ăn",
+                                "lemmaVi": "chất lượng đồ ăn"
+                            },
+                            {
+                                "en": "restaurant",
+                                "vi": "nhà hàng",
+                                "hintForm": "restaurant",
+                                "lemma": "restaurant",
+                                "hintVi": "nhà hàng",
+                                "lemmaVi": "nhà hàng"
+                            },
+                            {
+                                "en": "disappointing",
+                                "vi": "đáng thất vọng",
+                                "hintForm": "disappointing",
+                                "lemma": "disappointing",
+                                "hintVi": "đáng thất vọng",
+                                "lemmaVi": "đáng thất vọng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The food at that restaurant was really disappointing." }
@@ -2523,9 +3979,30 @@
                         ipa: "/hiː felt ˌdɪsəˈpɔɪntɪd bɪˈkɒz ðeɪ mɪst ðə ˈdedlaɪn ˈjestərdeɪ/",
                         grammarHint: "Cảm xúc người dùng 'felt disappointed' + 'because' + mệnh đề quá khứ 'they missed the deadline'.",
                         hints: [
-                            { en: "felt disappointed", vi: "cảm thấy thất vọng" },
-                            { en: "missed the deadline", vi: "lỡ hạn chót" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "felt disappointed",
+                                "vi": "cảm thấy thất vọng",
+                                "hintForm": "felt disappointed",
+                                "lemma": "felt disappointed",
+                                "hintVi": "cảm thấy thất vọng",
+                                "lemmaVi": "cảm thấy thất vọng"
+                            },
+                            {
+                                "en": "missed the deadline",
+                                "vi": "lỡ hạn chót",
+                                "hintForm": "missed the deadline",
+                                "lemma": "missed the deadline",
+                                "hintVi": "lỡ hạn chót",
+                                "lemmaVi": "lỡ hạn chót"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He was disappointed that they missed the deadline yesterday." }
@@ -2558,10 +4035,38 @@
                         ipa: "/aɪ ˈdɪdnt fiːl strest bɪˈfɔːr ðə ˌpreznˈteɪʃn ðɪs ˈmɔːrnɪŋ/",
                         grammarHint: "Sau 'didn't' trả 'felt' về nguyên mẫu 'feel' + tính từ cảm xúc 'stressed' (không dùng 'stressful').",
                         hints: [
-                            { en: "feel stressed", vi: "cảm thấy căng thẳng" },
-                            { en: "before", vi: "trước" },
-                            { en: "presentation", vi: "buổi thuyết trình" },
-                            { en: "this morning", vi: "sáng nay" }
+                            {
+                                "en": "feel stressed",
+                                "vi": "cảm thấy căng thẳng",
+                                "hintForm": "feel stressed",
+                                "lemma": "feel stressed",
+                                "hintVi": "cảm thấy căng thẳng",
+                                "lemmaVi": "cảm thấy căng thẳng"
+                            },
+                            {
+                                "en": "before",
+                                "vi": "trước",
+                                "hintForm": "before",
+                                "lemma": "before",
+                                "hintVi": "trước",
+                                "lemmaVi": "trước"
+                            },
+                            {
+                                "en": "presentation",
+                                "vi": "buổi thuyết trình",
+                                "hintForm": "presentation",
+                                "lemma": "presentation",
+                                "hintVi": "buổi thuyết trình",
+                                "lemmaVi": "buổi thuyết trình"
+                            },
+                            {
+                                "en": "this morning",
+                                "vi": "sáng nay",
+                                "hintForm": "this morning",
+                                "lemma": "this morning",
+                                "hintVi": "sáng nay",
+                                "lemmaVi": "sáng nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I didn't feel stressed out before the presentation this morning." }
@@ -2594,9 +4099,30 @@
                         ipa: "/ðə vjuː frəm ðə tɒp əv ðə ˈmaʊntn wəz əˈmeɪzɪŋ/",
                         grammarHint: "Chủ ngữ chính là 'The view' (số ít, khung cảnh) -> chia 'was amazing' (đuôi '-ing').",
                         hints: [
-                            { en: "view", vi: "khung cảnh, tầm nhìn" },
-                            { en: "top of the mountain", vi: "đỉnh núi" },
-                            { en: "amazing", vi: "kinh ngạc, tuyệt đẹp" }
+                            {
+                                "en": "view",
+                                "vi": "khung cảnh, tầm nhìn",
+                                "hintForm": "view",
+                                "lemma": "view",
+                                "hintVi": "khung cảnh, tầm nhìn",
+                                "lemmaVi": "khung cảnh, tầm nhìn"
+                            },
+                            {
+                                "en": "top of the mountain",
+                                "vi": "đỉnh núi",
+                                "hintForm": "top of the mountain",
+                                "lemma": "top of the mountain",
+                                "hintVi": "đỉnh núi",
+                                "lemmaVi": "đỉnh núi"
+                            },
+                            {
+                                "en": "amazing",
+                                "vi": "kinh ngạc, tuyệt đẹp",
+                                "hintForm": "amazing",
+                                "lemma": "amazing",
+                                "hintVi": "kinh ngạc, tuyệt đẹp",
+                                "lemmaVi": "kinh ngạc, tuyệt đẹp"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The view from the mountaintop was incredible." }
@@ -2629,9 +4155,30 @@
                         ipa: "/ðæt ʃɔːrt trɪp ˈwʌznt æz ˈtaɪərɪŋ æz aɪ ɪkˈspektɪd/",
                         grammarHint: "Dùng 'wasn't as tiring as I expected' ('tiring' đuôi '-ing' cho chuyến đi).",
                         hints: [
-                            { en: "short trip", vi: "chuyến đi ngắn" },
-                            { en: "as tiring as", vi: "mệt như" },
-                            { en: "expected", vi: "đã nghĩ, đã dự đoán" }
+                            {
+                                "en": "short trip",
+                                "vi": "chuyến đi ngắn",
+                                "hintForm": "short trip",
+                                "lemma": "short trip",
+                                "hintVi": "chuyến đi ngắn",
+                                "lemmaVi": "chuyến đi ngắn"
+                            },
+                            {
+                                "en": "as tiring as",
+                                "vi": "mệt như",
+                                "hintForm": "as tiring as",
+                                "lemma": "as tiring as",
+                                "hintVi": "mệt như",
+                                "lemmaVi": "mệt như"
+                            },
+                            {
+                                "en": "expected",
+                                "vi": "đã nghĩ, đã dự đoán",
+                                "hintForm": "expected",
+                                "lemma": "expected",
+                                "hintVi": "đã nghĩ, đã dự đoán",
+                                "lemmaVi": "đã nghĩ, đã dự đoán"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "That short trip wasn't as tiring as I thought." }
@@ -2664,9 +4211,30 @@
                         ipa: "/dɪd juː fiːl ˈnɜːrvəs wen juː ˈtrævld əˈloʊn fər ðə fɜːrst taɪm/",
                         grammarHint: "Sau 'Did you' giữ nguyên mẫu 'feel nervous'; mệnh đề sau 'when' chia quá khứ 'traveled alone'.",
                         hints: [
-                            { en: "feel nervous", vi: "cảm thấy lo lắng, hồi hộp" },
-                            { en: "traveled alone", vi: "đi du lịch một mình" },
-                            { en: "for the first time", vi: "lần đầu tiên" }
+                            {
+                                "en": "feel nervous",
+                                "vi": "cảm thấy lo lắng, hồi hộp",
+                                "hintForm": "feel nervous",
+                                "lemma": "feel nervous",
+                                "hintVi": "cảm thấy lo lắng, hồi hộp",
+                                "lemmaVi": "cảm thấy lo lắng, hồi hộp"
+                            },
+                            {
+                                "en": "traveled alone",
+                                "vi": "đi du lịch một mình",
+                                "hintForm": "traveled alone",
+                                "lemma": "traveled alone",
+                                "hintVi": "đi du lịch một mình",
+                                "lemmaVi": "đi du lịch một mình"
+                            },
+                            {
+                                "en": "for the first time",
+                                "vi": "lần đầu tiên",
+                                "hintForm": "for the first time",
+                                "lemma": "for the first time",
+                                "hintVi": "lần đầu tiên",
+                                "lemmaVi": "lần đầu tiên"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Were you nervous the first time you traveled solo?" }
@@ -2699,9 +4267,30 @@
                         ipa: "/haʊ dɪd juː fiːl wen juː hɜːrd ðə njuːz/",
                         grammarHint: "Đặt 'How did you feel' (nguyên mẫu 'feel') rồi nối với 'when you heard the news?' (quá khứ của 'hear' là 'heard').",
                         hints: [
-                            { en: "feel", vi: "cảm thấy" },
-                            { en: "heard", vi: "đã nghe" },
-                            { en: "the news", vi: "tin tức đó" }
+                            {
+                                "en": "feel",
+                                "vi": "cảm thấy",
+                                "hintForm": "feel",
+                                "lemma": "feel",
+                                "hintVi": "cảm thấy",
+                                "lemmaVi": "cảm thấy"
+                            },
+                            {
+                                "en": "heard",
+                                "vi": "đã nghe",
+                                "hintForm": "heard",
+                                "lemma": "hear",
+                                "hintVi": "đã nghe",
+                                "lemmaVi": "nghe"
+                            },
+                            {
+                                "en": "the news",
+                                "vi": "tin tức đó",
+                                "hintForm": "the news",
+                                "lemma": "news",
+                                "hintVi": "tin tức đó",
+                                "lemmaVi": "tin tức"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How did you feel when you found out?" }
@@ -2735,9 +4324,30 @@
                         ipa: "/aɪ felt ˈrɪəli praʊd wen ˈaʊər tiːm ˈfɪnɪʃt ðə ˈprɒdʒekt ɒn taɪm/",
                         grammarHint: "Dùng 'I felt really proud' + mệnh đề 'when our team finished the project on time'.",
                         hints: [
-                            { en: "felt really proud", vi: "cảm thấy rất tự hào" },
-                            { en: "finished the project", vi: "hoàn thành dự án" },
-                            { en: "on time", vi: "đúng hạn, đúng giờ" }
+                            {
+                                "en": "felt really proud",
+                                "vi": "cảm thấy rất tự hào",
+                                "hintForm": "felt really proud",
+                                "lemma": "felt really proud",
+                                "hintVi": "cảm thấy rất tự hào",
+                                "lemmaVi": "cảm thấy rất tự hào"
+                            },
+                            {
+                                "en": "finished the project",
+                                "vi": "hoàn thành dự án",
+                                "hintForm": "finished the project",
+                                "lemma": "finished the project",
+                                "hintVi": "hoàn thành dự án",
+                                "lemmaVi": "hoàn thành dự án"
+                            },
+                            {
+                                "en": "on time",
+                                "vi": "đúng hạn, đúng giờ",
+                                "hintForm": "on time",
+                                "lemma": "on time",
+                                "hintVi": "đúng hạn, đúng giờ",
+                                "lemmaVi": "đúng hạn, đúng giờ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I was really proud of our team for finishing the project on time." }
@@ -2794,11 +4404,46 @@
                         ipa: "/fɜːrst wiː tʃekt ɪn ənd drɒpt ɒf ˈaʊər ˈlʌɡɪdʒ æt ði ˈerpɔːrt/",
                         grammarHint: "Mở câu bằng 'First,' rồi chia quá khứ cả hai động từ: 'checked in' và 'dropped off our luggage'.",
                         hints: [
-                            { en: "First", vi: "đầu tiên" },
-                            { en: "checked in", vi: "đã làm thủ tục" },
-                            { en: "dropped off", vi: "đã ký gửi (hành lý)" },
-                            { en: "luggage", vi: "hành lý" },
-                            { en: "airport", vi: "sân bay" }
+                            {
+                                "en": "First",
+                                "vi": "đầu tiên",
+                                "hintForm": "First",
+                                "lemma": "first",
+                                "hintVi": "đầu tiên",
+                                "lemmaVi": "đầu tiên"
+                            },
+                            {
+                                "en": "checked in",
+                                "vi": "đã làm thủ tục",
+                                "hintForm": "checked in",
+                                "lemma": "checked in",
+                                "hintVi": "đã làm thủ tục",
+                                "lemmaVi": "đã làm thủ tục"
+                            },
+                            {
+                                "en": "dropped off",
+                                "vi": "đã ký gửi (hành lý)",
+                                "hintForm": "dropped off",
+                                "lemma": "dropped off",
+                                "hintVi": "đã ký gửi (hành lý)",
+                                "lemmaVi": "đã ký gửi (hành lý)"
+                            },
+                            {
+                                "en": "luggage",
+                                "vi": "hành lý",
+                                "hintForm": "luggage",
+                                "lemma": "luggage",
+                                "hintVi": "hành lý",
+                                "lemmaVi": "hành lý"
+                            },
+                            {
+                                "en": "airport",
+                                "vi": "sân bay",
+                                "hintForm": "airport",
+                                "lemma": "airport",
+                                "hintVi": "sân bay",
+                                "lemmaVi": "sân bay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "First, we checked in and checked our bags at the airport." }
@@ -2831,9 +4476,30 @@
                         ipa: "/ðen wiː went θruː sɪˈkjʊrəti ənd faʊnd ˈaʊər ˈbɔːrdɪŋ ɡeɪt/",
                         grammarHint: "Dùng 'Then' + hai động từ bất quy tắc 'went through security' và 'found our boarding gate'.",
                         hints: [
-                            { en: "went through security", vi: "đã đi qua cửa an ninh" },
-                            { en: "found", vi: "đã tìm thấy" },
-                            { en: "boarding gate", vi: "cổng lên máy bay" }
+                            {
+                                "en": "went through security",
+                                "vi": "đã đi qua cửa an ninh",
+                                "hintForm": "went through security",
+                                "lemma": "went through security",
+                                "hintVi": "đã đi qua cửa an ninh",
+                                "lemmaVi": "đã đi qua cửa an ninh"
+                            },
+                            {
+                                "en": "found",
+                                "vi": "đã tìm thấy",
+                                "hintForm": "found",
+                                "lemma": "find",
+                                "hintVi": "đã tìm thấy",
+                                "lemmaVi": "tìm thấy, tìm"
+                            },
+                            {
+                                "en": "boarding gate",
+                                "vi": "cổng lên máy bay",
+                                "hintForm": "boarding gate",
+                                "lemma": "boarding gate",
+                                "hintVi": "cổng lên máy bay",
+                                "lemmaVi": "cổng lên máy bay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Then we went through security and headed to our boarding gate." }
@@ -2866,10 +4532,38 @@
                         ipa: "/ˈaʊər flaɪt wəz dɪˈleɪd fər ˈɔːlmoʊst ən ˈaʊər bɪˈkɒz əv bæd ˈweðər/",
                         grammarHint: "Dùng 'was delayed for almost an hour' + 'because of bad weather' (không dùng 'a' trước 'bad weather').",
                         hints: [
-                            { en: "flight", vi: "chuyến bay" },
-                            { en: "delayed", vi: "bị trễ, bị hoãn" },
-                            { en: "almost an hour", vi: "gần một tiếng" },
-                            { en: "bad weather", vi: "thời tiết xấu" }
+                            {
+                                "en": "flight",
+                                "vi": "chuyến bay",
+                                "hintForm": "flight",
+                                "lemma": "flight",
+                                "hintVi": "chuyến bay",
+                                "lemmaVi": "chuyến bay"
+                            },
+                            {
+                                "en": "delayed",
+                                "vi": "bị trễ, bị hoãn",
+                                "hintForm": "delayed",
+                                "lemma": "delay",
+                                "hintVi": "bị trễ, bị hoãn",
+                                "lemmaVi": "trì hoãn, chậm trễ"
+                            },
+                            {
+                                "en": "almost an hour",
+                                "vi": "gần một tiếng",
+                                "hintForm": "almost an hour",
+                                "lemma": "almost an hour",
+                                "hintVi": "gần một tiếng",
+                                "lemmaVi": "gần một tiếng"
+                            },
+                            {
+                                "en": "bad weather",
+                                "vi": "thời tiết xấu",
+                                "hintForm": "bad weather",
+                                "lemma": "bad weather",
+                                "hintVi": "thời tiết xấu",
+                                "lemmaVi": "thời tiết xấu"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Our flight was delayed by almost an hour because of bad weather." }
@@ -2902,10 +4596,38 @@
                         ipa: "/ˈfaɪnəli ðə pleɪn ˈlændɪd ˈseɪfli ənd wiː tʊk ə ˈtæksi tə ðə hoʊˈtel/",
                         grammarHint: "Dùng 'Finally,' + 'landed safely' (trạng từ bổ nghĩa cho 'landed') + 'took a taxi to the hotel'.",
                         hints: [
-                            { en: "Finally", vi: "cuối cùng" },
-                            { en: "landed safely", vi: "hạ cánh an toàn" },
-                            { en: "took a taxi", vi: "đã bắt taxi" },
-                            { en: "hotel", vi: "khách sạn" }
+                            {
+                                "en": "Finally",
+                                "vi": "cuối cùng",
+                                "hintForm": "Finally",
+                                "lemma": "finally",
+                                "hintVi": "cuối cùng",
+                                "lemmaVi": "cuối cùng"
+                            },
+                            {
+                                "en": "landed safely",
+                                "vi": "hạ cánh an toàn",
+                                "hintForm": "landed safely",
+                                "lemma": "landed safely",
+                                "hintVi": "hạ cánh an toàn",
+                                "lemmaVi": "hạ cánh an toàn"
+                            },
+                            {
+                                "en": "took a taxi",
+                                "vi": "đã bắt taxi",
+                                "hintForm": "took a taxi",
+                                "lemma": "took a taxi",
+                                "hintVi": "đã bắt taxi",
+                                "lemmaVi": "đã bắt taxi"
+                            },
+                            {
+                                "en": "hotel",
+                                "vi": "khách sạn",
+                                "hintForm": "hotel",
+                                "lemma": "hotel",
+                                "hintVi": "khách sạn",
+                                "lemmaVi": "khách sạn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Finally, we landed safely and grabbed a taxi to the hotel." }
@@ -2938,10 +4660,38 @@
                         ipa: "/ðə rɪˈsepʃənɪst wəz ˈveri ˈfrendli ənd ɡeɪv ʌs ə ˈsɪti mæp/",
                         grammarHint: "Dùng 'was very friendly' (tính từ, dù có đuôi '-ly') và 'gave us a city map' (quá khứ của 'give').",
                         hints: [
-                            { en: "receptionist", vi: "nhân viên lễ tân" },
-                            { en: "friendly", vi: "thân thiện" },
-                            { en: "gave us", vi: "đã đưa cho chúng mình" },
-                            { en: "city map", vi: "bản đồ thành phố" }
+                            {
+                                "en": "receptionist",
+                                "vi": "nhân viên lễ tân",
+                                "hintForm": "receptionist",
+                                "lemma": "receptionist",
+                                "hintVi": "nhân viên lễ tân",
+                                "lemmaVi": "nhân viên lễ tân"
+                            },
+                            {
+                                "en": "friendly",
+                                "vi": "thân thiện",
+                                "hintForm": "friendly",
+                                "lemma": "friendly",
+                                "hintVi": "thân thiện",
+                                "lemmaVi": "thân thiện"
+                            },
+                            {
+                                "en": "gave us",
+                                "vi": "đã đưa cho chúng mình",
+                                "hintForm": "gave us",
+                                "lemma": "gave US",
+                                "hintVi": "đã đưa cho chúng mình",
+                                "lemmaVi": "đã đưa cho chúng mình"
+                            },
+                            {
+                                "en": "city map",
+                                "vi": "bản đồ thành phố",
+                                "hintForm": "city map",
+                                "lemma": "city map",
+                                "hintVi": "bản đồ thành phố",
+                                "lemmaVi": "bản đồ thành phố"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The front desk staff was really friendly and gave us a map of the city." }
@@ -2974,9 +4724,30 @@
                         ipa: "/ˈæftər wiː tʃekt ˈɪntuː ðə hoʊˈtel wiː ˈrestɪd ə bɪt ənd wɔːkt tə ðə biːtʃ/",
                         grammarHint: "Nhận phòng khách sạn dùng 'checked into the hotel', tiếp theo chia quá khứ 'rested a bit' và 'walked to the beach'.",
                         hints: [
-                            { en: "checked into", vi: "đã nhận phòng" },
-                            { en: "rested a bit", vi: "đã nghỉ ngơi một chút" },
-                            { en: "walked to the beach", vi: "đã đi bộ ra bãi biển" }
+                            {
+                                "en": "checked into",
+                                "vi": "đã nhận phòng",
+                                "hintForm": "checked into",
+                                "lemma": "checked into",
+                                "hintVi": "đã nhận phòng",
+                                "lemmaVi": "đã nhận phòng"
+                            },
+                            {
+                                "en": "rested a bit",
+                                "vi": "đã nghỉ ngơi một chút",
+                                "hintForm": "rested a bit",
+                                "lemma": "rested a bit",
+                                "hintVi": "đã nghỉ ngơi một chút",
+                                "lemmaVi": "đã nghỉ ngơi một chút"
+                            },
+                            {
+                                "en": "walked to the beach",
+                                "vi": "đã đi bộ ra bãi biển",
+                                "hintForm": "walked to the beach",
+                                "lemma": "walked to the beach",
+                                "hintVi": "đã đi bộ ra bãi biển",
+                                "lemmaVi": "đã đi bộ ra bãi biển"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "After checking into the hotel, we took a short rest and walked down to the beach." }
@@ -3009,9 +4780,30 @@
                         ipa: "/ðæt ˈiːvnɪŋ wiː ˈvɪzɪtɪd ðə naɪt ˈmɑːrkɪt ənd bɔːt sʌm ˌsuːvəˈnɪrz/",
                         grammarHint: "Dùng 'That evening,' (không thêm 'in/on') + 'visited the night market and bought some souvenirs'.",
                         hints: [
-                            { en: "That evening", vi: "buổi tối hôm đó" },
-                            { en: "night market", vi: "chợ đêm" },
-                            { en: "souvenirs", vi: "quà lưu niệm" }
+                            {
+                                "en": "That evening",
+                                "vi": "buổi tối hôm đó",
+                                "hintForm": "That evening",
+                                "lemma": "that evening",
+                                "hintVi": "buổi tối hôm đó",
+                                "lemmaVi": "buổi tối hôm đó"
+                            },
+                            {
+                                "en": "night market",
+                                "vi": "chợ đêm",
+                                "hintForm": "night market",
+                                "lemma": "night market",
+                                "hintVi": "chợ đêm",
+                                "lemmaVi": "chợ đêm"
+                            },
+                            {
+                                "en": "souvenirs",
+                                "vi": "quà lưu niệm",
+                                "hintForm": "souvenirs",
+                                "lemma": "souvenirs",
+                                "hintVi": "quà lưu niệm",
+                                "lemmaVi": "quà lưu niệm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "That evening, we went to the night market and picked up some souvenirs." }
@@ -3044,10 +4836,38 @@
                         ipa: "/ˈæftər ðæt wiː hæd ˈdɪnər æt ə ˈsiːfuːd ˈrestrɒnt baɪ ðə siː ənd wɒtʃt ðə ˈsʌnset/",
                         grammarHint: "Mở bằng 'After that,' + 'had dinner at a seafood restaurant by the sea' + 'watched the sunset'.",
                         hints: [
-                            { en: "After that", vi: "sau đó" },
-                            { en: "seafood restaurant", vi: "nhà hàng hải sản" },
-                            { en: "by the sea", vi: "ven biển, sát biển" },
-                            { en: "watched the sunset", vi: "ngắm hoàng hôn" }
+                            {
+                                "en": "After that",
+                                "vi": "sau đó",
+                                "hintForm": "After that",
+                                "lemma": "after that",
+                                "hintVi": "sau đó",
+                                "lemmaVi": "sau đó"
+                            },
+                            {
+                                "en": "seafood restaurant",
+                                "vi": "nhà hàng hải sản",
+                                "hintForm": "seafood restaurant",
+                                "lemma": "seafood restaurant",
+                                "hintVi": "nhà hàng hải sản",
+                                "lemmaVi": "nhà hàng hải sản"
+                            },
+                            {
+                                "en": "by the sea",
+                                "vi": "ven biển, sát biển",
+                                "hintForm": "by the sea",
+                                "lemma": "by the sea",
+                                "hintVi": "ven biển, sát biển",
+                                "lemmaVi": "ven biển, sát biển"
+                            },
+                            {
+                                "en": "watched the sunset",
+                                "vi": "ngắm hoàng hôn",
+                                "hintForm": "watched the sunset",
+                                "lemma": "watched the sunset",
+                                "hintVi": "ngắm hoàng hôn",
+                                "lemmaVi": "ngắm hoàng hôn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "After that, we ate dinner at a seaside seafood spot and watched the sunset." }
@@ -3080,10 +4900,38 @@
                         ipa: "/ˈlʌkɪli wiː ˈdɪdnt ɡet lɒst ɔːr luːz ˈaʊər ˈpæspɔːrts/",
                         grammarHint: "Sau 'didn't' giữ nguyên mẫu cả hai động từ nối bằng 'or': 'get lost or lose our passports'.",
                         hints: [
-                            { en: "Luckily", vi: "may mắn là" },
-                            { en: "get lost", vi: "bị lạc đường" },
-                            { en: "lose", vi: "đánh mất" },
-                            { en: "passports", vi: "hộ chiếu" }
+                            {
+                                "en": "Luckily",
+                                "vi": "may mắn là",
+                                "hintForm": "Luckily",
+                                "lemma": "luckily",
+                                "hintVi": "may mắn là",
+                                "lemmaVi": "may mắn là"
+                            },
+                            {
+                                "en": "get lost",
+                                "vi": "bị lạc đường",
+                                "hintForm": "get lost",
+                                "lemma": "get lost",
+                                "hintVi": "bị lạc đường",
+                                "lemmaVi": "bị lạc đường"
+                            },
+                            {
+                                "en": "lose",
+                                "vi": "đánh mất",
+                                "hintForm": "lose",
+                                "lemma": "lose",
+                                "hintVi": "đánh mất",
+                                "lemmaVi": "đánh mất"
+                            },
+                            {
+                                "en": "passports",
+                                "vi": "hộ chiếu",
+                                "hintForm": "passports",
+                                "lemma": "passports",
+                                "hintVi": "hộ chiếu",
+                                "lemmaVi": "hộ chiếu"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Fortunately, we didn't get lost or lose our passports." }
@@ -3116,10 +4964,38 @@
                         ipa: "/ðə nekst deɪ wiː ˈrentɪd ə ˈmoʊtərbaɪk ənd went ˈsaɪtsiːɪŋ əˈraʊnd ði ˈaɪlənd/",
                         grammarHint: "Dùng 'The next day,' + 'rented a motorbike' và cụm 'went sightseeing around the island'.",
                         hints: [
-                            { en: "The next day", vi: "ngày hôm sau" },
-                            { en: "rented a motorbike", vi: "đã thuê xe máy" },
-                            { en: "went sightseeing", vi: "đã đi tham quan, ngắm cảnh" },
-                            { en: "island", vi: "hòn đảo" }
+                            {
+                                "en": "The next day",
+                                "vi": "ngày hôm sau",
+                                "hintForm": "The next day",
+                                "lemma": "the next day",
+                                "hintVi": "ngày hôm sau",
+                                "lemmaVi": "ngày hôm sau"
+                            },
+                            {
+                                "en": "rented a motorbike",
+                                "vi": "đã thuê xe máy",
+                                "hintForm": "rented a motorbike",
+                                "lemma": "rented a motorbike",
+                                "hintVi": "đã thuê xe máy",
+                                "lemmaVi": "đã thuê xe máy"
+                            },
+                            {
+                                "en": "went sightseeing",
+                                "vi": "đã đi tham quan, ngắm cảnh",
+                                "hintForm": "went sightseeing",
+                                "lemma": "went sightseeing",
+                                "hintVi": "đã đi tham quan, ngắm cảnh",
+                                "lemmaVi": "đã đi tham quan, ngắm cảnh"
+                            },
+                            {
+                                "en": "island",
+                                "vi": "hòn đảo",
+                                "hintForm": "island",
+                                "lemma": "island",
+                                "hintVi": "hòn đảo",
+                                "lemmaVi": "hòn đảo"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The next day, we rented a scooter and explored the island." }
@@ -3152,9 +5028,30 @@
                         ipa: "/aɪ ˈdɪdnt baɪ tuː ˈmeni θɪŋz bɪˈkɒz maɪ ˈsuːtkeɪs wəz ɔːlˈredi kwaɪt fʊl/",
                         grammarHint: "Dùng 'didn't buy too many things' + 'because my suitcase was already quite full'.",
                         hints: [
-                            { en: "too many things", vi: "quá nhiều đồ" },
-                            { en: "suitcase", vi: "va li" },
-                            { en: "already quite full", vi: "đã khá đầy rồi" }
+                            {
+                                "en": "too many things",
+                                "vi": "quá nhiều đồ",
+                                "hintForm": "too many things",
+                                "lemma": "too many things",
+                                "hintVi": "quá nhiều đồ",
+                                "lemmaVi": "quá nhiều đồ"
+                            },
+                            {
+                                "en": "suitcase",
+                                "vi": "va li",
+                                "hintForm": "suitcase",
+                                "lemma": "suitcase",
+                                "hintVi": "va li",
+                                "lemmaVi": "va li"
+                            },
+                            {
+                                "en": "already quite full",
+                                "vi": "đã khá đầy rồi",
+                                "hintForm": "already quite full",
+                                "lemma": "already quite full",
+                                "hintVi": "đã khá đầy rồi",
+                                "lemmaVi": "đã khá đầy rồi"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I didn't buy much because my suitcase was already pretty full." }
@@ -3187,8 +5084,22 @@
                         ipa: "/dɪd juː hæv tə weɪt lɔːŋ æt ðə ˈbæɡɪdʒ kleɪm/",
                         grammarHint: "Sau 'Did you' dùng nguyên mẫu 'have to wait long' (không chia 'had to') + 'at the baggage claim?'.",
                         hints: [
-                            { en: "have to wait long", vi: "phải đợi lâu" },
-                            { en: "baggage claim", vi: "khu vực nhận hành lý" }
+                            {
+                                "en": "have to wait long",
+                                "vi": "phải đợi lâu",
+                                "hintForm": "have to wait long",
+                                "lemma": "have to wait long",
+                                "hintVi": "phải đợi lâu",
+                                "lemmaVi": "phải đợi lâu"
+                            },
+                            {
+                                "en": "baggage claim",
+                                "vi": "khu vực nhận hành lý",
+                                "hintForm": "baggage claim",
+                                "lemma": "baggage claim",
+                                "hintVi": "khu vực nhận hành lý",
+                                "lemmaVi": "khu vực nhận hành lý"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Did you have to wait a long time for your luggage?" }
@@ -3221,8 +5132,22 @@
                         ipa: "/wɒt dɪd juː laɪk moʊst əˈbaʊt jʊr ˈriːsnt ˈhɒlədeɪ/",
                         grammarHint: "Cấu trúc chuẩn: 'What did you like most about + danh từ?' (giữ nguyên 'like').",
                         hints: [
-                            { en: "like most", vi: "thích nhất" },
-                            { en: "recent holiday", vi: "kỳ nghỉ vừa rồi / gần đây" }
+                            {
+                                "en": "like most",
+                                "vi": "thích nhất",
+                                "hintForm": "like most",
+                                "lemma": "like most",
+                                "hintVi": "thích nhất",
+                                "lemmaVi": "thích nhất"
+                            },
+                            {
+                                "en": "recent holiday",
+                                "vi": "kỳ nghỉ vừa rồi / gần đây",
+                                "hintForm": "recent holiday",
+                                "lemma": "recent holiday",
+                                "hintVi": "kỳ nghỉ vừa rồi / gần đây",
+                                "lemmaVi": "kỳ nghỉ vừa rồi / gần đây"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What was your favorite part of your recent trip?" }
@@ -3255,9 +5180,30 @@
                         ipa: "/fɜːrst aɪ went ɒn ə ˈbɪznəs trɪp fər tuː deɪz ənd ðen aɪ steɪd ən ˈekstrə deɪ tuː ɪkˈsplɔːr ðə ˈsɪti/",
                         grammarHint: "Dùng 'went on a business trip for two days' + 'and then I stayed an extra day to explore the city'.",
                         hints: [
-                            { en: "business trip", vi: "chuyến công tác" },
-                            { en: "extra day", vi: "một ngày thêm" },
-                            { en: "explore the city", vi: "khám phá thành phố" }
+                            {
+                                "en": "business trip",
+                                "vi": "chuyến công tác",
+                                "hintForm": "business trip",
+                                "lemma": "business trip",
+                                "hintVi": "chuyến công tác",
+                                "lemmaVi": "chuyến công tác"
+                            },
+                            {
+                                "en": "extra day",
+                                "vi": "một ngày thêm",
+                                "hintForm": "extra day",
+                                "lemma": "extra day",
+                                "hintVi": "một ngày thêm",
+                                "lemmaVi": "một ngày thêm"
+                            },
+                            {
+                                "en": "explore the city",
+                                "vi": "khám phá thành phố",
+                                "hintForm": "explore the city",
+                                "lemma": "explore the city",
+                                "hintVi": "khám phá thành phố",
+                                "lemmaVi": "khám phá thành phố"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "First, I had a two-day business trip, then I stayed one more day to explore the city." }
@@ -3290,10 +5236,38 @@
                         ipa: "/ˌoʊvərˈɔːl ɪt wəz ə ˈwʌndərfl trɪp ənd ɪt helpt miː ˌriːˈtʃɑːrdʒ bɪˈfɔːr ˈɡoʊɪŋ bæk tə wɜːrk/",
                         grammarHint: "Dùng 'Overall,' (nhìn chung) + 'helped me recharge' (sau 'help + O' dùng V nguyên mẫu) + 'before going back to work' (sau giới từ 'before' dùng V-ing).",
                         hints: [
-                            { en: "Overall", vi: "nhìn chung, tổng kết lại" },
-                            { en: "wonderful trip", vi: "chuyến đi tuyệt vời" },
-                            { en: "recharge", vi: "nạp lại năng lượng" },
-                            { en: "going back to work", vi: "quay lại làm việc" }
+                            {
+                                "en": "Overall",
+                                "vi": "nhìn chung, tổng kết lại",
+                                "hintForm": "Overall",
+                                "lemma": "overall",
+                                "hintVi": "nhìn chung, tổng kết lại",
+                                "lemmaVi": "nhìn chung, tổng kết lại"
+                            },
+                            {
+                                "en": "wonderful trip",
+                                "vi": "chuyến đi tuyệt vời",
+                                "hintForm": "wonderful trip",
+                                "lemma": "wonderful trip",
+                                "hintVi": "chuyến đi tuyệt vời",
+                                "lemmaVi": "chuyến đi tuyệt vời"
+                            },
+                            {
+                                "en": "recharge",
+                                "vi": "nạp lại năng lượng",
+                                "hintForm": "recharge",
+                                "lemma": "recharge",
+                                "hintVi": "nạp lại năng lượng",
+                                "lemmaVi": "nạp lại năng lượng"
+                            },
+                            {
+                                "en": "going back to work",
+                                "vi": "quay lại làm việc",
+                                "hintForm": "going back to work",
+                                "lemma": "going back to work",
+                                "hintVi": "quay lại làm việc",
+                                "lemmaVi": "quay lại làm việc"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Overall, it was a great trip and really helped me recharge for work." }

@@ -46,8 +46,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/aɪm ˈkʊkɪŋ ˈdɪnər raɪt naʊ/",
                         grammarHint: "Dùng 'I'm + V-ing' (cooking) và cụm 'right now' ở cuối câu.",
                         hints: [
-                            { en: "cook dinner", vi: "nấu bữa tối" },
-                            { en: "right now", vi: "ngay lúc này" }
+                            {
+                                "en": "cook dinner",
+                                "vi": "nấu bữa tối",
+                                "hintForm": "cook dinner",
+                                "lemma": "cook dinner",
+                                "hintVi": "nấu bữa tối",
+                                "lemmaVi": "nấu bữa tối"
+                            },
+                            {
+                                "en": "right now",
+                                "vi": "ngay lúc này",
+                                "hintForm": "right now",
+                                "lemma": "right now",
+                                "hintVi": "ngay lúc này",
+                                "lemmaVi": "ngay lúc này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I'm making dinner right now." }
@@ -81,8 +95,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ʃiːz ˈsendɪŋ ən ˈiːmeɪl tə ðə ˈklaɪənt/",
                         grammarHint: "Dùng 'She's + sending' và cấu trúc 'send sth to sb'.",
                         hints: [
-                            { en: "send an email", vi: "gửi một email" },
-                            { en: "the client", vi: "khách hàng" }
+                            {
+                                "en": "send an email",
+                                "vi": "gửi một email",
+                                "hintForm": "send an email",
+                                "lemma": "send an email",
+                                "hintVi": "gửi một email",
+                                "lemmaVi": "gửi một email"
+                            },
+                            {
+                                "en": "the client",
+                                "vi": "khách hàng",
+                                "hintForm": "the client",
+                                "lemma": "client",
+                                "hintVi": "khách hàng",
+                                "lemmaVi": "khách hàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She's emailing the client." }
@@ -115,8 +143,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/aɪm ˈweɪtɪŋ fər juː æt ðə ˈkɒfi ʃɒp/",
                         grammarHint: "Động từ 'wait' luôn đi với giới từ 'for' trước đối tượng được chờ.",
                         hints: [
-                            { en: "wait for", vi: "đợi ai đó" },
-                            { en: "at the coffee shop", vi: "ở quán cà phê" }
+                            {
+                                "en": "wait for",
+                                "vi": "đợi ai đó",
+                                "hintForm": "wait for",
+                                "lemma": "wait for",
+                                "hintVi": "đợi ai đó",
+                                "lemmaVi": "đợi ai đó"
+                            },
+                            {
+                                "en": "at the coffee shop",
+                                "vi": "ở quán cà phê",
+                                "hintForm": "at the coffee shop",
+                                "lemma": "at the coffee shop",
+                                "hintVi": "ở quán cà phê",
+                                "lemmaVi": "ở quán cà phê"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I'm waiting for you at the cafe." }
@@ -149,9 +191,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ɪts ˈreɪnɪŋ ˈhevɪli ˌaʊtˈsaɪd/",
                         grammarHint: "Dùng chủ ngữ giả 'It's + raining' + trạng từ 'heavily' (hoặc 'hard').",
                         hints: [
-                            { en: "It's raining", vi: "trời đang mưa" },
-                            { en: "heavily / hard", vi: "rất to, nặng hạt" },
-                            { en: "outside", vi: "bên ngoài" }
+                            {
+                                "en": "It's raining",
+                                "vi": "trời đang mưa",
+                                "hintForm": "It's raining",
+                                "lemma": "it's raining",
+                                "hintVi": "trời đang mưa",
+                                "lemmaVi": "trời đang mưa"
+                            },
+                            {
+                                "en": "heavily / hard",
+                                "vi": "rất to, nặng hạt",
+                                "hintForm": "heavily / hard",
+                                "lemma": "heavily / hard",
+                                "hintVi": "rất to, nặng hạt",
+                                "lemmaVi": "rất to, nặng hạt"
+                            },
+                            {
+                                "en": "outside",
+                                "vi": "bên ngoài",
+                                "hintForm": "outside",
+                                "lemma": "outside",
+                                "hintVi": "bên ngoài",
+                                "lemmaVi": "bên ngoài"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "It's raining really hard outside." }
@@ -184,8 +247,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ðer ˈhævɪŋ ə ˈmiːtɪŋ ɪn ðə meɪn ruːm/",
                         grammarHint: "'have a meeting' -> bỏ 'e' khi thêm '-ing' thành 'having a meeting'.",
                         hints: [
-                            { en: "have a meeting", vi: "họp" },
-                            { en: "in the main room", vi: "trong phòng chính" }
+                            {
+                                "en": "have a meeting",
+                                "vi": "họp",
+                                "hintForm": "have a meeting",
+                                "lemma": "have a meeting",
+                                "hintVi": "họp",
+                                "lemmaVi": "họp"
+                            },
+                            {
+                                "en": "in the main room",
+                                "vi": "trong phòng chính",
+                                "hintForm": "in the main room",
+                                "lemma": "in the main room",
+                                "hintVi": "trong phòng chính",
+                                "lemmaVi": "trong phòng chính"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They're in a meeting right now." }
@@ -218,8 +295,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/aɪm nɒt ˈwɜːrkɪŋ təˈdeɪ/",
                         grammarHint: "Phủ định của 'I'm' là 'I'm not' + V-ing ('working').",
                         hints: [
-                            { en: "I'm not working", vi: "mình không làm việc" },
-                            { en: "today", vi: "hôm nay" }
+                            {
+                                "en": "I'm not working",
+                                "vi": "mình không làm việc",
+                                "hintForm": "I'm not working",
+                                "lemma": "I'm not working",
+                                "hintVi": "mình không làm việc",
+                                "lemmaVi": "mình không làm việc"
+                            },
+                            {
+                                "en": "today",
+                                "vi": "hôm nay",
+                                "hintForm": "today",
+                                "lemma": "today",
+                                "hintVi": "hôm nay",
+                                "lemmaVi": "hôm nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I have the day off today." }
@@ -252,8 +343,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/hiː ˈɪznt ˈlɪsnɪŋ tə miː/",
                         grammarHint: "Dùng 'He isn't listening' và nhớ giới từ 'to' sau 'listen'.",
                         hints: [
-                            { en: "isn't listening", vi: "không đang nghe" },
-                            { en: "listen to me", vi: "nghe tôi nói" }
+                            {
+                                "en": "isn't listening",
+                                "vi": "không đang nghe",
+                                "hintForm": "isn't listening",
+                                "lemma": "isn't listening",
+                                "hintVi": "không đang nghe",
+                                "lemmaVi": "không đang nghe"
+                            },
+                            {
+                                "en": "listen to me",
+                                "vi": "nghe tôi nói",
+                                "hintForm": "listen to me",
+                                "lemma": "listen to me",
+                                "hintVi": "nghe tôi nói",
+                                "lemmaVi": "nghe tôi nói"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He's not listening to me." }
@@ -286,8 +391,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/wɪr ˈsteɪɪŋ æt ə smɔːl hoʊˈtel nɪr ðə biːtʃ/",
                         grammarHint: "Lưu trú tạm thời luôn dùng Hiện tại tiếp diễn: 'We're staying at...'.",
                         hints: [
-                            { en: "stay at a hotel", vi: "ở tại khách sạn" },
-                            { en: "near the beach", vi: "gần bãi biển" }
+                            {
+                                "en": "stay at a hotel",
+                                "vi": "ở tại khách sạn",
+                                "hintForm": "stay at a hotel",
+                                "lemma": "stay at a hotel",
+                                "hintVi": "ở tại khách sạn",
+                                "lemmaVi": "ở tại khách sạn"
+                            },
+                            {
+                                "en": "near the beach",
+                                "vi": "gần bãi biển",
+                                "hintForm": "near the beach",
+                                "lemma": "near the beach",
+                                "hintVi": "gần bãi biển",
+                                "lemmaVi": "gần bãi biển"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We're staying in a little hotel by the beach." }
@@ -320,9 +439,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/aɪm ˈlɜːrnɪŋ ˈɪŋɡlɪʃ fər maɪ dʒɒb ðiːz deɪz/",
                         grammarHint: "Dùng 'I'm learning' kết hợp cụm 'these days' (dạo này).",
                         hints: [
-                            { en: "learn English", vi: "học tiếng Anh" },
-                            { en: "for my job", vi: "cho công việc của mình" },
-                            { en: "these days", vi: "dạo này" }
+                            {
+                                "en": "learn English",
+                                "vi": "học tiếng Anh",
+                                "hintForm": "learn English",
+                                "lemma": "learn English",
+                                "hintVi": "học tiếng Anh",
+                                "lemmaVi": "học tiếng Anh"
+                            },
+                            {
+                                "en": "for my job",
+                                "vi": "cho công việc của mình",
+                                "hintForm": "for my job",
+                                "lemma": "for my job",
+                                "hintVi": "cho công việc của mình",
+                                "lemmaVi": "cho công việc của mình"
+                            },
+                            {
+                                "en": "these days",
+                                "vi": "dạo này",
+                                "hintForm": "these days",
+                                "lemma": "these days",
+                                "hintVi": "dạo này",
+                                "lemmaVi": "dạo này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I'm studying English for work these days." }
@@ -355,8 +495,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ðeɪ ɑːrnt ˈteɪkɪŋ njuː ˈɔːrdərz raɪt naʊ/",
                         grammarHint: "Dùng 'They aren't taking' (bỏ 'e' ở 'take' -> 'taking').",
                         hints: [
-                            { en: "aren't taking", vi: "không đang nhận" },
-                            { en: "new orders", vi: "đơn hàng mới" }
+                            {
+                                "en": "aren't taking",
+                                "vi": "không đang nhận",
+                                "hintForm": "aren't taking",
+                                "lemma": "aren't taking",
+                                "hintVi": "không đang nhận",
+                                "lemmaVi": "không đang nhận"
+                            },
+                            {
+                                "en": "new orders",
+                                "vi": "đơn hàng mới",
+                                "hintForm": "new orders",
+                                "lemma": "new orders",
+                                "hintVi": "đơn hàng mới",
+                                "lemmaVi": "đơn hàng mới"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They're not taking any new orders right now." }
@@ -389,9 +543,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/aɪm ˈweɪtɪŋ ɪn laɪn tə tʃek ɪn æt ði ˈerpɔːrt/",
                         grammarHint: "Dùng cụm 'wait in line' (xếp hàng) và 'check in' (làm thủ tục).",
                         hints: [
-                            { en: "wait in line", vi: "xếp hàng" },
-                            { en: "check in", vi: "làm thủ tục" },
-                            { en: "at the airport", vi: "ở sân bay" }
+                            {
+                                "en": "wait in line",
+                                "vi": "xếp hàng",
+                                "hintForm": "wait in line",
+                                "lemma": "wait in line",
+                                "hintVi": "xếp hàng",
+                                "lemmaVi": "xếp hàng"
+                            },
+                            {
+                                "en": "check in",
+                                "vi": "làm thủ tục",
+                                "hintForm": "check in",
+                                "lemma": "check in",
+                                "hintVi": "làm thủ tục",
+                                "lemmaVi": "làm thủ tục"
+                            },
+                            {
+                                "en": "at the airport",
+                                "vi": "ở sân bay",
+                                "hintForm": "at the airport",
+                                "lemma": "at the airport",
+                                "hintVi": "ở sân bay",
+                                "lemmaVi": "ở sân bay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I'm in line to check in at the airport." }
@@ -424,8 +599,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/maɪ kəmˈpjuːtər ˈɪznt ˈwɜːrkɪŋ ˈprɒpərli təˈdeɪ/",
                         grammarHint: "Dùng 'isn't working' + trạng từ 'properly' (đúng cách, bình thường).",
                         hints: [
-                            { en: "isn't working", vi: "không hoạt động" },
-                            { en: "properly", vi: "bình thường, đúng cách" }
+                            {
+                                "en": "isn't working",
+                                "vi": "không hoạt động",
+                                "hintForm": "isn't working",
+                                "lemma": "isn't working",
+                                "hintVi": "không hoạt động",
+                                "lemmaVi": "không hoạt động"
+                            },
+                            {
+                                "en": "properly",
+                                "vi": "bình thường, đúng cách",
+                                "hintForm": "properly",
+                                "lemma": "properly",
+                                "hintVi": "bình thường, đúng cách",
+                                "lemmaVi": "bình thường, đúng cách"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "My laptop isn't working right today." }
@@ -458,8 +647,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/jʊr ˈɪŋɡlɪʃ ɪz ˈɡetɪŋ ˈbetər ˈrɪəli fæst/",
                         grammarHint: "Dùng 'is getting better' (đang tốt lên) hoặc 'is improving'.",
                         hints: [
-                            { en: "get better", vi: "tiến bộ, tốt hơn" },
-                            { en: "really fast", vi: "rất nhanh" }
+                            {
+                                "en": "get better",
+                                "vi": "tiến bộ, tốt hơn",
+                                "hintForm": "get better",
+                                "lemma": "get better",
+                                "hintVi": "tiến bộ, tốt hơn",
+                                "lemmaVi": "tiến bộ, tốt hơn"
+                            },
+                            {
+                                "en": "really fast",
+                                "vi": "rất nhanh",
+                                "hintForm": "really fast",
+                                "lemma": "really fast",
+                                "hintVi": "rất nhanh",
+                                "lemmaVi": "rất nhanh"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Your English is improving so fast." }
@@ -492,9 +695,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/aɪm ˈtraɪɪŋ tə iːt les ˈʃʊɡər ðɪs mʌnθ/",
                         grammarHint: "Cấu trúc 'try to + V' (cố gắng làm gì) và 'less + danh từ không đếm được'.",
                         hints: [
-                            { en: "try to", vi: "cố gắng" },
-                            { en: "less sugar", vi: "ít đường hơn" },
-                            { en: "this month", vi: "tháng này" }
+                            {
+                                "en": "try to",
+                                "vi": "cố gắng",
+                                "hintForm": "try to",
+                                "lemma": "try to",
+                                "hintVi": "cố gắng",
+                                "lemmaVi": "cố gắng"
+                            },
+                            {
+                                "en": "less sugar",
+                                "vi": "ít đường hơn",
+                                "hintForm": "less sugar",
+                                "lemma": "less sugar",
+                                "hintVi": "ít đường hơn",
+                                "lemmaVi": "ít đường hơn"
+                            },
+                            {
+                                "en": "this month",
+                                "vi": "tháng này",
+                                "hintForm": "this month",
+                                "lemma": "this month",
+                                "hintVi": "tháng này",
+                                "lemmaVi": "tháng này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I'm cutting down on sugar this month." }
@@ -527,9 +751,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/aɪm ˈkɜːrəntli ˈlʊkɪŋ fər ə njuː ˌɒpərˈtjuːnəti ɪn dɪˈzaɪn/",
                         grammarHint: "Đặt trạng từ 'currently' (hiện tại) giữa 'I'm' và 'looking for'.",
                         hints: [
-                            { en: "currently", vi: "hiện tại" },
-                            { en: "look for", vi: "tìm kiếm" },
-                            { en: "a new opportunity", vi: "một cơ hội mới" }
+                            {
+                                "en": "currently",
+                                "vi": "hiện tại",
+                                "hintForm": "currently",
+                                "lemma": "currently",
+                                "hintVi": "hiện tại",
+                                "lemmaVi": "hiện tại"
+                            },
+                            {
+                                "en": "look for",
+                                "vi": "tìm kiếm",
+                                "hintForm": "look for",
+                                "lemma": "look for",
+                                "hintVi": "tìm kiếm",
+                                "lemmaVi": "tìm kiếm"
+                            },
+                            {
+                                "en": "a new opportunity",
+                                "vi": "một cơ hội mới",
+                                "hintForm": "a new opportunity",
+                                "lemma": "a new opportunity",
+                                "hintVi": "một cơ hội mới",
+                                "lemmaVi": "một cơ hội mới"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I'm looking for a new role in design right now." }
@@ -587,8 +832,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/wɒt ɑːr juː ˈduːɪŋ raɪt naʊ/",
                         grammarHint: "Đặt 'What' lên đầu + 'are you' + 'doing'.",
                         hints: [
-                            { en: "What are you doing", vi: "bạn đang làm gì" },
-                            { en: "right now", vi: "ngay lúc này" }
+                            {
+                                "en": "What are you doing",
+                                "vi": "bạn đang làm gì",
+                                "hintForm": "What are you doing",
+                                "lemma": "what are you doing",
+                                "hintVi": "bạn đang làm gì",
+                                "lemmaVi": "bạn đang làm gì"
+                            },
+                            {
+                                "en": "right now",
+                                "vi": "ngay lúc này",
+                                "hintForm": "right now",
+                                "lemma": "right now",
+                                "hintVi": "ngay lúc này",
+                                "lemmaVi": "ngay lúc này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What are you up to right now?" }
@@ -621,8 +880,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ɑːr juː ˈwɜːrkɪŋ raɪt naʊ/",
                         grammarHint: "Đảo 'Are' lên đầu câu: 'Are you working...?'",
                         hints: [
-                            { en: "Are you working", vi: "bạn có đang làm việc không" },
-                            { en: "right now", vi: "bây giờ" }
+                            {
+                                "en": "Are you working",
+                                "vi": "bạn có đang làm việc không",
+                                "hintForm": "Are you working",
+                                "lemma": "are you working",
+                                "hintVi": "bạn có đang làm việc không",
+                                "lemmaVi": "bạn có đang làm việc không"
+                            },
+                            {
+                                "en": "right now",
+                                "vi": "bây giờ",
+                                "hintForm": "right now",
+                                "lemma": "right now",
+                                "hintVi": "bây giờ",
+                                "lemmaVi": "bây giờ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Are you busy working right now?" }
@@ -655,8 +928,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/wer ɑːr juː ˈɡoʊɪŋ/",
                         grammarHint: "Cấu trúc: 'Where + are + you + going?'",
                         hints: [
-                            { en: "Where", vi: "ở đâu / đi đâu" },
-                            { en: "are you going", vi: "bạn đang đi" }
+                            {
+                                "en": "Where",
+                                "vi": "ở đâu / đi đâu",
+                                "hintForm": "Where",
+                                "lemma": "where",
+                                "hintVi": "ở đâu / đi đâu",
+                                "lemmaVi": "ở đâu / đi đâu"
+                            },
+                            {
+                                "en": "are you going",
+                                "vi": "bạn đang đi",
+                                "hintForm": "are you going",
+                                "lemma": "are you going",
+                                "hintVi": "bạn đang đi",
+                                "lemmaVi": "bạn đang đi"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Where are you heading?" }
@@ -689,8 +976,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ɪz hiː ˈtɔːkɪŋ ɒn ðə foʊn/",
                         grammarHint: "Đảo 'Is' lên đầu câu và dùng cụm 'on the phone'.",
                         hints: [
-                            { en: "Is he talking", vi: "anh ấy có đang nói chuyện không" },
-                            { en: "on the phone", vi: "trên điện thoại" }
+                            {
+                                "en": "Is he talking",
+                                "vi": "anh ấy có đang nói chuyện không",
+                                "hintForm": "Is he talking",
+                                "lemma": "is he talking",
+                                "hintVi": "anh ấy có đang nói chuyện không",
+                                "lemmaVi": "anh ấy có đang nói chuyện không"
+                            },
+                            {
+                                "en": "on the phone",
+                                "vi": "trên điện thoại",
+                                "hintForm": "on the phone",
+                                "lemma": "on the phone",
+                                "hintVi": "trên điện thoại",
+                                "lemmaVi": "trên điện thoại"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Is he on the phone right now?" }
@@ -723,8 +1024,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/wɒt ɑːr juː ˈdrɪŋkɪŋ ɪt lʊks ɡʊd/",
                         grammarHint: "Vế 1 dùng Hiện tại tiếp diễn ('What are you drinking?'), vế 2 dùng 'It looks good'.",
                         hints: [
-                            { en: "What are you drinking?", vi: "bạn đang uống gì?" },
-                            { en: "It looks good", vi: "trông ngon đấy" }
+                            {
+                                "en": "What are you drinking?",
+                                "vi": "bạn đang uống gì?",
+                                "hintForm": "What are you drinking?",
+                                "lemma": "what are you drinking",
+                                "hintVi": "bạn đang uống gì?",
+                                "lemmaVi": "bạn đang uống gì?"
+                            },
+                            {
+                                "en": "It looks good",
+                                "vi": "trông ngon đấy",
+                                "hintForm": "It looks good",
+                                "lemma": "it looks good",
+                                "hintVi": "trông ngon đấy",
+                                "lemmaVi": "trông ngon đấy"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What are you having? It looks tasty." }
@@ -757,8 +1072,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/wɒt ɑːr juː ˈlʊkɪŋ fɔːr/",
                         grammarHint: "Dùng cụm 'look for' (tìm kiếm), giữ giới từ 'for' ở cuối câu hỏi.",
                         hints: [
-                            { en: "look for", vi: "tìm kiếm" },
-                            { en: "What are you looking for?", vi: "bạn đang tìm gì vậy?" }
+                            {
+                                "en": "look for",
+                                "vi": "tìm kiếm",
+                                "hintForm": "look for",
+                                "lemma": "look for",
+                                "hintVi": "tìm kiếm",
+                                "lemmaVi": "tìm kiếm"
+                            },
+                            {
+                                "en": "What are you looking for?",
+                                "vi": "bạn đang tìm gì vậy?",
+                                "hintForm": "What are you looking for?",
+                                "lemma": "what are you looking for",
+                                "hintVi": "bạn đang tìm gì vậy?",
+                                "lemmaVi": "bạn đang tìm gì vậy?"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Are you looking for something?" }
@@ -791,8 +1120,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/waɪ ɑːr juː ˈsmaɪlɪŋ/",
                         grammarHint: "'smile' bỏ 'e' thêm '-ing' -> 'smiling'. Đặt 'Why' lên đầu câu.",
                         hints: [
-                            { en: "Why", vi: "tại sao" },
-                            { en: "smiling", vi: "đang mỉm cười" }
+                            {
+                                "en": "Why",
+                                "vi": "tại sao",
+                                "hintForm": "Why",
+                                "lemma": "why",
+                                "hintVi": "tại sao",
+                                "lemmaVi": "tại sao"
+                            },
+                            {
+                                "en": "smiling",
+                                "vi": "đang mỉm cười",
+                                "hintForm": "smiling",
+                                "lemma": "smile",
+                                "hintVi": "đang mỉm cười",
+                                "lemmaVi": "cười"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Why are you laughing?" }
@@ -825,8 +1168,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ɪz ɪt ˈreɪnɪŋ ɪn hæˈnɔɪ raɪt naʊ/",
                         grammarHint: "Đảo 'Is' lên trước chủ ngữ giả 'it': 'Is it raining...?'",
                         hints: [
-                            { en: "Is it raining", vi: "trời có đang mưa không" },
-                            { en: "in Hanoi", vi: "ở Hà Nội" }
+                            {
+                                "en": "Is it raining",
+                                "vi": "trời có đang mưa không",
+                                "hintForm": "Is it raining",
+                                "lemma": "is it raining",
+                                "hintVi": "trời có đang mưa không",
+                                "lemmaVi": "trời có đang mưa không"
+                            },
+                            {
+                                "en": "in Hanoi",
+                                "vi": "ở Hà Nội",
+                                "hintForm": "in Hanoi",
+                                "lemma": "in Hanoi",
+                                "hintVi": "ở Hà Nội",
+                                "lemmaVi": "ở Hà Nội"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Is it raining over there right now?" }
@@ -859,8 +1216,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/huː ɑːr juː ˈtɔːkɪŋ tuː/",
                         grammarHint: "Dùng 'Who + are + you + talking to?' (giữ giới từ 'to' ở cuối câu).",
                         hints: [
-                            { en: "Who", vi: "ai" },
-                            { en: "talk to", vi: "nói chuyện với" }
+                            {
+                                "en": "Who",
+                                "vi": "ai",
+                                "hintForm": "Who",
+                                "lemma": "who",
+                                "hintVi": "ai",
+                                "lemmaVi": "ai"
+                            },
+                            {
+                                "en": "talk to",
+                                "vi": "nói chuyện với",
+                                "hintForm": "talk to",
+                                "lemma": "talk to",
+                                "hintVi": "nói chuyện với",
+                                "lemmaVi": "nói chuyện với"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Who are you chatting with?" }
@@ -893,9 +1264,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/wɒt ˈprɒdʒekt ɑːr juː ˈwɜːrkɪŋ ɒn ðiːz deɪz/",
                         grammarHint: "Dùng cụm 'work on a project' (làm một dự án), giữ giới từ 'on' sau 'working'.",
                         hints: [
-                            { en: "What project", vi: "dự án nào" },
-                            { en: "work on", vi: "làm việc trên (dự án)" },
-                            { en: "these days", vi: "dạo này" }
+                            {
+                                "en": "What project",
+                                "vi": "dự án nào",
+                                "hintForm": "What project",
+                                "lemma": "what project",
+                                "hintVi": "dự án nào",
+                                "lemmaVi": "dự án nào"
+                            },
+                            {
+                                "en": "work on",
+                                "vi": "làm việc trên (dự án)",
+                                "hintForm": "work on",
+                                "lemma": "work on",
+                                "hintVi": "làm việc trên (dự án)",
+                                "lemmaVi": "làm việc trên (dự án)"
+                            },
+                            {
+                                "en": "these days",
+                                "vi": "dạo này",
+                                "hintForm": "these days",
+                                "lemma": "these days",
+                                "hintVi": "dạo này",
+                                "lemmaVi": "dạo này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What are you working on at the moment?" }
@@ -928,8 +1320,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/wɒt bʊk ɑːr juː ˈriːdɪŋ/",
                         grammarHint: "Đặt cụm 'What book' lên đầu câu + 'are you reading?'.",
                         hints: [
-                            { en: "What book", vi: "cuốn sách nào" },
-                            { en: "are you reading", vi: "bạn đang đọc" }
+                            {
+                                "en": "What book",
+                                "vi": "cuốn sách nào",
+                                "hintForm": "What book",
+                                "lemma": "what book",
+                                "hintVi": "cuốn sách nào",
+                                "lemmaVi": "cuốn sách nào"
+                            },
+                            {
+                                "en": "are you reading",
+                                "vi": "bạn đang đọc",
+                                "hintForm": "are you reading",
+                                "lemma": "are you reading",
+                                "hintVi": "bạn đang đọc",
+                                "lemmaVi": "bạn đang đọc"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What are you reading these days?" }
@@ -962,8 +1368,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/wer ɑːr juː ˈsteɪɪŋ ɒn jʊr dɑː næŋ trɪp/",
                         grammarHint: "Dùng 'Where are you staying' cho chỗ ở tạm thời khi đi du lịch.",
                         hints: [
-                            { en: "Where are you staying", vi: "bạn đang ở đâu" },
-                            { en: "on your trip", vi: "trong chuyến đi của bạn" }
+                            {
+                                "en": "Where are you staying",
+                                "vi": "bạn đang ở đâu",
+                                "hintForm": "Where are you staying",
+                                "lemma": "where are you staying",
+                                "hintVi": "bạn đang ở đâu",
+                                "lemmaVi": "bạn đang ở đâu"
+                            },
+                            {
+                                "en": "on your trip",
+                                "vi": "trong chuyến đi của bạn",
+                                "hintForm": "on your trip",
+                                "lemma": "on your trip",
+                                "hintVi": "trong chuyến đi của bạn",
+                                "lemmaVi": "trong chuyến đi của bạn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Where are you staying in Da Nang?" }
@@ -996,8 +1416,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ɑːr juː ˈjuːzɪŋ ðɪs tʃer/",
                         grammarHint: "'use' bỏ 'e' thêm '-ing' thành 'using'. Đảo 'Are' lên đầu câu.",
                         hints: [
-                            { en: "Are you using", vi: "bạn có đang dùng không" },
-                            { en: "this chair", vi: "chiếc ghế này" }
+                            {
+                                "en": "Are you using",
+                                "vi": "bạn có đang dùng không",
+                                "hintForm": "Are you using",
+                                "lemma": "are you using",
+                                "hintVi": "bạn có đang dùng không",
+                                "lemmaVi": "bạn có đang dùng không"
+                            },
+                            {
+                                "en": "this chair",
+                                "vi": "chiếc ghế này",
+                                "hintForm": "this chair",
+                                "lemma": "this chair",
+                                "hintVi": "chiếc ghế này",
+                                "lemmaVi": "chiếc ghế này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Is anyone sitting here?" }
@@ -1030,9 +1464,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/huːz ˈliːdɪŋ ðə ˈmiːtɪŋ ðɪs ˌæftərˈnuːn/",
                         grammarHint: "Khi 'Who' làm chủ ngữ, chia động từ ngôi thứ 3 số ít: 'Who's + V-ing?'.",
                         hints: [
-                            { en: "Who's leading", vi: "ai phụ trách / dẫn dắt" },
-                            { en: "the meeting", vi: "buổi họp" },
-                            { en: "this afternoon", vi: "chiều nay" }
+                            {
+                                "en": "Who's leading",
+                                "vi": "ai phụ trách / dẫn dắt",
+                                "hintForm": "Who's leading",
+                                "lemma": "who's leading",
+                                "hintVi": "ai phụ trách / dẫn dắt",
+                                "lemmaVi": "ai phụ trách / dẫn dắt"
+                            },
+                            {
+                                "en": "the meeting",
+                                "vi": "buổi họp",
+                                "hintForm": "the meeting",
+                                "lemma": "meeting",
+                                "hintVi": "buổi họp",
+                                "lemmaVi": "cuộc họp"
+                            },
+                            {
+                                "en": "this afternoon",
+                                "vi": "chiều nay",
+                                "hintForm": "this afternoon",
+                                "lemma": "this afternoon",
+                                "hintVi": "chiều nay",
+                                "lemmaVi": "chiều nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Who's running the meeting this afternoon?" }
@@ -1065,9 +1520,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ipa: "/ɑːr juː ˈlɜːrnɪŋ ˈeni njuː skɪlz æt ðə ˈmoʊmənt/",
                         grammarHint: "Trong câu hỏi dùng 'any' trước danh từ số nhiều ('any new skills').",
                         hints: [
-                            { en: "Are you learning", vi: "bạn có đang học không" },
-                            { en: "any new skills", vi: "kỹ năng mới nào" },
-                            { en: "at the moment", vi: "hiện tại" }
+                            {
+                                "en": "Are you learning",
+                                "vi": "bạn có đang học không",
+                                "hintForm": "Are you learning",
+                                "lemma": "are you learning",
+                                "hintVi": "bạn có đang học không",
+                                "lemmaVi": "bạn có đang học không"
+                            },
+                            {
+                                "en": "any new skills",
+                                "vi": "kỹ năng mới nào",
+                                "hintForm": "any new skills",
+                                "lemma": "any new skills",
+                                "hintVi": "kỹ năng mới nào",
+                                "lemmaVi": "kỹ năng mới nào"
+                            },
+                            {
+                                "en": "at the moment",
+                                "vi": "hiện tại",
+                                "hintForm": "at the moment",
+                                "lemma": "at the moment",
+                                "hintVi": "hiện tại",
+                                "lemmaVi": "hiện tại"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Are you picking up any new skills these days?" }
@@ -1130,9 +1606,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I [thường] [uống] tea, but today I'm [đang uống] coffee.",
                         hints: [
-                            { en: "usually", vi: "thường, bình thường" },
-                            { en: "tea", vi: "trà" },
-                            { en: "coffee", vi: "cà phê" }
+                            {
+                                "en": "usually",
+                                "vi": "thường, bình thường",
+                                "hintForm": "usually",
+                                "lemma": "usually",
+                                "hintVi": "thường, bình thường",
+                                "lemmaVi": "thường, bình thường"
+                            },
+                            {
+                                "en": "tea",
+                                "vi": "trà",
+                                "hintForm": "tea",
+                                "lemma": "tea",
+                                "hintVi": "trà",
+                                "lemmaVi": "trà"
+                            },
+                            {
+                                "en": "coffee",
+                                "vi": "cà phê",
+                                "hintForm": "coffee",
+                                "lemma": "coffee",
+                                "hintVi": "cà phê",
+                                "lemmaVi": "cà phê"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "I usually drink tea, but today I am drinking coffee.", speakable: "I usually drink tea, but today I am drinking coffee." },
@@ -1173,9 +1670,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I [bắt xe buýt] to work [mỗi ngày], but today I'm [đang đi bộ].",
                         hints: [
-                            { en: "take the bus", vi: "đi xe buýt" },
-                            { en: "every day", vi: "mỗi ngày" },
-                            { en: "walk", vi: "đi bộ" }
+                            {
+                                "en": "take the bus",
+                                "vi": "đi xe buýt",
+                                "hintForm": "take the bus",
+                                "lemma": "take the bus",
+                                "hintVi": "đi xe buýt",
+                                "lemmaVi": "đi xe buýt"
+                            },
+                            {
+                                "en": "every day",
+                                "vi": "mỗi ngày",
+                                "hintForm": "every day",
+                                "lemma": "every day",
+                                "hintVi": "mỗi ngày",
+                                "lemmaVi": "mỗi ngày"
+                            },
+                            {
+                                "en": "walk",
+                                "vi": "đi bộ",
+                                "hintForm": "walk",
+                                "lemma": "walk",
+                                "hintVi": "đi bộ",
+                                "lemmaVi": "đi bộ"
+                            }
                         ],
                         alternatives: [
                             { label: "Cách khác", en: "I go to work by bus every day, but today I'm walking.", speakable: "I go to work by bus every day, but today I'm walking." },
@@ -1215,9 +1733,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "He usually [mặc + s] [đồ thoải mái], but today he's [đang mặc] a [bộ vest].",
                         hints: [
-                            { en: "wear", vi: "mặc, đội, đeo" },
-                            { en: "casual clothes", vi: "đồ mặc thường ngày, thoải mái" },
-                            { en: "suit", vi: "bộ vest, com-lê" }
+                            {
+                                "en": "wear",
+                                "vi": "mặc, đội, đeo",
+                                "hintForm": "wear",
+                                "lemma": "wear",
+                                "hintVi": "mặc, đội, đeo",
+                                "lemmaVi": "mặc, đội, đeo"
+                            },
+                            {
+                                "en": "casual clothes",
+                                "vi": "đồ mặc thường ngày, thoải mái",
+                                "hintForm": "casual clothes",
+                                "lemma": "casual clothes",
+                                "hintVi": "đồ mặc thường ngày, thoải mái",
+                                "lemmaVi": "đồ mặc thường ngày, thoải mái"
+                            },
+                            {
+                                "en": "suit",
+                                "vi": "bộ vest, com-lê",
+                                "hintForm": "suit",
+                                "lemma": "suit",
+                                "hintVi": "bộ vest, com-lê",
+                                "lemmaVi": "bộ vest, com-lê"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "He usually wears casual clothes, but today he is wearing a suit.", speakable: "He usually wears casual clothes, but today he is wearing a suit." },
@@ -1257,9 +1796,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I [sống] in Hanoi, but [tuần này] I'm [đang ở tạm] in Saigon.",
                         hints: [
-                            { en: "live in", vi: "sống ở (lâu dài)" },
-                            { en: "this week", vi: "tuần này" },
-                            { en: "stay in", vi: "ở tạm tại" }
+                            {
+                                "en": "live in",
+                                "vi": "sống ở (lâu dài)",
+                                "hintForm": "live in",
+                                "lemma": "live in",
+                                "hintVi": "sống ở (lâu dài)",
+                                "lemmaVi": "sống ở (lâu dài)"
+                            },
+                            {
+                                "en": "this week",
+                                "vi": "tuần này",
+                                "hintForm": "this week",
+                                "lemma": "this week",
+                                "hintVi": "tuần này",
+                                "lemmaVi": "tuần này"
+                            },
+                            {
+                                "en": "stay in",
+                                "vi": "ở tạm tại",
+                                "hintForm": "stay in",
+                                "lemma": "stay in",
+                                "hintVi": "ở tạm tại",
+                                "lemmaVi": "ở tạm tại"
+                            }
                         ],
                         alternatives: [
                             { label: "Trang trọng", en: "I live in Hanoi, but this week I'm staying in Ho Chi Minh City.", speakable: "I live in Hanoi, but this week I'm staying in Ho Chi Minh City." },
@@ -1299,9 +1859,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "She [làm việc + s] in [marketing], but [tháng này] she's [đang hỗ trợ] the [đội bán hàng].",
                         hints: [
-                            { en: "marketing", vi: "bộ phận tiếp thị / marketing" },
-                            { en: "this month", vi: "tháng này" },
-                            { en: "sales team", vi: "đội bán hàng" }
+                            {
+                                "en": "marketing",
+                                "vi": "bộ phận tiếp thị / marketing",
+                                "hintForm": "marketing",
+                                "lemma": "marketing",
+                                "hintVi": "bộ phận tiếp thị / marketing",
+                                "lemmaVi": "bộ phận tiếp thị / marketing"
+                            },
+                            {
+                                "en": "this month",
+                                "vi": "tháng này",
+                                "hintForm": "this month",
+                                "lemma": "this month",
+                                "hintVi": "tháng này",
+                                "lemmaVi": "tháng này"
+                            },
+                            {
+                                "en": "sales team",
+                                "vi": "đội bán hàng",
+                                "hintForm": "sales team",
+                                "lemma": "sales team",
+                                "hintVi": "đội bán hàng",
+                                "lemmaVi": "đội bán hàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "She works in the marketing department, but this month she is helping the sales team.", speakable: "She works in the marketing department, but this month she is helping the sales team." },
@@ -1341,8 +1922,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I [rất thích] [xem phim], but I'm not [đang xem] TV [ngay lúc này].",
                         hints: [
-                            { en: "watch movies", vi: "xem phim" },
-                            { en: "right now", vi: "ngay lúc này" }
+                            {
+                                "en": "watch movies",
+                                "vi": "xem phim",
+                                "hintForm": "watch movies",
+                                "lemma": "watch movies",
+                                "hintVi": "xem phim",
+                                "lemmaVi": "xem phim"
+                            },
+                            {
+                                "en": "right now",
+                                "vi": "ngay lúc này",
+                                "hintForm": "right now",
+                                "lemma": "right now",
+                                "hintVi": "ngay lúc này",
+                                "lemmaVi": "ngay lúc này"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "I love watching movies, but I am not watching TV right now.", speakable: "I love watching movies, but I am not watching TV right now." },
@@ -1382,8 +1977,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I don't [thường] [ăn] [đồ ngọt], but today I'm [đang ăn] [một miếng bánh].",
                         hints: [
-                            { en: "sweets", vi: "đồ ngọt, bánh kẹo" },
-                            { en: "a piece of cake", vi: "một miếng bánh" }
+                            {
+                                "en": "sweets",
+                                "vi": "đồ ngọt, bánh kẹo",
+                                "hintForm": "sweets",
+                                "lemma": "sweet",
+                                "hintVi": "đồ ngọt, bánh kẹo",
+                                "lemmaVi": "ngọt, dễ thương"
+                            },
+                            {
+                                "en": "a piece of cake",
+                                "vi": "một miếng bánh",
+                                "hintForm": "a piece of cake",
+                                "lemma": "a piece of cake",
+                                "hintVi": "một miếng bánh",
+                                "lemmaVi": "một miếng bánh"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng eat", en: "I don't usually eat sweets, but today I'm eating a piece of cake.", speakable: "I don't usually eat sweets, but today I'm eating a piece of cake." },
@@ -1423,9 +2032,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "They [bình thường] [làm việc] [ở văn phòng], but [tuần này] they're [đang làm việc tại nhà].",
                         hints: [
-                            { en: "normally", vi: "bình thường, thông thường" },
-                            { en: "at the office", vi: "ở văn phòng" },
-                            { en: "work from home", vi: "làm việc tại nhà" }
+                            {
+                                "en": "normally",
+                                "vi": "bình thường, thông thường",
+                                "hintForm": "normally",
+                                "lemma": "normally",
+                                "hintVi": "bình thường, thông thường",
+                                "lemmaVi": "bình thường, thông thường"
+                            },
+                            {
+                                "en": "at the office",
+                                "vi": "ở văn phòng",
+                                "hintForm": "at the office",
+                                "lemma": "at the office",
+                                "hintVi": "ở văn phòng",
+                                "lemmaVi": "ở văn phòng"
+                            },
+                            {
+                                "en": "work from home",
+                                "vi": "làm việc tại nhà",
+                                "hintForm": "work from home",
+                                "lemma": "work from home",
+                                "hintVi": "làm việc tại nhà",
+                                "lemmaVi": "làm việc tại nhà"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng usually", en: "They usually work at the office, but this week they're working from home.", speakable: "They usually work at the office, but this week they're working from home." },
@@ -1465,9 +2095,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I usually [ngủ nướng] [vào cuối tuần], but this morning I'm [đang ngắm bình minh] by the sea.",
                         hints: [
-                            { en: "sleep in", vi: "ngủ nướng" },
-                            { en: "on weekends", vi: "vào các ngày cuối tuần" },
-                            { en: "watch the sunrise", vi: "ngắm bình minh" }
+                            {
+                                "en": "sleep in",
+                                "vi": "ngủ nướng",
+                                "hintForm": "sleep in",
+                                "lemma": "sleep in",
+                                "hintVi": "ngủ nướng",
+                                "lemmaVi": "ngủ nướng"
+                            },
+                            {
+                                "en": "on weekends",
+                                "vi": "vào các ngày cuối tuần",
+                                "hintForm": "on weekends",
+                                "lemma": "on weekends",
+                                "hintVi": "vào các ngày cuối tuần",
+                                "lemmaVi": "vào các ngày cuối tuần"
+                            },
+                            {
+                                "en": "watch the sunrise",
+                                "vi": "ngắm bình minh",
+                                "hintForm": "watch the sunrise",
+                                "lemma": "watch the sunrise",
+                                "hintVi": "ngắm bình minh",
+                                "lemmaVi": "ngắm bình minh"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng beach", en: "I usually sleep in on weekends, but this morning I'm watching the sunrise at the beach.", speakable: "I usually sleep in on weekends, but this morning I'm watching the sunrise at the beach." },
@@ -1507,8 +2158,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Bạn làm nghề gì], and what are you [đang làm] [ngay lúc này]?",
                         hints: [
-                            { en: "What do you do?", vi: "Bạn làm nghề gì?" },
-                            { en: "right now", vi: "ngay lúc này" }
+                            {
+                                "en": "What do you do?",
+                                "vi": "Bạn làm nghề gì?",
+                                "hintForm": "What do you do?",
+                                "lemma": "what do you do",
+                                "hintVi": "Bạn làm nghề gì?",
+                                "lemmaVi": "Bạn làm nghề gì?"
+                            },
+                            {
+                                "en": "right now",
+                                "vi": "ngay lúc này",
+                                "hintForm": "right now",
+                                "lemma": "right now",
+                                "hintVi": "ngay lúc này",
+                                "lemmaVi": "ngay lúc này"
+                            }
                         ],
                         alternatives: [
                             { label: "Trang trọng hơn", en: "What do you do for a living, and what are you doing right now?", speakable: "What do you do for a living, and what are you doing right now?" },
@@ -1548,8 +2213,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "Do you usually [lái xe đi làm], or are you [đang đi taxi] today?",
                         hints: [
-                            { en: "drive to work", vi: "lái xe đi làm" },
-                            { en: "take a taxi", vi: "đi taxi, bắt taxi" }
+                            {
+                                "en": "drive to work",
+                                "vi": "lái xe đi làm",
+                                "hintForm": "drive to work",
+                                "lemma": "drive to work",
+                                "hintVi": "lái xe đi làm",
+                                "lemmaVi": "lái xe đi làm"
+                            },
+                            {
+                                "en": "take a taxi",
+                                "vi": "đi taxi, bắt taxi",
+                                "hintForm": "take a taxi",
+                                "lemma": "take a taxi",
+                                "hintVi": "đi taxi, bắt taxi",
+                                "lemmaVi": "đi taxi, bắt taxi"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng cab", en: "Do you usually drive to work, or are you taking a cab today?", speakable: "Do you usually drive to work, or are you taking a cab today?" },
@@ -1589,9 +2268,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I'm [đang học] this [ngữ pháp] and now I [hiểu] the [quy tắc].",
                         hints: [
-                            { en: "grammar", vi: "ngữ pháp" },
-                            { en: "understand", vi: "hiểu" },
-                            { en: "rule", vi: "quy tắc" }
+                            {
+                                "en": "grammar",
+                                "vi": "ngữ pháp",
+                                "hintForm": "grammar",
+                                "lemma": "grammar",
+                                "hintVi": "ngữ pháp",
+                                "lemmaVi": "ngữ pháp"
+                            },
+                            {
+                                "en": "understand",
+                                "vi": "hiểu",
+                                "hintForm": "understand",
+                                "lemma": "understand",
+                                "hintVi": "hiểu",
+                                "lemmaVi": "hiểu"
+                            },
+                            {
+                                "en": "rule",
+                                "vi": "quy tắc",
+                                "hintForm": "rule",
+                                "lemma": "rule",
+                                "hintVi": "quy tắc",
+                                "lemmaVi": "quy tắc"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng learning", en: "I'm learning this grammar and now I understand the rule.", speakable: "I'm learning this grammar and now I understand the rule." },
@@ -1631,9 +2331,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I'm [đang tìm] a new [áo khoác] because I [cần] it for [mùa đông].",
                         hints: [
-                            { en: "look for", vi: "tìm kiếm" },
-                            { en: "jacket", vi: "áo khoác" },
-                            { en: "winter", vi: "mùa đông" }
+                            {
+                                "en": "look for",
+                                "vi": "tìm kiếm",
+                                "hintForm": "look for",
+                                "lemma": "look for",
+                                "hintVi": "tìm kiếm",
+                                "lemmaVi": "tìm kiếm"
+                            },
+                            {
+                                "en": "jacket",
+                                "vi": "áo khoác",
+                                "hintForm": "jacket",
+                                "lemma": "jacket",
+                                "hintVi": "áo khoác",
+                                "lemmaVi": "áo khoác"
+                            },
+                            {
+                                "en": "winter",
+                                "vi": "mùa đông",
+                                "hintForm": "winter",
+                                "lemma": "winter",
+                                "hintVi": "mùa đông",
+                                "lemmaVi": "mùa đông"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng coat", en: "I'm looking for a new coat because I need it for winter.", speakable: "I'm looking for a new coat because I need it for winter." },
@@ -1673,9 +2394,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "It's [đang mưa] right now, but I don't like [mang theo + ing] an [chiếc ô].",
                         hints: [
-                            { en: "rain", vi: "mưa" },
-                            { en: "carry", vi: "mang theo, cầm theo" },
-                            { en: "umbrella", vi: "cái ô, cây dù" }
+                            {
+                                "en": "rain",
+                                "vi": "mưa",
+                                "hintForm": "rain",
+                                "lemma": "rain",
+                                "hintVi": "mưa",
+                                "lemmaVi": "mưa"
+                            },
+                            {
+                                "en": "carry",
+                                "vi": "mang theo, cầm theo",
+                                "hintForm": "carry",
+                                "lemma": "carry",
+                                "hintVi": "mang theo, cầm theo",
+                                "lemmaVi": "mang theo, cầm theo"
+                            },
+                            {
+                                "en": "umbrella",
+                                "vi": "cái ô, cây dù",
+                                "hintForm": "umbrella",
+                                "lemma": "umbrella",
+                                "hintVi": "cái ô, cây dù",
+                                "lemmaVi": "cái ô, cây dù"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng to carry", en: "It's raining right now, but I don't like to carry an umbrella.", speakable: "It's raining right now, but I don't like to carry an umbrella." },
@@ -1715,9 +2457,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I usually [chỉnh sửa] [ảnh sản phẩm], but [dạo này] I'm [đang học] [kỹ năng giao tiếp].",
                         hints: [
-                            { en: "edit photos", vi: "chỉnh sửa ảnh" },
-                            { en: "these days", vi: "dạo này, gần đây" },
-                            { en: "communication skills", vi: "kỹ năng giao tiếp" }
+                            {
+                                "en": "edit photos",
+                                "vi": "chỉnh sửa ảnh",
+                                "hintForm": "edit photos",
+                                "lemma": "edit photos",
+                                "hintVi": "chỉnh sửa ảnh",
+                                "lemmaVi": "chỉnh sửa ảnh"
+                            },
+                            {
+                                "en": "these days",
+                                "vi": "dạo này, gần đây",
+                                "hintForm": "these days",
+                                "lemma": "these days",
+                                "hintVi": "dạo này, gần đây",
+                                "lemmaVi": "dạo này, gần đây"
+                            },
+                            {
+                                "en": "communication skills",
+                                "vi": "kỹ năng giao tiếp",
+                                "hintForm": "communication skills",
+                                "lemma": "communication skills",
+                                "hintVi": "kỹ năng giao tiếp",
+                                "lemmaVi": "kỹ năng giao tiếp"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng practicing", en: "I usually edit product photos, but these days I'm practicing communication skills.", speakable: "I usually edit product photos, but these days I'm practicing communication skills." },
@@ -1781,8 +2544,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "What does your [bạn mới] [trông như thế nào]?",
                         hints: [
-                            { en: "new friend", vi: "người bạn mới" },
-                            { en: "look like", vi: "trông như thế nào, trông giống" }
+                            {
+                                "en": "new friend",
+                                "vi": "người bạn mới",
+                                "hintForm": "new friend",
+                                "lemma": "new friend",
+                                "hintVi": "người bạn mới",
+                                "lemmaVi": "người bạn mới"
+                            },
+                            {
+                                "en": "look like",
+                                "vi": "trông như thế nào, trông giống",
+                                "hintForm": "look like",
+                                "lemma": "look like",
+                                "hintVi": "trông như thế nào, trông giống",
+                                "lemmaVi": "trông như thế nào, trông giống"
+                            }
                         ],
                         alternatives: [
                             { label: "Hỏi trực tiếp", en: "What does he look like?", speakable: "What does he look like?" },
@@ -1822,8 +2599,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "She's [cao], [mảnh khảnh], and has [mái tóc đen dài].",
                         hints: [
-                            { en: "slim", vi: "mảnh khảnh, thon gọn" },
-                            { en: "long black hair", vi: "mái tóc đen dài" }
+                            {
+                                "en": "slim",
+                                "vi": "mảnh khảnh, thon gọn",
+                                "hintForm": "slim",
+                                "lemma": "slim",
+                                "hintVi": "mảnh khảnh, thon gọn",
+                                "lemmaVi": "mảnh khảnh, thon gọn"
+                            },
+                            {
+                                "en": "long black hair",
+                                "vi": "mái tóc đen dài",
+                                "hintForm": "long black hair",
+                                "lemma": "long black hair",
+                                "hintVi": "mái tóc đen dài",
+                                "lemmaVi": "mái tóc đen dài"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "She is tall, slim, and has long black hair.", speakable: "She is tall, slim, and has long black hair." },
@@ -1863,8 +2654,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "He has [tóc ngắn], [đeo kính], and looks very [chuyên nghiệp].",
                         hints: [
-                            { en: "wear glasses", vi: "đeo kính" },
-                            { en: "professional", vi: "chuyên nghiệp" }
+                            {
+                                "en": "wear glasses",
+                                "vi": "đeo kính",
+                                "hintForm": "wear glasses",
+                                "lemma": "wear glasses",
+                                "hintVi": "đeo kính",
+                                "lemmaVi": "đeo kính"
+                            },
+                            {
+                                "en": "professional",
+                                "vi": "chuyên nghiệp",
+                                "hintForm": "professional",
+                                "lemma": "professional",
+                                "hintVi": "chuyên nghiệp",
+                                "lemmaVi": "chuyên nghiệp"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng rút gọn có with", en: "He has short hair and wears glasses. He looks very professional.", speakable: "He has short hair and wears glasses. He looks very professional." },
@@ -1904,8 +2709,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "What's our [sếp mới] [như thế nào]?",
                         hints: [
-                            { en: "new manager", vi: "sếp mới, quản lý mới" },
-                            { en: "What ... like?", vi: "... như thế nào? (hỏi tính cách/đặc điểm)" }
+                            {
+                                "en": "new manager",
+                                "vi": "sếp mới, quản lý mới",
+                                "hintForm": "new manager",
+                                "lemma": "new manager",
+                                "hintVi": "sếp mới, quản lý mới",
+                                "lemmaVi": "sếp mới, quản lý mới"
+                            },
+                            {
+                                "en": "What ... like?",
+                                "vi": "... như thế nào? (hỏi tính cách/đặc điểm)",
+                                "hintForm": "What ... like?",
+                                "lemma": "what ... like",
+                                "hintVi": "... như thế nào? (hỏi tính cách/đặc điểm)",
+                                "lemmaVi": "... như thế nào? (hỏi tính cách/đặc điểm)"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "What is our new manager like?", speakable: "What is our new manager like?" },
@@ -1945,9 +2764,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "She's very [thân thiện], [kiên nhẫn], and [dễ gần].",
                         hints: [
-                            { en: "friendly", vi: "thân thiện" },
-                            { en: "patient", vi: "kiên nhẫn" },
-                            { en: "easy-going", vi: "dễ tính, dễ gần, thoải mái" }
+                            {
+                                "en": "friendly",
+                                "vi": "thân thiện",
+                                "hintForm": "friendly",
+                                "lemma": "friendly",
+                                "hintVi": "thân thiện",
+                                "lemmaVi": "thân thiện"
+                            },
+                            {
+                                "en": "patient",
+                                "vi": "kiên nhẫn",
+                                "hintForm": "patient",
+                                "lemma": "patient",
+                                "hintVi": "kiên nhẫn",
+                                "lemmaVi": "kiên nhẫn"
+                            },
+                            {
+                                "en": "easy-going",
+                                "vi": "dễ tính, dễ gần, thoải mái",
+                                "hintForm": "easy-going",
+                                "lemma": "easy-going",
+                                "hintVi": "dễ tính, dễ gần, thoải mái",
+                                "lemmaVi": "dễ tính, dễ gần, thoải mái"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "She is very friendly, patient, and easy-going.", speakable: "She is very friendly, patient, and easy-going." },
@@ -1987,9 +2827,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "My older brother is [hơi trầm tính], but he's really [tốt bụng] and [đáng tin cậy].",
                         hints: [
-                            { en: "quiet", vi: "trầm tính, ít nói" },
-                            { en: "kind", vi: "tốt bụng" },
-                            { en: "reliable", vi: "đáng tin cậy" }
+                            {
+                                "en": "quiet",
+                                "vi": "trầm tính, ít nói",
+                                "hintForm": "quiet",
+                                "lemma": "quiet",
+                                "hintVi": "trầm tính, ít nói",
+                                "lemmaVi": "trầm tính, ít nói"
+                            },
+                            {
+                                "en": "kind",
+                                "vi": "tốt bụng",
+                                "hintForm": "kind",
+                                "lemma": "kind",
+                                "hintVi": "tốt bụng",
+                                "lemmaVi": "tốt bụng"
+                            },
+                            {
+                                "en": "reliable",
+                                "vi": "đáng tin cậy",
+                                "hintForm": "reliable",
+                                "lemma": "reliable",
+                                "hintVi": "đáng tin cậy",
+                                "lemmaVi": "đáng tin cậy"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng shy", en: "My older brother is a bit shy, but he's really kind and reliable.", speakable: "My older brother is a bit shy, but he's really kind and reliable." },
@@ -2029,8 +2890,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "What's the [thời tiết] like in Da Lat in [tháng 12]?",
                         hints: [
-                            { en: "weather", vi: "thời tiết" },
-                            { en: "December", vi: "tháng Mười hai" }
+                            {
+                                "en": "weather",
+                                "vi": "thời tiết",
+                                "hintForm": "weather",
+                                "lemma": "weather",
+                                "hintVi": "thời tiết",
+                                "lemmaVi": "thời tiết"
+                            },
+                            {
+                                "en": "December",
+                                "vi": "tháng Mười hai",
+                                "hintForm": "December",
+                                "lemma": "December",
+                                "hintVi": "tháng Mười hai",
+                                "lemmaVi": "tháng Mười hai"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "What is the weather like in Da Lat in December?", speakable: "What is the weather like in Da Lat in December?" },
@@ -2069,8 +2944,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "What's the [đồ ăn] like at that new [nhà hàng]?",
                         hints: [
-                            { en: "food", vi: "đồ ăn, thức ăn" },
-                            { en: "restaurant", vi: "nhà hàng" }
+                            {
+                                "en": "food",
+                                "vi": "đồ ăn, thức ăn",
+                                "hintForm": "food",
+                                "lemma": "food",
+                                "hintVi": "đồ ăn, thức ăn",
+                                "lemmaVi": "đồ ăn, thức ăn"
+                            },
+                            {
+                                "en": "restaurant",
+                                "vi": "nhà hàng",
+                                "hintForm": "restaurant",
+                                "lemma": "restaurant",
+                                "hintVi": "nhà hàng",
+                                "lemmaVi": "nhà hàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "What is the food like at that new restaurant?", speakable: "What is the food like at that new restaurant?" },
@@ -2110,9 +2999,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "The hotel is small, but it's [sạch sẽ], [yên tĩnh], and very [ấm cúng].",
                         hints: [
-                            { en: "clean", vi: "sạch sẽ" },
-                            { en: "quiet", vi: "yên tĩnh" },
-                            { en: "cozy", vi: "ấm cúng, dễ chịu" }
+                            {
+                                "en": "clean",
+                                "vi": "sạch sẽ",
+                                "hintForm": "clean",
+                                "lemma": "clean",
+                                "hintVi": "sạch sẽ",
+                                "lemmaVi": "sạch sẽ"
+                            },
+                            {
+                                "en": "quiet",
+                                "vi": "yên tĩnh",
+                                "hintForm": "quiet",
+                                "lemma": "quiet",
+                                "hintVi": "yên tĩnh",
+                                "lemmaVi": "yên tĩnh"
+                            },
+                            {
+                                "en": "cozy",
+                                "vi": "ấm cúng, dễ chịu",
+                                "hintForm": "cozy",
+                                "lemma": "cozy",
+                                "hintVi": "ấm cúng, dễ chịu",
+                                "lemmaVi": "ấm cúng, dễ chịu"
+                            }
                         ],
                         alternatives: [
                             { label: "Rút gọn chủ ngữ", en: "The hotel is small, but clean, quiet, and very cozy.", speakable: "The hotel is small, but clean, quiet, and very cozy." },
@@ -2152,10 +3062,38 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "My [ba lô] is black, [gọn nhẹ], and [làm bằng] [chống nước] material.",
                         hints: [
-                            { en: "backpack", vi: "ba lô" },
-                            { en: "lightweight", vi: "gọn nhẹ, trọng lượng nhẹ" },
-                            { en: "made of", vi: "được làm bằng (chất liệu)" },
-                            { en: "waterproof", vi: "chống nước" }
+                            {
+                                "en": "backpack",
+                                "vi": "ba lô",
+                                "hintForm": "backpack",
+                                "lemma": "backpack",
+                                "hintVi": "ba lô",
+                                "lemmaVi": "ba lô"
+                            },
+                            {
+                                "en": "lightweight",
+                                "vi": "gọn nhẹ, trọng lượng nhẹ",
+                                "hintForm": "lightweight",
+                                "lemma": "lightweight",
+                                "hintVi": "gọn nhẹ, trọng lượng nhẹ",
+                                "lemmaVi": "gọn nhẹ, trọng lượng nhẹ"
+                            },
+                            {
+                                "en": "made of",
+                                "vi": "được làm bằng (chất liệu)",
+                                "hintForm": "made of",
+                                "lemma": "made of",
+                                "hintVi": "được làm bằng (chất liệu)",
+                                "lemmaVi": "được làm bằng (chất liệu)"
+                            },
+                            {
+                                "en": "waterproof",
+                                "vi": "chống nước",
+                                "hintForm": "waterproof",
+                                "lemma": "waterproof",
+                                "hintVi": "chống nước",
+                                "lemmaVi": "chống nước"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng light", en: "My backpack is black, light, and made of waterproof material.", speakable: "My backpack is black, light, and made of waterproof material." },
@@ -2195,9 +3133,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I'm [đang tìm] a [nhỏ] [màu nâu] [túi da].",
                         hints: [
-                            { en: "look for", vi: "tìm kiếm" },
-                            { en: "brown", vi: "màu nâu" },
-                            { en: "leather bag", vi: "túi da" }
+                            {
+                                "en": "look for",
+                                "vi": "tìm kiếm",
+                                "hintForm": "look for",
+                                "lemma": "look for",
+                                "hintVi": "tìm kiếm",
+                                "lemmaVi": "tìm kiếm"
+                            },
+                            {
+                                "en": "brown",
+                                "vi": "màu nâu",
+                                "hintForm": "brown",
+                                "lemma": "brown",
+                                "hintVi": "màu nâu",
+                                "lemmaVi": "màu nâu"
+                            },
+                            {
+                                "en": "leather bag",
+                                "vi": "túi da",
+                                "hintForm": "leather bag",
+                                "lemma": "leather bag",
+                                "hintVi": "túi da",
+                                "lemmaVi": "túi da"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "I am looking for a small brown leather bag.", speakable: "I am looking for a small brown leather bag." },
@@ -2237,8 +3196,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "This new phone looks very [hiện đại] and has a [màn hình lớn].",
                         hints: [
-                            { en: "modern", vi: "hiện đại" },
-                            { en: "large screen", vi: "màn hình lớn" }
+                            {
+                                "en": "modern",
+                                "vi": "hiện đại",
+                                "hintForm": "modern",
+                                "lemma": "modern",
+                                "hintVi": "hiện đại",
+                                "lemmaVi": "hiện đại"
+                            },
+                            {
+                                "en": "large screen",
+                                "vi": "màn hình lớn",
+                                "hintForm": "large screen",
+                                "lemma": "large screen",
+                                "hintVi": "màn hình lớn",
+                                "lemmaVi": "màn hình lớn"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng big", en: "This new phone looks very modern and has a big screen.", speakable: "This new phone looks very modern and has a big screen." },
@@ -2278,8 +3251,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "Your [con gái] [trông rất giống] her [mẹ].",
                         hints: [
-                            { en: "daughter", vi: "con gái" },
-                            { en: "look a lot like", vi: "trông rất giống" }
+                            {
+                                "en": "daughter",
+                                "vi": "con gái",
+                                "hintForm": "daughter",
+                                "lemma": "daughter",
+                                "hintVi": "con gái",
+                                "lemmaVi": "con gái"
+                            },
+                            {
+                                "en": "look a lot like",
+                                "vi": "trông rất giống",
+                                "hintForm": "look a lot like",
+                                "lemma": "look a lot like",
+                                "hintVi": "trông rất giống",
+                                "lemmaVi": "trông rất giống"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng mom", en: "Your daughter looks a lot like her mom.", speakable: "Your daughter looks a lot like her mom." },
@@ -2319,8 +3306,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "He isn't very [cao], but he has a very [nụ cười ấm áp].",
                         hints: [
-                            { en: "tall", vi: "cao" },
-                            { en: "warm smile", vi: "nụ cười ấm áp" }
+                            {
+                                "en": "tall",
+                                "vi": "cao",
+                                "hintForm": "tall",
+                                "lemma": "tall",
+                                "hintVi": "cao",
+                                "lemmaVi": "cao"
+                            },
+                            {
+                                "en": "warm smile",
+                                "vi": "nụ cười ấm áp",
+                                "hintForm": "warm smile",
+                                "lemma": "warm smile",
+                                "hintVi": "nụ cười ấm áp",
+                                "lemmaVi": "nụ cười ấm áp"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng He's not", en: "He's not very tall, but he has a very warm smile.", speakable: "He's not very tall, but he has a very warm smile." },
@@ -2360,9 +3361,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "I'm [tỉ mỉ], [bình tĩnh], and [dễ làm việc cùng].",
                         hints: [
-                            { en: "detail-oriented", vi: "tỉ mỉ, chú trọng chi tiết" },
-                            { en: "calm", vi: "bình tĩnh, điềm tĩnh" },
-                            { en: "easy to work with", vi: "dễ làm việc cùng" }
+                            {
+                                "en": "detail-oriented",
+                                "vi": "tỉ mỉ, chú trọng chi tiết",
+                                "hintForm": "detail-oriented",
+                                "lemma": "detail-oriented",
+                                "hintVi": "tỉ mỉ, chú trọng chi tiết",
+                                "lemmaVi": "tỉ mỉ, chú trọng chi tiết"
+                            },
+                            {
+                                "en": "calm",
+                                "vi": "bình tĩnh, điềm tĩnh",
+                                "hintForm": "calm",
+                                "lemma": "calm",
+                                "hintVi": "bình tĩnh, điềm tĩnh",
+                                "lemmaVi": "bình tĩnh, điềm tĩnh"
+                            },
+                            {
+                                "en": "easy to work with",
+                                "vi": "dễ làm việc cùng",
+                                "hintForm": "easy to work with",
+                                "lemma": "easy to work with",
+                                "hintVi": "dễ làm việc cùng",
+                                "lemmaVi": "dễ làm việc cùng"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng careful", en: "I'm careful, calm, and easy to work with.", speakable: "I'm careful, calm, and easy to work with." },
@@ -2426,9 +3448,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "My new [máy tính xách tay] is [nhanh hơn] than my [chiếc cũ].",
                         hints: [
-                            { en: "laptop", vi: "máy tính xách tay" },
-                            { en: "faster", vi: "nhanh hơn" },
-                            { en: "old one", vi: "chiếc cũ" }
+                            {
+                                "en": "laptop",
+                                "vi": "máy tính xách tay",
+                                "hintForm": "laptop",
+                                "lemma": "laptop",
+                                "hintVi": "máy tính xách tay",
+                                "lemmaVi": "máy tính xách tay"
+                            },
+                            {
+                                "en": "faster",
+                                "vi": "nhanh hơn",
+                                "hintForm": "faster",
+                                "lemma": "faster",
+                                "hintVi": "nhanh hơn",
+                                "lemmaVi": "nhanh hơn"
+                            },
+                            {
+                                "en": "old one",
+                                "vi": "chiếc cũ",
+                                "hintForm": "old one",
+                                "lemma": "old one",
+                                "hintVi": "chiếc cũ",
+                                "lemmaVi": "chiếc cũ"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng the old one", en: "My new laptop is faster than the old one.", speakable: "My new laptop is faster than the old one." },
@@ -2468,8 +3511,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "Hanoi is [nóng hơn] than Da Lat in [mùa hè].",
                         hints: [
-                            { en: "hotter", vi: "nóng hơn" },
-                            { en: "summer", vi: "mùa hè" }
+                            {
+                                "en": "hotter",
+                                "vi": "nóng hơn",
+                                "hintForm": "hotter",
+                                "lemma": "hotter",
+                                "hintVi": "nóng hơn",
+                                "lemmaVi": "nóng hơn"
+                            },
+                            {
+                                "en": "summer",
+                                "vi": "mùa hè",
+                                "hintForm": "summer",
+                                "lemma": "summer",
+                                "hintVi": "mùa hè",
+                                "lemmaVi": "mùa hè"
+                            }
                         ],
                         alternatives: [
                             { label: "Thêm the", en: "Hanoi is hotter than Da Lat in the summer.", speakable: "Hanoi is hotter than Da Lat in the summer." },
@@ -2509,9 +3566,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "This [bài học] is [dễ hơn] than the [bài trước].",
                         hints: [
-                            { en: "lesson", vi: "bài học" },
-                            { en: "easier", vi: "dễ hơn" },
-                            { en: "last one", vi: "cái trước / bài trước" }
+                            {
+                                "en": "lesson",
+                                "vi": "bài học",
+                                "hintForm": "lesson",
+                                "lemma": "lesson",
+                                "hintVi": "bài học",
+                                "lemmaVi": "bài học"
+                            },
+                            {
+                                "en": "easier",
+                                "vi": "dễ hơn",
+                                "hintForm": "easier",
+                                "lemma": "easier",
+                                "hintVi": "dễ hơn",
+                                "lemmaVi": "dễ hơn"
+                            },
+                            {
+                                "en": "last one",
+                                "vi": "cái trước / bài trước",
+                                "hintForm": "last one",
+                                "lemma": "last one",
+                                "hintVi": "cái trước / bài trước",
+                                "lemmaVi": "cái trước / bài trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Trang trọng hơn", en: "This lesson is easier than the previous one.", speakable: "This lesson is easier than the previous one." },
@@ -2551,8 +3629,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "This [áo khoác] is more [đắt] than the [chiếc màu đen].",
                         hints: [
-                            { en: "jacket", vi: "áo khoác" },
-                            { en: "expensive", vi: "đắt tiền" }
+                            {
+                                "en": "jacket",
+                                "vi": "áo khoác",
+                                "hintForm": "jacket",
+                                "lemma": "jacket",
+                                "hintVi": "áo khoác",
+                                "lemmaVi": "áo khoác"
+                            },
+                            {
+                                "en": "expensive",
+                                "vi": "đắt tiền",
+                                "hintForm": "expensive",
+                                "lemma": "expensive",
+                                "hintVi": "đắt tiền",
+                                "lemmaVi": "đắt tiền"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng cost", en: "This jacket costs more than the black one.", speakable: "This jacket costs more than the black one." },
@@ -2592,9 +3684,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "The [tàu hỏa] is more [thoải mái] than the [xe buýt].",
                         hints: [
-                            { en: "train", vi: "tàu hỏa" },
-                            { en: "comfortable", vi: "thoải mái, dễ chịu" },
-                            { en: "bus", vi: "xe buýt" }
+                            {
+                                "en": "train",
+                                "vi": "tàu hỏa",
+                                "hintForm": "train",
+                                "lemma": "train",
+                                "hintVi": "tàu hỏa",
+                                "lemmaVi": "tàu hỏa"
+                            },
+                            {
+                                "en": "comfortable",
+                                "vi": "thoải mái, dễ chịu",
+                                "hintForm": "comfortable",
+                                "lemma": "comfortable",
+                                "hintVi": "thoải mái, dễ chịu",
+                                "lemmaVi": "thoải mái, dễ chịu"
+                            },
+                            {
+                                "en": "bus",
+                                "vi": "xe buýt",
+                                "hintForm": "bus",
+                                "lemma": "bus",
+                                "hintVi": "xe buýt",
+                                "lemmaVi": "xe buýt"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng V-ing", en: "Taking the train is more comfortable than taking the bus.", speakable: "Taking the train is more comfortable than taking the bus." },
@@ -2634,8 +3747,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "The coffee here is [ngon hơn nhiều] than at the [văn phòng].",
                         hints: [
-                            { en: "much better", vi: "tốt hơn nhiều, ngon hơn nhiều" },
-                            { en: "office", vi: "văn phòng" }
+                            {
+                                "en": "much better",
+                                "vi": "tốt hơn nhiều, ngon hơn nhiều",
+                                "hintForm": "much better",
+                                "lemma": "much better",
+                                "hintVi": "tốt hơn nhiều, ngon hơn nhiều",
+                                "lemmaVi": "tốt hơn nhiều, ngon hơn nhiều"
+                            },
+                            {
+                                "en": "office",
+                                "vi": "văn phòng",
+                                "hintForm": "office",
+                                "lemma": "office",
+                                "hintVi": "văn phòng",
+                                "lemmaVi": "văn phòng"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "The coffee here is much better than the coffee at the office.", speakable: "The coffee here is much better than the coffee at the office." },
@@ -2675,9 +3802,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "The [giao thông] today is much [tệ hơn] than [hôm qua].",
                         hints: [
-                            { en: "traffic", vi: "giao thông, xe cộ" },
-                            { en: "worse", vi: "tệ hơn, xấu hơn" },
-                            { en: "yesterday", vi: "hôm qua" }
+                            {
+                                "en": "traffic",
+                                "vi": "giao thông, xe cộ",
+                                "hintForm": "traffic",
+                                "lemma": "traffic",
+                                "hintVi": "giao thông, xe cộ",
+                                "lemmaVi": "giao thông, xe cộ"
+                            },
+                            {
+                                "en": "worse",
+                                "vi": "tệ hơn, xấu hơn",
+                                "hintForm": "worse",
+                                "lemma": "worse",
+                                "hintVi": "tệ hơn, xấu hơn",
+                                "lemmaVi": "tệ hơn, xấu hơn"
+                            },
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng a lot", en: "The traffic today is a lot worse than yesterday.", speakable: "The traffic today is a lot worse than yesterday." },
@@ -2717,8 +3865,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "Which [máy tính xách tay] is [nhẹ hơn], this one or that one?",
                         hints: [
-                            { en: "laptop", vi: "máy tính xách tay" },
-                            { en: "lighter", vi: "nhẹ hơn" }
+                            {
+                                "en": "laptop",
+                                "vi": "máy tính xách tay",
+                                "hintForm": "laptop",
+                                "lemma": "laptop",
+                                "hintVi": "máy tính xách tay",
+                                "lemmaVi": "máy tính xách tay"
+                            },
+                            {
+                                "en": "lighter",
+                                "vi": "nhẹ hơn",
+                                "hintForm": "lighter",
+                                "lemma": "lighter",
+                                "hintVi": "nhẹ hơn",
+                                "lemmaVi": "nhẹ hơn"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng bỏ laptop", en: "Which one is lighter, this one or that one?", speakable: "Which one is lighter, this one or that one?" },
@@ -2758,8 +3920,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "My new job isn't more [căng thẳng] than my [công việc cũ].",
                         hints: [
-                            { en: "stressful", vi: "căng thẳng, áp lực" },
-                            { en: "old one", vi: "cái cũ / công việc cũ" }
+                            {
+                                "en": "stressful",
+                                "vi": "căng thẳng, áp lực",
+                                "hintForm": "stressful",
+                                "lemma": "stressful",
+                                "hintVi": "căng thẳng, áp lực",
+                                "lemmaVi": "căng thẳng, áp lực"
+                            },
+                            {
+                                "en": "old one",
+                                "vi": "cái cũ / công việc cũ",
+                                "hintForm": "old one",
+                                "lemma": "old one",
+                                "hintVi": "cái cũ / công việc cũ",
+                                "lemmaVi": "cái cũ / công việc cũ"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "My new job is not more stressful than my old one.", speakable: "My new job is not more stressful than my old one." },
@@ -2799,9 +3975,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Thứ Hai] is usually the [bận rộn nhất] day [trong tuần].",
                         hints: [
-                            { en: "Monday", vi: "Thứ Hai" },
-                            { en: "busiest", vi: "bận rộn nhất" },
-                            { en: "of the week", vi: "trong tuần" }
+                            {
+                                "en": "Monday",
+                                "vi": "Thứ Hai",
+                                "hintForm": "Monday",
+                                "lemma": "Monday",
+                                "hintVi": "Thứ Hai",
+                                "lemmaVi": "Thứ Hai"
+                            },
+                            {
+                                "en": "busiest",
+                                "vi": "bận rộn nhất",
+                                "hintForm": "busiest",
+                                "lemma": "busiest",
+                                "hintVi": "bận rộn nhất",
+                                "lemmaVi": "bận rộn nhất"
+                            },
+                            {
+                                "en": "of the week",
+                                "vi": "trong tuần",
+                                "hintForm": "of the week",
+                                "lemma": "of the week",
+                                "hintVi": "trong tuần",
+                                "lemmaVi": "trong tuần"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng normally", en: "Monday is normally the busiest day of the week.", speakable: "Monday is normally the busiest day of the week." },
@@ -2841,9 +4038,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "Ho Chi Minh City is the [lớn nhất] [thành phố] in Vietnam.",
                         hints: [
-                            { en: "city", vi: "thành phố" },
-                            { en: "biggest", vi: "lớn nhất" }
-                            
+                            {
+                                "en": "city",
+                                "vi": "thành phố",
+                                "hintForm": "city",
+                                "lemma": "city",
+                                "hintVi": "thành phố",
+                                "lemmaVi": "thành phố"
+                            },
+                            {
+                                "en": "biggest",
+                                "vi": "lớn nhất",
+                                "hintForm": "biggest",
+                                "lemma": "biggest",
+                                "hintVi": "lớn nhất",
+                                "lemmaVi": "lớn nhất"
+                            }
                         ],
                         alternatives: [
                             { label: "Trang trọng hơn", en: "Ho Chi Minh City is the largest city in Vietnam.", speakable: "Ho Chi Minh City is the largest city in Vietnam." }
@@ -2882,9 +4092,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "This is the most [đẹp] [bãi biển] in this [khu vực].",
                         hints: [
-                            { en: "beautiful", vi: "đẹp, xinh đẹp" },
-                            { en: "beach", vi: "bãi biển" },
-                            { en: "area", vi: "khu vực, vùng" }
+                            {
+                                "en": "beautiful",
+                                "vi": "đẹp, xinh đẹp",
+                                "hintForm": "beautiful",
+                                "lemma": "beautiful",
+                                "hintVi": "đẹp, xinh đẹp",
+                                "lemmaVi": "đẹp, xinh đẹp"
+                            },
+                            {
+                                "en": "beach",
+                                "vi": "bãi biển",
+                                "hintForm": "beach",
+                                "lemma": "beach",
+                                "hintVi": "bãi biển",
+                                "lemmaVi": "bãi biển"
+                            },
+                            {
+                                "en": "area",
+                                "vi": "khu vực, vùng",
+                                "hintForm": "area",
+                                "lemma": "area",
+                                "hintVi": "khu vực, vùng",
+                                "lemmaVi": "khu vực, vùng"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng the area", en: "This is the most beautiful beach in the area.", speakable: "This is the most beautiful beach in the area." },
@@ -2924,9 +4155,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Sức khỏe] is the most [quan trọng] thing [trong cuộc sống].",
                         hints: [
-                            { en: "health", vi: "sức khỏe" },
-                            { en: "important", vi: "quan trọng" },
-                            { en: "in life", vi: "trong cuộc sống" }
+                            {
+                                "en": "health",
+                                "vi": "sức khỏe",
+                                "hintForm": "health",
+                                "lemma": "health",
+                                "hintVi": "sức khỏe",
+                                "lemmaVi": "sức khỏe"
+                            },
+                            {
+                                "en": "important",
+                                "vi": "quan trọng",
+                                "hintForm": "important",
+                                "lemma": "important",
+                                "hintVi": "quan trọng",
+                                "lemmaVi": "quan trọng"
+                            },
+                            {
+                                "en": "in life",
+                                "vi": "trong cuộc sống",
+                                "hintForm": "in life",
+                                "lemma": "in life",
+                                "hintVi": "trong cuộc sống",
+                                "lemmaVi": "trong cuộc sống"
+                            }
                         ],
                         alternatives: [
                             { label: "Thêm good", en: "Good health is the most important thing in life.", speakable: "Good health is the most important thing in life." }
@@ -2965,9 +4217,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "What's the [ngon nhất] pho [nhà hàng] in this [khu phố]?",
                         hints: [
-                            { en: "best", vi: "tốt nhất, ngon nhất" },
-                            { en: "restaurant", vi: "nhà hàng, quán ăn" },
-                            { en: "neighborhood", vi: "khu phố, khu dân cư" }
+                            {
+                                "en": "best",
+                                "vi": "tốt nhất, ngon nhất",
+                                "hintForm": "best",
+                                "lemma": "best",
+                                "hintVi": "tốt nhất, ngon nhất",
+                                "lemmaVi": "tốt nhất, ngon nhất"
+                            },
+                            {
+                                "en": "restaurant",
+                                "vi": "nhà hàng, quán ăn",
+                                "hintForm": "restaurant",
+                                "lemma": "restaurant",
+                                "hintVi": "nhà hàng, quán ăn",
+                                "lemmaVi": "nhà hàng, quán ăn"
+                            },
+                            {
+                                "en": "neighborhood",
+                                "vi": "khu phố, khu dân cư",
+                                "hintForm": "neighborhood",
+                                "lemma": "neighborhood",
+                                "hintVi": "khu phố, khu dân cư",
+                                "lemmaVi": "khu phố, khu dân cư"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "What is the best pho restaurant in this neighborhood?", speakable: "What is the best pho restaurant in this neighborhood?" },
@@ -3007,10 +4280,38 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "This [dự án] is the [lớn nhất] and most [thú vị] [thử thách] in my [sự nghiệp].",
                         hints: [
-                            { en: "project", vi: "dự án" },
-                            { en: "exciting", vi: "thú vị, hào hứng" },
-                            { en: "challenge", vi: "thử thách" },
-                            { en: "career", vi: "sự nghiệp" }
+                            {
+                                "en": "project",
+                                "vi": "dự án",
+                                "hintForm": "project",
+                                "lemma": "project",
+                                "hintVi": "dự án",
+                                "lemmaVi": "dự án"
+                            },
+                            {
+                                "en": "exciting",
+                                "vi": "thú vị, hào hứng",
+                                "hintForm": "exciting",
+                                "lemma": "exciting",
+                                "hintVi": "thú vị, hào hứng",
+                                "lemmaVi": "thú vị, hào hứng"
+                            },
+                            {
+                                "en": "challenge",
+                                "vi": "thử thách",
+                                "hintForm": "challenge",
+                                "lemma": "challenge",
+                                "hintVi": "thử thách",
+                                "lemmaVi": "thử thách"
+                            },
+                            {
+                                "en": "career",
+                                "vi": "sự nghiệp",
+                                "hintForm": "career",
+                                "lemma": "career",
+                                "hintVi": "sự nghiệp",
+                                "lemmaVi": "sự nghiệp"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng of my career", en: "This project is the biggest and most exciting challenge of my career.", speakable: "This project is the biggest and most exciting challenge of my career." },
@@ -3074,8 +4375,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Xin lỗi], where's the [gần nhất] [nhà vệ sinh]?",
                         hints: [
-                            { en: "nearest", vi: "gần nhất" },
-                            { en: "restroom", vi: "nhà vệ sinh (công cộng)" }
+                            {
+                                "en": "nearest",
+                                "vi": "gần nhất",
+                                "hintForm": "nearest",
+                                "lemma": "nearest",
+                                "hintVi": "gần nhất",
+                                "lemmaVi": "gần nhất"
+                            },
+                            {
+                                "en": "restroom",
+                                "vi": "nhà vệ sinh (công cộng)",
+                                "hintForm": "restroom",
+                                "lemma": "restroom",
+                                "hintVi": "nhà vệ sinh (công cộng)",
+                                "lemmaVi": "nhà vệ sinh (công cộng)"
+                            }
                         ],
                         alternatives: [
                             { label: "Đầy đủ", en: "Excuse me, where is the nearest restroom?", speakable: "Excuse me, where is the nearest restroom?" },
@@ -3115,8 +4430,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "How do I [đến] the [ga tàu]?",
                         hints: [
-                            { en: "get to", vi: "đến (một địa điểm)" },
-                            { en: "train station", vi: "ga tàu hỏa" }
+                            {
+                                "en": "get to",
+                                "vi": "đến (một địa điểm)",
+                                "hintForm": "get to",
+                                "lemma": "get to",
+                                "hintVi": "đến (một địa điểm)",
+                                "lemmaVi": "đến (một địa điểm)"
+                            },
+                            {
+                                "en": "train station",
+                                "vi": "ga tàu hỏa",
+                                "hintForm": "train station",
+                                "lemma": "train station",
+                                "hintVi": "ga tàu hỏa",
+                                "lemmaVi": "ga tàu hỏa"
+                            }
                         ],
                         alternatives: [
                             { label: "Hỏi lịch sự hơn", en: "Can you tell me how to get to the train station?", speakable: "Can you tell me how to get to the train station?" },
@@ -3156,10 +4485,38 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Đi thẳng] for two [dãy nhà] and [rẽ trái] at the [ngã tư].",
                         hints: [
-                            { en: "go straight", vi: "đi thẳng" },
-                            { en: "block", vi: "dãy nhà, khu phố" },
-                            { en: "turn left", vi: "rẽ trái" },
-                            { en: "intersection", vi: "ngã tư, giao lộ" }
+                            {
+                                "en": "go straight",
+                                "vi": "đi thẳng",
+                                "hintForm": "go straight",
+                                "lemma": "go straight",
+                                "hintVi": "đi thẳng",
+                                "lemmaVi": "đi thẳng"
+                            },
+                            {
+                                "en": "block",
+                                "vi": "dãy nhà, khu phố",
+                                "hintForm": "block",
+                                "lemma": "block",
+                                "hintVi": "dãy nhà, khu phố",
+                                "lemmaVi": "dãy nhà, khu phố"
+                            },
+                            {
+                                "en": "turn left",
+                                "vi": "rẽ trái",
+                                "hintForm": "turn left",
+                                "lemma": "turn left",
+                                "hintVi": "rẽ trái",
+                                "lemmaVi": "rẽ trái"
+                            },
+                            {
+                                "en": "intersection",
+                                "vi": "ngã tư, giao lộ",
+                                "hintForm": "intersection",
+                                "lemma": "intersection",
+                                "hintVi": "ngã tư, giao lộ",
+                                "lemmaVi": "ngã tư, giao lộ"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng then", en: "Go straight for two blocks, then turn left at the intersection.", speakable: "Go straight for two blocks, then turn left at the intersection." },
@@ -3199,8 +4556,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "How do you [đến chỗ làm] [mỗi ngày]?",
                         hints: [
-                            { en: "get to work", vi: "đi đến chỗ làm" },
-                            { en: "every day", vi: "mỗi ngày, hằng ngày" }
+                            {
+                                "en": "get to work",
+                                "vi": "đi đến chỗ làm",
+                                "hintForm": "get to work",
+                                "lemma": "get to work",
+                                "hintVi": "đi đến chỗ làm",
+                                "lemmaVi": "đi đến chỗ làm"
+                            },
+                            {
+                                "en": "every day",
+                                "vi": "mỗi ngày, hằng ngày",
+                                "hintForm": "every day",
+                                "lemma": "every day",
+                                "hintVi": "mỗi ngày, hằng ngày",
+                                "lemmaVi": "mỗi ngày, hằng ngày"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng go to work", en: "How do you go to work every day?", speakable: "How do you go to work every day?" },
@@ -3240,8 +4611,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Bao xa] is it from this [khách sạn] to the [sân bay]?",
                         hints: [
-                            { en: "how far", vi: "bao xa (hỏi khoảng cách)" },
-                            { en: "airport", vi: "sân bay" }
+                            {
+                                "en": "how far",
+                                "vi": "bao xa (hỏi khoảng cách)",
+                                "hintForm": "how far",
+                                "lemma": "how far",
+                                "hintVi": "bao xa (hỏi khoảng cách)",
+                                "lemmaVi": "bao xa (hỏi khoảng cách)"
+                            },
+                            {
+                                "en": "airport",
+                                "vi": "sân bay",
+                                "hintForm": "airport",
+                                "lemma": "airport",
+                                "hintVi": "sân bay",
+                                "lemmaVi": "sân bay"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng the hotel", en: "How far is it from the hotel to the airport?", speakable: "How far is it from the hotel to the airport?" },
@@ -3281,9 +4666,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Bao lâu] does it take to get [trung tâm thành phố] [bằng taxi]?",
                         hints: [
-                            { en: "how long", vi: "bao lâu (hỏi thời lượng)" },
-                            { en: "downtown", vi: "trung tâm thành phố" },
-                            { en: "by taxi", vi: "bằng taxi" }
+                            {
+                                "en": "how long",
+                                "vi": "bao lâu (hỏi thời lượng)",
+                                "hintForm": "how long",
+                                "lemma": "how long",
+                                "hintVi": "bao lâu (hỏi thời lượng)",
+                                "lemmaVi": "bao lâu (hỏi thời lượng)"
+                            },
+                            {
+                                "en": "downtown",
+                                "vi": "trung tâm thành phố",
+                                "hintForm": "downtown",
+                                "lemma": "downtown",
+                                "hintVi": "trung tâm thành phố",
+                                "lemmaVi": "trung tâm thành phố"
+                            },
+                            {
+                                "en": "by taxi",
+                                "vi": "bằng taxi",
+                                "hintForm": "by taxi",
+                                "lemma": "by taxi",
+                                "hintVi": "bằng taxi",
+                                "lemmaVi": "bằng taxi"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng city center", en: "How long does it take to get to the city center by taxi?", speakable: "How long does it take to get to the city center by taxi?" },
@@ -3322,9 +4728,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "It's about [năm trăm] [mét] from here, a [quãng đi bộ năm phút].",
                         hints: [
-                            { en: "five hundred", vi: "năm trăm (500)" },
-                            { en: "meter", vi: "mét (đơn vị đo)" },
-                            { en: "five-minute walk", vi: "quãng đi bộ 5 phút" }
+                            {
+                                "en": "five hundred",
+                                "vi": "năm trăm (500)",
+                                "hintForm": "five hundred",
+                                "lemma": "five hundred",
+                                "hintVi": "năm trăm (500)",
+                                "lemmaVi": "năm trăm (500)"
+                            },
+                            {
+                                "en": "meter",
+                                "vi": "mét (đơn vị đo)",
+                                "hintForm": "meter",
+                                "lemma": "meter",
+                                "hintVi": "mét (đơn vị đo)",
+                                "lemmaVi": "mét (đơn vị đo)"
+                            },
+                            {
+                                "en": "five-minute walk",
+                                "vi": "quãng đi bộ 5 phút",
+                                "hintForm": "five-minute walk",
+                                "lemma": "five-minute walk",
+                                "hintVi": "quãng đi bộ 5 phút",
+                                "lemmaVi": "quãng đi bộ 5 phút"
+                            }
                         ],
                         alternatives: [
                             { label: "Viết bằng chữ số", en: "It's about 500 meters from here, a five-minute walk.", speakable: "It's about five hundred meters from here, a five-minute walk." },
@@ -3364,8 +4791,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Xe buýt nào] [đi đến] the [bảo tàng]?",
                         hints: [
-                            { en: "which bus", vi: "xe buýt nào, xe buýt số mấy" },
-                            { en: "museum", vi: "bảo tàng" }
+                            {
+                                "en": "which bus",
+                                "vi": "xe buýt nào, xe buýt số mấy",
+                                "hintForm": "which bus",
+                                "lemma": "which bus",
+                                "hintVi": "xe buýt nào, xe buýt số mấy",
+                                "lemmaVi": "xe buýt nào, xe buýt số mấy"
+                            },
+                            {
+                                "en": "museum",
+                                "vi": "bảo tàng",
+                                "hintForm": "museum",
+                                "lemma": "museum",
+                                "hintVi": "bảo tàng",
+                                "lemmaVi": "bảo tàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng number", en: "Which bus number goes to the museum?", speakable: "Which bus number goes to the museum?" },
@@ -3405,8 +4846,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Bao nhiêu tiền] is a [vé khứ hồi] to Da Nang?",
                         hints: [
-                            { en: "how much", vi: "bao nhiêu (hỏi giá tiền)" },
-                            { en: "round-trip ticket", vi: "vé khứ hồi" }
+                            {
+                                "en": "how much",
+                                "vi": "bao nhiêu (hỏi giá tiền)",
+                                "hintForm": "how much",
+                                "lemma": "how much",
+                                "hintVi": "bao nhiêu (hỏi giá tiền)",
+                                "lemmaVi": "bao nhiêu (hỏi giá tiền)"
+                            },
+                            {
+                                "en": "round-trip ticket",
+                                "vi": "vé khứ hồi",
+                                "hintForm": "round-trip ticket",
+                                "lemma": "round-trip ticket",
+                                "hintVi": "vé khứ hồi",
+                                "lemmaVi": "vé khứ hồi"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng cost", en: "How much does a round-trip ticket to Da Nang cost?", speakable: "How much does a round-trip ticket to Da Nang cost?" },
@@ -3446,8 +4901,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "The [tổng cộng] is two hundred and fifty [nghìn] dong.",
                         hints: [
-                            { en: "total", vi: "tổng cộng, tổng số tiền" },
-                            { en: "thousand", vi: "nghìn (1.000)" }
+                            {
+                                "en": "total",
+                                "vi": "tổng cộng, tổng số tiền",
+                                "hintForm": "total",
+                                "lemma": "total",
+                                "hintVi": "tổng cộng, tổng số tiền",
+                                "lemmaVi": "tổng cộng, tổng số tiền"
+                            },
+                            {
+                                "en": "thousand",
+                                "vi": "nghìn (1.000)",
+                                "hintForm": "thousand",
+                                "lemma": "thousand",
+                                "hintVi": "nghìn (1.000)",
+                                "lemmaVi": "nghìn (1.000)"
+                            }
                         ],
                         alternatives: [
                             { label: "Bỏ and (giọng Mỹ)", en: "The total is two hundred fifty thousand dong.", speakable: "The total is two hundred fifty thousand dong." },
@@ -3488,9 +4957,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Bao lâu một lần] does the [xe buýt sân bay] [chạy chuyến]?",
                         hints: [
-                            { en: "how often", vi: "bao lâu một lần, thường xuyên cỡ nào" },
-                            { en: "airport bus", vi: "xe buýt sân bay" },
-                            { en: "run", vi: "chạy, hoạt động (xe buýt/tàu)" }
+                            {
+                                "en": "how often",
+                                "vi": "bao lâu một lần, thường xuyên cỡ nào",
+                                "hintForm": "how often",
+                                "lemma": "how often",
+                                "hintVi": "bao lâu một lần, thường xuyên cỡ nào",
+                                "lemmaVi": "bao lâu một lần, thường xuyên cỡ nào"
+                            },
+                            {
+                                "en": "airport bus",
+                                "vi": "xe buýt sân bay",
+                                "hintForm": "airport bus",
+                                "lemma": "airport bus",
+                                "hintVi": "xe buýt sân bay",
+                                "lemmaVi": "xe buýt sân bay"
+                            },
+                            {
+                                "en": "run",
+                                "vi": "chạy, hoạt động (xe buýt/tàu)",
+                                "hintForm": "run",
+                                "lemma": "run",
+                                "hintVi": "chạy, hoạt động (xe buýt/tàu)",
+                                "lemmaVi": "chạy, hoạt động (xe buýt/tàu)"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng come", en: "How often does the airport bus come?", speakable: "How often does the airport bus come?" },
@@ -3530,8 +5020,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Mấy giờ] does the [chuyến tàu tiếp theo] to Hue [khởi hành]?",
                         hints: [
-                            { en: "next train", vi: "chuyến tàu tiếp theo" },
-                            { en: "leave", vi: "rời đi, khởi hành" }
+                            {
+                                "en": "next train",
+                                "vi": "chuyến tàu tiếp theo",
+                                "hintForm": "next train",
+                                "lemma": "next train",
+                                "hintVi": "chuyến tàu tiếp theo",
+                                "lemmaVi": "chuyến tàu tiếp theo"
+                            },
+                            {
+                                "en": "leave",
+                                "vi": "rời đi, khởi hành",
+                                "hintForm": "leave",
+                                "lemma": "leave",
+                                "hintVi": "rời đi, khởi hành",
+                                "lemmaVi": "rời đi, khởi hành"
+                            }
                         ],
                         alternatives: [
                             { label: "Trang trọng hơn", en: "What time does the next train to Hue depart?", speakable: "What time does the next train to Hue depart?" },
@@ -3571,8 +5075,22 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "[Bao nhiêu] people [sống ở] Hanoi?",
                         hints: [
-                            { en: "how many", vi: "bao nhiêu (cho danh từ đếm được)" },
-                            { en: "live in", vi: "sống ở" }
+                            {
+                                "en": "how many",
+                                "vi": "bao nhiêu (cho danh từ đếm được)",
+                                "hintForm": "how many",
+                                "lemma": "how many",
+                                "hintVi": "bao nhiêu (cho danh từ đếm được)",
+                                "lemmaVi": "bao nhiêu (cho danh từ đếm được)"
+                            },
+                            {
+                                "en": "live in",
+                                "vi": "sống ở",
+                                "hintForm": "live in",
+                                "lemma": "live in",
+                                "hintVi": "sống ở",
+                                "lemmaVi": "sống ở"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng about", en: "About how many people live in Hanoi?", speakable: "About how many people live in Hanoi?" },
@@ -3612,10 +5130,38 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "Our company has [hơn] two [nghìn] [nhân viên] and [phục vụ] one [triệu] customers.",
                         hints: [
-                            { en: "over", vi: "hơn, trên (một con số)" },
-                            { en: "employee", vi: "nhân viên" },
-                            { en: "serve", vi: "phục vụ" },
-                            { en: "million", vi: "triệu (1.000.000)" }
+                            {
+                                "en": "over",
+                                "vi": "hơn, trên (một con số)",
+                                "hintForm": "over",
+                                "lemma": "over",
+                                "hintVi": "hơn, trên (một con số)",
+                                "lemmaVi": "hơn, trên (một con số)"
+                            },
+                            {
+                                "en": "employee",
+                                "vi": "nhân viên",
+                                "hintForm": "employee",
+                                "lemma": "employee",
+                                "hintVi": "nhân viên",
+                                "lemmaVi": "nhân viên"
+                            },
+                            {
+                                "en": "serve",
+                                "vi": "phục vụ",
+                                "hintForm": "serve",
+                                "lemma": "serve",
+                                "hintVi": "phục vụ",
+                                "lemmaVi": "phục vụ"
+                            },
+                            {
+                                "en": "million",
+                                "vi": "triệu (1.000.000)",
+                                "hintForm": "million",
+                                "lemma": "million",
+                                "hintVi": "triệu (1.000.000)",
+                                "lemmaVi": "triệu (1.000.000)"
+                            }
                         ],
                         alternatives: [
                             { label: "Viết bằng chữ số", en: "Our company has over 2,000 employees and serves 1 million customers.", speakable: "Our company has over two thousand employees and serves one million customers." },
@@ -3655,9 +5201,30 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                         ],
                         sentenceFrame: "How many people are [trong nhóm], and [bao lâu] does a [thông thường] [dự án] take?",
                         hints: [
-                            { en: "on the team", vi: "trong nhóm, thuộc đội ngũ" },
-                            { en: "typical", vi: "thông thường, điển hình" },
-                            { en: "project", vi: "dự án" }
+                            {
+                                "en": "on the team",
+                                "vi": "trong nhóm, thuộc đội ngũ",
+                                "hintForm": "on the team",
+                                "lemma": "on the team",
+                                "hintVi": "trong nhóm, thuộc đội ngũ",
+                                "lemmaVi": "trong nhóm, thuộc đội ngũ"
+                            },
+                            {
+                                "en": "typical",
+                                "vi": "thông thường, điển hình",
+                                "hintForm": "typical",
+                                "lemma": "typical",
+                                "hintVi": "thông thường, điển hình",
+                                "lemmaVi": "thông thường, điển hình"
+                            },
+                            {
+                                "en": "project",
+                                "vi": "dự án",
+                                "hintForm": "project",
+                                "lemma": "project",
+                                "hintVi": "dự án",
+                                "lemmaVi": "dự án"
+                            }
                         ],
                         alternatives: [
                             { label: "Dùng in the team", en: "How many people are in the team, and how long does a typical project take?", speakable: "How many people are in the team, and how long does a typical project take?" },

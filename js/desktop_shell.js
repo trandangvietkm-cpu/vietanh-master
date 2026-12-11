@@ -161,6 +161,16 @@
             }
         }
 
+        // Nếu người dùng gõ biến thể (VD: managers, meant, worked), tự đẩy nguyên mẫu chuẩn lên đầu danh sách
+        if (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolve === 'function') {
+            const resolvedQ = window.VA_LEMMA_RESOLVER.resolve(q);
+            const lemmaLow = resolvedQ && resolvedQ.lemma ? resolvedQ.lemma.toLowerCase() : '';
+            if (lemmaLow && lemmaLow !== q && window.VA_DICTIONARY_CORE[lemmaLow] && !seen.has(lemmaLow)) {
+                matches.push({ word: resolvedQ.lemma, ...window.VA_DICTIONARY_CORE[lemmaLow], exact: 3 });
+                seen.add(lemmaLow);
+            }
+        }
+
         matches.sort((a, b) => b.exact - a.exact || a.word.length - b.word.length);
         const top = matches.slice(0, 20);
 
@@ -184,6 +194,10 @@
             dropdown.innerHTML = top.map(item => {
                 const safeWord = item.word.replace(/'/g, "\\'");
                 const safeVi = (item.vi || '').replace(/'/g, "\\'");
+                const alreadySaved = Boolean(window.VA_STORAGE && window.VA_STORAGE.vocab && window.VA_STORAGE.vocab.has(item.word));
+                const saveActionBtn = alreadySaved
+                    ? `<button type="button" disabled title="Đã lưu trong Sổ tay"><i class="fa-solid fa-check text-emerald-600"></i></button>`
+                    : `<button type="button" onclick="saveWordToVocabBank && saveWordToVocabBank('${safeWord}', '${safeVi}', this, { source: 'desktop_search' })" title="Lưu vào Sổ tay"><i class="fa-solid fa-plus"></i></button>`;
                 return `
                     <div class="va-ds-dict-row">
                         <div class="va-ds-dict-info">
@@ -196,11 +210,11 @@
                         </div>
                         <div class="va-ds-dict-actions">
                             <button type="button" onclick="speakText && speakText('${safeWord}', this, 0.9)" title="Nghe phát âm"><i class="fa-solid fa-volume-high"></i></button>
-                            <button type="button" onclick="saveWordToVocabBank && saveWordToVocabBank('${safeWord}', '${safeVi}', this)" title="Lưu vào Sổ tay"><i class="fa-solid fa-plus"></i></button>
+                            ${saveActionBtn}
                             <button type="button" onclick="openWordDetailModal('${encodeURIComponent(item.word)}')" title="Xem chi tiết nhiều nghĩa">
                                 <i class="fa-solid fa-circle-info"></i>
                             </button>
-                            </div>
+                        </div>
                     </div>
                 `;
             }).join('');

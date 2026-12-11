@@ -272,6 +272,13 @@
 
         if (window.VA_DICTIONARY_CORE[cleanW]) return window.VA_DICTIONARY_CORE[cleanW];
 
+        // Ưu tiên phân giải qua VA_LEMMA_RESOLVER (xử lý chuẩn meant -> mean, children -> child, ngoại lệ clothes/glasses...)
+        if (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolve === 'function') {
+            const resolved = window.VA_LEMMA_RESOLVER.resolve(cleanW);
+            if (resolved && resolved.lemmaDictEntry) return resolved.lemmaDictEntry;
+            if (resolved && resolved.dictEntry) return resolved.dictEntry;
+        }
+
         const candidates = getBaseWordCandidates(cleanW);
         for (const cand of candidates) {
             if (window.VA_DICTIONARY_CORE[cand]) return window.VA_DICTIONARY_CORE[cand];
@@ -590,12 +597,16 @@
         });
     }
 
-    function pickMatchedExampleForWord(cleanEn, currentQ, dictEntry) {
+    function pickMatchedExampleForWord(cleanEn, currentQ, dictEntry, explicitLemma = '') {
+        const lemmaStr = String(explicitLemma || '').trim();
+        const matchesSentence = (sent) =>
+            containsTargetPhrase(sent, cleanEn) || (lemmaStr && containsTargetPhrase(sent, lemmaStr));
+
         // Ưu tiên 1: Thử lần lượt câu Casual và Formal của bài dịch đang mở
         if (currentQ) {
             const candidates = [currentQ.sampleCasual, currentQ.sampleFormal]
                 .filter(s => typeof s === 'string' && s.trim());
-            const matchedFromQ = candidates.find(sent => containsTargetPhrase(sent, cleanEn));
+            const matchedFromQ = candidates.find(matchesSentence);
             if (matchedFromQ) {
                 return {
                     fromCurrentQ: true,
@@ -608,7 +619,7 @@
         // Ưu tiên 2: Bài dịch dùng từ khác -> lấy câu chuẩn từ Từ điển lõi 3K
         if (dictEntry) {
             const dictEx = (dictEntry.exampleEn || dictEntry.example || dictEntry.ex || '').trim();
-            if (dictEx && containsTargetPhrase(dictEx, cleanEn)) {
+            if (dictEx && matchesSentence(dictEx)) {
                 return {
                     fromCurrentQ: false,
                     exampleEn: dictEx,
@@ -625,30 +636,23 @@
         };
     }
 
-   window.saveWordToVocabBank = function (enText, viMeaning, btnEl = null) {
+   window.saveWordToVocabBank = function (enText, viMeaning, btnEl = null, opts = null) {
         const cleanEn = (enText || "").trim();
         const cleanVi = (viMeaning || "").trim();
         if (!cleanEn) return;
 
-        const vocabList = getVocabBank();
-        const existingIdx = vocabList.findIndex(item => (item.en || "").toLowerCase() === cleanEn.toLowerCase());
-
-        if (existingIdx !== -1) {
-            if (typeof showToast === 'function') {
-                showToast(`Cụm từ "${cleanEn}" đã có sẵn trong Sổ tay từ vựng của bạn!`, "info");
-            }
-            return;
-        }
+        const explicitLemma = (opts && opts.lemma) ? String(opts.lemma).trim() : '';
+        const explicitLemmaVi = (opts && opts.lemmaVi) ? String(opts.lemmaVi).trim() : '';
 
         const currentQ = (typeof getActiveQuestionObject === 'function') ? getActiveQuestionObject() : null;
-        const dictEntry = lookupCoreDictionary(cleanEn);
-        const pickedEx = pickMatchedExampleForWord(cleanEn, currentQ, dictEntry);
+        const dictEntry = lookupCoreDictionary(explicitLemma || cleanEn) || lookupCoreDictionary(cleanEn);
+        const pickedEx = pickMatchedExampleForWord(cleanEn, currentQ, dictEntry, explicitLemma);
 
         let exampleEn = pickedEx.exampleEn;
         let exampleVi = pickedEx.exampleVi;
         let level = "A2";
         let topicLabel = "Từ vựng thực chiến";
-        let ipaVal = getPhraseIPA(cleanEn);
+        let ipaVal = (dictEntry && dictEntry.ipa) ? dictEntry.ipa : getPhraseIPA(explicitLemma || cleanEn);
 
         if (pickedEx.fromCurrentQ && currentQ) {
             level = (typeof normalizeCEFRLevel === 'function') ? normalizeCEFRLevel(currentQ.level) : (currentQ.level || "A2");
@@ -658,44 +662,92 @@
         } else if (dictEntry) {
             level = dictEntry.level || "A2";
             topicLabel = "Từ điển 3K";
-            if (dictEntry.ipa) ipaVal = dictEntry.ipa;
         }
 
-        const newId = 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        const newVocab = {
-            id: newId,
-            en: cleanEn,
-            vi: cleanVi || (dictEntry && dictEntry.vi) || "Từ vựng trọng tâm",
-            ipa: ipaVal,
-            pos: (dictEntry && dictEntry.pos) ? dictEntry.pos : '',
-            emoji: suggestVisualEmoji(cleanEn, cleanVi),
-            imageUrl: "",
-            level: level,
-            topic: topicLabel,
-            exampleEn: exampleEn,
-            exampleVi: exampleVi,
-            mastered: false,
-            foreverMastered: false,
-            reviewStage: 0,
-            nextReviewDue: null,
-            addedAt: new Date().toISOString()
-        };
-
-        vocabList.unshift(newVocab);
-        saveVocabBank(vocabList);
-        autoRefineSavedVocabIPA(newId, cleanEn);
-
-        if (typeof addXP === 'function') addXP(2);
-
-        if (btnEl) {
+        const markBtnSaved = () => {
+            if (!btnEl) return;
+            // Giữ kiểu icon gọn nếu gọi từ thanh tra nhanh Desktop (desktop_shell.js)
+            if (btnEl.closest && btnEl.closest('.va-ds-dict-actions')) {
+                btnEl.disabled = true;
+                btnEl.title = 'Đã lưu trong Sổ tay';
+                btnEl.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i>';
+                btnEl.onclick = null;
+                return;
+            }
             btnEl.className = "ml-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-bold text-[10px] inline-flex items-center gap-1 transition-all";
             btnEl.innerHTML = `<i class="fa-solid fa-check"></i><span>Đã lưu</span>`;
             btnEl.onclick = null;
+        };
+
+        if (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.saveNormalized === 'function') {
+            const res = window.VA_STORAGE.vocab.saveNormalized({
+                en: cleanEn,
+                lemma: explicitLemma,
+                vi: cleanVi || (dictEntry && dictEntry.vi) || "Từ vựng trọng tâm",
+                lemmaVi: explicitLemmaVi || (dictEntry && dictEntry.vi) || '',
+                ipa: ipaVal,
+                pos: (dictEntry && dictEntry.pos) ? dictEntry.pos : '',
+                emoji: suggestVisualEmoji(explicitLemma || cleanEn, explicitLemmaVi || cleanVi),
+                imageUrl: "",
+                level: level,
+                topic: topicLabel,
+                exampleEn: exampleEn,
+                exampleVi: exampleVi,
+                source: (opts && opts.source) || 'practice_hint'
+            }, {
+                keepForm: Boolean(opts && opts.keepForm),
+                xp: 2,
+                syncUI: true
+            });
+
+            const savedEn = (res.card && res.card.en) || explicitLemma || cleanEn;
+            updateCombinedNotebookBadge();
+
+            if (res.added) {
+                if (res.card && !res.card.ipa) {
+                    autoRefineSavedVocabIPA(res.card.id, savedEn);
+                }
+                markBtnSaved();
+                if (typeof showToast === 'function') {
+                    const msg = res.switchedToLemma
+                        ? `✨ Đã lưu nguyên mẫu "${savedEn}" (từ "${cleanEn}") vào Sổ tay (+2 XP)!`
+                        : `✨ Đã lưu "${savedEn}" vào Kho từ vựng (+2 XP)!`;
+                    showToast(msg, "success");
+                }
+            } else if (res.merged) {
+                markBtnSaved();
+                if (typeof showToast === 'function') {
+                    showToast(`🔗 Đã gộp biến thể "${cleanEn}" vào thẻ gốc "${savedEn}" trong Sổ tay!`, "success");
+                }
+            } else {
+                markBtnSaved();
+                if (typeof showToast === 'function') {
+                    showToast(`Từ "${savedEn}" đã có sẵn trong Sổ tay từ vựng của bạn!`, "info");
+                }
+            }
+            return;
         }
 
-        if (typeof showToast === 'function') {
-            showToast(`✨ Đã lưu "${cleanEn}" vào Kho từ vựng (+2 XP)!`, "success");
+        // Dự phòng cực đoan nếu storage_manager chưa cập nhật
+        const vocabList = getVocabBank();
+        if (vocabList.some(item => (item.en || "").toLowerCase() === cleanEn.toLowerCase())) {
+            markBtnSaved();
+            if (typeof showToast === 'function') showToast(`Cụm từ "${cleanEn}" đã có sẵn trong Sổ tay từ vựng của bạn!`, "info");
+            return;
         }
+        const newId = 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        vocabList.unshift({
+            id: newId, en: cleanEn, vi: cleanVi || (dictEntry && dictEntry.vi) || "Từ vựng trọng tâm",
+            ipa: ipaVal, pos: (dictEntry && dictEntry.pos) ? dictEntry.pos : '',
+            emoji: suggestVisualEmoji(cleanEn, cleanVi), imageUrl: "", level, topic: topicLabel,
+            exampleEn, exampleVi, mastered: false, foreverMastered: false, reviewStage: 0,
+            nextReviewDue: null, addedAt: new Date().toISOString()
+        });
+        saveVocabBank(vocabList);
+        autoRefineSavedVocabIPA(newId, cleanEn);
+        if (typeof addXP === 'function') addXP(2);
+        markBtnSaved();
+        if (typeof showToast === 'function') showToast(`✨ Đã lưu "${cleanEn}" vào Kho từ vựng (+2 XP)!`, "success");
     };
 
     function enhanceHintsListWithSaveButtons() {
@@ -724,15 +776,43 @@
         }
 
         const vocabList = getVocabBank();
-        const savedSet = new Set(vocabList.map(v => (v.en || '').trim().toLowerCase()));
+        const savedSet = new Set();
+        vocabList.forEach(v => {
+            if (!v) return;
+            if (v.en) savedSet.add(String(v.en).trim().toLowerCase());
+            if (v.lemma) savedSet.add(String(v.lemma).trim().toLowerCase());
+            if (Array.isArray(v.linkedForms)) {
+                v.linkedForms.forEach(f => {
+                    const val = String((f && f.form) || f || '').trim().toLowerCase();
+                    if (val) savedSet.add(val);
+                });
+            }
+        });
 
         cleanHints.forEach((h) => {
-            const enText = String(h.en || '').trim();
-            const viText = String(h.vi || '').trim();
-            const isSaved = savedSet.has(enText.toLowerCase());
+            const resolvedHint = (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolveHintItem === 'function')
+                ? window.VA_LEMMA_RESOLVER.resolveHintItem(h)
+                : {
+                    hintForm: String(h.hintForm || h.en || '').trim(),
+                    hintVi: String(h.hintVi || h.vi || '').trim(),
+                    lemma: String(h.lemma || h.en || '').trim(),
+                    lemmaVi: String(h.lemmaVi || h.vi || '').trim(),
+                    changedToLemma: false
+                };
+            const enText = resolvedHint.hintForm;
+            const viText = resolvedHint.hintVi;
+            const lemmaText = resolvedHint.lemma || enText;
+            const lemmaViText = resolvedHint.lemmaVi || viText;
+            const isSaved = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.has === 'function')
+                ? (window.VA_STORAGE.vocab.has(lemmaText) || window.VA_STORAGE.vocab.has(enText))
+                : (savedSet.has(lemmaText.toLowerCase()) || savedSet.has(enText.toLowerCase()));
 
             const chip = document.createElement('div');
             chip.dataset.vaHintsEnhanced = '1';
+            chip.dataset.hintForm = enText;
+            chip.dataset.hintLemma = lemmaText;
+            chip.dataset.hintVi = viText;
+            chip.dataset.lemmaVi = lemmaViText;
             chip.className = 'inline-flex items-center gap-1.5 bg-white border border-amber-200 px-3 py-1.5 rounded-xl text-xs shadow-xs';
 
             const enSpan = document.createElement('span');
@@ -781,13 +861,19 @@
                 const saveBtn = document.createElement('button');
                 saveBtn.type = 'button';
                 saveBtn.className = 'ml-1 px-2 py-0.5 rounded-md bg-amber-100/80 hover:bg-indigo-600 text-amber-800 hover:text-white font-bold text-[10px] inline-flex items-center gap-1 transition-all';
-                saveBtn.title = 'Lưu từ này vào Sổ tay';
+                saveBtn.title = resolvedHint.changedToLemma
+                    ? `Lưu nguyên mẫu "${lemmaText}" vào Sổ tay (kèm câu ví dụ này)`
+                    : 'Lưu từ này vào Sổ tay';
                 saveBtn.innerHTML = '<i class="fa-solid fa-plus text-[9px]"></i><span>Lưu từ</span>';
                 saveBtn.onclick = (e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     if (typeof window.saveWordToVocabBank === 'function') {
-                        window.saveWordToVocabBank(enText, viText, saveBtn);
+                        window.saveWordToVocabBank(enText, viText, saveBtn, {
+                            lemma: lemmaText,
+                            lemmaVi: lemmaViText,
+                            source: 'practice_hint'
+                        });
                     }
                 };
                 chip.appendChild(saveBtn);
@@ -1941,6 +2027,38 @@
         renderVocabSection();
     };
 
+    window.runVocabBankCleanupFromUI = function () {
+        if (!window.VA_STORAGE || !window.VA_STORAGE.vocab || typeof window.VA_STORAGE.vocab.auditAndCleanupBank !== 'function') {
+            return;
+        }
+        const preview = window.VA_STORAGE.vocab.auditAndCleanupBank(true);
+        if (!preview || !preview.changes || preview.changes.length === 0) {
+            if (typeof showToast === 'function') showToast('Sổ tay từ vựng của bạn đã sạch chuẩn rồi!', 'info');
+            return;
+        }
+        const lines = preview.changes.slice(0, 10).map(c =>
+            c.type === 'merged_duplicate'
+                ? `• ${c.from}  →  gộp vào "${c.into}"`
+                : `• ${c.from}  →  "${c.to}"`
+        );
+        if (preview.changes.length > 10) {
+            lines.push(`• ...và ${preview.changes.length - 10} thẻ khác`);
+        }
+        const ok = confirm(
+            `Chuẩn hóa ${preview.changes.length} thẻ biến thể/trùng họ trong Sổ tay?\n\n` +
+            lines.join('\n') +
+            `\n\n(Hệ thống tự giữ Hộp SRS cao nhất, đồng bộ IPA chuẩn và giữ nguyên câu tự đặt của bạn.)`
+        );
+        if (!ok) return;
+
+        const applied = window.VA_STORAGE.vocab.auditAndCleanupBank(false);
+        updateCombinedNotebookBadge();
+        renderVocabSection();
+        if (typeof showToast === 'function') {
+            showToast(`✅ Đã chuẩn hóa ${applied.normalizedCount} thẻ & gộp ${applied.mergedCount} thẻ trùng!`, 'success');
+        }
+    };
+
     function renderVocabSection(keepFocus = false) {
         const container = document.getElementById('notebook-vocab-section');
         if (!container) return;
@@ -2079,6 +2197,38 @@
             </div>
         `;
 
+        const auditInfo = (!isFlashcardMode && window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.auditAndCleanupBank === 'function')
+            ? window.VA_STORAGE.vocab.auditAndCleanupBank(true)
+            : null;
+        const cleanupBannerHTML = (auditInfo && auditInfo.changes && auditInfo.changes.length > 0) ? (() => {
+            const previewItems = auditInfo.changes.slice(0, 3).map(c =>
+                c.type === 'merged_duplicate'
+                    ? `<strong>${escHtml(c.from)}</strong> → gộp vào <strong>${escHtml(c.into)}</strong>`
+                    : `<strong>${escHtml(c.from)}</strong> → <strong>${escHtml(c.to)}</strong>`
+            ).join(', ');
+            const extraCount = auditInfo.changes.length - 3;
+            return `
+                <div id="va-vocab-cleanup-banner" class="bg-amber-50/90 border border-amber-200/90 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-broom"></i>
+                        </span>
+                        <div class="min-w-0 space-y-0.5">
+                            <p class="font-extrabold text-amber-950">Phát hiện ${auditInfo.changes.length} thẻ biến thể / trùng họ cần chuẩn hóa</p>
+                            <p class="text-[11px] text-amber-900/90 leading-relaxed">
+                                ${previewItems}${extraCount > 0 ? ` và ${extraCount} thẻ khác` : ''}. Chuẩn hóa sẽ giữ nguyên Hộp SRS cao nhất &amp; câu bạn đã đặt.
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="window.runVocabBankCleanupFromUI()"
+                        class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs shadow-2xs transition-all cursor-pointer inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-[11px]"></i>
+                        <span>Dọn &amp; Gộp ngay</span>
+                    </button>
+                </div>
+            `;
+        })() : '';
+
         const mountVocabList = (resultsHTML) => {
             const existingInput = document.getElementById('vocab-saved-search-input');
             const existingResultsSlot = document.getElementById('vocab-cards-results-slot');
@@ -2090,6 +2240,7 @@
             }
             container.innerHTML = `
                 <div id="vocab-filter-bar-slot">${filterBarHTML}</div>
+                ${cleanupBannerHTML}
                 <div id="vocab-cards-results-slot">${resultsHTML}</div>
             `;
         };
@@ -2445,6 +2596,15 @@ const masterPillHTML = !isAlreadyMastered ? `
                                     <h3 class="text-lg sm:text-xl font-extrabold text-indigo-950 leading-snug">${escHtml(item.en)}</h3>
                                     ${item.ipa ? `<p class="font-mono text-xs text-indigo-500 mt-0.5">${escHtml(item.ipa)}</p>` : ''}
                                     <p class="text-sm font-bold text-emerald-700 mt-1">${escHtml(item.vi)}</p>
+                                    ${Array.isArray(item.linkedForms) && item.linkedForms.length > 0 ? `
+                                        <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                                            ${item.linkedForms.slice(0, 3).map(lf => {
+                                                const fTxt = typeof lf === 'string' ? lf : (lf && lf.form) || '';
+                                                const fIpa = (lf && lf.ipa) ? ` <span class="font-mono text-indigo-500">${escHtml(lf.ipa)}</span>` : '';
+                                                return fTxt ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 text-[10px] font-bold text-slate-600">Biến thể: ${escHtml(fTxt)}${fIpa}</span>` : '';
+                                            }).join('')}
+                                        </div>
+                                    ` : ''}
                                 </div>
 
                                 ${item.exampleEn ? `
@@ -3086,7 +3246,13 @@ const masterPillHTML = !isAlreadyMastered ? `
         if (formattedIpa && !formattedIpa.startsWith('/')) formattedIpa = '/' + formattedIpa;
         if (formattedIpa && !formattedIpa.endsWith('/')) formattedIpa = formattedIpa + '/';
 
-        const dupIdx = list.findIndex(i => String(i.en || '').trim().toLowerCase() === en.toLowerCase());
+        const resolvedNew = (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolve === 'function')
+            ? window.VA_LEMMA_RESOLVER.resolve(en)
+            : { cleaned: en, lemma: en, normalizedKey: en.toLowerCase() };
+        const dupMatch = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.findMatch === 'function')
+            ? window.VA_STORAGE.vocab.findMatch(en)
+            : { index: list.findIndex(i => String(i.en || '').trim().toLowerCase() === en.toLowerCase()) };
+        const dupIdx = dupMatch.index;
         if (dupIdx !== -1) {
             const existingDup = list[dupIdx];
 
@@ -3156,7 +3322,10 @@ const masterPillHTML = !isAlreadyMastered ? `
         const newId = 'voc_' + Date.now();
         list.unshift({
             id: newId,
-            en,
+            schemaVersion: 2,
+            en: resolvedNew.cleaned || en,
+            lemma: resolvedNew.lemma || en,
+            normalizedKey: (resolvedNew.cleaned || en).toLowerCase(),
             vi,
             ipa: formattedIpa,
             emoji,
@@ -3406,7 +3575,9 @@ const masterPillHTML = !isAlreadyMastered ? `
                 }
 
                 const encoded = encodeURIComponent(cleanWord);
-                const isSaved = savedWordsSet.has(cleanWord.toLowerCase());
+                const isSaved = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.has === 'function')
+                    ? window.VA_STORAGE.vocab.has(cleanWord)
+                    : savedWordsSet.has(cleanWord.toLowerCase());
 
                 // Cho phép bấm trực tiếp vào ô từ (Vừa phát âm vừa mở bảng lưu từ, hoặc thêm nút + nhỏ góc trên ô)
                 cardBox.classList.add('relative', 'group', 'cursor-pointer', 'transition-all');
@@ -3454,7 +3625,18 @@ const masterPillHTML = !isAlreadyMastered ? `
         if (!resultPanel || resultPanel.classList.contains('hidden')) return;
 
         const vocabList = getVocabBank();
-        const savedWordsSet = new Set(vocabList.map(v => (v.en || '').trim().toLowerCase()));
+        const savedWordsSet = new Set();
+        vocabList.forEach(v => {
+            if (!v) return;
+            if (v.en) savedWordsSet.add(String(v.en).trim().toLowerCase());
+            if (v.lemma) savedWordsSet.add(String(v.lemma).trim().toLowerCase());
+            if (Array.isArray(v.linkedForms)) {
+                v.linkedForms.forEach(f => {
+                    const val = String((f && f.form) || f || '').trim().toLowerCase();
+                    if (val) savedWordsSet.add(val);
+                });
+            }
+        });
 
         // Chỉ gắn sự kiện chạm lưu từ vào các Ô TỪ + IPA trong khung "Câu trả lời chuẩn & Luyện phát âm"
         enhanceStandardAnswerWordCards(resultPanel, savedWordsSet);

@@ -48,9 +48,30 @@
                         ipa: "/ɪf juː drɪŋk ɪˈnʌf ˈwɔːtər juː fiːl mɔːr ˌenərˈdʒetɪk ˈdʊrɪŋ ðə deɪ/",
                         grammarHint: "Sự thật/quy luật luôn đúng dùng cả 2 vế Hiện tại đơn: 'If you drink enough water,' + 'you feel more energetic during the day'.",
                         hints: [
-                            { en: "enough water", vi: "đủ nước" },
-                            { en: "more energetic", vi: "tràn đầy năng lượng hơn" },
-                            { en: "during the day", vi: "trong ngày" }
+                            {
+                                "en": "enough water",
+                                "vi": "đủ nước",
+                                "hintForm": "enough water",
+                                "lemma": "enough water",
+                                "hintVi": "đủ nước",
+                                "lemmaVi": "đủ nước"
+                            },
+                            {
+                                "en": "more energetic",
+                                "vi": "tràn đầy năng lượng hơn",
+                                "hintForm": "more energetic",
+                                "lemma": "more energetic",
+                                "hintVi": "tràn đầy năng lượng hơn",
+                                "lemmaVi": "tràn đầy năng lượng hơn"
+                            },
+                            {
+                                "en": "during the day",
+                                "vi": "trong ngày",
+                                "hintForm": "during the day",
+                                "lemma": "during the day",
+                                "hintVi": "trong ngày",
+                                "lemmaVi": "trong ngày"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If you drink enough water, you'll feel more energetic during the day." }
@@ -83,9 +104,30 @@
                         ipa: "/ɪf aɪ sliːp les ðæn sɪks ˈaʊərz aɪ ˈstrʌɡl tə ˈfoʊkəs ðə nekst ˈmɔːrnɪŋ/",
                         grammarHint: "Dùng cụm tự nhiên 'struggle to focus' (vật lộn/khó tập trung) ở Hiện tại đơn cùng 'less than six hours'.",
                         hints: [
-                            { en: "six hours", vi: "sáu tiếng" },
-                            { en: "struggle to focus", vi: "khó tập trung" },
-                            { en: "next morning", vi: "sáng hôm sau" }
+                            {
+                                "en": "six hours",
+                                "vi": "sáu tiếng",
+                                "hintForm": "six hours",
+                                "lemma": "six hours",
+                                "hintVi": "sáu tiếng",
+                                "lemmaVi": "sáu tiếng"
+                            },
+                            {
+                                "en": "struggle to focus",
+                                "vi": "khó tập trung",
+                                "hintForm": "struggle to focus",
+                                "lemma": "struggle to focus",
+                                "hintVi": "khó tập trung",
+                                "lemmaVi": "khó tập trung"
+                            },
+                            {
+                                "en": "next morning",
+                                "vi": "sáng hôm sau",
+                                "hintForm": "next morning",
+                                "lemma": "next morning",
+                                "hintVi": "sáng hôm sau",
+                                "lemmaVi": "sáng hôm sau"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I get less than six hours of sleep, I struggle to focus the next morning." }
@@ -118,9 +160,30 @@
                         ipa: "/ɪf ə ˈkʌstəmər rɪˈpɔːrts ə bʌɡ ˈaʊər səˈpɔːrt tiːm rɪˈplaɪz wɪˈðɪn tuː ˈaʊərz/",
                         grammarHint: "Cả 2 chủ ngữ số ít đều chia '-s/-ies': 'reports a bug' và 'replies' + giới từ 'within two hours' (trong vòng 2 giờ).",
                         hints: [
-                            { en: "reports a bug", vi: "báo lỗi (phần mềm)" },
-                            { en: "support team", vi: "nhóm hỗ trợ" },
-                            { en: "within two hours", vi: "trong vòng hai giờ" }
+                            {
+                                "en": "reports a bug",
+                                "vi": "báo lỗi (phần mềm)",
+                                "hintForm": "reports a bug",
+                                "lemma": "reports a bug",
+                                "hintVi": "báo lỗi (phần mềm)",
+                                "lemmaVi": "báo lỗi (phần mềm)"
+                            },
+                            {
+                                "en": "support team",
+                                "vi": "nhóm hỗ trợ",
+                                "hintForm": "support team",
+                                "lemma": "support team",
+                                "hintVi": "nhóm hỗ trợ",
+                                "lemmaVi": "nhóm hỗ trợ"
+                            },
+                            {
+                                "en": "within two hours",
+                                "vi": "trong vòng hai giờ",
+                                "hintForm": "within two hours",
+                                "lemma": "within two hours",
+                                "hintVi": "trong vòng hai giờ",
+                                "lemmaVi": "trong vòng hai giờ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If a customer reports a bug, our support team responds within two hours." }
@@ -153,9 +216,30 @@
                         ipa: "/ɪf ɪts ˈsʌni təˈmɒroʊ wiːl rent ˈbaɪsɪklz ənd raɪd əˈraʊnd ðə leɪk/",
                         grammarHint: "Dù có 'tomorrow', mệnh đề 'If' vẫn dùng Hiện tại đơn 'If it's sunny tomorrow' (KHÔNG viết 'If it will be sunny') + vế chính 'we'll rent...'.",
                         hints: [
-                            { en: "sunny", vi: "có nắng" },
-                            { en: "rent bicycles", vi: "thuê xe đạp" },
-                            { en: "around the lake", vi: "quanh hồ" }
+                            {
+                                "en": "sunny",
+                                "vi": "có nắng",
+                                "hintForm": "sunny",
+                                "lemma": "sunny",
+                                "hintVi": "có nắng",
+                                "lemmaVi": "có nắng"
+                            },
+                            {
+                                "en": "rent bicycles",
+                                "vi": "thuê xe đạp",
+                                "hintForm": "rent bicycles",
+                                "lemma": "rent bicycles",
+                                "hintVi": "thuê xe đạp",
+                                "lemmaVi": "thuê xe đạp"
+                            },
+                            {
+                                "en": "around the lake",
+                                "vi": "quanh hồ",
+                                "hintForm": "around the lake",
+                                "lemma": "around the lake",
+                                "hintVi": "quanh hồ",
+                                "lemmaVi": "quanh hồ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If it's sunny tomorrow, we'll rent bikes and ride around the lake." }
@@ -188,9 +272,30 @@
                         ipa: "/ɪf juː send ðə dræft bɪˈfɔːr nuːn aɪl rɪˈvjuː ɪt ðɪs ˌæftərˈnuːn/",
                         grammarHint: "Vế điều kiện dùng Hiện tại đơn 'If you send the draft before noon,' + vế cam kết 'I'll review it this afternoon'.",
                         hints: [
-                            { en: "draft", vi: "bản nháp" },
-                            { en: "before noon", vi: "trước buổi trưa (12 giờ)" },
-                            { en: "review", vi: "xem lại, duyệt lại" }
+                            {
+                                "en": "draft",
+                                "vi": "bản nháp",
+                                "hintForm": "draft",
+                                "lemma": "draft",
+                                "hintVi": "bản nháp",
+                                "lemmaVi": "bản nháp"
+                            },
+                            {
+                                "en": "before noon",
+                                "vi": "trước buổi trưa (12 giờ)",
+                                "hintForm": "before noon",
+                                "lemma": "before noon",
+                                "hintVi": "trước buổi trưa (12 giờ)",
+                                "lemmaVi": "trước buổi trưa (12 giờ)"
+                            },
+                            {
+                                "en": "review",
+                                "vi": "xem lại, duyệt lại",
+                                "hintForm": "review",
+                                "lemma": "review",
+                                "hintVi": "xem lại, duyệt lại",
+                                "lemmaVi": "xem lại, duyệt lại"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If you send me the draft before noon, I'll review it this afternoon." }
@@ -223,9 +328,30 @@
                         ipa: "/ɪf juː baɪ tuː pæks əv ˈkɒfi ðə stɔːr wɪl ɡɪv juː ə friː mʌɡ/",
                         grammarHint: "Dùng 'two packs of coffee' (hai gói cà phê) + vế chính 'the store will give you a free mug'.",
                         hints: [
-                            { en: "packs of coffee", vi: "gói cà phê" },
-                            { en: "store", vi: "cửa hàng" },
-                            { en: "free mug", vi: "chiếc cốc miễn phí" }
+                            {
+                                "en": "packs of coffee",
+                                "vi": "gói cà phê",
+                                "hintForm": "packs of coffee",
+                                "lemma": "packs of coffee",
+                                "hintVi": "gói cà phê",
+                                "lemmaVi": "gói cà phê"
+                            },
+                            {
+                                "en": "store",
+                                "vi": "cửa hàng",
+                                "hintForm": "store",
+                                "lemma": "store",
+                                "hintVi": "cửa hàng",
+                                "lemmaVi": "cửa hàng"
+                            },
+                            {
+                                "en": "free mug",
+                                "vi": "chiếc cốc miễn phí",
+                                "hintForm": "free mug",
+                                "lemma": "free mug",
+                                "hintVi": "chiếc cốc miễn phí",
+                                "lemmaVi": "chiếc cốc miễn phí"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If you buy two bags of coffee, the store will give you a free mug." }
@@ -258,9 +384,30 @@
                         ipa: "/ɪf wiː bʊk ðə treɪn ˈtɪkɪts ˈɜːrli wiːl seɪv kwaɪt ə lɒt əv ˈmʌni/",
                         grammarHint: "Dùng 'If we book the train tickets early,' + cụm lượng từ tự nhiên 'quite a lot of money' (khá nhiều tiền).",
                         hints: [
-                            { en: "train tickets", vi: "vé tàu" },
-                            { en: "early", vi: "sớm" },
-                            { en: "save", vi: "tiết kiệm" }
+                            {
+                                "en": "train tickets",
+                                "vi": "vé tàu",
+                                "hintForm": "train tickets",
+                                "lemma": "train tickets",
+                                "hintVi": "vé tàu",
+                                "lemmaVi": "vé tàu"
+                            },
+                            {
+                                "en": "early",
+                                "vi": "sớm",
+                                "hintForm": "early",
+                                "lemma": "early",
+                                "hintVi": "sớm",
+                                "lemmaVi": "sớm"
+                            },
+                            {
+                                "en": "save",
+                                "vi": "tiết kiệm",
+                                "hintForm": "save",
+                                "lemma": "save",
+                                "hintVi": "tiết kiệm",
+                                "lemmaVi": "tiết kiệm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If we book the train tickets in advance, we'll save quite a lot of money." }
@@ -293,9 +440,30 @@
                         ipa: "/ɪf aɪ ɡet ðɪs pəˈzɪʃn aɪ kæn stɑːrt ˈwɜːrkɪŋ æt ðə bɪˈɡɪnɪŋ əv nekst mʌnθ/",
                         grammarHint: "Vế chính dùng 'I can start working' + cụm thời gian chuẩn 'at the beginning of next month' (vào đầu tháng tới).",
                         hints: [
-                            { en: "position", vi: "vị trí công việc" },
-                            { en: "start working", vi: "bắt đầu làm việc" },
-                            { en: "next month", vi: "tháng tới" }
+                            {
+                                "en": "position",
+                                "vi": "vị trí công việc",
+                                "hintForm": "position",
+                                "lemma": "position",
+                                "hintVi": "vị trí công việc",
+                                "lemmaVi": "vị trí công việc"
+                            },
+                            {
+                                "en": "start working",
+                                "vi": "bắt đầu làm việc",
+                                "hintForm": "start working",
+                                "lemma": "start working",
+                                "hintVi": "bắt đầu làm việc",
+                                "lemmaVi": "bắt đầu làm việc"
+                            },
+                            {
+                                "en": "next month",
+                                "vi": "tháng tới",
+                                "hintForm": "next month",
+                                "lemma": "next month",
+                                "hintVi": "tháng tới",
+                                "lemmaVi": "tháng tới"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I get this role, I can start working at the start of next month." }
@@ -328,9 +496,30 @@
                         ipa: "/ɪf juː doʊnt liːv raɪt naʊ juːl mɪs ðə læst bʌs/",
                         grammarHint: "Phủ định ở vế 'If' mượn trợ động từ Hiện tại đơn 'don't leave' (KHÔNG dùng 'won't leave') + vế chính 'you'll miss the last bus'.",
                         hints: [
-                            { en: "leave", vi: "rời đi" },
-                            { en: "right now", vi: "ngay bây giờ" },
-                            { en: "last bus", vi: "chuyến xe buýt cuối cùng" }
+                            {
+                                "en": "leave",
+                                "vi": "rời đi",
+                                "hintForm": "leave",
+                                "lemma": "leave",
+                                "hintVi": "rời đi",
+                                "lemmaVi": "rời đi"
+                            },
+                            {
+                                "en": "right now",
+                                "vi": "ngay bây giờ",
+                                "hintForm": "right now",
+                                "lemma": "right now",
+                                "hintVi": "ngay bây giờ",
+                                "lemmaVi": "ngay bây giờ"
+                            },
+                            {
+                                "en": "last bus",
+                                "vi": "chuyến xe buýt cuối cùng",
+                                "hintForm": "last bus",
+                                "lemma": "last bus",
+                                "hintVi": "chuyến xe buýt cuối cùng",
+                                "lemmaVi": "chuyến xe buýt cuối cùng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Unless you leave right now, you'll miss the last bus." }
@@ -363,8 +552,22 @@
                         ipa: "/ɪf ðə faɪl ˈdʌznt ʌpˈloʊd ˈprɒpərli tʃek jʊr ˈɪntərnet kəˈnekʃn fɜːrst/",
                         grammarHint: "Chủ ngữ số ít 'the file' dùng 'doesn't upload properly' + vế hướng dẫn bắt đầu bằng động từ nguyên mẫu 'check your internet connection first'.",
                         hints: [
-                            { en: "upload properly", vi: "tải lên đúng cách" },
-                            { en: "internet connection", vi: "kết nối mạng" }
+                            {
+                                "en": "upload properly",
+                                "vi": "tải lên đúng cách",
+                                "hintForm": "upload properly",
+                                "lemma": "upload properly",
+                                "hintVi": "tải lên đúng cách",
+                                "lemmaVi": "tải lên đúng cách"
+                            },
+                            {
+                                "en": "internet connection",
+                                "vi": "kết nối mạng",
+                                "hintForm": "internet connection",
+                                "lemma": "Internet connection",
+                                "hintVi": "kết nối mạng",
+                                "lemmaVi": "kết nối mạng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If the file doesn't upload properly, please check your internet connection first." }
@@ -397,9 +600,30 @@
                         ipa: "/ɪf ɪt reɪnz ˈhevɪli təˈnaɪt wiː woʊnt hæv ˈdɪnər ˌaʊtˈdɔːrz/",
                         grammarHint: "Chủ ngữ 'it' chia 'rains' thêm '-s' ('If it rains heavily tonight,') + vế chính phủ định 'we won't have dinner outdoors'.",
                         hints: [
-                            { en: "rains heavily", vi: "mưa to" },
-                            { en: "dinner", vi: "bữa tối" },
-                            { en: "outdoors", vi: "ngoài trời" }
+                            {
+                                "en": "rains heavily",
+                                "vi": "mưa to",
+                                "hintForm": "rains heavily",
+                                "lemma": "rains heavily",
+                                "hintVi": "mưa to",
+                                "lemmaVi": "mưa to"
+                            },
+                            {
+                                "en": "dinner",
+                                "vi": "bữa tối",
+                                "hintForm": "dinner",
+                                "lemma": "dinner",
+                                "hintVi": "bữa tối",
+                                "lemmaVi": "bữa tối"
+                            },
+                            {
+                                "en": "outdoors",
+                                "vi": "ngoài trời",
+                                "hintForm": "outdoors",
+                                "lemma": "outdoors",
+                                "hintVi": "ngoài trời",
+                                "lemmaVi": "ngoài trời"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If it rains heavily tonight, we won't eat dinner outside." }
@@ -432,9 +656,30 @@
                         ipa: "/ənˈles wiː sɒlv ðɪs ˈɪʃuː suːn ðə kɒsts wɪl kiːp ˈraɪzɪŋ/",
                         grammarHint: "Sau 'Unless' dùng động từ KHẲNG ĐỊNH ('Unless we solve this issue soon,') + 'keep + V-ing' ('will keep rising').",
                         hints: [
-                            { en: "solve this issue", vi: "giải quyết vấn đề này" },
-                            { en: "costs", vi: "chi phí" },
-                            { en: "keep rising", vi: "tiếp tục tăng" }
+                            {
+                                "en": "solve this issue",
+                                "vi": "giải quyết vấn đề này",
+                                "hintForm": "solve this issue",
+                                "lemma": "solve this issue",
+                                "hintVi": "giải quyết vấn đề này",
+                                "lemmaVi": "giải quyết vấn đề này"
+                            },
+                            {
+                                "en": "costs",
+                                "vi": "chi phí",
+                                "hintForm": "costs",
+                                "lemma": "cost",
+                                "hintVi": "chi phí",
+                                "lemmaVi": "có giá là, tốn"
+                            },
+                            {
+                                "en": "keep rising",
+                                "vi": "tiếp tục tăng",
+                                "hintForm": "keep rising",
+                                "lemma": "keep rising",
+                                "hintVi": "tiếp tục tăng",
+                                "lemmaVi": "tiếp tục tăng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If we don't solve this issue soon, the costs will keep rising." }
@@ -467,9 +712,30 @@
                         ipa: "/ðə stæf wɪl ˈɒfər ə fʊl ˈriːfʌnd ɪf ði ˈaɪtəm əˈraɪvz ˈdæmɪdʒd/",
                         grammarHint: "Khi 'if' đứng giữa câu KHÔNG dùng dấu phẩy; nhớ chia '-s' cho 'arrives' + tính từ mô tả trạng thái 'damaged'.",
                         hints: [
-                            { en: "full refund", vi: "hoàn tiền đầy đủ" },
-                            { en: "item", vi: "món hàng, sản phẩm" },
-                            { en: "damaged", vi: "bị hư hỏng" }
+                            {
+                                "en": "full refund",
+                                "vi": "hoàn tiền đầy đủ",
+                                "hintForm": "full refund",
+                                "lemma": "full refund",
+                                "hintVi": "hoàn tiền đầy đủ",
+                                "lemmaVi": "hoàn tiền đầy đủ"
+                            },
+                            {
+                                "en": "item",
+                                "vi": "món hàng, sản phẩm",
+                                "hintForm": "item",
+                                "lemma": "item",
+                                "hintVi": "món hàng, sản phẩm",
+                                "lemmaVi": "món hàng, sản phẩm"
+                            },
+                            {
+                                "en": "damaged",
+                                "vi": "bị hư hỏng",
+                                "hintForm": "damaged",
+                                "lemma": "damage",
+                                "hintVi": "bị hư hỏng",
+                                "lemmaVi": "thiệt hại, tổn hại"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The staff will give a full refund if the item arrives damaged." }
@@ -502,9 +768,30 @@
                         ipa: "/wɒt wɪl wiː duː ɪf ðə flaɪt ɪz ˈkænsld bɪˈkɒz əv ðə stɔːrm/",
                         grammarHint: "Đảo ngữ ở vế câu hỏi 'What will we do' + vế 'if' giữ trật tự khẳng định Hiện tại đơn 'if the flight is canceled because of the storm?'.",
                         hints: [
-                            { en: "flight", vi: "chuyến bay" },
-                            { en: "canceled", vi: "bị hủy" },
-                            { en: "storm", vi: "cơn bão" }
+                            {
+                                "en": "flight",
+                                "vi": "chuyến bay",
+                                "hintForm": "flight",
+                                "lemma": "flight",
+                                "hintVi": "chuyến bay",
+                                "lemmaVi": "chuyến bay"
+                            },
+                            {
+                                "en": "canceled",
+                                "vi": "bị hủy",
+                                "hintForm": "canceled",
+                                "lemma": "cancel",
+                                "hintVi": "bị hủy",
+                                "lemmaVi": "hủy, bãi bỏ"
+                            },
+                            {
+                                "en": "storm",
+                                "vi": "cơn bão",
+                                "hintForm": "storm",
+                                "lemma": "storm",
+                                "hintVi": "cơn bão",
+                                "lemmaVi": "cơn bão"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What will we do if our flight gets canceled because of the storm?" }
@@ -537,9 +824,30 @@
                         ipa: "/haʊ wɪl juː ˈhændl ɪt ɪf ə ˈklaɪənt ɪz ʌnˈhæpi wɪð jʊr ˈsɜːrvɪs/",
                         grammarHint: "Dùng 'How will you handle it' (xử lý tình huống đó) + 'if a client is unhappy with your service?' (không hài lòng với dùng 'unhappy with').",
                         hints: [
-                            { en: "handle", vi: "xử lý, giải quyết" },
-                            { en: "unhappy", vi: "không hài lòng" },
-                            { en: "service", vi: "dịch vụ" }
+                            {
+                                "en": "handle",
+                                "vi": "xử lý, giải quyết",
+                                "hintForm": "handle",
+                                "lemma": "handle",
+                                "hintVi": "xử lý, giải quyết",
+                                "lemmaVi": "xử lý, giải quyết"
+                            },
+                            {
+                                "en": "unhappy",
+                                "vi": "không hài lòng",
+                                "hintForm": "unhappy",
+                                "lemma": "unhappy",
+                                "hintVi": "không hài lòng",
+                                "lemmaVi": "không hài lòng"
+                            },
+                            {
+                                "en": "service",
+                                "vi": "dịch vụ",
+                                "hintForm": "service",
+                                "lemma": "service",
+                                "hintVi": "dịch vụ",
+                                "lemmaVi": "dịch vụ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How will you deal with it if a client is unhappy with your service?" }
@@ -596,9 +904,30 @@
                         ipa: "/ɪf aɪ hæd mɔːr friː taɪm aɪd lɜːrn tə pleɪ ðə ɡɪˈtɑːr/",
                         grammarHint: "Vế 'If' chia Quá khứ đơn 'had' + vế chính dùng 'I'd learn' ('I would learn') + nhớ có 'the' trước tên nhạc cụ ('play the guitar').",
                         hints: [
-                            { en: "free time", vi: "thời gian rảnh" },
-                            { en: "learn to play", vi: "học chơi (nhạc cụ)" },
-                            { en: "guitar", vi: "đàn guitar" }
+                            {
+                                "en": "free time",
+                                "vi": "thời gian rảnh",
+                                "hintForm": "free time",
+                                "lemma": "free time",
+                                "hintVi": "thời gian rảnh",
+                                "lemmaVi": "thời gian rảnh"
+                            },
+                            {
+                                "en": "learn to play",
+                                "vi": "học chơi (nhạc cụ)",
+                                "hintForm": "learn to play",
+                                "lemma": "learn to play",
+                                "hintVi": "học chơi (nhạc cụ)",
+                                "lemmaVi": "học chơi (nhạc cụ)"
+                            },
+                            {
+                                "en": "guitar",
+                                "vi": "đàn guitar",
+                                "hintForm": "guitar",
+                                "lemma": "guitar",
+                                "hintVi": "đàn guitar",
+                                "lemmaVi": "đàn guitar"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I had more spare time, I'd learn to play the guitar." }
@@ -631,9 +960,30 @@
                         ipa: "/ɪf wiː lɪvd nɪr ðə biːtʃ wiːd ɡoʊ ˈswɪmɪŋ ˈevri ˈmɔːrnɪŋ/",
                         grammarHint: "Vế 'If' dùng 'lived near the beach' (không thêm 'to' sau 'near') + vế chính 'we'd go swimming every morning'.",
                         hints: [
-                            { en: "near the beach", vi: "gần bãi biển" },
-                            { en: "go swimming", vi: "đi bơi" },
-                            { en: "every morning", vi: "mỗi sáng" }
+                            {
+                                "en": "near the beach",
+                                "vi": "gần bãi biển",
+                                "hintForm": "near the beach",
+                                "lemma": "near the beach",
+                                "hintVi": "gần bãi biển",
+                                "lemmaVi": "gần bãi biển"
+                            },
+                            {
+                                "en": "go swimming",
+                                "vi": "đi bơi",
+                                "hintForm": "go swimming",
+                                "lemma": "go swimming",
+                                "hintVi": "đi bơi",
+                                "lemmaVi": "đi bơi"
+                            },
+                            {
+                                "en": "every morning",
+                                "vi": "mỗi sáng",
+                                "hintForm": "every morning",
+                                "lemma": "every morning",
+                                "hintVi": "mỗi sáng",
+                                "lemmaVi": "mỗi sáng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If we lived by the beach, we'd go swimming every morning." }
@@ -666,9 +1016,30 @@
                         ipa: "/ɪf ðə ˈkʌmpəni ˈɒfərd ˈfleksəbl ˈaʊərz ɪmˈplɔɪiːz wʊd fiːl les strest/",
                         grammarHint: "Vế 'If' chia quá khứ 'offered flexible hours' + vế chính 'employees would feel less stressed' (đuôi '-ed' cho cảm xúc người).",
                         hints: [
-                            { en: "flexible hours", vi: "giờ làm việc linh hoạt" },
-                            { en: "employees", vi: "nhân viên" },
-                            { en: "less stressed", vi: "ít căng thẳng hơn" }
+                            {
+                                "en": "flexible hours",
+                                "vi": "giờ làm việc linh hoạt",
+                                "hintForm": "flexible hours",
+                                "lemma": "flexible hours",
+                                "hintVi": "giờ làm việc linh hoạt",
+                                "lemmaVi": "giờ làm việc linh hoạt"
+                            },
+                            {
+                                "en": "employees",
+                                "vi": "nhân viên",
+                                "hintForm": "employees",
+                                "lemma": "employee",
+                                "hintVi": "nhân viên",
+                                "lemmaVi": "nhân viên, người lao động"
+                            },
+                            {
+                                "en": "less stressed",
+                                "vi": "ít căng thẳng hơn",
+                                "hintForm": "less stressed",
+                                "lemma": "less stressed",
+                                "hintVi": "ít căng thẳng hơn",
+                                "lemmaVi": "ít căng thẳng hơn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If the company offered flexible working hours, staff would feel less stressed." }
@@ -701,9 +1072,30 @@
                         ipa: "/ɪf ðɪs kæˈfeɪ hæd ˈaʊtdɔːr ˈsiːtɪŋ aɪd kʌm hɪr mɔːr ˈɒfn/",
                         grammarHint: "Dùng tính từ 'outdoor' (không '-s') đứng trước danh từ 'seating' ('outdoor seating') + 'I'd come here more often'.",
                         hints: [
-                            { en: "cafe", vi: "quán cà phê" },
-                            { en: "outdoor seating", vi: "chỗ ngồi ngoài trời" },
-                            { en: "more often", vi: "thường xuyên hơn" }
+                            {
+                                "en": "cafe",
+                                "vi": "quán cà phê",
+                                "hintForm": "cafe",
+                                "lemma": "cafe",
+                                "hintVi": "quán cà phê",
+                                "lemmaVi": "quán cà phê"
+                            },
+                            {
+                                "en": "outdoor seating",
+                                "vi": "chỗ ngồi ngoài trời",
+                                "hintForm": "outdoor seating",
+                                "lemma": "outdoor seating",
+                                "hintVi": "chỗ ngồi ngoài trời",
+                                "lemmaVi": "chỗ ngồi ngoài trời"
+                            },
+                            {
+                                "en": "more often",
+                                "vi": "thường xuyên hơn",
+                                "hintForm": "more often",
+                                "lemma": "more often",
+                                "hintVi": "thường xuyên hơn",
+                                "lemmaVi": "thường xuyên hơn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If this cafe had outdoor seating, I'd visit more often." }
@@ -736,9 +1128,30 @@
                         ipa: "/ɪf ʃiː spoʊk ˌdʒæpəˈniːz ˈfluːəntli ʃiː kʊd əˈplaɪ fər ðæt roʊl ɪn ˈtoʊkioʊ/",
                         grammarHint: "V2 của 'speak' là 'spoke' + vế chính dùng 'she could apply for' (ứng tuyển công việc luôn đi với giới từ 'for').",
                         hints: [
-                            { en: "spoke", vi: "nói (dạng giả định)" },
-                            { en: "fluently", vi: "lưu loát" },
-                            { en: "apply for", vi: "ứng tuyển vào" }
+                            {
+                                "en": "spoke",
+                                "vi": "nói (dạng giả định)",
+                                "hintForm": "spoke",
+                                "lemma": "speak",
+                                "hintVi": "nói (dạng giả định)",
+                                "lemmaVi": "nói, trò chuyện"
+                            },
+                            {
+                                "en": "fluently",
+                                "vi": "lưu loát",
+                                "hintForm": "fluently",
+                                "lemma": "fluently",
+                                "hintVi": "lưu loát",
+                                "lemmaVi": "lưu loát"
+                            },
+                            {
+                                "en": "apply for",
+                                "vi": "ứng tuyển vào",
+                                "hintForm": "apply for",
+                                "lemma": "apply for",
+                                "hintVi": "ứng tuyển vào",
+                                "lemmaVi": "ứng tuyển vào"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If she spoke Japanese fluently, she could apply for that job in Tokyo." }
@@ -771,8 +1184,22 @@
                         ipa: "/ɪf aɪ wɜːr juː aɪd teɪk ə fjuː deɪz ɒf bɪˈfɔːr ˈmeɪkɪŋ ə dɪˈsɪʒn/",
                         grammarHint: "Dùng cụm cố định 'If I were you, I'd' + 'take a few days off' (xin nghỉ vài ngày) + 'before making a decision' (V-ing sau 'before').",
                         hints: [
-                            { en: "take a few days off", vi: "nghỉ ngơi vài ngày" },
-                            { en: "making a decision", vi: "đưa ra quyết định" }
+                            {
+                                "en": "take a few days off",
+                                "vi": "nghỉ ngơi vài ngày",
+                                "hintForm": "take a few days off",
+                                "lemma": "take a few days off",
+                                "hintVi": "nghỉ ngơi vài ngày",
+                                "lemmaVi": "nghỉ ngơi vài ngày"
+                            },
+                            {
+                                "en": "making a decision",
+                                "vi": "đưa ra quyết định",
+                                "hintForm": "making a decision",
+                                "lemma": "making a decision",
+                                "hintVi": "đưa ra quyết định",
+                                "lemmaVi": "đưa ra quyết định"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I were you, I'd take a couple of days off before making a decision." }
@@ -805,9 +1232,30 @@
                         ipa: "/ɪf aɪ wɜːr juː aɪd dɪˈskʌs ðɪs ˈɪʃuː dəˈrektli wɪð jʊr ˈmænɪdʒər/",
                         grammarHint: "Dùng 'discuss this issue' (không thêm 'about' sau 'discuss') + trạng từ 'directly' + 'with your manager'.",
                         hints: [
-                            { en: "discuss", vi: "trao đổi, thảo luận" },
-                            { en: "directly", vi: "trực tiếp" },
-                            { en: "manager", vi: "người quản lý" }
+                            {
+                                "en": "discuss",
+                                "vi": "trao đổi, thảo luận",
+                                "hintForm": "discuss",
+                                "lemma": "discuss",
+                                "hintVi": "trao đổi, thảo luận",
+                                "lemmaVi": "trao đổi, thảo luận"
+                            },
+                            {
+                                "en": "directly",
+                                "vi": "trực tiếp",
+                                "hintForm": "directly",
+                                "lemma": "directly",
+                                "hintVi": "trực tiếp",
+                                "lemmaVi": "trực tiếp"
+                            },
+                            {
+                                "en": "manager",
+                                "vi": "người quản lý",
+                                "hintForm": "manager",
+                                "lemma": "manager",
+                                "hintVi": "người quản lý",
+                                "lemmaVi": "người quản lý"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I were you, I'd talk about this issue directly with your manager." }
@@ -840,9 +1288,30 @@
                         ipa: "/ɪf aɪ wɜːr juː aɪd ˈhaɪlaɪt jʊr moʊst ˈriːsnt rɪˈzʌlts ɒn jʊr ˈrezəmeɪ/",
                         grammarHint: "Dùng động từ 'highlight' (làm nổi bật) + 'your most recent results' + giới từ 'on' cho tài liệu ('on your resume').",
                         hints: [
-                            { en: "highlight", vi: "làm nổi bật, nhấn mạnh" },
-                            { en: "recent results", vi: "những kết quả gần đây" },
-                            { en: "resume", vi: "sơ yếu lý lịch, CV" }
+                            {
+                                "en": "highlight",
+                                "vi": "làm nổi bật, nhấn mạnh",
+                                "hintForm": "highlight",
+                                "lemma": "highlight",
+                                "hintVi": "làm nổi bật, nhấn mạnh",
+                                "lemmaVi": "làm nổi bật, nhấn mạnh"
+                            },
+                            {
+                                "en": "recent results",
+                                "vi": "những kết quả gần đây",
+                                "hintForm": "recent results",
+                                "lemma": "recent results",
+                                "hintVi": "những kết quả gần đây",
+                                "lemmaVi": "những kết quả gần đây"
+                            },
+                            {
+                                "en": "resume",
+                                "vi": "sơ yếu lý lịch, CV",
+                                "hintForm": "resume",
+                                "lemma": "resume",
+                                "hintVi": "sơ yếu lý lịch, CV",
+                                "lemmaVi": "sơ yếu lý lịch, CV"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I were you, I'd highlight your most recent results on your CV." }
@@ -875,9 +1344,30 @@
                         ipa: "/ɪf aɪ ˈdɪdnt hæv ə lɒŋ kəˈmjuːt aɪd hæv mɔːr ˈenərdʒi fər maɪ ˈfæməli/",
                         grammarHint: "Phủ định quá khứ ở vế 'If' dùng 'didn't + V nguyên mẫu' ('didn't have') + cụm chuẩn 'a long commute' (quãng đường đi làm xa).",
                         hints: [
-                            { en: "long commute", vi: "quãng đường đi làm xa" },
-                            { en: "energy", vi: "năng lượng, sức lực" },
-                            { en: "family", vi: "gia đình" }
+                            {
+                                "en": "long commute",
+                                "vi": "quãng đường đi làm xa",
+                                "hintForm": "long commute",
+                                "lemma": "long commute",
+                                "hintVi": "quãng đường đi làm xa",
+                                "lemmaVi": "quãng đường đi làm xa"
+                            },
+                            {
+                                "en": "energy",
+                                "vi": "năng lượng, sức lực",
+                                "hintForm": "energy",
+                                "lemma": "energy",
+                                "hintVi": "năng lượng, sức lực",
+                                "lemmaVi": "năng lượng, sức lực"
+                            },
+                            {
+                                "en": "family",
+                                "vi": "gia đình",
+                                "hintForm": "family",
+                                "lemma": "family",
+                                "hintVi": "gia đình",
+                                "lemmaVi": "gia đình"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I didn't have such a long commute, I'd have more energy for my family." }
@@ -910,9 +1400,30 @@
                         ipa: "/ɪf wiː ˈdɪdnt weɪst taɪm ɒn lɒŋ ˈmiːtɪŋz ˈaʊər tiːm wʊd biː mɔːr prəˈdʌktɪv/",
                         grammarHint: "Dùng 'didn't waste time on long meetings' + vế chính phải có 'be' trước tính từ ('would be more productive').",
                         hints: [
-                            { en: "waste time", vi: "lãng phí thời gian" },
-                            { en: "long meetings", vi: "những cuộc họp dài" },
-                            { en: "more productive", vi: "hiệu quả hơn, năng suất hơn" }
+                            {
+                                "en": "waste time",
+                                "vi": "lãng phí thời gian",
+                                "hintForm": "waste time",
+                                "lemma": "waste time",
+                                "hintVi": "lãng phí thời gian",
+                                "lemmaVi": "lãng phí thời gian"
+                            },
+                            {
+                                "en": "long meetings",
+                                "vi": "những cuộc họp dài",
+                                "hintForm": "long meetings",
+                                "lemma": "long meetings",
+                                "hintVi": "những cuộc họp dài",
+                                "lemmaVi": "những cuộc họp dài"
+                            },
+                            {
+                                "en": "more productive",
+                                "vi": "hiệu quả hơn, năng suất hơn",
+                                "hintForm": "more productive",
+                                "lemma": "more productive",
+                                "hintVi": "hiệu quả hơn, năng suất hơn",
+                                "lemmaVi": "hiệu quả hơn, năng suất hơn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If we didn't spend so much time in long meetings, our team would be more productive." }
@@ -945,9 +1456,30 @@
                         ipa: "/aɪ ˈwʊdnt bʊk ðæt hoʊˈtel ɪf aɪ wɜːr juː bɪˈkɒz ði ˈeriə ɪz kwaɪt ˈnɔɪzi/",
                         grammarHint: "Vế khuyên ngăn đặt trước 'if I were you' (không dấu phẩy giữa 'hotel' và 'if') + giải thích 'because the area is quite noisy'.",
                         hints: [
-                            { en: "book", vi: "đặt trước (phòng)" },
-                            { en: "hotel", vi: "khách sạn" },
-                            { en: "quite noisy", vi: "khá ồn ào" }
+                            {
+                                "en": "book",
+                                "vi": "đặt trước (phòng)",
+                                "hintForm": "book",
+                                "lemma": "book",
+                                "hintVi": "đặt trước (phòng)",
+                                "lemmaVi": "đặt trước (phòng)"
+                            },
+                            {
+                                "en": "hotel",
+                                "vi": "khách sạn",
+                                "hintForm": "hotel",
+                                "lemma": "hotel",
+                                "hintVi": "khách sạn",
+                                "lemmaVi": "khách sạn"
+                            },
+                            {
+                                "en": "quite noisy",
+                                "vi": "khá ồn ào",
+                                "hintForm": "quite noisy",
+                                "lemma": "quite noisy",
+                                "hintVi": "khá ồn ào",
+                                "lemmaVi": "khá ồn ào"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I were you, I wouldn't book that hotel because the area is quite noisy." }
@@ -980,8 +1512,22 @@
                         ipa: "/aɪ ˈwʊdnt baɪ ðæt ɪkˈspensɪv foʊn ɪf aɪ ˈdɪdnt ˈrɪəli niːd ɪt/",
                         grammarHint: "Ghép hai vế phủ định chuẩn: 'I wouldn't buy that expensive phone' + 'if I didn't really need it' (không dùng dấu phẩy trước 'if').",
                         hints: [
-                            { en: "expensive phone", vi: "chiếc điện thoại đắt tiền" },
-                            { en: "need", vi: "cần" }
+                            {
+                                "en": "expensive phone",
+                                "vi": "chiếc điện thoại đắt tiền",
+                                "hintForm": "expensive phone",
+                                "lemma": "expensive phone",
+                                "hintVi": "chiếc điện thoại đắt tiền",
+                                "lemmaVi": "chiếc điện thoại đắt tiền"
+                            },
+                            {
+                                "en": "need",
+                                "vi": "cần",
+                                "hintForm": "need",
+                                "lemma": "need",
+                                "hintVi": "cần",
+                                "lemmaVi": "cần"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "If I didn't really need it, I wouldn't buy that expensive phone." }
@@ -1014,9 +1560,30 @@
                         ipa: "/wer wʊd juː ɡoʊ fɜːrst ɪf juː wʌn tuː friː flaɪt ˈtɪkɪts/",
                         grammarHint: "Đảo ngữ ở vế hỏi 'Where would you go first' + vế 'if' dùng V2 của 'win' là 'won' (/wʌn/) + 'two free flight tickets?'.",
                         hints: [
-                            { en: "first", vi: "đầu tiên" },
-                            { en: "won", vi: "trúng thưởng, thắng" },
-                            { en: "free flight tickets", vi: "vé máy bay miễn phí" }
+                            {
+                                "en": "first",
+                                "vi": "đầu tiên",
+                                "hintForm": "first",
+                                "lemma": "first",
+                                "hintVi": "đầu tiên",
+                                "lemmaVi": "đầu tiên"
+                            },
+                            {
+                                "en": "won",
+                                "vi": "trúng thưởng, thắng",
+                                "hintForm": "won",
+                                "lemma": "win",
+                                "hintVi": "trúng thưởng, thắng",
+                                "lemmaVi": "thắng, chiến thắng"
+                            },
+                            {
+                                "en": "free flight tickets",
+                                "vi": "vé máy bay miễn phí",
+                                "hintForm": "free flight tickets",
+                                "lemma": "free flight tickets",
+                                "hintVi": "vé máy bay miễn phí",
+                                "lemmaVi": "vé máy bay miễn phí"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Where would you travel first if you won two free plane tickets?" }
@@ -1049,8 +1616,22 @@
                         ipa: "/wɒt wʊd juː duː ɪf juː kʊd lɪv ɪn ˈeni ˈkʌntri fər ə jɪr/",
                         grammarHint: "Dùng khung kinh điển 'What would you do if you could live' + 'in any country for a year?'.",
                         hints: [
-                            { en: "live", vi: "sinh sống" },
-                            { en: "any country", vi: "bất kỳ quốc gia nào" }
+                            {
+                                "en": "live",
+                                "vi": "sinh sống",
+                                "hintForm": "live",
+                                "lemma": "live",
+                                "hintVi": "sinh sống",
+                                "lemmaVi": "sinh sống"
+                            },
+                            {
+                                "en": "any country",
+                                "vi": "bất kỳ quốc gia nào",
+                                "hintForm": "any country",
+                                "lemma": "any country",
+                                "hintVi": "bất kỳ quốc gia nào",
+                                "lemmaVi": "bất kỳ quốc gia nào"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What would you do if you could live anywhere in the world for a year?" }
@@ -1083,9 +1664,30 @@
                         ipa: "/wɒt wʊd juː tʃeɪndʒ fɜːrst ɪf juː ˈmænɪdʒd ˈaʊər seɪlz tiːm/",
                         grammarHint: "Đảo 'would' ở vế đầu 'What would you change first' + vế 'if' chia quá khứ đơn 'if you managed our sales team?'.",
                         hints: [
-                            { en: "change", vi: "thay đổi" },
-                            { en: "managed", vi: "quản lý" },
-                            { en: "sales team", vi: "nhóm bán hàng, đội ngũ kinh doanh" }
+                            {
+                                "en": "change",
+                                "vi": "thay đổi",
+                                "hintForm": "change",
+                                "lemma": "change",
+                                "hintVi": "thay đổi",
+                                "lemmaVi": "thay đổi"
+                            },
+                            {
+                                "en": "managed",
+                                "vi": "quản lý",
+                                "hintForm": "managed",
+                                "lemma": "manage",
+                                "hintVi": "quản lý",
+                                "lemmaVi": "quản lý, xoay sở"
+                            },
+                            {
+                                "en": "sales team",
+                                "vi": "nhóm bán hàng, đội ngũ kinh doanh",
+                                "hintForm": "sales team",
+                                "lemma": "sales team",
+                                "hintVi": "nhóm bán hàng, đội ngũ kinh doanh",
+                                "lemmaVi": "nhóm bán hàng, đội ngũ kinh doanh"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What would you improve first if you managed our sales team?" }
@@ -1142,8 +1744,22 @@
                         ipa: "/ðə ˈkɒfi æt ðɪs ʃɒp ɪz ˈroʊstɪd freʃ ˈevri ˈmɔːrnɪŋ/",
                         grammarHint: "'The coffee' là danh từ không đếm được nên chia 'is roasted' + tính từ 'fresh every morning'.",
                         hints: [
-                            { en: "roasted fresh", vi: "được rang tươi mới" },
-                            { en: "every morning", vi: "mỗi buổi sáng" }
+                            {
+                                "en": "roasted fresh",
+                                "vi": "được rang tươi mới",
+                                "hintForm": "roasted fresh",
+                                "lemma": "roasted fresh",
+                                "hintVi": "được rang tươi mới",
+                                "lemmaVi": "được rang tươi mới"
+                            },
+                            {
+                                "en": "every morning",
+                                "vi": "mỗi buổi sáng",
+                                "hintForm": "every morning",
+                                "lemma": "every morning",
+                                "hintVi": "mỗi buổi sáng",
+                                "lemmaVi": "mỗi buổi sáng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The coffee at this shop is freshly roasted every morning." }
@@ -1176,9 +1792,30 @@
                         ipa: "/ˈevri ˈɔːrdər ɪz tʃekt ˈkerfəli bɪˈfɔːr ˈʃɪpɪŋ/",
                         grammarHint: "Sau 'Every' danh từ số ít ('Every order') luôn chia 'is checked' + trạng từ 'carefully before shipping'.",
                         hints: [
-                            { en: "order", vi: "đơn hàng" },
-                            { en: "carefully", vi: "cẩn thận" },
-                            { en: "shipping", vi: "việc vận chuyển, giao hàng" }
+                            {
+                                "en": "order",
+                                "vi": "đơn hàng",
+                                "hintForm": "order",
+                                "lemma": "order",
+                                "hintVi": "đơn hàng",
+                                "lemmaVi": "đơn hàng"
+                            },
+                            {
+                                "en": "carefully",
+                                "vi": "cẩn thận",
+                                "hintForm": "carefully",
+                                "lemma": "carefully",
+                                "hintVi": "cẩn thận",
+                                "lemmaVi": "cẩn thận"
+                            },
+                            {
+                                "en": "shipping",
+                                "vi": "việc vận chuyển, giao hàng",
+                                "hintForm": "shipping",
+                                "lemma": "ship",
+                                "hintVi": "việc vận chuyển, giao hàng",
+                                "lemmaVi": "tàu thủy, tàu lớn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Every order is carefully checked before shipping." }
@@ -1211,8 +1848,22 @@
                         ipa: "/ˈɪŋɡlɪʃ ɪz ˈwaɪdli ˈspoʊkən æt moʊst ˈmeɪdʒər hoʊˈtelz/",
                         grammarHint: "Cụm cố định: 'is widely spoken' (đặt trạng từ 'widely' trước V3 'spoken') + 'at most major hotels'.",
                         hints: [
-                            { en: "widely spoken", vi: "được nói rộng rãi" },
-                            { en: "major hotels", vi: "các khách sạn lớn" }
+                            {
+                                "en": "widely spoken",
+                                "vi": "được nói rộng rãi",
+                                "hintForm": "widely spoken",
+                                "lemma": "widely spoken",
+                                "hintVi": "được nói rộng rãi",
+                                "lemmaVi": "được nói rộng rãi"
+                            },
+                            {
+                                "en": "major hotels",
+                                "vi": "các khách sạn lớn",
+                                "hintForm": "major hotels",
+                                "lemma": "major hotels",
+                                "hintVi": "các khách sạn lớn",
+                                "lemmaVi": "các khách sạn lớn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "English is widely spoken at most big hotels." }
@@ -1245,8 +1896,22 @@
                         ipa: "/ðiːz ˈhændmeɪd keɪks ɑːr meɪd frəm ˈloʊkl ɪnˈɡriːdiənts/",
                         grammarHint: "Chủ ngữ số nhiều 'These handmade cakes' chia 'are made from' (làm từ nguyên liệu nào dùng 'made from') + 'local ingredients'.",
                         hints: [
-                            { en: "handmade cakes", vi: "những chiếc bánh thủ công" },
-                            { en: "local ingredients", vi: "nguyên liệu địa phương" }
+                            {
+                                "en": "handmade cakes",
+                                "vi": "những chiếc bánh thủ công",
+                                "hintForm": "handmade cakes",
+                                "lemma": "handmade cakes",
+                                "hintVi": "những chiếc bánh thủ công",
+                                "lemmaVi": "những chiếc bánh thủ công"
+                            },
+                            {
+                                "en": "local ingredients",
+                                "vi": "nguyên liệu địa phương",
+                                "hintForm": "local ingredients",
+                                "lemma": "local ingredients",
+                                "hintVi": "nguyên liệu địa phương",
+                                "lemmaVi": "nguyên liệu địa phương"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "These handmade cakes are made with local ingredients." }
@@ -1279,9 +1944,30 @@
                         ipa: "/ˈwiːkli rɪˈpɔːrts ɑːr sent tə ðə hoʊl tiːm ɒn ˈfraɪdeɪ ˌæftərˈnuːn/",
                         grammarHint: "Chủ ngữ số nhiều 'Weekly reports' chia 'are sent to' (V3 của 'send' là 'sent') + 'the whole team on Friday afternoon'.",
                         hints: [
-                            { en: "weekly reports", vi: "các báo cáo hàng tuần" },
-                            { en: "whole team", vi: "toàn bộ nhóm" },
-                            { en: "Friday afternoon", vi: "chiều thứ Sáu" }
+                            {
+                                "en": "weekly reports",
+                                "vi": "các báo cáo hàng tuần",
+                                "hintForm": "weekly reports",
+                                "lemma": "weekly reports",
+                                "hintVi": "các báo cáo hàng tuần",
+                                "lemmaVi": "các báo cáo hàng tuần"
+                            },
+                            {
+                                "en": "whole team",
+                                "vi": "toàn bộ nhóm",
+                                "hintForm": "whole team",
+                                "lemma": "whole team",
+                                "hintVi": "toàn bộ nhóm",
+                                "lemmaVi": "toàn bộ nhóm"
+                            },
+                            {
+                                "en": "Friday afternoon",
+                                "vi": "chiều thứ Sáu",
+                                "hintForm": "Friday afternoon",
+                                "lemma": "Friday afternoon",
+                                "hintVi": "chiều thứ Sáu",
+                                "lemmaVi": "chiều thứ Sáu"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Weekly reports are emailed to the whole team on Friday afternoon." }
@@ -1314,9 +2000,30 @@
                         ipa: "/ðɪs hɪˈstɒrɪk brɪdʒ wəz bɪlt ˈoʊvər ə ˈhʌndrəd jɪrz əˈɡoʊ/",
                         grammarHint: "Chủ ngữ số ít 'This historic bridge' chia Quá khứ bị động 'was built' (V3 của 'build') + 'over a hundred years ago'.",
                         hints: [
-                            { en: "historic bridge", vi: "cây cầu lịch sử" },
-                            { en: "built", vi: "được xây dựng" },
-                            { en: "hundred years ago", vi: "trăm năm trước" }
+                            {
+                                "en": "historic bridge",
+                                "vi": "cây cầu lịch sử",
+                                "hintForm": "historic bridge",
+                                "lemma": "historic bridge",
+                                "hintVi": "cây cầu lịch sử",
+                                "lemmaVi": "cây cầu lịch sử"
+                            },
+                            {
+                                "en": "built",
+                                "vi": "được xây dựng",
+                                "hintForm": "built",
+                                "lemma": "build",
+                                "hintVi": "được xây dựng",
+                                "lemmaVi": "xây dựng"
+                            },
+                            {
+                                "en": "hundred years ago",
+                                "vi": "trăm năm trước",
+                                "hintForm": "hundred years ago",
+                                "lemma": "hundred years ago",
+                                "hintVi": "trăm năm trước",
+                                "lemmaVi": "trăm năm trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "This historic bridge was built more than a hundred years ago." }
@@ -1349,9 +2056,30 @@
                         ipa: "/ˈaʊər nuː ˈwebsaɪt wəz dɪˈzaɪnd baɪ ə ˈtæləntɪd jʌŋ tiːm/",
                         grammarHint: "Dùng 'was designed by' (nêu rõ người/nhóm thực hiện dùng giới từ 'by') + 'a talented young team'.",
                         hints: [
-                            { en: "website", vi: "trang web" },
-                            { en: "designed", vi: "được thiết kế" },
-                            { en: "talented", vi: "tài năng" }
+                            {
+                                "en": "website",
+                                "vi": "trang web",
+                                "hintForm": "website",
+                                "lemma": "website",
+                                "hintVi": "trang web",
+                                "lemmaVi": "trang web"
+                            },
+                            {
+                                "en": "designed",
+                                "vi": "được thiết kế",
+                                "hintForm": "designed",
+                                "lemma": "design",
+                                "hintVi": "được thiết kế",
+                                "lemmaVi": "thiết kế, lập kế hoạch"
+                            },
+                            {
+                                "en": "talented",
+                                "vi": "tài năng",
+                                "hintForm": "talented",
+                                "lemma": "talented",
+                                "hintVi": "tài năng",
+                                "lemmaVi": "tài năng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Our new website was created by a talented young team." }
@@ -1384,9 +2112,30 @@
                         ipa: "/hɪz ˈwɒlɪt wəz faʊnd ɒn ðə bʌs ənd rɪˈtɜːrnd tə hɪm/",
                         grammarHint: "V3 của 'find' là 'found'; chỉ cần dùng 'was' một lần cho cả hai phân từ 'found on the bus' và 'returned to him'.",
                         hints: [
-                            { en: "wallet", vi: "chiếc ví" },
-                            { en: "found", vi: "được tìm thấy" },
-                            { en: "returned", vi: "được trả lại" }
+                            {
+                                "en": "wallet",
+                                "vi": "chiếc ví",
+                                "hintForm": "wallet",
+                                "lemma": "wallet",
+                                "hintVi": "chiếc ví",
+                                "lemmaVi": "chiếc ví"
+                            },
+                            {
+                                "en": "found",
+                                "vi": "được tìm thấy",
+                                "hintForm": "found",
+                                "lemma": "find",
+                                "hintVi": "được tìm thấy",
+                                "lemmaVi": "tìm thấy, tìm"
+                            },
+                            {
+                                "en": "returned",
+                                "vi": "được trả lại",
+                                "hintForm": "returned",
+                                "lemma": "returned",
+                                "hintVi": "được trả lại",
+                                "lemmaVi": "được trả lại"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "His wallet was found on the bus and given back to him." }
@@ -1419,9 +2168,30 @@
                         ipa: "/aɪ wəz ˈtʃoʊzn tə liːd ðɪs ˈtreɪnɪŋ ˈprɒdʒekt læst jɪr/",
                         grammarHint: "V3 của 'choose' là 'chosen' (KHÔNG dùng 'chose') + cấu trúc 'be chosen to + V' ('was chosen to lead').",
                         hints: [
-                            { en: "chosen", vi: "được chọn" },
-                            { en: "training project", vi: "dự án đào tạo" },
-                            { en: "last year", vi: "năm ngoái" }
+                            {
+                                "en": "chosen",
+                                "vi": "được chọn",
+                                "hintForm": "chosen",
+                                "lemma": "choose",
+                                "hintVi": "được chọn",
+                                "lemmaVi": "chọn, lựa chọn"
+                            },
+                            {
+                                "en": "training project",
+                                "vi": "dự án đào tạo",
+                                "hintForm": "training project",
+                                "lemma": "training project",
+                                "hintVi": "dự án đào tạo",
+                                "lemmaVi": "dự án đào tạo"
+                            },
+                            {
+                                "en": "last year",
+                                "vi": "năm ngoái",
+                                "hintForm": "last year",
+                                "lemma": "last year",
+                                "hintVi": "năm ngoái",
+                                "lemmaVi": "năm ngoái"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I was selected to lead this training project last year." }
@@ -1454,9 +2224,30 @@
                         ipa: "/ˈoʊvər tuː ˈhʌndrəd ˈtɪkɪts wɜːr soʊld ɒn ðə ˈveri fɜːrst deɪ/",
                         grammarHint: "Chủ ngữ số nhiều 'tickets' chia 'were sold' (V3 của 'sell') + cụm nhấn mạnh 'on the very first day' (ngay ngày đầu tiên).",
                         hints: [
-                            { en: "tickets", vi: "vé" },
-                            { en: "sold", vi: "được bán" },
-                            { en: "very first day", vi: "ngay ngày đầu tiên" }
+                            {
+                                "en": "tickets",
+                                "vi": "vé",
+                                "hintForm": "tickets",
+                                "lemma": "ticket",
+                                "hintVi": "vé",
+                                "lemmaVi": "vé"
+                            },
+                            {
+                                "en": "sold",
+                                "vi": "được bán",
+                                "hintForm": "sold",
+                                "lemma": "sell",
+                                "hintVi": "được bán",
+                                "lemmaVi": "bán"
+                            },
+                            {
+                                "en": "very first day",
+                                "vi": "ngay ngày đầu tiên",
+                                "hintForm": "very first day",
+                                "lemma": "very first day",
+                                "hintVi": "ngay ngày đầu tiên",
+                                "lemmaVi": "ngay ngày đầu tiên"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "More than two hundred tickets were sold on the very first day." }
@@ -1489,8 +2280,22 @@
                         ipa: "/ˈbrekfəst ˈɪznt ɪnˈkluːdɪd ɪn ðə ˈstændərd ruːm praɪs/",
                         grammarHint: "Cụm bị động cố định: 'isn't included in' (không được bao gồm trong) + 'the standard room price'.",
                         hints: [
-                            { en: "included", vi: "được bao gồm" },
-                            { en: "standard room price", vi: "giá phòng tiêu chuẩn" }
+                            {
+                                "en": "included",
+                                "vi": "được bao gồm",
+                                "hintForm": "included",
+                                "lemma": "include",
+                                "hintVi": "được bao gồm",
+                                "lemmaVi": "bao gồm"
+                            },
+                            {
+                                "en": "standard room price",
+                                "vi": "giá phòng tiêu chuẩn",
+                                "hintForm": "standard room price",
+                                "lemma": "standard room price",
+                                "hintVi": "giá phòng tiêu chuẩn",
+                                "lemmaVi": "giá phòng tiêu chuẩn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Breakfast isn't included in the standard room rate." }
@@ -1523,8 +2328,22 @@
                         ipa: "/ðæt ˈiːmeɪl ˈwɒznt sent ɒn taɪm bɪˈkɒz əv ə ˈteknɪkl ˈerər/",
                         grammarHint: "Chủ ngữ số ít 'That email' chia phủ định quá khứ 'wasn't sent on time' + 'because of a technical error'.",
                         hints: [
-                            { en: "on time", vi: "đúng giờ" },
-                            { en: "technical error", vi: "lỗi kỹ thuật" }
+                            {
+                                "en": "on time",
+                                "vi": "đúng giờ",
+                                "hintForm": "on time",
+                                "lemma": "on time",
+                                "hintVi": "đúng giờ",
+                                "lemmaVi": "đúng giờ"
+                            },
+                            {
+                                "en": "technical error",
+                                "vi": "lỗi kỹ thuật",
+                                "hintForm": "technical error",
+                                "lemma": "technical error",
+                                "hintVi": "lỗi kỹ thuật",
+                                "lemmaVi": "lỗi kỹ thuật"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "That email wasn't sent on time due to a technical error." }
@@ -1557,9 +2376,30 @@
                         ipa: "/ˈvɪzɪtərz ɑːrnt əˈlaʊd tə teɪk ˈfoʊtoʊz ɪnˈsaɪd ðə ˈɡæləri/",
                         grammarHint: "Cấu trúc chuẩn: 'be (not) allowed to + V nguyên mẫu' ('aren't allowed to take photos') + 'inside the gallery'.",
                         hints: [
-                            { en: "visitors", vi: "khách tham quan" },
-                            { en: "allowed", vi: "được phép" },
-                            { en: "gallery", vi: "phòng trưng bày" }
+                            {
+                                "en": "visitors",
+                                "vi": "khách tham quan",
+                                "hintForm": "visitors",
+                                "lemma": "visitor",
+                                "hintVi": "khách tham quan",
+                                "lemmaVi": "khách, khách tham quan"
+                            },
+                            {
+                                "en": "allowed",
+                                "vi": "được phép",
+                                "hintForm": "allowed",
+                                "lemma": "allow",
+                                "hintVi": "được phép",
+                                "lemmaVi": "cho phép, để cho"
+                            },
+                            {
+                                "en": "gallery",
+                                "vi": "phòng trưng bày",
+                                "hintForm": "gallery",
+                                "lemma": "gallery",
+                                "hintVi": "phòng trưng bày",
+                                "lemmaVi": "phòng trưng bày"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Visitors aren't permitted to take photos inside the gallery." }
@@ -1592,8 +2432,22 @@
                         ipa: "/wer ɑːr ðiːz ɔːrˈɡænɪk ˈkɒfi biːnz ɡroʊn/",
                         grammarHint: "Đảo 'are' lên trước chủ ngữ số nhiều 'these organic coffee beans' + V3 của 'grow' là 'grown?' (/ɡroʊn/).",
                         hints: [
-                            { en: "organic coffee beans", vi: "hạt cà phê hữu cơ" },
-                            { en: "grown", vi: "được trồng" }
+                            {
+                                "en": "organic coffee beans",
+                                "vi": "hạt cà phê hữu cơ",
+                                "hintForm": "organic coffee beans",
+                                "lemma": "organic coffee beans",
+                                "hintVi": "hạt cà phê hữu cơ",
+                                "lemmaVi": "hạt cà phê hữu cơ"
+                            },
+                            {
+                                "en": "grown",
+                                "vi": "được trồng",
+                                "hintForm": "grown",
+                                "lemma": "grow",
+                                "hintVi": "được trồng",
+                                "lemmaVi": "lớn lên, phát triển, trồng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Where are these organic coffee beans produced?" }
@@ -1626,8 +2480,22 @@
                         ipa: "/haʊ wɜːr juː treɪnd ɪn jʊr ˈpriːviəs roʊl/",
                         grammarHint: "Đảo 'were' lên trước 'you': 'How were you trained' (V-ed 'trained' 1 âm tiết) + 'in your previous role?'.",
                         hints: [
-                            { en: "trained", vi: "được đào tạo" },
-                            { en: "previous role", vi: "vị trí trước đây" }
+                            {
+                                "en": "trained",
+                                "vi": "được đào tạo",
+                                "hintForm": "trained",
+                                "lemma": "train",
+                                "hintVi": "được đào tạo",
+                                "lemmaVi": "tàu hỏa"
+                            },
+                            {
+                                "en": "previous role",
+                                "vi": "vị trí trước đây",
+                                "hintForm": "previous role",
+                                "lemma": "previous role",
+                                "hintVi": "vị trí trước đây",
+                                "lemmaVi": "vị trí trước đây"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How were you trained in your previous job?" }
@@ -1684,9 +2552,30 @@
                         ipa: "/ɔːlˈðoʊ ɪt reɪnd ˈhevɪli wiː stɪl ɪnˈdʒɔɪd ˈaʊər ˈwiːkend wɔːk/",
                         grammarHint: "Đã dùng 'Although' ở đầu câu thì TUYỆT ĐỐI không thêm 'but' ở vế sau ('we still enjoyed', không viết 'but we still enjoyed').",
                         hints: [
-                            { en: "rained heavily", vi: "mưa to" },
-                            { en: "enjoyed", vi: "đã tận hưởng" },
-                            { en: "weekend walk", vi: "buổi đi dạo cuối tuần" }
+                            {
+                                "en": "rained heavily",
+                                "vi": "mưa to",
+                                "hintForm": "rained heavily",
+                                "lemma": "rained heavily",
+                                "hintVi": "mưa to",
+                                "lemmaVi": "mưa to"
+                            },
+                            {
+                                "en": "enjoyed",
+                                "vi": "đã tận hưởng",
+                                "hintForm": "enjoyed",
+                                "lemma": "enjoy",
+                                "hintVi": "đã tận hưởng",
+                                "lemmaVi": "thưởng thức, thích"
+                            },
+                            {
+                                "en": "weekend walk",
+                                "vi": "buổi đi dạo cuối tuần",
+                                "hintForm": "weekend walk",
+                                "lemma": "weekend walk",
+                                "hintVi": "buổi đi dạo cuối tuần",
+                                "lemmaVi": "buổi đi dạo cuối tuần"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We still enjoyed our weekend walk although it rained heavily." }
@@ -1719,9 +2608,30 @@
                         ipa: "/ɔːlˈðoʊ ðə ˈdedlaɪn wəz taɪt ˈaʊər tiːm dɪˈlɪvərd ˈkwɒləti wɜːrk/",
                         grammarHint: "Dùng 'Although the deadline was tight,' + động từ công sở chuẩn 'delivered quality work' ('work' không đếm được nên không có 'a').",
                         hints: [
-                            { en: "deadline", vi: "hạn chót" },
-                            { en: "delivered", vi: "đã bàn giao" },
-                            { en: "quality work", vi: "công việc chất lượng" }
+                            {
+                                "en": "deadline",
+                                "vi": "hạn chót",
+                                "hintForm": "deadline",
+                                "lemma": "deadline",
+                                "hintVi": "hạn chót",
+                                "lemmaVi": "hạn chót"
+                            },
+                            {
+                                "en": "delivered",
+                                "vi": "đã bàn giao",
+                                "hintForm": "delivered",
+                                "lemma": "deliver",
+                                "hintVi": "đã bàn giao",
+                                "lemmaVi": "giao hàng, phân phát"
+                            },
+                            {
+                                "en": "quality work",
+                                "vi": "công việc chất lượng",
+                                "hintForm": "quality work",
+                                "lemma": "quality work",
+                                "hintVi": "công việc chất lượng",
+                                "lemmaVi": "công việc chất lượng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Although the deadline was tight, our team delivered high-quality work." }
@@ -1754,9 +2664,30 @@
                         ipa: "/ɔːlˈðoʊ ðə ˈmenjuː ɪz smɔːl ˈevri dɪʃ teɪsts ˈwʌndərfəli freʃ/",
                         grammarHint: "Sau 'every' luôn là danh từ số ít ('every dish') nên chia 'tastes' thêm '-s' + 'wonderfully fresh' (tính từ sau 'taste').",
                         hints: [
-                            { en: "menu", vi: "thực đơn" },
-                            { en: "dish", vi: "món ăn" },
-                            { en: "wonderfully fresh", vi: "tươi ngon tuyệt vời" }
+                            {
+                                "en": "menu",
+                                "vi": "thực đơn",
+                                "hintForm": "menu",
+                                "lemma": "menu",
+                                "hintVi": "thực đơn",
+                                "lemmaVi": "thực đơn"
+                            },
+                            {
+                                "en": "dish",
+                                "vi": "món ăn",
+                                "hintForm": "dish",
+                                "lemma": "dish",
+                                "hintVi": "món ăn",
+                                "lemmaVi": "món ăn"
+                            },
+                            {
+                                "en": "wonderfully fresh",
+                                "vi": "tươi ngon tuyệt vời",
+                                "hintForm": "wonderfully fresh",
+                                "lemma": "wonderfully fresh",
+                                "hintVi": "tươi ngon tuyệt vời",
+                                "lemmaVi": "tươi ngon tuyệt vời"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Although the menu is limited, every dish tastes wonderfully fresh." }
@@ -1789,9 +2720,30 @@
                         ipa: "/ˈiːvn ðoʊ hiː felt ɪɡˈzɔːstɪd hiː ˈfɪnɪʃt hɪz ˈiːvnɪŋ ˈwɜːrkaʊt/",
                         grammarHint: "'Even though' đi với mệnh đề đầy đủ 'he felt exhausted' (V2 của 'feel' là 'felt') + 'he finished his evening workout'.",
                         hints: [
-                            { en: "exhausted", vi: "kiệt sức, mệt nhoài" },
-                            { en: "finished", vi: "đã hoàn thành" },
-                            { en: "evening workout", vi: "buổi tập buổi tối" }
+                            {
+                                "en": "exhausted",
+                                "vi": "kiệt sức, mệt nhoài",
+                                "hintForm": "exhausted",
+                                "lemma": "exhausted",
+                                "hintVi": "kiệt sức, mệt nhoài",
+                                "lemmaVi": "kiệt sức, mệt nhoài"
+                            },
+                            {
+                                "en": "finished",
+                                "vi": "đã hoàn thành",
+                                "hintForm": "finished",
+                                "lemma": "finished",
+                                "hintVi": "đã hoàn thành",
+                                "lemmaVi": "đã hoàn thành"
+                            },
+                            {
+                                "en": "evening workout",
+                                "vi": "buổi tập buổi tối",
+                                "hintForm": "evening workout",
+                                "lemma": "evening workout",
+                                "hintVi": "buổi tập buổi tối",
+                                "lemmaVi": "buổi tập buổi tối"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Even though he was exhausted, he finished his evening workout." }
@@ -1824,9 +2776,30 @@
                         ipa: "/ˈiːvn ðoʊ aɪ wəz ˈnɜːrvəs aɪ ˈænsərd ˈevri ˈɪntərvjuː ˈkwestʃən ˈkɑːmli/",
                         grammarHint: "Bổ nghĩa cho động từ 'answered' dùng trạng từ 'calmly' (chữ 'l' câm: /ˈkɑːmli/) + 'every interview question' (số ít sau 'every').",
                         hints: [
-                            { en: "nervous", vi: "hồi hộp, lo lắng" },
-                            { en: "interview question", vi: "câu hỏi phỏng vấn" },
-                            { en: "calmly", vi: "một cách bình tĩnh" }
+                            {
+                                "en": "nervous",
+                                "vi": "hồi hộp, lo lắng",
+                                "hintForm": "nervous",
+                                "lemma": "nervous",
+                                "hintVi": "hồi hộp, lo lắng",
+                                "lemmaVi": "hồi hộp, lo lắng"
+                            },
+                            {
+                                "en": "interview question",
+                                "vi": "câu hỏi phỏng vấn",
+                                "hintForm": "interview question",
+                                "lemma": "interview question",
+                                "hintVi": "câu hỏi phỏng vấn",
+                                "lemmaVi": "câu hỏi phỏng vấn"
+                            },
+                            {
+                                "en": "calmly",
+                                "vi": "một cách bình tĩnh",
+                                "hintForm": "calmly",
+                                "lemma": "calmly",
+                                "hintVi": "một cách bình tĩnh",
+                                "lemmaVi": "một cách bình tĩnh"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Although I was nervous, I answered every interview question calmly." }
@@ -1859,9 +2832,30 @@
                         ipa: "/ˈiːvn ðoʊ ði ˈaɪlənd ɪz ˈtaɪni ɪt ˈnevər fiːlz ˈbɔːrɪŋ fər ˈvɪzɪtərz/",
                         grammarHint: "Dùng tính từ đuôi '-ing' ('boring') để tả bản chất gây nhàm chán của hòn đảo (khác 'bored' dùng cho cảm giác của người).",
                         hints: [
-                            { en: "island", vi: "hòn đảo" },
-                            { en: "tiny", vi: "nhỏ bé, tí hon" },
-                            { en: "boring", vi: "nhàm chán" }
+                            {
+                                "en": "island",
+                                "vi": "hòn đảo",
+                                "hintForm": "island",
+                                "lemma": "island",
+                                "hintVi": "hòn đảo",
+                                "lemmaVi": "hòn đảo"
+                            },
+                            {
+                                "en": "tiny",
+                                "vi": "nhỏ bé, tí hon",
+                                "hintForm": "tiny",
+                                "lemma": "tiny",
+                                "hintVi": "nhỏ bé, tí hon",
+                                "lemmaVi": "nhỏ bé, tí hon"
+                            },
+                            {
+                                "en": "boring",
+                                "vi": "nhàm chán",
+                                "hintForm": "boring",
+                                "lemma": "boring",
+                                "hintVi": "nhàm chán",
+                                "lemmaVi": "nhàm chán"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Although the island is tiny, it never feels boring for visitors." }
@@ -1894,9 +2888,30 @@
                         ipa: "/dɪˈspaɪt ðə ˈhevi ˈtræfɪk wiː riːtʃt ði ˈerpɔːrt ɒn taɪm/",
                         grammarHint: "Sau 'Despite' dùng thẳng cụm danh từ 'the heavy traffic' (KHÔNG viết 'Despite of'); động từ 'reach' đi thẳng địa điểm ('reached the airport').",
                         hints: [
-                            { en: "heavy traffic", vi: "tình trạng kẹt xe nặng" },
-                            { en: "reached", vi: "đã đến nơi" },
-                            { en: "on time", vi: "đúng giờ" }
+                            {
+                                "en": "heavy traffic",
+                                "vi": "tình trạng kẹt xe nặng",
+                                "hintForm": "heavy traffic",
+                                "lemma": "heavy traffic",
+                                "hintVi": "tình trạng kẹt xe nặng",
+                                "lemmaVi": "tình trạng kẹt xe nặng"
+                            },
+                            {
+                                "en": "reached",
+                                "vi": "đã đến nơi",
+                                "hintForm": "reached",
+                                "lemma": "reach",
+                                "hintVi": "đã đến nơi",
+                                "lemmaVi": "vươn tới, chạm tới, đến nơi"
+                            },
+                            {
+                                "en": "on time",
+                                "vi": "đúng giờ",
+                                "hintForm": "on time",
+                                "lemma": "on time",
+                                "hintVi": "đúng giờ",
+                                "lemmaVi": "đúng giờ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "In spite of the heavy traffic, we reached the airport on time." }
@@ -1929,9 +2944,30 @@
                         ipa: "/dɪˈspaɪt ə ˈlɪmɪtɪd ˈbʌdʒɪt ðə ˈmɑːrkɪtɪŋ ɪˈvent səkˈsiːdɪd bɪˈjɒnd ˌekspekˈteɪʃnz/",
                         grammarHint: "Dùng 'Despite a limited budget,' + động từ 'succeeded' (quá khứ của 'succeed') + cụm đắt giá 'beyond expectations'.",
                         hints: [
-                            { en: "limited budget", vi: "ngân sách hạn hẹp" },
-                            { en: "marketing event", vi: "sự kiện tiếp thị" },
-                            { en: "beyond expectations", vi: "vượt ngoài mong đợi" }
+                            {
+                                "en": "limited budget",
+                                "vi": "ngân sách hạn hẹp",
+                                "hintForm": "limited budget",
+                                "lemma": "limited budget",
+                                "hintVi": "ngân sách hạn hẹp",
+                                "lemmaVi": "ngân sách hạn hẹp"
+                            },
+                            {
+                                "en": "marketing event",
+                                "vi": "sự kiện tiếp thị",
+                                "hintForm": "marketing event",
+                                "lemma": "marketing event",
+                                "hintVi": "sự kiện tiếp thị",
+                                "lemmaVi": "sự kiện tiếp thị"
+                            },
+                            {
+                                "en": "beyond expectations",
+                                "vi": "vượt ngoài mong đợi",
+                                "hintForm": "beyond expectations",
+                                "lemma": "beyond expectations",
+                                "hintVi": "vượt ngoài mong đợi",
+                                "lemmaVi": "vượt ngoài mong đợi"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "In spite of a limited budget, the marketing event succeeded beyond expectations." }
@@ -1964,9 +3000,30 @@
                         ipa: "/dɪˈspaɪt ˈhævɪŋ ˈlɪtl ɪkˈspɪriəns ʃiː əˈdæptɪd ˈkwɪkli tə ðə nuː roʊl/",
                         grammarHint: "Sau giới từ 'Despite' động từ phải thêm '-ing' ('Despite having little experience,') + 'adapted quickly to the new role'.",
                         hints: [
-                            { en: "little experience", vi: "ít kinh nghiệm" },
-                            { en: "adapted quickly", vi: "thích nghi nhanh" },
-                            { en: "new role", vi: "vai trò mới" }
+                            {
+                                "en": "little experience",
+                                "vi": "ít kinh nghiệm",
+                                "hintForm": "little experience",
+                                "lemma": "little experience",
+                                "hintVi": "ít kinh nghiệm",
+                                "lemmaVi": "ít kinh nghiệm"
+                            },
+                            {
+                                "en": "adapted quickly",
+                                "vi": "thích nghi nhanh",
+                                "hintForm": "adapted quickly",
+                                "lemma": "adapted quickly",
+                                "hintVi": "thích nghi nhanh",
+                                "lemmaVi": "thích nghi nhanh"
+                            },
+                            {
+                                "en": "new role",
+                                "vi": "vai trò mới",
+                                "hintForm": "new role",
+                                "lemma": "new role",
+                                "hintVi": "vai trò mới",
+                                "lemmaVi": "vai trò mới"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Although she had little experience, she adapted quickly to the new role." }
@@ -1999,8 +3056,22 @@
                         ipa: "/wiː ˈkʊdnt ɡoʊ ˈhaɪkɪŋ bɪˈkɒz əv ðə ˈsʌdn ˈθʌndərstɔːrm/",
                         grammarHint: "Vì phía sau chỉ là cụm danh từ ('the sudden thunderstorm') chứ không có động từ nên BẮT BUỘC dùng 'because of'.",
                         hints: [
-                            { en: "go hiking", vi: "đi leo núi, đi bộ đường dài" },
-                            { en: "sudden thunderstorm", vi: "cơn giông bất ngờ" }
+                            {
+                                "en": "go hiking",
+                                "vi": "đi leo núi, đi bộ đường dài",
+                                "hintForm": "go hiking",
+                                "lemma": "go hiking",
+                                "hintVi": "đi leo núi, đi bộ đường dài",
+                                "lemmaVi": "đi leo núi, đi bộ đường dài"
+                            },
+                            {
+                                "en": "sudden thunderstorm",
+                                "vi": "cơn giông bất ngờ",
+                                "hintForm": "sudden thunderstorm",
+                                "lemma": "sudden thunderstorm",
+                                "hintVi": "cơn giông bất ngờ",
+                                "lemmaVi": "cơn giông bất ngờ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We couldn't go hiking due to the sudden thunderstorm." }
@@ -2033,9 +3104,30 @@
                         ipa: "/ðə ˈprɒdʌkt lɔːntʃ wəz dɪˈleɪd bɪˈkɒz əv səˈplaɪ tʃeɪn ˈɪʃuːz/",
                         grammarHint: "Ôn lại bị động Trạm 8.4 'was delayed' + 'because of supply chain issues' (cụm danh từ nguyên nhân).",
                         hints: [
-                            { en: "product launch", vi: "buổi ra mắt sản phẩm" },
-                            { en: "delayed", vi: "bị hoãn lại" },
-                            { en: "supply chain issues", vi: "các vấn đề chuỗi cung ứng" }
+                            {
+                                "en": "product launch",
+                                "vi": "buổi ra mắt sản phẩm",
+                                "hintForm": "product launch",
+                                "lemma": "product launch",
+                                "hintVi": "buổi ra mắt sản phẩm",
+                                "lemmaVi": "buổi ra mắt sản phẩm"
+                            },
+                            {
+                                "en": "delayed",
+                                "vi": "bị hoãn lại",
+                                "hintForm": "delayed",
+                                "lemma": "delay",
+                                "hintVi": "bị hoãn lại",
+                                "lemmaVi": "trì hoãn, chậm trễ"
+                            },
+                            {
+                                "en": "supply chain issues",
+                                "vi": "các vấn đề chuỗi cung ứng",
+                                "hintForm": "supply chain issues",
+                                "lemma": "supply chain issues",
+                                "hintVi": "các vấn đề chuỗi cung ứng",
+                                "lemmaVi": "các vấn đề chuỗi cung ứng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The product launch was delayed due to supply chain issues." }
@@ -2068,9 +3160,30 @@
                         ipa: "/ðɪs ˈbeɪkəri steɪz ˈpɒpjələr bɪˈkɒz əv ɪts ˈfrendli stæf ənd freʃ bred/",
                         grammarHint: "Dùng 'stays popular' (duy trì sức hút) + 'because of its friendly staff and fresh bread' (tính từ sở hữu của vật số ít là 'its', không có dấu nháy).",
                         hints: [
-                            { en: "popular", vi: "được ưa chuộng, đông khách" },
-                            { en: "friendly staff", vi: "đội ngũ nhân viên thân thiện" },
-                            { en: "fresh bread", vi: "bánh mì tươi" }
+                            {
+                                "en": "popular",
+                                "vi": "được ưa chuộng, đông khách",
+                                "hintForm": "popular",
+                                "lemma": "popular",
+                                "hintVi": "được ưa chuộng, đông khách",
+                                "lemmaVi": "được ưa chuộng, đông khách"
+                            },
+                            {
+                                "en": "friendly staff",
+                                "vi": "đội ngũ nhân viên thân thiện",
+                                "hintForm": "friendly staff",
+                                "lemma": "friendly staff",
+                                "hintVi": "đội ngũ nhân viên thân thiện",
+                                "lemmaVi": "đội ngũ nhân viên thân thiện"
+                            },
+                            {
+                                "en": "fresh bread",
+                                "vi": "bánh mì tươi",
+                                "hintForm": "fresh bread",
+                                "lemma": "fresh bread",
+                                "hintVi": "bánh mì tươi",
+                                "lemmaVi": "bánh mì tươi"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "This bakery stays popular thanks to its friendly staff and fresh bread." }
@@ -2103,9 +3216,30 @@
                         ipa: "/aɪ raɪt daʊn maɪ ˈdeɪli praɪˈɒrətiz soʊ ðæt aɪ kæn steɪ ˈfoʊkəst/",
                         grammarHint: "Dùng 'write down my daily priorities' + mệnh đề mục đích 'so that I can stay focused' (không cần dấu phẩy trước 'so that').",
                         hints: [
-                            { en: "write down", vi: "ghi chép lại" },
-                            { en: "daily priorities", vi: "các việc ưu tiên hằng ngày" },
-                            { en: "stay focused", vi: "giữ sự tập trung" }
+                            {
+                                "en": "write down",
+                                "vi": "ghi chép lại",
+                                "hintForm": "write down",
+                                "lemma": "write down",
+                                "hintVi": "ghi chép lại",
+                                "lemmaVi": "ghi chép lại"
+                            },
+                            {
+                                "en": "daily priorities",
+                                "vi": "các việc ưu tiên hằng ngày",
+                                "hintForm": "daily priorities",
+                                "lemma": "daily priorities",
+                                "hintVi": "các việc ưu tiên hằng ngày",
+                                "lemmaVi": "các việc ưu tiên hằng ngày"
+                            },
+                            {
+                                "en": "stay focused",
+                                "vi": "giữ sự tập trung",
+                                "hintForm": "stay focused",
+                                "lemma": "stay focused",
+                                "hintVi": "giữ sự tập trung",
+                                "lemmaVi": "giữ sự tập trung"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I write down my daily priorities so I can stay focused." }
@@ -2138,9 +3272,30 @@
                         ipa: "/pliːz ʃer ðə slaɪdz ˈɜːrli soʊ ðæt ˈevriwʌn kæn prɪˈper ˈkwestʃənz/",
                         grammarHint: "Vì hành động mục đích thuộc về người khác ('everyone'), dùng 'so that everyone can prepare questions' (không dùng 'to prepare').",
                         hints: [
-                            { en: "slides", vi: "các trang chiếu, slide" },
-                            { en: "early", vi: "sớm" },
-                            { en: "prepare questions", vi: "chuẩn bị câu hỏi" }
+                            {
+                                "en": "slides",
+                                "vi": "các trang chiếu, slide",
+                                "hintForm": "slides",
+                                "lemma": "slide",
+                                "hintVi": "các trang chiếu, slide",
+                                "lemmaVi": "trượt, lướt"
+                            },
+                            {
+                                "en": "early",
+                                "vi": "sớm",
+                                "hintForm": "early",
+                                "lemma": "early",
+                                "hintVi": "sớm",
+                                "lemmaVi": "sớm"
+                            },
+                            {
+                                "en": "prepare questions",
+                                "vi": "chuẩn bị câu hỏi",
+                                "hintForm": "prepare questions",
+                                "lemma": "prepare questions",
+                                "hintVi": "chuẩn bị câu hỏi",
+                                "lemmaVi": "chuẩn bị câu hỏi"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Please share the slides ahead of time so that everyone can prepare questions." }
@@ -2173,9 +3328,30 @@
                         ipa: "/ʃʊd wiː liːv bɪˈfɔːr ˈsevn soʊ ðæt wiː kæn əˈvɔɪd rʌʃ ˈaʊər/",
                         grammarHint: "Đảo 'Should we leave before seven' + vế mục đích 'so that we can avoid rush hour?' (không cần mạo từ 'the' trước 'rush hour').",
                         hints: [
-                            { en: "leave", vi: "xuất phát, rời đi" },
-                            { en: "avoid", vi: "tránh" },
-                            { en: "rush hour", vi: "giờ cao điểm" }
+                            {
+                                "en": "leave",
+                                "vi": "xuất phát, rời đi",
+                                "hintForm": "leave",
+                                "lemma": "leave",
+                                "hintVi": "xuất phát, rời đi",
+                                "lemmaVi": "xuất phát, rời đi"
+                            },
+                            {
+                                "en": "avoid",
+                                "vi": "tránh",
+                                "hintForm": "avoid",
+                                "lemma": "avoid",
+                                "hintVi": "tránh",
+                                "lemmaVi": "tránh"
+                            },
+                            {
+                                "en": "rush hour",
+                                "vi": "giờ cao điểm",
+                                "hintForm": "rush hour",
+                                "lemma": "rush hour",
+                                "hintVi": "giờ cao điểm",
+                                "lemmaVi": "giờ cao điểm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Should we leave before seven so that we avoid rush hour?" }
@@ -2232,8 +3408,22 @@
                         ipa: "/kʊd juː tel miː wer ðə ˈnɪrɪst ˈsʌbweɪ ˈsteɪʃn ɪz/",
                         grammarHint: "Sau 'Could you tell me where', giữ trật tự khẳng định 'the nearest subway station is?' (KHÔNG viết 'where is the nearest subway station?').",
                         hints: [
-                            { en: "nearest", vi: "gần nhất" },
-                            { en: "subway station", vi: "ga tàu điện ngầm" }
+                            {
+                                "en": "nearest",
+                                "vi": "gần nhất",
+                                "hintForm": "nearest",
+                                "lemma": "nearest",
+                                "hintVi": "gần nhất",
+                                "lemmaVi": "gần nhất"
+                            },
+                            {
+                                "en": "subway station",
+                                "vi": "ga tàu điện ngầm",
+                                "hintForm": "subway station",
+                                "lemma": "subway station",
+                                "hintVi": "ga tàu điện ngầm",
+                                "lemmaVi": "ga tàu điện ngầm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Could you tell me where the closest subway station is?" }
@@ -2266,8 +3456,22 @@
                         ipa: "/duː juː noʊ wɒt taɪm ðə naɪt ˈmɑːrkɪt ˈkloʊzɪz/",
                         grammarHint: "Bỏ 'does' trong vế sau và chia '-es' cho chủ ngữ số ít: 'what time the night market closes?' (KHÔNG viết 'what time does the night market close?').",
                         hints: [
-                            { en: "night market", vi: "chợ đêm" },
-                            { en: "closes", vi: "đóng cửa" }
+                            {
+                                "en": "night market",
+                                "vi": "chợ đêm",
+                                "hintForm": "night market",
+                                "lemma": "night market",
+                                "hintVi": "chợ đêm",
+                                "lemmaVi": "chợ đêm"
+                            },
+                            {
+                                "en": "closes",
+                                "vi": "đóng cửa",
+                                "hintForm": "closes",
+                                "lemma": "close",
+                                "hintVi": "đóng cửa",
+                                "lemmaVi": "đóng, khép"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Could you tell me what time the night market closes?" }
@@ -2300,8 +3504,22 @@
                         ipa: "/aɪ wəz ˈwʌndərɪŋ ɪf juː kʊd rɪˈvjuː ðɪs ˈkɒntrækt təˈdeɪ/",
                         grammarHint: "Dùng cụm lịch sự 'I was wondering if you could' + 'review this contract today.' (câu trần thuật dùng dấu chấm, không dùng dấu hỏi).",
                         hints: [
-                            { en: "review", vi: "xem qua, rà soát" },
-                            { en: "contract", vi: "bản hợp đồng" }
+                            {
+                                "en": "review",
+                                "vi": "xem qua, rà soát",
+                                "hintForm": "review",
+                                "lemma": "review",
+                                "hintVi": "xem qua, rà soát",
+                                "lemmaVi": "xem qua, rà soát"
+                            },
+                            {
+                                "en": "contract",
+                                "vi": "bản hợp đồng",
+                                "hintForm": "contract",
+                                "lemma": "contract",
+                                "hintVi": "bản hợp đồng",
+                                "lemmaVi": "bản hợp đồng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I was wondering if you could look over this contract today." }
@@ -2334,9 +3552,30 @@
                         ipa: "/kʊd juː let miː noʊ ˈweðər ðɪs pəˈzɪʃn ˈɒfərz rɪˈmoʊt wɜːrk/",
                         grammarHint: "Với câu hỏi Yes/No gián tiếp, dùng 'whether' (hoặc 'if') + trật tự khẳng định 'this position offers remote work?'.",
                         hints: [
-                            { en: "position", vi: "vị trí công việc" },
-                            { en: "offers", vi: "cung cấp, có chế độ" },
-                            { en: "remote work", vi: "làm việc từ xa" }
+                            {
+                                "en": "position",
+                                "vi": "vị trí công việc",
+                                "hintForm": "position",
+                                "lemma": "position",
+                                "hintVi": "vị trí công việc",
+                                "lemmaVi": "vị trí công việc"
+                            },
+                            {
+                                "en": "offers",
+                                "vi": "cung cấp, có chế độ",
+                                "hintForm": "offers",
+                                "lemma": "offer",
+                                "hintVi": "cung cấp, có chế độ",
+                                "lemmaVi": "đề nghị, cung cấp, chào hàng"
+                            },
+                            {
+                                "en": "remote work",
+                                "vi": "làm việc từ xa",
+                                "hintForm": "remote work",
+                                "lemma": "remote work",
+                                "hintVi": "làm việc từ xa",
+                                "lemmaVi": "làm việc từ xa"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Could you let me know if this position offers remote work?" }
@@ -2369,9 +3608,30 @@
                         ipa: "/duː juː ˈhæpən tə noʊ haʊ mʌtʃ ə ˈmʌnθli dʒɪm ˈmembərʃɪp kɒsts/",
                         grammarHint: "Dùng 'Do you happen to know how much' + chủ ngữ số ít 'a monthly gym membership' + động từ chia '-s' 'costs?'.",
                         hints: [
-                            { en: "monthly", vi: "hàng tháng" },
-                            { en: "gym membership", vi: "thẻ hội viên phòng gym" },
-                            { en: "costs", vi: "có giá" }
+                            {
+                                "en": "monthly",
+                                "vi": "hàng tháng",
+                                "hintForm": "monthly",
+                                "lemma": "monthly",
+                                "hintVi": "hàng tháng",
+                                "lemmaVi": "hàng tháng"
+                            },
+                            {
+                                "en": "gym membership",
+                                "vi": "thẻ hội viên phòng gym",
+                                "hintForm": "gym membership",
+                                "lemma": "gym membership",
+                                "hintVi": "thẻ hội viên phòng gym",
+                                "lemmaVi": "thẻ hội viên phòng gym"
+                            },
+                            {
+                                "en": "costs",
+                                "vi": "có giá",
+                                "hintForm": "costs",
+                                "lemma": "cost",
+                                "hintVi": "có giá",
+                                "lemmaVi": "có giá là, tốn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Do you know how much a monthly gym membership costs?" }
@@ -2404,9 +3664,30 @@
                         ipa: "/ðə ˈmænɪdʒər sed ðæt ðə nuː ˈpɒləsi wʊd stɑːrt nekst mʌnθ/",
                         grammarHint: "Sau 'The manager said that', lùi 'will start' thành 'would start' + 'next month'.",
                         hints: [
-                            { en: "manager", vi: "người quản lý" },
-                            { en: "new policy", vi: "chính sách mới" },
-                            { en: "next month", vi: "tháng tới" }
+                            {
+                                "en": "manager",
+                                "vi": "người quản lý",
+                                "hintForm": "manager",
+                                "lemma": "manager",
+                                "hintVi": "người quản lý",
+                                "lemmaVi": "người quản lý"
+                            },
+                            {
+                                "en": "new policy",
+                                "vi": "chính sách mới",
+                                "hintForm": "new policy",
+                                "lemma": "new policy",
+                                "hintVi": "chính sách mới",
+                                "lemmaVi": "chính sách mới"
+                            },
+                            {
+                                "en": "next month",
+                                "vi": "tháng tới",
+                                "hintForm": "next month",
+                                "lemma": "next month",
+                                "hintVi": "tháng tới",
+                                "lemmaVi": "tháng tới"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The manager said the new policy would start next month." }
@@ -2439,8 +3720,22 @@
                         ipa: "/ʃiː toʊld miː ðæt ʃiː wəz ˈplænɪŋ ə ʃɔːrt trɪp tə hweɪ/",
                         grammarHint: "Dùng 'She told me that' (KHÔNG viết 'said me' hay 'told to me') + lùi 'is planning' thành 'was planning a short trip to Hue'.",
                         hints: [
-                            { en: "planning", vi: "đang lên kế hoạch" },
-                            { en: "short trip", vi: "chuyến đi ngắn" }
+                            {
+                                "en": "planning",
+                                "vi": "đang lên kế hoạch",
+                                "hintForm": "planning",
+                                "lemma": "planning",
+                                "hintVi": "đang lên kế hoạch",
+                                "lemmaVi": "đang lên kế hoạch"
+                            },
+                            {
+                                "en": "short trip",
+                                "vi": "chuyến đi ngắn",
+                                "hintForm": "short trip",
+                                "lemma": "short trip",
+                                "hintVi": "chuyến đi ngắn",
+                                "lemmaVi": "chuyến đi ngắn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She told me she was planning a short trip to Hue." }
@@ -2473,9 +3768,30 @@
                         ipa: "/ðə ˈweɪtər toʊld ʌs ðæt ðeɪ ˈdɪdnt əkˈsept ˈfɒrən ˈkredɪt kɑːrdz/",
                         grammarHint: "Dùng 'told us that' + lùi phủ định 'don't accept' thành 'they didn't accept foreign credit cards'.",
                         hints: [
-                            { en: "waiter", vi: "người phục vụ" },
-                            { en: "accept", vi: "chấp nhận" },
-                            { en: "foreign credit cards", vi: "thẻ tín dụng nước ngoài" }
+                            {
+                                "en": "waiter",
+                                "vi": "người phục vụ",
+                                "hintForm": "waiter",
+                                "lemma": "waiter",
+                                "hintVi": "người phục vụ",
+                                "lemmaVi": "người phục vụ"
+                            },
+                            {
+                                "en": "accept",
+                                "vi": "chấp nhận",
+                                "hintForm": "accept",
+                                "lemma": "accept",
+                                "hintVi": "chấp nhận",
+                                "lemmaVi": "chấp nhận"
+                            },
+                            {
+                                "en": "foreign credit cards",
+                                "vi": "thẻ tín dụng nước ngoài",
+                                "hintForm": "foreign credit cards",
+                                "lemma": "foreign credit cards",
+                                "hintVi": "thẻ tín dụng nước ngoài",
+                                "lemmaVi": "thẻ tín dụng nước ngoài"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The waiter told us they didn't accept foreign credit cards." }
@@ -2508,9 +3824,30 @@
                         ipa: "/ðə tʊr ɡaɪd ədˈvaɪzd ʌs tə brɪŋ ˈkʌmftəbl ˈwɔːkɪŋ ʃuːz/",
                         grammarHint: "Cấu trúc tường thuật lời khuyên: 'advised + [người] + to + V' ('advised us to bring') + 'comfortable walking shoes'.",
                         hints: [
-                            { en: "tour guide", vi: "hướng dẫn viên du lịch" },
-                            { en: "advised", vi: "đã khuyên" },
-                            { en: "comfortable walking shoes", vi: "giày đi bộ thoải mái" }
+                            {
+                                "en": "tour guide",
+                                "vi": "hướng dẫn viên du lịch",
+                                "hintForm": "tour guide",
+                                "lemma": "tour guide",
+                                "hintVi": "hướng dẫn viên du lịch",
+                                "lemmaVi": "hướng dẫn viên du lịch"
+                            },
+                            {
+                                "en": "advised",
+                                "vi": "đã khuyên",
+                                "hintForm": "advised",
+                                "lemma": "advise",
+                                "hintVi": "đã khuyên",
+                                "lemmaVi": "khuyên, khuyên bảo, tư vấn"
+                            },
+                            {
+                                "en": "comfortable walking shoes",
+                                "vi": "giày đi bộ thoải mái",
+                                "hintForm": "comfortable walking shoes",
+                                "lemma": "comfortable walking shoes",
+                                "hintVi": "giày đi bộ thoải mái",
+                                "lemmaVi": "giày đi bộ thoải mái"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "The tour guide recommended that we bring comfortable walking shoes." }
@@ -2543,9 +3880,30 @@
                         ipa: "/maɪ ˈkoʊwɜːrkər æskt miː ɪf aɪ hæd ˈfɪnɪʃt ðə ˈklaɪənt ˌprezənˈteɪʃn/",
                         grammarHint: "Dùng 'asked me if' + trật tự khẳng định và lùi thì 'I had finished' (KHÔNG đảo 'had I finished') + 'the client presentation.'.",
                         hints: [
-                            { en: "coworker", vi: "đồng nghiệp" },
-                            { en: "finished", vi: "đã hoàn thành" },
-                            { en: "client presentation", vi: "bài thuyết trình cho khách hàng" }
+                            {
+                                "en": "coworker",
+                                "vi": "đồng nghiệp",
+                                "hintForm": "coworker",
+                                "lemma": "coworker",
+                                "hintVi": "đồng nghiệp",
+                                "lemmaVi": "đồng nghiệp"
+                            },
+                            {
+                                "en": "finished",
+                                "vi": "đã hoàn thành",
+                                "hintForm": "finished",
+                                "lemma": "finished",
+                                "hintVi": "đã hoàn thành",
+                                "lemmaVi": "đã hoàn thành"
+                            },
+                            {
+                                "en": "client presentation",
+                                "vi": "bài thuyết trình cho khách hàng",
+                                "hintForm": "client presentation",
+                                "lemma": "client presentation",
+                                "hintVi": "bài thuyết trình cho khách hàng",
+                                "lemmaVi": "bài thuyết trình cho khách hàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "My colleague asked me whether I had finished the client presentation." }
@@ -2578,8 +3936,22 @@
                         ipa: "/ɪn maɪ əˈpɪnjən ˈlɜːrnɪŋ ə ˈsekənd ˈlæŋɡwɪdʒ ˈoʊpənz ˈmeni nuː dɔːrz/",
                         grammarHint: "Dùng 'In my opinion,' (KHÔNG viết 'In my opinion, I think...') + chủ ngữ V-ing 'learning a second language' chia số ít 'opens many new doors'.",
                         hints: [
-                            { en: "second language", vi: "ngôn ngữ thứ hai, ngoại ngữ" },
-                            { en: "new doors", vi: "những cánh cửa / cơ hội mới" }
+                            {
+                                "en": "second language",
+                                "vi": "ngôn ngữ thứ hai, ngoại ngữ",
+                                "hintForm": "second language",
+                                "lemma": "second language",
+                                "hintVi": "ngôn ngữ thứ hai, ngoại ngữ",
+                                "lemmaVi": "ngôn ngữ thứ hai, ngoại ngữ"
+                            },
+                            {
+                                "en": "new doors",
+                                "vi": "những cánh cửa / cơ hội mới",
+                                "hintForm": "new doors",
+                                "lemma": "new doors",
+                                "hintVi": "những cánh cửa / cơ hội mới",
+                                "lemmaVi": "những cánh cửa / cơ hội mới"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "In my view, learning a second language opens many new doors." }
@@ -2612,9 +3984,30 @@
                         ipa: "/frəm maɪ pɔɪnt əv vjuː klɪr kəˌmjuːnɪˈkeɪʃn ˈmætərz mɔːr ðæn ˈwɜːrkɪŋ fæst/",
                         grammarHint: "Dùng 'From my point of view,' + động từ 'matters' (có nghĩa 'quan trọng', chia số ít) + 'more than working fast'.",
                         hints: [
-                            { en: "clear communication", vi: "giao tiếp rõ ràng" },
-                            { en: "matters", vi: "quan trọng, có ý nghĩa" },
-                            { en: "working fast", vi: "làm việc nhanh" }
+                            {
+                                "en": "clear communication",
+                                "vi": "giao tiếp rõ ràng",
+                                "hintForm": "clear communication",
+                                "lemma": "clear communication",
+                                "hintVi": "giao tiếp rõ ràng",
+                                "lemmaVi": "giao tiếp rõ ràng"
+                            },
+                            {
+                                "en": "matters",
+                                "vi": "quan trọng, có ý nghĩa",
+                                "hintForm": "matters",
+                                "lemma": "matter",
+                                "hintVi": "quan trọng, có ý nghĩa",
+                                "lemmaVi": "vấn đề, việc"
+                            },
+                            {
+                                "en": "working fast",
+                                "vi": "làm việc nhanh",
+                                "hintForm": "working fast",
+                                "lemma": "working fast",
+                                "hintVi": "làm việc nhanh",
+                                "lemmaVi": "làm việc nhanh"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "From my perspective, clear communication matters more than working fast." }
@@ -2647,9 +4040,30 @@
                         ipa: "/aɪ ˈtoʊtəli əˈɡriː wɪð jʊr pɔɪnt əˈbaʊt ˈpʊtɪŋ ˈkʌstəmərz fɜːrst/",
                         grammarHint: "Dùng 'I totally agree with' (KHÔNG viết 'I am agree') + sau giới từ 'about' dùng V-ing 'putting customers first'.",
                         hints: [
-                            { en: "totally agree", vi: "hoàn toàn đồng ý" },
-                            { en: "point", vi: "quan điểm, ý kiến" },
-                            { en: "customers", vi: "khách hàng" }
+                            {
+                                "en": "totally agree",
+                                "vi": "hoàn toàn đồng ý",
+                                "hintForm": "totally agree",
+                                "lemma": "totally agree",
+                                "hintVi": "hoàn toàn đồng ý",
+                                "lemmaVi": "hoàn toàn đồng ý"
+                            },
+                            {
+                                "en": "point",
+                                "vi": "quan điểm, ý kiến",
+                                "hintForm": "point",
+                                "lemma": "point",
+                                "hintVi": "quan điểm, ý kiến",
+                                "lemmaVi": "quan điểm, ý kiến"
+                            },
+                            {
+                                "en": "customers",
+                                "vi": "khách hàng",
+                                "hintForm": "customers",
+                                "lemma": "customer",
+                                "hintVi": "khách hàng",
+                                "lemmaVi": "khách hàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I completely agree with your point about putting customers first." }
@@ -2682,8 +4096,22 @@
                         ipa: "/aɪ siː jʊr pɔɪnt bʌt aɪ doʊnt θɪŋk ðæt əˈproʊtʃ ɪz ˈpræktɪkl/",
                         grammarHint: "Ghi nhận trước bằng 'I see your point,' + đặt phủ định ở vế đầu 'I don't think' rồi giữ khẳng định phía sau ('that approach is practical').",
                         hints: [
-                            { en: "approach", vi: "cách tiếp cận, phương pháp" },
-                            { en: "practical", vi: "khả thi, thực tế" }
+                            {
+                                "en": "approach",
+                                "vi": "cách tiếp cận, phương pháp",
+                                "hintForm": "approach",
+                                "lemma": "approach",
+                                "hintVi": "cách tiếp cận, phương pháp",
+                                "lemmaVi": "cách tiếp cận, phương pháp"
+                            },
+                            {
+                                "en": "practical",
+                                "vi": "khả thi, thực tế",
+                                "hintForm": "practical",
+                                "lemma": "practical",
+                                "hintVi": "khả thi, thực tế",
+                                "lemmaVi": "khả thi, thực tế"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I understand your point, but I don't think that approach is practical." }
@@ -2716,9 +4144,30 @@
                         ipa: "/ˌoʊvərˈɔːl ˈsteɪɪŋ kənˈsɪstənt ˈevri deɪ ɪz ðə riːl ˈsiːkrət tə ˈmæstərɪŋ ˈɪŋɡlɪʃ/",
                         grammarHint: "Mở ý tổng kết bằng 'Overall,' + chủ ngữ V-ing 'staying consistent every day' chia 'is' + cụm cố định 'the secret to + V-ing' ('to mastering English').",
                         hints: [
-                            { en: "overall", vi: "nhìn chung, tổng kết lại" },
-                            { en: "staying consistent", vi: "giữ sự đều đặn, kiên trì" },
-                            { en: "mastering English", vi: "làm chủ tiếng Anh" }
+                            {
+                                "en": "overall",
+                                "vi": "nhìn chung, tổng kết lại",
+                                "hintForm": "overall",
+                                "lemma": "overall",
+                                "hintVi": "nhìn chung, tổng kết lại",
+                                "lemmaVi": "nhìn chung, tổng kết lại"
+                            },
+                            {
+                                "en": "staying consistent",
+                                "vi": "giữ sự đều đặn, kiên trì",
+                                "hintForm": "staying consistent",
+                                "lemma": "staying consistent",
+                                "hintVi": "giữ sự đều đặn, kiên trì",
+                                "lemmaVi": "giữ sự đều đặn, kiên trì"
+                            },
+                            {
+                                "en": "mastering English",
+                                "vi": "làm chủ tiếng Anh",
+                                "hintForm": "mastering English",
+                                "lemma": "mastering English",
+                                "hintVi": "làm chủ tiếng Anh",
+                                "lemmaVi": "làm chủ tiếng Anh"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Overall, being consistent every day is the real key to mastering English." }

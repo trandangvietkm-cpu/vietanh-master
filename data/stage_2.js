@@ -49,15 +49,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "wake up",
-                        "vi": "thức dậy"
+                        "vi": "thức dậy",
+                        "hintForm": "wake up",
+                        "lemma": "wake up",
+                        "hintVi": "thức dậy",
+                        "lemmaVi": "thức dậy"
                     },
                     {
                         "en": "at 6 AM",
-                        "vi": "lúc 6 giờ sáng"
+                        "vi": "lúc 6 giờ sáng",
+                        "hintForm": "at 6 AM",
+                        "lemma": "at 6 AM",
+                        "hintVi": "lúc 6 giờ sáng",
+                        "lemmaVi": "lúc 6 giờ sáng"
                     },
                     {
                         "en": "every day",
-                        "vi": "mỗi ngày"
+                        "vi": "mỗi ngày",
+                        "hintForm": "every day",
+                        "lemma": "every day",
+                        "hintVi": "mỗi ngày",
+                        "lemmaVi": "mỗi ngày"
                     }
                 ],
                 "alternatives": [
@@ -109,15 +121,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "drink",
-                        "vi": "uống"
+                        "vi": "uống",
+                        "hintForm": "drink",
+                        "lemma": "drink",
+                        "hintVi": "uống",
+                        "lemmaVi": "uống"
                     },
                     {
                         "en": "a cup of coffee",
-                        "vi": "một tách cà phê"
+                        "vi": "một tách cà phê",
+                        "hintForm": "a cup of coffee",
+                        "lemma": "a cup of coffee",
+                        "hintVi": "một tách cà phê",
+                        "lemmaVi": "một tách cà phê"
                     },
                     {
                         "en": "in the morning",
-                        "vi": "vào buổi sáng"
+                        "vi": "vào buổi sáng",
+                        "hintForm": "in the morning",
+                        "lemma": "in the morning",
+                        "hintVi": "vào buổi sáng",
+                        "lemmaVi": "vào buổi sáng"
                     }
                 ],
                 "alternatives": [
@@ -168,11 +192,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "go to work",
-                        "vi": "đi làm"
+                        "vi": "đi làm",
+                        "hintForm": "go to work",
+                        "lemma": "go to work",
+                        "hintVi": "đi làm",
+                        "lemmaVi": "đi làm"
                     },
                     {
                         "en": "by motorbike",
-                        "vi": "bằng xe máy"
+                        "vi": "bằng xe máy",
+                        "hintForm": "by motorbike",
+                        "lemma": "by motorbike",
+                        "hintVi": "bằng xe máy",
+                        "lemmaVi": "bằng xe máy"
                     }
                 ],
                 "alternatives": [
@@ -223,11 +255,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "work at",
-                        "vi": "làm việc ở"
+                        "vi": "làm việc ở",
+                        "hintForm": "work at",
+                        "lemma": "work at",
+                        "hintVi": "làm việc ở",
+                        "lemmaVi": "làm việc ở"
                     },
                     {
                         "en": "a small company",
-                        "vi": "một công ty nhỏ"
+                        "vi": "một công ty nhỏ",
+                        "hintForm": "a small company",
+                        "lemma": "a small company",
+                        "hintVi": "một công ty nhỏ",
+                        "lemmaVi": "một công ty nhỏ"
                     }
                 ],
                 "alternatives": [
@@ -279,15 +319,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "have dinner",
-                        "vi": "ăn tối"
+                        "vi": "ăn tối",
+                        "hintForm": "have dinner",
+                        "lemma": "have dinner",
+                        "hintVi": "ăn tối",
+                        "lemmaVi": "ăn tối"
                     },
                     {
                         "en": "together",
-                        "vi": "cùng nhau"
+                        "vi": "cùng nhau",
+                        "hintForm": "together",
+                        "lemma": "together",
+                        "hintVi": "cùng nhau",
+                        "lemmaVi": "cùng nhau"
                     },
                     {
                         "en": "at 7 PM",
-                        "vi": "lúc 7 giờ tối"
+                        "vi": "lúc 7 giờ tối",
+                        "hintForm": "at 7 PM",
+                        "lemma": "at 7 PM",
+                        "hintVi": "lúc 7 giờ tối",
+                        "lemmaVi": "lúc 7 giờ tối"
                     }
                 ],
                 "alternatives": [
@@ -339,11 +391,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "watch movies",
-                        "vi": "xem phim"
+                        "vi": "xem phim",
+                        "hintForm": "watch movies",
+                        "lemma": "watch movies",
+                        "hintVi": "xem phim",
+                        "lemmaVi": "xem phim"
                     },
                     {
                         "en": "on weekends",
-                        "vi": "vào cuối tuần"
+                        "vi": "vào cuối tuần",
+                        "hintForm": "on weekends",
+                        "lemma": "on weekends",
+                        "hintVi": "vào cuối tuần",
+                        "lemmaVi": "vào cuối tuần"
                     }
                 ],
                 "alternatives": [
@@ -394,11 +454,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "the shop",
-                        "vi": "cửa hàng"
+                        "vi": "cửa hàng",
+                        "hintForm": "the shop",
+                        "lemma": "shop",
+                        "hintVi": "cửa hàng",
+                        "lemmaVi": "cửa hàng"
                     },
                     {
                         "en": "open",
-                        "vi": "mở cửa"
+                        "vi": "mở cửa",
+                        "hintForm": "open",
+                        "lemma": "open",
+                        "hintVi": "mở cửa",
+                        "lemmaVi": "mở cửa"
                     }
                 ],
                 "alternatives": [
@@ -448,15 +516,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "study English",
-                        "vi": "học tiếng Anh"
+                        "vi": "học tiếng Anh",
+                        "hintForm": "study English",
+                        "lemma": "study English",
+                        "hintVi": "học tiếng Anh",
+                        "lemmaVi": "học tiếng Anh"
                     },
                     {
                         "en": "for 30 minutes",
-                        "vi": "trong 30 phút"
+                        "vi": "trong 30 phút",
+                        "hintForm": "for 30 minutes",
+                        "lemma": "for 30 minutes",
+                        "hintVi": "trong 30 phút",
+                        "lemmaVi": "trong 30 phút"
                     },
                     {
                         "en": "every night",
-                        "vi": "mỗi tối"
+                        "vi": "mỗi tối",
+                        "hintForm": "every night",
+                        "lemma": "every night",
+                        "hintVi": "mỗi tối",
+                        "lemmaVi": "mỗi tối"
                     }
                 ],
                 "alternatives": [
@@ -508,11 +588,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "don't eat",
-                        "vi": "không ăn"
+                        "vi": "không ăn",
+                        "hintForm": "don't eat",
+                        "lemma": "don't eat",
+                        "hintVi": "không ăn",
+                        "lemmaVi": "không ăn"
                     },
                     {
                         "en": "spicy food",
-                        "vi": "đồ ăn cay"
+                        "vi": "đồ ăn cay",
+                        "hintForm": "spicy food",
+                        "lemma": "spicy food",
+                        "hintVi": "đồ ăn cay",
+                        "lemmaVi": "đồ ăn cay"
                     }
                 ],
                 "alternatives": [],
@@ -558,11 +646,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "don't watch TV",
-                        "vi": "không xem tivi"
+                        "vi": "không xem tivi",
+                        "hintForm": "don't watch TV",
+                        "lemma": "don't watch TV",
+                        "hintVi": "không xem tivi",
+                        "lemmaVi": "không xem tivi"
                     },
                     {
                         "en": "in the morning",
-                        "vi": "vào buổi sáng"
+                        "vi": "vào buổi sáng",
+                        "hintForm": "in the morning",
+                        "lemma": "in the morning",
+                        "hintVi": "vào buổi sáng",
+                        "lemmaVi": "vào buổi sáng"
                     }
                 ],
                 "alternatives": [],
@@ -609,11 +705,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "doesn't drink",
-                        "vi": "không uống"
+                        "vi": "không uống",
+                        "hintForm": "doesn't drink",
+                        "lemma": "doesn't drink",
+                        "hintVi": "không uống",
+                        "lemmaVi": "không uống"
                     },
                     {
                         "en": "tea",
-                        "vi": "trà"
+                        "vi": "trà",
+                        "hintForm": "tea",
+                        "lemma": "tea",
+                        "hintVi": "trà",
+                        "lemmaVi": "trà"
                     }
                 ],
                 "alternatives": [],
@@ -659,11 +763,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "doesn't work",
-                        "vi": "không làm việc"
+                        "vi": "không làm việc",
+                        "hintForm": "doesn't work",
+                        "lemma": "doesn't work",
+                        "hintVi": "không làm việc",
+                        "lemmaVi": "không làm việc"
                     },
                     {
                         "en": "on Sundays",
-                        "vi": "vào các ngày Chủ nhật"
+                        "vi": "vào các ngày Chủ nhật",
+                        "hintForm": "on Sundays",
+                        "lemma": "on Sundays",
+                        "hintVi": "vào các ngày Chủ nhật",
+                        "lemmaVi": "vào các ngày Chủ nhật"
                     }
                 ],
                 "alternatives": [
@@ -714,11 +826,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "don't live",
-                        "vi": "không sống"
+                        "vi": "không sống",
+                        "hintForm": "don't live",
+                        "lemma": "don't live",
+                        "hintVi": "không sống",
+                        "lemmaVi": "không sống"
                     },
                     {
                         "en": "near the city center",
-                        "vi": "gần trung tâm thành phố"
+                        "vi": "gần trung tâm thành phố",
+                        "hintForm": "near the city center",
+                        "lemma": "near the city center",
+                        "hintVi": "gần trung tâm thành phố",
+                        "lemmaVi": "gần trung tâm thành phố"
                     }
                 ],
                 "alternatives": [],
@@ -766,11 +886,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "go to bed late",
-                        "vi": "đi ngủ muộn"
+                        "vi": "đi ngủ muộn",
+                        "hintForm": "go to bed late",
+                        "lemma": "go to bed late",
+                        "hintVi": "đi ngủ muộn",
+                        "lemmaVi": "đi ngủ muộn"
                     },
                     {
                         "en": "on weekdays",
-                        "vi": "vào các ngày trong tuần"
+                        "vi": "vào các ngày trong tuần",
+                        "hintForm": "on weekdays",
+                        "lemma": "on weekdays",
+                        "hintVi": "vào các ngày trong tuần",
+                        "lemmaVi": "vào các ngày trong tuần"
                     }
                 ],
                 "alternatives": [],
@@ -817,11 +945,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "read books",
-                        "vi": "đọc sách"
+                        "vi": "đọc sách",
+                        "hintForm": "read books",
+                        "lemma": "read books",
+                        "hintVi": "đọc sách",
+                        "lemmaVi": "đọc sách"
                     },
                     {
                         "en": "before bed",
-                        "vi": "trước khi đi ngủ"
+                        "vi": "trước khi đi ngủ",
+                        "hintForm": "before bed",
+                        "lemma": "before bed",
+                        "hintVi": "trước khi đi ngủ",
+                        "lemmaVi": "trước khi đi ngủ"
                     }
                 ],
                 "alternatives": [
@@ -898,11 +1034,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Do you like...",
-                        "vi": "Bạn có thích..."
+                        "vi": "Bạn có thích...",
+                        "hintForm": "Do you like...",
+                        "lemma": "do you like",
+                        "hintVi": "Bạn có thích...",
+                        "lemmaVi": "Bạn có thích..."
                     },
                     {
                         "en": "coffee",
-                        "vi": "cà phê"
+                        "vi": "cà phê",
+                        "hintForm": "coffee",
+                        "lemma": "coffee",
+                        "hintVi": "cà phê",
+                        "lemmaVi": "cà phê"
                     }
                 ],
                 "alternatives": [],
@@ -948,11 +1092,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "live",
-                        "vi": "sống"
+                        "vi": "sống",
+                        "hintForm": "live",
+                        "lemma": "live",
+                        "hintVi": "sống",
+                        "lemmaVi": "sống"
                     },
                     {
                         "en": "near here",
-                        "vi": "gần đây"
+                        "vi": "gần đây",
+                        "hintForm": "near here",
+                        "lemma": "near here",
+                        "hintVi": "gần đây",
+                        "lemmaVi": "gần đây"
                     }
                 ],
                 "alternatives": [
@@ -1004,11 +1156,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Does he work",
-                        "vi": "Anh ấy có làm việc"
+                        "vi": "Anh ấy có làm việc",
+                        "hintForm": "Does he work",
+                        "lemma": "does he work",
+                        "hintVi": "Anh ấy có làm việc",
+                        "lemmaVi": "Anh ấy có làm việc"
                     },
                     {
                         "en": "on Saturdays",
-                        "vi": "vào các ngày thứ Bảy"
+                        "vi": "vào các ngày thứ Bảy",
+                        "hintForm": "on Saturdays",
+                        "lemma": "on Saturdays",
+                        "hintVi": "vào các ngày thứ Bảy",
+                        "lemmaVi": "vào các ngày thứ Bảy"
                     }
                 ],
                 "alternatives": [
@@ -1059,7 +1219,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "speak English",
-                        "vi": "nói tiếng Anh"
+                        "vi": "nói tiếng Anh",
+                        "hintForm": "speak English",
+                        "lemma": "speak English",
+                        "hintVi": "nói tiếng Anh",
+                        "lemmaVi": "nói tiếng Anh"
                     }
                 ],
                 "alternatives": [],
@@ -1105,15 +1269,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "What time",
-                        "vi": "Mấy giờ"
+                        "vi": "Mấy giờ",
+                        "hintForm": "What time",
+                        "lemma": "what time",
+                        "hintVi": "Mấy giờ",
+                        "lemmaVi": "Mấy giờ"
                     },
                     {
                         "en": "usually",
-                        "vi": "thường"
+                        "vi": "thường",
+                        "hintForm": "usually",
+                        "lemma": "usually",
+                        "hintVi": "thường",
+                        "lemmaVi": "thường"
                     },
                     {
                         "en": "wake up",
-                        "vi": "thức dậy"
+                        "vi": "thức dậy",
+                        "hintForm": "wake up",
+                        "lemma": "wake up",
+                        "hintVi": "thức dậy",
+                        "lemmaVi": "thức dậy"
                     }
                 ],
                 "alternatives": [
@@ -1167,11 +1343,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Where",
-                        "vi": "Ở đâu"
+                        "vi": "Ở đâu",
+                        "hintForm": "Where",
+                        "lemma": "where",
+                        "hintVi": "Ở đâu",
+                        "lemmaVi": "Ở đâu"
                     },
                     {
                         "en": "work",
-                        "vi": "làm việc"
+                        "vi": "làm việc",
+                        "hintForm": "work",
+                        "lemma": "work",
+                        "hintVi": "làm việc",
+                        "lemmaVi": "làm việc"
                     }
                 ],
                 "alternatives": [],
@@ -1217,11 +1401,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "What do you usually do",
-                        "vi": "Bạn thường làm gì"
+                        "vi": "Bạn thường làm gì",
+                        "hintForm": "What do you usually do",
+                        "lemma": "what do you usually do",
+                        "hintVi": "Bạn thường làm gì",
+                        "lemmaVi": "Bạn thường làm gì"
                     },
                     {
                         "en": "on weekends",
-                        "vi": "vào cuối tuần"
+                        "vi": "vào cuối tuần",
+                        "hintForm": "on weekends",
+                        "lemma": "on weekends",
+                        "hintVi": "vào cuối tuần",
+                        "lemmaVi": "vào cuối tuần"
                     }
                 ],
                 "alternatives": [
@@ -1273,11 +1465,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How often",
-                        "vi": "Thường xuyên như thế nào / có hay... không"
+                        "vi": "Thường xuyên như thế nào / có hay... không",
+                        "hintForm": "How often",
+                        "lemma": "how often",
+                        "hintVi": "Thường xuyên như thế nào / có hay... không",
+                        "lemmaVi": "Thường xuyên như thế nào / có hay... không"
                     },
                     {
                         "en": "exercise",
-                        "vi": "tập thể dục"
+                        "vi": "tập thể dục",
+                        "hintForm": "exercise",
+                        "lemma": "exercise",
+                        "hintVi": "tập thể dục",
+                        "lemmaVi": "tập thể dục"
                     }
                 ],
                 "alternatives": [
@@ -1329,11 +1529,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "the shop",
-                        "vi": "cửa hàng"
+                        "vi": "cửa hàng",
+                        "hintForm": "the shop",
+                        "lemma": "shop",
+                        "hintVi": "cửa hàng",
+                        "lemmaVi": "cửa hàng"
                     },
                     {
                         "en": "close",
-                        "vi": "đóng cửa"
+                        "vi": "đóng cửa",
+                        "hintForm": "close",
+                        "lemma": "close",
+                        "hintVi": "đóng cửa",
+                        "lemmaVi": "đóng cửa"
                     }
                 ],
                 "alternatives": [
@@ -1385,15 +1593,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "always",
-                        "vi": "luôn luôn"
+                        "vi": "luôn luôn",
+                        "hintForm": "always",
+                        "lemma": "always",
+                        "hintVi": "luôn luôn",
+                        "lemmaVi": "luôn luôn"
                     },
                     {
                         "en": "have breakfast",
-                        "vi": "ăn sáng"
+                        "vi": "ăn sáng",
+                        "hintForm": "have breakfast",
+                        "lemma": "have breakfast",
+                        "hintVi": "ăn sáng",
+                        "lemmaVi": "ăn sáng"
                     },
                     {
                         "en": "at home",
-                        "vi": "ở nhà"
+                        "vi": "ở nhà",
+                        "hintForm": "at home",
+                        "lemma": "at home",
+                        "hintVi": "ở nhà",
+                        "lemmaVi": "ở nhà"
                     }
                 ],
                 "alternatives": [
@@ -1444,15 +1664,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "usually",
-                        "vi": "thường"
+                        "vi": "thường",
+                        "hintForm": "usually",
+                        "lemma": "usually",
+                        "hintVi": "thường",
+                        "lemmaVi": "thường"
                     },
                     {
                         "en": "cook",
-                        "vi": "nấu ăn"
+                        "vi": "nấu ăn",
+                        "hintForm": "cook",
+                        "lemma": "cook",
+                        "hintVi": "nấu ăn",
+                        "lemmaVi": "nấu ăn"
                     },
                     {
                         "en": "in the evening",
-                        "vi": "vào buổi tối"
+                        "vi": "vào buổi tối",
+                        "hintForm": "in the evening",
+                        "lemma": "in the evening",
+                        "hintVi": "vào buổi tối",
+                        "lemmaVi": "vào buổi tối"
                     }
                 ],
                 "alternatives": [
@@ -1503,15 +1735,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "often",
-                        "vi": "thường / hay"
+                        "vi": "thường / hay",
+                        "hintForm": "often",
+                        "lemma": "often",
+                        "hintVi": "thường / hay",
+                        "lemmaVi": "thường / hay"
                     },
                     {
                         "en": "eat out",
-                        "vi": "đi ăn ngoài"
+                        "vi": "đi ăn ngoài",
+                        "hintForm": "eat out",
+                        "lemma": "eat out",
+                        "hintVi": "đi ăn ngoài",
+                        "lemmaVi": "đi ăn ngoài"
                     },
                     {
                         "en": "on Friday nights",
-                        "vi": "vào tối thứ Sáu"
+                        "vi": "vào tối thứ Sáu",
+                        "hintForm": "on Friday nights",
+                        "lemma": "on Friday nights",
+                        "hintVi": "vào tối thứ Sáu",
+                        "lemmaVi": "vào tối thứ Sáu"
                     }
                 ],
                 "alternatives": [
@@ -1563,15 +1807,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "sometimes",
-                        "vi": "thỉnh thoảng"
+                        "vi": "thỉnh thoảng",
+                        "hintForm": "sometimes",
+                        "lemma": "sometimes",
+                        "hintVi": "thỉnh thoảng",
+                        "lemmaVi": "thỉnh thoảng"
                     },
                     {
                         "en": "buy clothes",
-                        "vi": "mua quần áo"
+                        "vi": "mua quần áo",
+                        "hintForm": "buy clothes",
+                        "lemma": "buy clothes",
+                        "hintVi": "mua quần áo",
+                        "lemmaVi": "mua quần áo"
                     },
                     {
                         "en": "online",
-                        "vi": "trên mạng / trực tuyến"
+                        "vi": "trên mạng / trực tuyến",
+                        "hintForm": "online",
+                        "lemma": "online",
+                        "hintVi": "trên mạng / trực tuyến",
+                        "lemmaVi": "trên mạng / trực tuyến"
                     }
                 ],
                 "alternatives": [
@@ -1622,11 +1878,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "never",
-                        "vi": "không bao giờ"
+                        "vi": "không bao giờ",
+                        "hintForm": "never",
+                        "lemma": "never",
+                        "hintVi": "không bao giờ",
+                        "lemmaVi": "không bao giờ"
                     },
                     {
                         "en": "late for work",
-                        "vi": "đi làm muộn"
+                        "vi": "đi làm muộn",
+                        "hintForm": "late for work",
+                        "lemma": "late for work",
+                        "hintVi": "đi làm muộn",
+                        "lemmaVi": "đi làm muộn"
                     }
                 ],
                 "alternatives": [
@@ -1677,11 +1941,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "supermarket",
-                        "vi": "siêu thị"
+                        "vi": "siêu thị",
+                        "hintForm": "supermarket",
+                        "lemma": "supermarket",
+                        "hintVi": "siêu thị",
+                        "lemmaVi": "siêu thị"
                     },
                     {
                         "en": "twice a week",
-                        "vi": "hai lần một tuần"
+                        "vi": "hai lần một tuần",
+                        "hintForm": "twice a week",
+                        "lemma": "twice a week",
+                        "hintVi": "hai lần một tuần",
+                        "lemmaVi": "hai lần một tuần"
                     }
                 ],
                 "alternatives": [],
@@ -1751,7 +2023,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a new phone",
-                        "vi": "một chiếc điện thoại mới"
+                        "vi": "một chiếc điện thoại mới",
+                        "hintForm": "a new phone",
+                        "lemma": "a new phone",
+                        "hintVi": "một chiếc điện thoại mới",
+                        "lemmaVi": "một chiếc điện thoại mới"
                     }
                 ],
                 "alternatives": [
@@ -1802,11 +2078,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "an apple",
-                        "vi": "một quả táo"
+                        "vi": "một quả táo",
+                        "hintForm": "an apple",
+                        "lemma": "apple",
+                        "hintVi": "một quả táo",
+                        "lemmaVi": "quả táo"
                     },
                     {
                         "en": "every day",
-                        "vi": "mỗi ngày"
+                        "vi": "mỗi ngày",
+                        "hintForm": "every day",
+                        "lemma": "every day",
+                        "hintVi": "mỗi ngày",
+                        "lemmaVi": "mỗi ngày"
                     }
                 ],
                 "alternatives": [],
@@ -1854,7 +2138,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "an old bicycle",
-                        "vi": "một chiếc xe đạp cũ"
+                        "vi": "một chiếc xe đạp cũ",
+                        "hintForm": "an old bicycle",
+                        "lemma": "an old bicycle",
+                        "hintVi": "một chiếc xe đạp cũ",
+                        "lemmaVi": "một chiếc xe đạp cũ"
                     }
                 ],
                 "alternatives": [
@@ -1905,11 +2193,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "for an hour",
-                        "vi": "trong một tiếng"
+                        "vi": "trong một tiếng",
+                        "hintForm": "for an hour",
+                        "lemma": "for an hour",
+                        "hintVi": "trong một tiếng",
+                        "lemmaVi": "trong một tiếng"
                     },
                     {
                         "en": "every night",
-                        "vi": "mỗi tối"
+                        "vi": "mỗi tối",
+                        "hintForm": "every night",
+                        "lemma": "every night",
+                        "hintVi": "mỗi tối",
+                        "lemmaVi": "mỗi tối"
                     }
                 ],
                 "alternatives": [
@@ -1961,11 +2257,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "The coffee here",
-                        "vi": "Cà phê ở đây"
+                        "vi": "Cà phê ở đây",
+                        "hintForm": "The coffee here",
+                        "lemma": "the coffee here",
+                        "hintVi": "Cà phê ở đây",
+                        "lemmaVi": "Cà phê ở đây"
                     },
                     {
                         "en": "very good",
-                        "vi": "rất ngon"
+                        "vi": "rất ngon",
+                        "hintForm": "very good",
+                        "lemma": "very good",
+                        "hintVi": "rất ngon",
+                        "lemmaVi": "rất ngon"
                     }
                 ],
                 "alternatives": [
@@ -2016,11 +2320,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Please",
-                        "vi": "Làm ơn"
+                        "vi": "Làm ơn",
+                        "hintForm": "Please",
+                        "lemma": "please",
+                        "hintVi": "Làm ơn",
+                        "lemmaVi": "Làm ơn"
                     },
                     {
                         "en": "close the door",
-                        "vi": "đóng cửa lại"
+                        "vi": "đóng cửa lại",
+                        "hintForm": "close the door",
+                        "lemma": "close the door",
+                        "hintVi": "đóng cửa lại",
+                        "lemmaVi": "đóng cửa lại"
                     }
                 ],
                 "alternatives": [],
@@ -2066,15 +2378,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a small restaurant",
-                        "vi": "một nhà hàng nhỏ"
+                        "vi": "một nhà hàng nhỏ",
+                        "hintForm": "a small restaurant",
+                        "lemma": "a small restaurant",
+                        "hintVi": "một nhà hàng nhỏ",
+                        "lemmaVi": "một nhà hàng nhỏ"
                     },
                     {
                         "en": "The food",
-                        "vi": "Đồ ăn (ở đó)"
+                        "vi": "Đồ ăn (ở đó)",
+                        "hintForm": "The food",
+                        "lemma": "food",
+                        "hintVi": "Đồ ăn (ở đó)",
+                        "lemmaVi": "đồ ăn, thực phẩm"
                     },
                     {
                         "en": "very cheap",
-                        "vi": "rất rẻ"
+                        "vi": "rất rẻ",
+                        "hintForm": "very cheap",
+                        "lemma": "very cheap",
+                        "hintVi": "rất rẻ",
+                        "lemmaVi": "rất rẻ"
                     }
                 ],
                 "alternatives": [
@@ -2127,11 +2451,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "The sky",
-                        "vi": "Bầu trời"
+                        "vi": "Bầu trời",
+                        "hintForm": "The sky",
+                        "lemma": "sky",
+                        "hintVi": "Bầu trời",
+                        "lemmaVi": "bầu trời"
                     },
                     {
                         "en": "very blue",
-                        "vi": "rất xanh"
+                        "vi": "rất xanh",
+                        "hintForm": "very blue",
+                        "lemma": "very blue",
+                        "hintVi": "rất xanh",
+                        "lemmaVi": "rất xanh"
                     }
                 ],
                 "alternatives": [],
@@ -2177,7 +2509,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "listening to music",
-                        "vi": "nghe nhạc"
+                        "vi": "nghe nhạc",
+                        "hintForm": "listening to music",
+                        "lemma": "listening to music",
+                        "hintVi": "nghe nhạc",
+                        "lemmaVi": "nghe nhạc"
                     }
                 ],
                 "alternatives": [
@@ -2227,11 +2563,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "My mom",
-                        "vi": "Mẹ mình"
+                        "vi": "Mẹ mình",
+                        "hintForm": "My mom",
+                        "lemma": "my mom",
+                        "hintVi": "Mẹ mình",
+                        "lemmaVi": "Mẹ mình"
                     },
                     {
                         "en": "in the kitchen",
-                        "vi": "ở trong bếp"
+                        "vi": "ở trong bếp",
+                        "hintForm": "in the kitchen",
+                        "lemma": "in the kitchen",
+                        "hintVi": "ở trong bếp",
+                        "lemmaVi": "ở trong bếp"
                     }
                 ],
                 "alternatives": [],
@@ -2277,11 +2621,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "want to buy",
-                        "vi": "muốn mua"
+                        "vi": "muốn mua",
+                        "hintForm": "want to buy",
+                        "lemma": "want to buy",
+                        "hintVi": "muốn mua",
+                        "lemmaVi": "muốn mua"
                     },
                     {
                         "en": "a jacket",
-                        "vi": "một chiếc áo khoác"
+                        "vi": "một chiếc áo khoác",
+                        "hintForm": "a jacket",
+                        "lemma": "jacket",
+                        "hintVi": "một chiếc áo khoác",
+                        "lemmaVi": "áo khoác ngắn"
                     }
                 ],
                 "alternatives": [
@@ -2332,7 +2684,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "the black jacket",
-                        "vi": "chiếc áo khoác màu đen đó"
+                        "vi": "chiếc áo khoác màu đen đó",
+                        "hintForm": "the black jacket",
+                        "lemma": "the black jacket",
+                        "hintVi": "chiếc áo khoác màu đen đó",
+                        "lemmaVi": "chiếc áo khoác màu đen đó"
                     }
                 ],
                 "alternatives": [
@@ -2383,11 +2739,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "study at",
-                        "vi": "học tại"
+                        "vi": "học tại",
+                        "hintForm": "study at",
+                        "lemma": "study at",
+                        "hintVi": "học tại",
+                        "lemmaVi": "học tại"
                     },
                     {
                         "en": "a university",
-                        "vi": "một trường đại học"
+                        "vi": "một trường đại học",
+                        "hintForm": "a university",
+                        "lemma": "university",
+                        "hintVi": "một trường đại học",
+                        "lemmaVi": "trường đại học"
                     }
                 ],
                 "alternatives": [
@@ -2439,11 +2803,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Do you have...",
-                        "vi": "Bạn có..."
+                        "vi": "Bạn có...",
+                        "hintForm": "Do you have...",
+                        "lemma": "do you have",
+                        "hintVi": "Bạn có...",
+                        "lemmaVi": "Bạn có..."
                     },
                     {
                         "en": "an umbrella",
-                        "vi": "một chiếc ô"
+                        "vi": "một chiếc ô",
+                        "hintForm": "an umbrella",
+                        "lemma": "umbrella",
+                        "hintVi": "một chiếc ô",
+                        "lemmaVi": "cái ô, cái dù"
                     }
                 ],
                 "alternatives": [
@@ -2495,7 +2867,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "fresh vegetables",
-                        "vi": "rau củ tươi"
+                        "vi": "rau củ tươi",
+                        "hintForm": "fresh vegetables",
+                        "lemma": "fresh vegetables",
+                        "hintVi": "rau củ tươi",
+                        "lemmaVi": "rau củ tươi"
                     }
                 ],
                 "alternatives": [
@@ -2572,11 +2948,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "bread and butter",
-                        "vi": "bánh mì với bơ"
+                        "vi": "bánh mì với bơ",
+                        "hintForm": "bread and butter",
+                        "lemma": "bread and butter",
+                        "hintVi": "bánh mì với bơ",
+                        "lemmaVi": "bánh mì với bơ"
                     },
                     {
                         "en": "for breakfast",
-                        "vi": "cho bữa sáng / vào bữa sáng"
+                        "vi": "cho bữa sáng / vào bữa sáng",
+                        "hintForm": "for breakfast",
+                        "lemma": "for breakfast",
+                        "hintVi": "cho bữa sáng / vào bữa sáng",
+                        "lemmaVi": "cho bữa sáng / vào bữa sáng"
                     }
                 ],
                 "alternatives": [
@@ -2632,15 +3016,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "need to buy",
-                        "vi": "cần mua"
+                        "vi": "cần mua",
+                        "hintForm": "need to buy",
+                        "lemma": "need to buy",
+                        "hintVi": "cần mua",
+                        "lemmaVi": "cần mua"
                     },
                     {
                         "en": "some rice",
-                        "vi": "một ít gạo"
+                        "vi": "một ít gạo",
+                        "hintForm": "some rice",
+                        "lemma": "some rice",
+                        "hintVi": "một ít gạo",
+                        "lemmaVi": "một ít gạo"
                     },
                     {
                         "en": "eggs",
-                        "vi": "trứng"
+                        "vi": "trứng",
+                        "hintForm": "eggs",
+                        "lemma": "egg",
+                        "hintVi": "trứng",
+                        "lemmaVi": "trứng"
                     }
                 ],
                 "alternatives": [
@@ -2692,11 +3088,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "some information",
-                        "vi": "một ít thông tin"
+                        "vi": "một ít thông tin",
+                        "hintForm": "some information",
+                        "lemma": "some information",
+                        "hintVi": "một ít thông tin",
+                        "lemmaVi": "một ít thông tin"
                     },
                     {
                         "en": "about the flight",
-                        "vi": "về chuyến bay"
+                        "vi": "về chuyến bay",
+                        "hintForm": "about the flight",
+                        "lemma": "about the flight",
+                        "hintVi": "về chuyến bay",
+                        "lemmaVi": "về chuyến bay"
                     }
                 ],
                 "alternatives": [
@@ -2748,11 +3152,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "any free time",
-                        "vi": "chút thời gian rảnh nào"
+                        "vi": "chút thời gian rảnh nào",
+                        "hintForm": "any free time",
+                        "lemma": "any free time",
+                        "hintVi": "chút thời gian rảnh nào",
+                        "lemmaVi": "chút thời gian rảnh nào"
                     },
                     {
                         "en": "this morning",
-                        "vi": "sáng nay"
+                        "vi": "sáng nay",
+                        "hintForm": "this morning",
+                        "lemma": "this morning",
+                        "hintVi": "sáng nay",
+                        "lemmaVi": "sáng nay"
                     }
                 ],
                 "alternatives": [
@@ -2805,11 +3217,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How many people",
-                        "vi": "Bao nhiêu người"
+                        "vi": "Bao nhiêu người",
+                        "hintForm": "How many people",
+                        "lemma": "how many people",
+                        "hintVi": "Bao nhiêu người",
+                        "lemmaVi": "Bao nhiêu người"
                     },
                     {
                         "en": "in your family",
-                        "vi": "trong gia đình bạn"
+                        "vi": "trong gia đình bạn",
+                        "hintForm": "in your family",
+                        "lemma": "in your family",
+                        "hintVi": "trong gia đình bạn",
+                        "lemmaVi": "trong gia đình bạn"
                     }
                 ],
                 "alternatives": [
@@ -2861,11 +3281,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "cups of coffee",
-                        "vi": "tách cà phê"
+                        "vi": "tách cà phê",
+                        "hintForm": "cups of coffee",
+                        "lemma": "cups of coffee",
+                        "hintVi": "tách cà phê",
+                        "lemmaVi": "tách cà phê"
                     },
                     {
                         "en": "every day",
-                        "vi": "mỗi ngày"
+                        "vi": "mỗi ngày",
+                        "hintForm": "every day",
+                        "lemma": "every day",
+                        "hintVi": "mỗi ngày",
+                        "lemmaVi": "mỗi ngày"
                     }
                 ],
                 "alternatives": [
@@ -2922,11 +3350,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How many oranges",
-                        "vi": "Mấy quả cam"
+                        "vi": "Mấy quả cam",
+                        "hintForm": "How many oranges",
+                        "lemma": "how many oranges",
+                        "hintVi": "Mấy quả cam",
+                        "lemmaVi": "Mấy quả cam"
                     },
                     {
                         "en": "want to buy",
-                        "vi": "muốn mua"
+                        "vi": "muốn mua",
+                        "hintForm": "want to buy",
+                        "lemma": "want to buy",
+                        "hintVi": "muốn mua",
+                        "lemmaVi": "muốn mua"
                     }
                 ],
                 "alternatives": [
@@ -2982,11 +3418,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "emails",
-                        "vi": "các email / thư điện tử"
+                        "vi": "các email / thư điện tử",
+                        "hintForm": "emails",
+                        "lemma": "email",
+                        "hintVi": "các email / thư điện tử",
+                        "lemmaVi": "thư điện tử, email"
                     },
                     {
                         "en": "get / receive",
-                        "vi": "nhận được"
+                        "vi": "nhận được",
+                        "hintForm": "get / receive",
+                        "lemma": "get / receive",
+                        "hintVi": "nhận được",
+                        "lemmaVi": "nhận được"
                     }
                 ],
                 "alternatives": [
@@ -3039,11 +3483,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How many days a week",
-                        "vi": "Mấy ngày một tuần"
+                        "vi": "Mấy ngày một tuần",
+                        "hintForm": "How many days a week",
+                        "lemma": "how many days a week",
+                        "hintVi": "Mấy ngày một tuần",
+                        "lemmaVi": "Mấy ngày một tuần"
                     },
                     {
                         "en": "work",
-                        "vi": "làm việc"
+                        "vi": "làm việc",
+                        "hintForm": "work",
+                        "lemma": "work",
+                        "hintVi": "làm việc",
+                        "lemmaVi": "làm việc"
                     }
                 ],
                 "alternatives": [
@@ -3099,11 +3551,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How much water",
-                        "vi": "Bao nhiêu nước"
+                        "vi": "Bao nhiêu nước",
+                        "hintForm": "How much water",
+                        "lemma": "how much water",
+                        "hintVi": "Bao nhiêu nước",
+                        "lemmaVi": "Bao nhiêu nước"
                     },
                     {
                         "en": "drink",
-                        "vi": "uống"
+                        "vi": "uống",
+                        "hintForm": "drink",
+                        "lemma": "drink",
+                        "hintVi": "uống",
+                        "lemmaVi": "uống"
                     }
                 ],
                 "alternatives": [
@@ -3155,11 +3615,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How much sugar",
-                        "vi": "Bao nhiêu đường"
+                        "vi": "Bao nhiêu đường",
+                        "hintForm": "How much sugar",
+                        "lemma": "how much sugar",
+                        "hintVi": "Bao nhiêu đường",
+                        "lemmaVi": "Bao nhiêu đường"
                     },
                     {
                         "en": "in your coffee",
-                        "vi": "trong cà phê của bạn"
+                        "vi": "trong cà phê của bạn",
+                        "hintForm": "in your coffee",
+                        "lemma": "in your coffee",
+                        "hintVi": "trong cà phê của bạn",
+                        "lemmaVi": "trong cà phê của bạn"
                     }
                 ],
                 "alternatives": [
@@ -3211,11 +3679,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How much time",
-                        "vi": "Bao nhiêu thời gian"
+                        "vi": "Bao nhiêu thời gian",
+                        "hintForm": "How much time",
+                        "lemma": "how much time",
+                        "hintVi": "Bao nhiêu thời gian",
+                        "lemmaVi": "Bao nhiêu thời gian"
                     },
                     {
                         "en": "have left",
-                        "vi": "còn lại"
+                        "vi": "còn lại",
+                        "hintForm": "have left",
+                        "lemma": "have left",
+                        "hintVi": "còn lại",
+                        "lemmaVi": "còn lại"
                     }
                 ],
                 "alternatives": [
@@ -3267,15 +3743,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How much money",
-                        "vi": "Bao nhiêu tiền"
+                        "vi": "Bao nhiêu tiền",
+                        "hintForm": "How much money",
+                        "lemma": "how much money",
+                        "hintVi": "Bao nhiêu tiền",
+                        "lemmaVi": "Bao nhiêu tiền"
                     },
                     {
                         "en": "spend ... on food",
-                        "vi": "tiêu ... cho đồ ăn"
+                        "vi": "tiêu ... cho đồ ăn",
+                        "hintForm": "spend ... on food",
+                        "lemma": "spend ... on food",
+                        "hintVi": "tiêu ... cho đồ ăn",
+                        "lemmaVi": "tiêu ... cho đồ ăn"
                     },
                     {
                         "en": "every week",
-                        "vi": "mỗi tuần"
+                        "vi": "mỗi tuần",
+                        "hintForm": "every week",
+                        "lemma": "every week",
+                        "hintVi": "mỗi tuần",
+                        "lemmaVi": "mỗi tuần"
                     }
                 ],
                 "alternatives": [
@@ -3332,11 +3820,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How much is...",
-                        "vi": "... giá bao nhiêu?"
+                        "vi": "... giá bao nhiêu?",
+                        "hintForm": "How much is...",
+                        "lemma": "how much is",
+                        "hintVi": "... giá bao nhiêu?",
+                        "lemmaVi": "... giá bao nhiêu?"
                     },
                     {
                         "en": "this shirt",
-                        "vi": "chiếc áo sơ mi này"
+                        "vi": "chiếc áo sơ mi này",
+                        "hintForm": "this shirt",
+                        "lemma": "this shirt",
+                        "hintVi": "chiếc áo sơ mi này",
+                        "lemmaVi": "chiếc áo sơ mi này"
                     }
                 ],
                 "alternatives": [
@@ -3388,11 +3884,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "How much are...",
-                        "vi": "... giá bao nhiêu? (số nhiều)"
+                        "vi": "... giá bao nhiêu? (số nhiều)",
+                        "hintForm": "How much are...",
+                        "lemma": "how much are",
+                        "hintVi": "... giá bao nhiêu? (số nhiều)",
+                        "lemmaVi": "... giá bao nhiêu? (số nhiều)"
                     },
                     {
                         "en": "these shoes",
-                        "vi": "đôi giày này"
+                        "vi": "đôi giày này",
+                        "hintForm": "these shoes",
+                        "lemma": "these shoes",
+                        "hintVi": "đôi giày này",
+                        "lemmaVi": "đôi giày này"
                     }
                 ],
                 "alternatives": [
@@ -3474,11 +3978,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "always has",
-                        "vi": "lúc nào cũng có"
+                        "vi": "lúc nào cũng có",
+                        "hintForm": "always has",
+                        "lemma": "always has",
+                        "hintVi": "lúc nào cũng có",
+                        "lemmaVi": "lúc nào cũng có"
                     },
                     {
                         "en": "a lot of customers",
-                        "vi": "rất nhiều khách hàng"
+                        "vi": "rất nhiều khách hàng",
+                        "hintForm": "a lot of customers",
+                        "lemma": "a lot of customers",
+                        "hintVi": "rất nhiều khách hàng",
+                        "lemmaVi": "rất nhiều khách hàng"
                     }
                 ],
                 "alternatives": [
@@ -3535,11 +4047,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a lot of water",
-                        "vi": "rất nhiều nước"
+                        "vi": "rất nhiều nước",
+                        "hintForm": "a lot of water",
+                        "lemma": "a lot of water",
+                        "hintVi": "rất nhiều nước",
+                        "lemmaVi": "rất nhiều nước"
                     },
                     {
                         "en": "every day",
-                        "vi": "mỗi ngày"
+                        "vi": "mỗi ngày",
+                        "hintForm": "every day",
+                        "lemma": "every day",
+                        "hintVi": "mỗi ngày",
+                        "lemmaVi": "mỗi ngày"
                     }
                 ],
                 "alternatives": [
@@ -3591,11 +4111,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a lot of work",
-                        "vi": "rất nhiều công việc"
+                        "vi": "rất nhiều công việc",
+                        "hintForm": "a lot of work",
+                        "lemma": "a lot of work",
+                        "hintVi": "rất nhiều công việc",
+                        "lemmaVi": "rất nhiều công việc"
                     },
                     {
                         "en": "to do today",
-                        "vi": "phải làm hôm nay"
+                        "vi": "phải làm hôm nay",
+                        "hintForm": "to do today",
+                        "lemma": "to do today",
+                        "hintVi": "phải làm hôm nay",
+                        "lemmaVi": "phải làm hôm nay"
                     }
                 ],
                 "alternatives": [
@@ -3647,11 +4175,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a few",
-                        "vi": "một vài (đếm được)"
+                        "vi": "một vài (đếm được)",
+                        "hintForm": "a few",
+                        "lemma": "few",
+                        "hintVi": "một vài (đếm được)",
+                        "lemmaVi": "ít, một vài"
                     },
                     {
                         "en": "close friends",
-                        "vi": "bạn thân"
+                        "vi": "bạn thân",
+                        "hintForm": "close friends",
+                        "lemma": "close friends",
+                        "hintVi": "bạn thân",
+                        "lemmaVi": "bạn thân"
                     }
                 ],
                 "alternatives": [
@@ -3703,11 +4239,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a few",
-                        "vi": "một vài"
+                        "vi": "một vài",
+                        "hintForm": "a few",
+                        "lemma": "few",
+                        "hintVi": "một vài",
+                        "lemmaVi": "ít, một vài"
                     },
                     {
                         "en": "tomatoes",
-                        "vi": "những quả cà chua"
+                        "vi": "những quả cà chua",
+                        "hintForm": "tomatoes",
+                        "lemma": "tomato",
+                        "hintVi": "những quả cà chua",
+                        "lemmaVi": "cà chua"
                     }
                 ],
                 "alternatives": [
@@ -3758,11 +4302,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "wait for me",
-                        "vi": "đợi mình"
+                        "vi": "đợi mình",
+                        "hintForm": "wait for me",
+                        "lemma": "wait for me",
+                        "hintVi": "đợi mình",
+                        "lemmaVi": "đợi mình"
                     },
                     {
                         "en": "a few minutes",
-                        "vi": "một vài phút"
+                        "vi": "một vài phút",
+                        "hintForm": "a few minutes",
+                        "lemma": "a few minutes",
+                        "hintVi": "một vài phút",
+                        "lemmaVi": "một vài phút"
                     }
                 ],
                 "alternatives": [
@@ -3816,7 +4368,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a little sugar",
-                        "vi": "một chút đường"
+                        "vi": "một chút đường",
+                        "hintForm": "a little sugar",
+                        "lemma": "a little sugar",
+                        "hintVi": "một chút đường",
+                        "lemmaVi": "một chút đường"
                     }
                 ],
                 "alternatives": [
@@ -3872,11 +4428,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "speaks",
-                        "vi": "nói (chia với He)"
+                        "vi": "nói (chia với He)",
+                        "hintForm": "speaks",
+                        "lemma": "speak",
+                        "hintVi": "nói (chia với He)",
+                        "lemmaVi": "nói, trò chuyện"
                     },
                     {
                         "en": "a little English",
-                        "vi": "một chút tiếng Anh"
+                        "vi": "một chút tiếng Anh",
+                        "hintForm": "a little English",
+                        "lemma": "a little English",
+                        "hintVi": "một chút tiếng Anh",
+                        "lemmaVi": "một chút tiếng Anh"
                     }
                 ],
                 "alternatives": [
@@ -3931,15 +4495,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "still",
-                        "vi": "vẫn còn"
+                        "vi": "vẫn còn",
+                        "hintForm": "still",
+                        "lemma": "still",
+                        "hintVi": "vẫn còn",
+                        "lemmaVi": "vẫn còn"
                     },
                     {
                         "en": "a little rice",
-                        "vi": "một ít cơm"
+                        "vi": "một ít cơm",
+                        "hintForm": "a little rice",
+                        "lemma": "a little rice",
+                        "hintVi": "một ít cơm",
+                        "lemmaVi": "một ít cơm"
                     },
                     {
                         "en": "in the pot",
-                        "vi": "trong nồi"
+                        "vi": "trong nồi",
+                        "hintForm": "in the pot",
+                        "lemma": "in the pot",
+                        "hintVi": "trong nồi",
+                        "lemmaVi": "trong nồi"
                     }
                 ],
                 "alternatives": [
@@ -3995,11 +4571,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "There aren't many",
-                        "vi": "Không có nhiều (số nhiều)"
+                        "vi": "Không có nhiều (số nhiều)",
+                        "hintForm": "There aren't many",
+                        "lemma": "there aren't many",
+                        "hintVi": "Không có nhiều (số nhiều)",
+                        "lemmaVi": "Không có nhiều (số nhiều)"
                     },
                     {
                         "en": "people",
-                        "vi": "người"
+                        "vi": "người",
+                        "hintForm": "people",
+                        "lemma": "people",
+                        "hintVi": "người",
+                        "lemmaVi": "người"
                     }
                 ],
                 "alternatives": [
@@ -4052,11 +4636,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "don't have many",
-                        "vi": "không có nhiều"
+                        "vi": "không có nhiều",
+                        "hintForm": "don't have many",
+                        "lemma": "don't have many",
+                        "hintVi": "không có nhiều",
+                        "lemmaVi": "không có nhiều"
                     },
                     {
                         "en": "winter clothes",
-                        "vi": "quần áo mùa đông"
+                        "vi": "quần áo mùa đông",
+                        "hintForm": "winter clothes",
+                        "lemma": "winter clothes",
+                        "hintVi": "quần áo mùa đông",
+                        "lemmaVi": "quần áo mùa đông"
                     }
                 ],
                 "alternatives": [
@@ -4107,11 +4699,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "don't have much time",
-                        "vi": "không có nhiều thời gian"
+                        "vi": "không có nhiều thời gian",
+                        "hintForm": "don't have much time",
+                        "lemma": "don't have much time",
+                        "hintVi": "không có nhiều thời gian",
+                        "lemmaVi": "không có nhiều thời gian"
                     },
                     {
                         "en": "left",
-                        "vi": "còn lại"
+                        "vi": "còn lại",
+                        "hintForm": "left",
+                        "lemma": "left",
+                        "hintVi": "còn lại",
+                        "lemmaVi": "còn lại"
                     }
                 ],
                 "alternatives": [
@@ -4164,11 +4764,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "There isn't much milk",
-                        "vi": "Không có nhiều sữa"
+                        "vi": "Không có nhiều sữa",
+                        "hintForm": "There isn't much milk",
+                        "lemma": "there isn't much milk",
+                        "hintVi": "Không có nhiều sữa",
+                        "lemmaVi": "Không có nhiều sữa"
                     },
                     {
                         "en": "in the fridge",
-                        "vi": "trong tủ lạnh"
+                        "vi": "trong tủ lạnh",
+                        "hintForm": "in the fridge",
+                        "lemma": "in the fridge",
+                        "hintVi": "trong tủ lạnh",
+                        "lemmaVi": "trong tủ lạnh"
                     }
                 ],
                 "alternatives": [
@@ -4223,11 +4831,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "don't have any cash",
-                        "vi": "không có chút tiền mặt nào"
+                        "vi": "không có chút tiền mặt nào",
+                        "hintForm": "don't have any cash",
+                        "lemma": "don't have any cash",
+                        "hintVi": "không có chút tiền mặt nào",
+                        "lemmaVi": "không có chút tiền mặt nào"
                     },
                     {
                         "en": "on me",
-                        "vi": "mang theo bên người"
+                        "vi": "mang theo bên người",
+                        "hintForm": "on me",
+                        "lemma": "on me",
+                        "hintVi": "mang theo bên người",
+                        "lemmaVi": "mang theo bên người"
                     }
                 ],
                 "alternatives": [
@@ -4282,11 +4898,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "don't have any",
-                        "vi": "không có ... nào"
+                        "vi": "không có ... nào",
+                        "hintForm": "don't have any",
+                        "lemma": "don't have any",
+                        "hintVi": "không có ... nào",
+                        "lemmaVi": "không có ... nào"
                     },
                     {
                         "en": "meetings",
-                        "vi": "các cuộc họp"
+                        "vi": "các cuộc họp",
+                        "hintForm": "meetings",
+                        "lemma": "meeting",
+                        "hintVi": "các cuộc họp",
+                        "lemmaVi": "cuộc họp"
                     }
                 ],
                 "alternatives": [
@@ -4361,14 +4985,21 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "ipa": "/kæn aɪ hæv æn aɪst mɪlk ˈkɔːfi pliːz/",
                 "grammarHint": "Dùng 'Can I have + an iced milk coffee, please?' ('iced' bắt đầu bằng nguyên âm /aɪ/ nên dùng 'an').",
                 "hints": [
-                
                     {
                         "en": "an iced milk coffee",
-                        "vi": "một ly cà phê sữa đá"
+                        "vi": "một ly cà phê sữa đá",
+                        "hintForm": "an iced milk coffee",
+                        "lemma": "an iced milk coffee",
+                        "hintVi": "một ly cà phê sữa đá",
+                        "lemmaVi": "một ly cà phê sữa đá"
                     },
                     {
                         "en": "please",
-                        "vi": "làm ơn / nhé"
+                        "vi": "làm ơn / nhé",
+                        "hintForm": "please",
+                        "lemma": "please",
+                        "hintVi": "làm ơn / nhé",
+                        "lemmaVi": "làm ơn / nhé"
                     }
                 ],
                 "alternatives": [
@@ -4425,15 +5056,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "I'd like...",
-                        "vi": "Mình muốn gọi..."
+                        "vi": "Mình muốn gọi...",
+                        "hintForm": "I'd like...",
+                        "lemma": "I'd like",
+                        "hintVi": "Mình muốn gọi...",
+                        "lemmaVi": "Mình muốn gọi..."
                     },
                     {
                         "en": "a bowl of",
-                        "vi": "một bát"
+                        "vi": "một bát",
+                        "hintForm": "a bowl of",
+                        "lemma": "a bowl of",
+                        "hintVi": "một bát",
+                        "lemmaVi": "một bát"
                     },
                     {
                         "en": "beef pho",
-                        "vi": "phở bò"
+                        "vi": "phở bò",
+                        "hintForm": "beef pho",
+                        "lemma": "beef pho",
+                        "hintVi": "phở bò",
+                        "lemmaVi": "phở bò"
                     }
                 ],
                 "alternatives": [
@@ -4489,11 +5132,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "with less ice",
-                        "vi": "với ít đá hơn"
+                        "vi": "với ít đá hơn",
+                        "hintForm": "with less ice",
+                        "lemma": "with less ice",
+                        "hintVi": "với ít đá hơn",
+                        "lemmaVi": "với ít đá hơn"
                     },
                     {
                         "en": "please",
-                        "vi": "làm ơn / nhé"
+                        "vi": "làm ơn / nhé",
+                        "hintForm": "please",
+                        "lemma": "please",
+                        "hintVi": "làm ơn / nhé",
+                        "lemmaVi": "làm ơn / nhé"
                     }
                 ],
                 "alternatives": [
@@ -4550,11 +5201,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "I'd like it",
-                        "vi": "Mình muốn nó"
+                        "vi": "Mình muốn nó",
+                        "hintForm": "I'd like it",
+                        "lemma": "I'd like it",
+                        "hintVi": "Mình muốn nó",
+                        "lemmaVi": "Mình muốn nó"
                     },
                     {
                         "en": "to go",
-                        "vi": "mang về (Anh–Mỹ)"
+                        "vi": "mang về (Anh–Mỹ)",
+                        "hintForm": "to go",
+                        "lemma": "to go",
+                        "hintVi": "mang về (Anh–Mỹ)",
+                        "lemmaVi": "mang về (Anh–Mỹ)"
                     }
                 ],
                 "alternatives": [
@@ -4609,9 +5268,12 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a glass of water",
-                        "vi": "một ly nước"
+                        "vi": "một ly nước",
+                        "hintForm": "a glass of water",
+                        "lemma": "a glass of water",
+                        "hintVi": "một ly nước",
+                        "lemmaVi": "một ly nước"
                     }
-            
                 ],
                 "alternatives": [
                     {
@@ -4666,11 +5328,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "the bill / the check",
-                        "vi": "hóa đơn tính tiền"
+                        "vi": "hóa đơn tính tiền",
+                        "hintForm": "the bill / the check",
+                        "lemma": "the bill / the check",
+                        "hintVi": "hóa đơn tính tiền",
+                        "lemmaVi": "hóa đơn tính tiền"
                     },
                     {
                         "en": "Can I have...",
-                        "vi": "Cho mình xin..."
+                        "vi": "Cho mình xin...",
+                        "hintForm": "Can I have...",
+                        "lemma": "can I have",
+                        "hintVi": "Cho mình xin...",
+                        "lemmaVi": "Cho mình xin..."
                     }
                 ],
                 "alternatives": [
@@ -4726,11 +5396,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "No, thank you.",
-                        "vi": "Không, cảm ơn bạn."
+                        "vi": "Không, cảm ơn bạn.",
+                        "hintForm": "No, thank you.",
+                        "lemma": "no, thank you",
+                        "hintVi": "Không, cảm ơn bạn.",
+                        "lemmaVi": "Không, cảm ơn bạn."
                     },
                     {
                         "en": "just looking",
-                        "vi": "chỉ đang xem thôi"
+                        "vi": "chỉ đang xem thôi",
+                        "hintForm": "just looking",
+                        "lemma": "just looking",
+                        "hintVi": "chỉ đang xem thôi",
+                        "lemmaVi": "chỉ đang xem thôi"
                     }
                 ],
                 "alternatives": [
@@ -4786,15 +5464,27 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "I'd like to buy",
-                        "vi": "Mình muốn mua"
+                        "vi": "Mình muốn mua",
+                        "hintForm": "I'd like to buy",
+                        "lemma": "I'd like to buy",
+                        "hintVi": "Mình muốn mua",
+                        "lemmaVi": "Mình muốn mua"
                     },
                     {
                         "en": "a souvenir",
-                        "vi": "một món quà lưu niệm"
+                        "vi": "một món quà lưu niệm",
+                        "hintForm": "a souvenir",
+                        "lemma": "a souvenir",
+                        "hintVi": "một món quà lưu niệm",
+                        "lemmaVi": "một món quà lưu niệm"
                     },
                     {
                         "en": "for my family",
-                        "vi": "cho gia đình mình"
+                        "vi": "cho gia đình mình",
+                        "hintForm": "for my family",
+                        "lemma": "for my family",
+                        "hintVi": "cho gia đình mình",
+                        "lemmaVi": "cho gia đình mình"
                     }
                 ],
                 "alternatives": [
@@ -4850,11 +5540,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "try ... on",
-                        "vi": "mặc thử"
+                        "vi": "mặc thử",
+                        "hintForm": "try ... on",
+                        "lemma": "try ... on",
+                        "hintVi": "mặc thử",
+                        "lemmaVi": "mặc thử"
                     },
                     {
                         "en": "this jacket",
-                        "vi": "chiếc áo khoác này"
+                        "vi": "chiếc áo khoác này",
+                        "hintForm": "this jacket",
+                        "lemma": "this jacket",
+                        "hintVi": "chiếc áo khoác này",
+                        "lemmaVi": "chiếc áo khoác này"
                     }
                 ],
                 "alternatives": [
@@ -4910,11 +5608,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Excuse me",
-                        "vi": "Xin lỗi (để hỏi)"
+                        "vi": "Xin lỗi (để hỏi)",
+                        "hintForm": "Excuse me",
+                        "lemma": "excuse me",
+                        "hintVi": "Xin lỗi (để hỏi)",
+                        "lemmaVi": "Xin lỗi (để hỏi)"
                     },
                     {
                         "en": "the fitting room",
-                        "vi": "phòng thử đồ"
+                        "vi": "phòng thử đồ",
+                        "hintForm": "the fitting room",
+                        "lemma": "the fitting room",
+                        "hintVi": "phòng thử đồ",
+                        "lemmaVi": "phòng thử đồ"
                     }
                 ],
                 "alternatives": [
@@ -4970,11 +5676,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Do you have this...",
-                        "vi": "Bạn có chiếc này..."
+                        "vi": "Bạn có chiếc này...",
+                        "hintForm": "Do you have this...",
+                        "lemma": "do you have this",
+                        "hintVi": "Bạn có chiếc này...",
+                        "lemmaVi": "Bạn có chiếc này..."
                     },
                     {
                         "en": "in a medium",
-                        "vi": "cỡ vừa (size M)"
+                        "vi": "cỡ vừa (size M)",
+                        "hintForm": "in a medium",
+                        "lemma": "in a medium",
+                        "hintVi": "cỡ vừa (size M)",
+                        "lemmaVi": "cỡ vừa (size M)"
                     }
                 ],
                 "alternatives": [
@@ -5031,11 +5745,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "these shoes",
-                        "vi": "đôi giày này"
+                        "vi": "đôi giày này",
+                        "hintForm": "these shoes",
+                        "lemma": "these shoes",
+                        "hintVi": "đôi giày này",
+                        "lemmaVi": "đôi giày này"
                     },
                     {
                         "en": "in black",
-                        "vi": "màu đen"
+                        "vi": "màu đen",
+                        "hintForm": "in black",
+                        "lemma": "in black",
+                        "hintVi": "màu đen",
+                        "lemmaVi": "màu đen"
                     }
                 ],
                 "alternatives": [
@@ -5089,11 +5811,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "I'll take...",
-                        "vi": "Mình sẽ lấy..."
+                        "vi": "Mình sẽ lấy...",
+                        "hintForm": "I'll take...",
+                        "lemma": "I'll take",
+                        "hintVi": "Mình sẽ lấy...",
+                        "lemmaVi": "Mình sẽ lấy..."
                     },
                     {
                         "en": "this one",
-                        "vi": "cái này"
+                        "vi": "cái này",
+                        "hintForm": "this one",
+                        "lemma": "this one",
+                        "hintVi": "cái này",
+                        "lemmaVi": "cái này"
                     }
                 ],
                 "alternatives": [
@@ -5148,11 +5878,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Can I pay...",
-                        "vi": "Mình có thể thanh toán..."
+                        "vi": "Mình có thể thanh toán...",
+                        "hintForm": "Can I pay...",
+                        "lemma": "can I pay",
+                        "hintVi": "Mình có thể thanh toán...",
+                        "lemmaVi": "Mình có thể thanh toán..."
                     },
                     {
                         "en": "by card",
-                        "vi": "bằng thẻ"
+                        "vi": "bằng thẻ",
+                        "hintForm": "by card",
+                        "lemma": "by card",
+                        "hintVi": "bằng thẻ",
+                        "lemmaVi": "bằng thẻ"
                     }
                 ],
                 "alternatives": [
@@ -5207,11 +5945,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "a bag",
-                        "vi": "một cái túi"
+                        "vi": "một cái túi",
+                        "hintForm": "a bag",
+                        "lemma": "bag",
+                        "hintVi": "một cái túi",
+                        "lemmaVi": "cái túi, bao, bị"
                     },
                     {
                         "en": "a receipt",
-                        "vi": "một tờ hóa đơn / biên lai"
+                        "vi": "một tờ hóa đơn / biên lai",
+                        "hintForm": "a receipt",
+                        "lemma": "receipt",
+                        "hintVi": "một tờ hóa đơn / biên lai",
+                        "lemmaVi": "biên lai, hóa đơn"
                     }
                 ],
                 "alternatives": [

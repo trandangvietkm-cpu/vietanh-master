@@ -48,8 +48,22 @@
                         ipa: "/hæv juː ˈevər ˈtrævld əˈbrɔːd baɪ jʊrˈself/",
                         grammarHint: "Đảo 'Have' lên đầu câu: 'Have you ever traveled abroad' (không dùng 'to' trước 'abroad') + 'by yourself?'.",
                         hints: [
-                            { en: "traveled abroad", vi: "đi du lịch nước ngoài" },
-                            { en: "by yourself", vi: "một mình, tự mình" }
+                            {
+                                "en": "traveled abroad",
+                                "vi": "đi du lịch nước ngoài",
+                                "hintForm": "traveled abroad",
+                                "lemma": "traveled abroad",
+                                "hintVi": "đi du lịch nước ngoài",
+                                "lemmaVi": "đi du lịch nước ngoài"
+                            },
+                            {
+                                "en": "by yourself",
+                                "vi": "một mình, tự mình",
+                                "hintForm": "by yourself",
+                                "lemma": "by yourself",
+                                "hintVi": "một mình, tự mình",
+                                "lemmaVi": "một mình, tự mình"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you ever traveled abroad alone?" }
@@ -82,8 +96,22 @@
                         ipa: "/hæv juː ˈevər traɪd ˈspaɪsi taɪ fuːd/",
                         grammarHint: "Động từ 'try' đổi '-y' thành '-ied' ('tried') + cụm danh từ 'spicy Thai food?'.",
                         hints: [
-                            { en: "tried", vi: "đã thử" },
-                            { en: "spicy Thai food", vi: "món ăn Thái cay" }
+                            {
+                                "en": "tried",
+                                "vi": "đã thử",
+                                "hintForm": "tried",
+                                "lemma": "try",
+                                "hintVi": "đã thử",
+                                "lemmaVi": "thử, cố gắng"
+                            },
+                            {
+                                "en": "spicy Thai food",
+                                "vi": "món ăn Thái cay",
+                                "hintForm": "spicy Thai food",
+                                "lemma": "spicy Thai food",
+                                "hintVi": "món ăn Thái cay",
+                                "lemmaVi": "món ăn Thái cay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you ever eaten spicy Thai food?" }
@@ -116,8 +144,22 @@
                         ipa: "/hæv juː ˈevər bɪn tə dɑː lɑːt ɪn ˈwɪntər/",
                         grammarHint: "Hỏi đã từng đi tới đâu dùng 'Have you ever been to' (KHÔNG dùng 'gone to') + 'Da Lat in winter?'.",
                         hints: [
-                            { en: "been to", vi: "đã từng đến" },
-                            { en: "winter", vi: "mùa đông" }
+                            {
+                                "en": "been to",
+                                "vi": "đã từng đến",
+                                "hintForm": "been to",
+                                "lemma": "been to",
+                                "hintVi": "đã từng đến",
+                                "lemmaVi": "đã từng đến"
+                            },
+                            {
+                                "en": "winter",
+                                "vi": "mùa đông",
+                                "hintForm": "winter",
+                                "lemma": "winter",
+                                "hintVi": "mùa đông",
+                                "lemmaVi": "mùa đông"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you ever visited Da Lat in winter?" }
@@ -150,8 +192,22 @@
                         ipa: "/hæv juː ˈevər wɜːrkt fər ən ˌɪntərˈnæʃnəl ˈkʌmpəni/",
                         grammarHint: "Dùng 'worked for' (làm việc cho tổ chức nào) + mạo từ 'an' trước 'international company'.",
                         hints: [
-                            { en: "worked for", vi: "làm việc cho" },
-                            { en: "international company", vi: "công ty quốc tế" }
+                            {
+                                "en": "worked for",
+                                "vi": "làm việc cho",
+                                "hintForm": "worked for",
+                                "lemma": "worked for",
+                                "hintVi": "làm việc cho",
+                                "lemmaVi": "làm việc cho"
+                            },
+                            {
+                                "en": "international company",
+                                "vi": "công ty quốc tế",
+                                "hintForm": "international company",
+                                "lemma": "international company",
+                                "hintVi": "công ty quốc tế",
+                                "lemmaVi": "công ty quốc tế"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you ever worked at an international company?" }
@@ -184,9 +240,30 @@
                         ipa: "/hæv juː ˈevər led ə smɔːl tiːm æt wɜːrk/",
                         grammarHint: "Phân từ 2 (V3) của 'lead' là 'led' (KHÔNG viết 'leaded') + 'a small team at work?'.",
                         hints: [
-                            { en: "led", vi: "đã dẫn dắt" },
-                            { en: "small team", vi: "một nhóm nhỏ" },
-                            { en: "at work", vi: "trong công việc, ở chỗ làm" }
+                            {
+                                "en": "led",
+                                "vi": "đã dẫn dắt",
+                                "hintForm": "led",
+                                "lemma": "lead",
+                                "hintVi": "đã dẫn dắt",
+                                "lemmaVi": "dẫn dắt, lãnh đạo"
+                            },
+                            {
+                                "en": "small team",
+                                "vi": "một nhóm nhỏ",
+                                "hintForm": "small team",
+                                "lemma": "small team",
+                                "hintVi": "một nhóm nhỏ",
+                                "lemmaVi": "một nhóm nhỏ"
+                            },
+                            {
+                                "en": "at work",
+                                "vi": "trong công việc, ở chỗ làm",
+                                "hintForm": "at work",
+                                "lemma": "at work",
+                                "hintVi": "trong công việc, ở chỗ làm",
+                                "lemmaVi": "trong công việc, ở chỗ làm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you ever managed a small team at work?" }
@@ -219,8 +296,22 @@
                         ipa: "/hæz ʃiː ˈevər rʌn ə fʊl ˈmærəθɒn bɪˈfɔːr/",
                         grammarHint: "Chủ ngữ 'she' dùng 'Has' ('Has she ever') và phân từ 2 (V3) của 'run' quay về 'run' (KHÔNG dùng 'ran').",
                         hints: [
-                            { en: "run", vi: "chạy" },
-                            { en: "full marathon", vi: "giải chạy marathon trọn vẹn" }
+                            {
+                                "en": "run",
+                                "vi": "chạy",
+                                "hintForm": "run",
+                                "lemma": "run",
+                                "hintVi": "chạy",
+                                "lemmaVi": "chạy"
+                            },
+                            {
+                                "en": "full marathon",
+                                "vi": "giải chạy marathon trọn vẹn",
+                                "hintForm": "full marathon",
+                                "lemma": "full marathon",
+                                "hintVi": "giải chạy marathon trọn vẹn",
+                                "lemmaVi": "giải chạy marathon trọn vẹn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Has she ever completed a full marathon before?" }
@@ -253,9 +344,30 @@
                         ipa: "/aɪv met ðæt ˈfeɪməs ˈæktər twaɪs æt ði ˈerpɔːrt/",
                         grammarHint: "Dùng 'I've met' (V3 của 'meet') + 'twice' (hai lần — gọn hơn 'two times') + 'at the airport'.",
                         hints: [
-                            { en: "famous actor", vi: "diễn viên nổi tiếng" },
-                            { en: "twice", vi: "hai lần" },
-                            { en: "airport", vi: "sân bay" }
+                            {
+                                "en": "famous actor",
+                                "vi": "diễn viên nổi tiếng",
+                                "hintForm": "famous actor",
+                                "lemma": "famous actor",
+                                "hintVi": "diễn viên nổi tiếng",
+                                "lemmaVi": "diễn viên nổi tiếng"
+                            },
+                            {
+                                "en": "twice",
+                                "vi": "hai lần",
+                                "hintForm": "twice",
+                                "lemma": "twice",
+                                "hintVi": "hai lần",
+                                "lemmaVi": "hai lần"
+                            },
+                            {
+                                "en": "airport",
+                                "vi": "sân bay",
+                                "hintForm": "airport",
+                                "lemma": "airport",
+                                "hintVi": "sân bay",
+                                "lemmaVi": "sân bay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've met that famous actor two times at the airport." }
@@ -288,8 +400,22 @@
                         ipa: "/wiːv bɪn tə hɑː lɒŋ beɪ θriː taɪmz/",
                         grammarHint: "Dùng 'We've been to' (KHÔNG dùng 'gone to') + 'Ha Long Bay' + 'three times' (số nhiều 'times').",
                         hints: [
-                            { en: "been to", vi: "đã từng đến" },
-                            { en: "three times", vi: "ba lần" }
+                            {
+                                "en": "been to",
+                                "vi": "đã từng đến",
+                                "hintForm": "been to",
+                                "lemma": "been to",
+                                "hintVi": "đã từng đến",
+                                "lemmaVi": "đã từng đến"
+                            },
+                            {
+                                "en": "three times",
+                                "vi": "ba lần",
+                                "hintForm": "three times",
+                                "lemma": "three times",
+                                "hintVi": "ba lần",
+                                "lemmaVi": "ba lần"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We've visited Ha Long Bay three times." }
@@ -322,9 +448,30 @@
                         ipa: "/hiːz ˈmænɪdʒd ˈsevrəl lɑːrdʒ ˈprɒdʒekts fər ˌoʊvərˈsiːz ˈklaɪənts/",
                         grammarHint: "Ở đây 'He's' là viết tắt của 'He has' (vì theo sau là V3/ed 'managed') + 'several large projects for overseas clients'.",
                         hints: [
-                            { en: "managed", vi: "đã quản lý" },
-                            { en: "large projects", vi: "các dự án lớn" },
-                            { en: "overseas clients", vi: "khách hàng nước ngoài" }
+                            {
+                                "en": "managed",
+                                "vi": "đã quản lý",
+                                "hintForm": "managed",
+                                "lemma": "manage",
+                                "hintVi": "đã quản lý",
+                                "lemmaVi": "quản lý, xoay sở"
+                            },
+                            {
+                                "en": "large projects",
+                                "vi": "các dự án lớn",
+                                "hintForm": "large projects",
+                                "lemma": "large projects",
+                                "hintVi": "các dự án lớn",
+                                "lemmaVi": "các dự án lớn"
+                            },
+                            {
+                                "en": "overseas clients",
+                                "vi": "khách hàng nước ngoài",
+                                "hintForm": "overseas clients",
+                                "lemma": "overseas clients",
+                                "hintVi": "khách hàng nước ngoài",
+                                "lemmaVi": "khách hàng nước ngoài"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He's managed several big projects for international clients." }
@@ -357,8 +504,22 @@
                         ipa: "/aɪv ˈɡɪvn ˌprezənˈteɪʃnz ɪn ˈɪŋɡlɪʃ tuː ˈoʊvər ˈfɪfti ˈpiːpl/",
                         grammarHint: "Thuyết trình dùng cụm chuẩn 'give presentations' (V3: 'given presentations') + 'in English' + 'to over fifty people'.",
                         hints: [
-                            { en: "given presentations", vi: "đã thuyết trình" },
-                            { en: "over fifty people", vi: "hơn năm mươi người" }
+                            {
+                                "en": "given presentations",
+                                "vi": "đã thuyết trình",
+                                "hintForm": "given presentations",
+                                "lemma": "given presentations",
+                                "hintVi": "đã thuyết trình",
+                                "lemmaVi": "đã thuyết trình"
+                            },
+                            {
+                                "en": "over fifty people",
+                                "vi": "hơn năm mươi người",
+                                "hintForm": "over fifty people",
+                                "lemma": "over fifty people",
+                                "hintVi": "hơn năm mươi người",
+                                "lemmaVi": "hơn năm mươi người"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've given presentations in English to more than fifty people." }
@@ -391,9 +552,30 @@
                         ipa: "/aɪv ˈnevər siːn riːl snoʊ ɪn maɪ laɪf/",
                         grammarHint: "Dùng 'I've never seen' (KHÔNG thêm 'not' cùng 'never', V3 của 'see' là 'seen') + 'real snow in my life'.",
                         hints: [
-                            { en: "seen", vi: "đã nhìn thấy" },
-                            { en: "real snow", vi: "tuyết thật" },
-                            { en: "in my life", vi: "trong đời mình" }
+                            {
+                                "en": "seen",
+                                "vi": "đã nhìn thấy",
+                                "hintForm": "seen",
+                                "lemma": "see",
+                                "hintVi": "đã nhìn thấy",
+                                "lemmaVi": "nhìn thấy, hiểu"
+                            },
+                            {
+                                "en": "real snow",
+                                "vi": "tuyết thật",
+                                "hintForm": "real snow",
+                                "lemma": "real snow",
+                                "hintVi": "tuyết thật",
+                                "lemmaVi": "tuyết thật"
+                            },
+                            {
+                                "en": "in my life",
+                                "vi": "trong đời mình",
+                                "hintForm": "in my life",
+                                "lemma": "in my life",
+                                "hintVi": "trong đời mình",
+                                "lemmaVi": "trong đời mình"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've never seen real snow before." }
@@ -426,9 +608,30 @@
                         ipa: "/ʃiːz ˈnevər traɪd rɔː ˈsiːfuːd æt ə ˈrestrɒnt bɪˈfɔːr/",
                         grammarHint: "Dùng 'She's never tried' ('She has never tried') + 'raw seafood' (hải sản sống) + 'at a restaurant before'.",
                         hints: [
-                            { en: "tried", vi: "đã thử" },
-                            { en: "raw seafood", vi: "hải sản sống" },
-                            { en: "restaurant", vi: "nhà hàng" }
+                            {
+                                "en": "tried",
+                                "vi": "đã thử",
+                                "hintForm": "tried",
+                                "lemma": "try",
+                                "hintVi": "đã thử",
+                                "lemmaVi": "thử, cố gắng"
+                            },
+                            {
+                                "en": "raw seafood",
+                                "vi": "hải sản sống",
+                                "hintForm": "raw seafood",
+                                "lemma": "raw seafood",
+                                "hintVi": "hải sản sống",
+                                "lemmaVi": "hải sản sống"
+                            },
+                            {
+                                "en": "restaurant",
+                                "vi": "nhà hàng",
+                                "hintForm": "restaurant",
+                                "lemma": "restaurant",
+                                "hintVi": "nhà hàng",
+                                "lemmaVi": "nhà hàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She's never eaten raw seafood at a restaurant before." }
@@ -461,9 +664,30 @@
                         ipa: "/wiːv ˈnevər bɪn tə ˈjʊrəp bʌt wiːd lʌv tə ɡoʊ/",
                         grammarHint: "Dùng 'We've never been to Europe' (không có 'the' trước 'Europe') + ', but we'd love to go'.",
                         hints: [
-                            { en: "been to", vi: "đã từng đến" },
-                            { en: "Europe", vi: "châu Âu" },
-                            { en: "love to go", vi: "rất muốn đi" }
+                            {
+                                "en": "been to",
+                                "vi": "đã từng đến",
+                                "hintForm": "been to",
+                                "lemma": "been to",
+                                "hintVi": "đã từng đến",
+                                "lemmaVi": "đã từng đến"
+                            },
+                            {
+                                "en": "Europe",
+                                "vi": "châu Âu",
+                                "hintForm": "Europe",
+                                "lemma": "europe",
+                                "hintVi": "châu Âu",
+                                "lemmaVi": "châu Âu"
+                            },
+                            {
+                                "en": "love to go",
+                                "vi": "rất muốn đi",
+                                "hintForm": "love to go",
+                                "lemma": "love to go",
+                                "hintVi": "rất muốn đi",
+                                "lemmaVi": "rất muốn đi"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We've never visited Europe, but we'd love to go." }
@@ -496,9 +720,30 @@
                         ipa: "/ðeɪv ˈnevər juːzd ðɪs dɪˈzaɪn ˈsɒftwer æt wɜːrk bɪˈfɔːr/",
                         grammarHint: "Dùng 'They've never used' + 'this design software' ('software' không đếm được nên không thêm '-s') + 'at work before'.",
                         hints: [
-                            { en: "used", vi: "đã sử dụng" },
-                            { en: "design software", vi: "phần mềm thiết kế" },
-                            { en: "at work", vi: "ở chỗ làm" }
+                            {
+                                "en": "used",
+                                "vi": "đã sử dụng",
+                                "hintForm": "used",
+                                "lemma": "used",
+                                "hintVi": "đã sử dụng",
+                                "lemmaVi": "đã sử dụng"
+                            },
+                            {
+                                "en": "design software",
+                                "vi": "phần mềm thiết kế",
+                                "hintForm": "design software",
+                                "lemma": "design software",
+                                "hintVi": "phần mềm thiết kế",
+                                "lemmaVi": "phần mềm thiết kế"
+                            },
+                            {
+                                "en": "at work",
+                                "vi": "ở chỗ làm",
+                                "hintForm": "at work",
+                                "lemma": "at work",
+                                "hintVi": "ở chỗ làm",
+                                "lemmaVi": "ở chỗ làm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They haven't used this design software at work before." }
@@ -531,9 +776,30 @@
                         ipa: "/ðɪs ɪz ðə moʊst ɪnˈspaɪərɪŋ bʊk aɪv ˈevər red/",
                         grammarHint: "Kết hợp so sánh nhất 'the most inspiring book' với Hiện tại hoàn thành 'I've ever read' (chú ý 'read' V3 đọc là /red/).",
                         hints: [
-                            { en: "most inspiring", vi: "truyền cảm hứng nhất" },
-                            { en: "book", vi: "cuốn sách" },
-                            { en: "read", vi: "đã đọc" }
+                            {
+                                "en": "most inspiring",
+                                "vi": "truyền cảm hứng nhất",
+                                "hintForm": "most inspiring",
+                                "lemma": "most inspiring",
+                                "hintVi": "truyền cảm hứng nhất",
+                                "lemmaVi": "truyền cảm hứng nhất"
+                            },
+                            {
+                                "en": "book",
+                                "vi": "cuốn sách",
+                                "hintForm": "book",
+                                "lemma": "book",
+                                "hintVi": "cuốn sách",
+                                "lemmaVi": "cuốn sách"
+                            },
+                            {
+                                "en": "read",
+                                "vi": "đã đọc",
+                                "hintForm": "read",
+                                "lemma": "read",
+                                "hintVi": "đã đọc",
+                                "lemmaVi": "đã đọc"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "This is the most inspiring book that I've ever read." }
@@ -590,8 +856,22 @@
                         ipa: "/aɪv dʒʌst meɪd ə pɒt əv freʃ tiː/",
                         grammarHint: "Đặt 'just' giữa 'I've' và V3 'made' + cụm định lượng 'a pot of fresh tea'.",
                         hints: [
-                            { en: "pot", vi: "ấm, bình" },
-                            { en: "fresh tea", vi: "trà tươi, trà mới pha" }
+                            {
+                                "en": "pot",
+                                "vi": "ấm, bình",
+                                "hintForm": "pot",
+                                "lemma": "pot",
+                                "hintVi": "ấm, bình",
+                                "lemmaVi": "ấm, bình"
+                            },
+                            {
+                                "en": "fresh tea",
+                                "vi": "trà tươi, trà mới pha",
+                                "hintForm": "fresh tea",
+                                "lemma": "fresh tea",
+                                "hintVi": "trà tươi, trà mới pha",
+                                "lemmaVi": "trà tươi, trà mới pha"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've just brewed a pot of fresh tea." }
@@ -624,9 +904,30 @@
                         ipa: "/ˈaʊər flaɪt hæz dʒʌst ˈlændɪd æt ði ˈerpɔːrt/",
                         grammarHint: "Chủ ngữ số ít 'Our flight' dùng 'has just landed' + giới từ 'at' trước địa điểm cụ thể ('at the airport').",
                         hints: [
-                            { en: "flight", vi: "chuyến bay" },
-                            { en: "landed", vi: "đã hạ cánh" },
-                            { en: "airport", vi: "sân bay" }
+                            {
+                                "en": "flight",
+                                "vi": "chuyến bay",
+                                "hintForm": "flight",
+                                "lemma": "flight",
+                                "hintVi": "chuyến bay",
+                                "lemmaVi": "chuyến bay"
+                            },
+                            {
+                                "en": "landed",
+                                "vi": "đã hạ cánh",
+                                "hintForm": "landed",
+                                "lemma": "land",
+                                "hintVi": "đã hạ cánh",
+                                "lemmaVi": "đất đai, hạ cánh"
+                            },
+                            {
+                                "en": "airport",
+                                "vi": "sân bay",
+                                "hintForm": "airport",
+                                "lemma": "airport",
+                                "hintVi": "sân bay",
+                                "lemmaVi": "sân bay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Our plane has just landed at the airport." }
@@ -659,8 +960,22 @@
                         ipa: "/ʃiːz dʒʌst sent ði ˌʌpˈdeɪtɪd prəˈpoʊzl tə ðə ˈklaɪənt/",
                         grammarHint: "'She's' ở đây là 'She has' + 'just sent' (V3 của 'send') + 'the updated proposal to the client'.",
                         hints: [
-                            { en: "updated proposal", vi: "bản đề xuất đã cập nhật" },
-                            { en: "client", vi: "khách hàng" }
+                            {
+                                "en": "updated proposal",
+                                "vi": "bản đề xuất đã cập nhật",
+                                "hintForm": "updated proposal",
+                                "lemma": "updated proposal",
+                                "hintVi": "bản đề xuất đã cập nhật",
+                                "lemmaVi": "bản đề xuất đã cập nhật"
+                            },
+                            {
+                                "en": "client",
+                                "vi": "khách hàng",
+                                "hintForm": "client",
+                                "lemma": "client",
+                                "hintVi": "khách hàng",
+                                "lemmaVi": "khách hàng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She's just emailed the updated proposal to the client." }
@@ -693,8 +1008,22 @@
                         ipa: "/ðeɪv dʒʌst ˈoʊpənd ə ˈkoʊzi ˈbeɪkəri əˈraʊnd ðə ˈkɔːrnər/",
                         grammarHint: "Dùng 'They've just opened' + 'a cozy bakery' + cụm cố định 'around the corner' (ngay góc phố/ngay gần đây).",
                         hints: [
-                            { en: "cozy bakery", vi: "tiệm bánh ấm cúng" },
-                            { en: "around the corner", vi: "ngay góc phố, ngay gần đây" }
+                            {
+                                "en": "cozy bakery",
+                                "vi": "tiệm bánh ấm cúng",
+                                "hintForm": "cozy bakery",
+                                "lemma": "cozy bakery",
+                                "hintVi": "tiệm bánh ấm cúng",
+                                "lemmaVi": "tiệm bánh ấm cúng"
+                            },
+                            {
+                                "en": "around the corner",
+                                "vi": "ngay góc phố, ngay gần đây",
+                                "hintForm": "around the corner",
+                                "lemma": "around the corner",
+                                "hintVi": "ngay góc phố, ngay gần đây",
+                                "lemmaVi": "ngay góc phố, ngay gần đây"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They've just opened a cozy bakery just around the corner." }
@@ -727,8 +1056,22 @@
                         ipa: "/aɪv dʒʌst ˈfɪnɪʃt ən ˈɒnlaɪn kɔːrs ɪn ˈdeɪtə əˈnæləsɪs/",
                         grammarHint: "Dùng 'I've just finished' + 'an online course' (dùng 'an' trước 'online') + 'in data analysis'.",
                         hints: [
-                            { en: "online course", vi: "khóa học trực tuyến" },
-                            { en: "data analysis", vi: "phân tích dữ liệu" }
+                            {
+                                "en": "online course",
+                                "vi": "khóa học trực tuyến",
+                                "hintForm": "online course",
+                                "lemma": "online course",
+                                "hintVi": "khóa học trực tuyến",
+                                "lemmaVi": "khóa học trực tuyến"
+                            },
+                            {
+                                "en": "data analysis",
+                                "vi": "phân tích dữ liệu",
+                                "hintForm": "data analysis",
+                                "lemma": "data analysis",
+                                "hintVi": "phân tích dữ liệu",
+                                "lemmaVi": "phân tích dữ liệu"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've just completed an online course in data analysis." }
@@ -761,9 +1104,30 @@
                         ipa: "/aɪv ɔːlˈredi bʊkt ðə ˈmuːvi ˈtɪkɪts fər təˈnaɪt/",
                         grammarHint: "Đặt 'already' giữa 'I've' và 'booked' + 'the movie tickets for tonight'.",
                         hints: [
-                            { en: "booked", vi: "đã đặt trước" },
-                            { en: "movie tickets", vi: "vé xem phim" },
-                            { en: "tonight", vi: "tối nay" }
+                            {
+                                "en": "booked",
+                                "vi": "đã đặt trước",
+                                "hintForm": "booked",
+                                "lemma": "book",
+                                "hintVi": "đã đặt trước",
+                                "lemmaVi": "sách, đặt chỗ"
+                            },
+                            {
+                                "en": "movie tickets",
+                                "vi": "vé xem phim",
+                                "hintForm": "movie tickets",
+                                "lemma": "movie tickets",
+                                "hintVi": "vé xem phim",
+                                "lemmaVi": "vé xem phim"
+                            },
+                            {
+                                "en": "tonight",
+                                "vi": "tối nay",
+                                "hintForm": "tonight",
+                                "lemma": "tonight",
+                                "hintVi": "tối nay",
+                                "lemmaVi": "tối nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've already bought the movie tickets for tonight." }
@@ -796,9 +1160,30 @@
                         ipa: "/wiːv ɔːlˈredi prɪˈperd ðə ˌprezənˈteɪʃn fər təˈmɒroʊz ˈmiːtɪŋ/",
                         grammarHint: "Dùng 'We've already prepared' + 'the presentation' + sở hữu cách thời gian 'for tomorrow's meeting'.",
                         hints: [
-                            { en: "prepared", vi: "đã chuẩn bị" },
-                            { en: "presentation", vi: "bài thuyết trình" },
-                            { en: "tomorrow's meeting", vi: "cuộc họp ngày mai" }
+                            {
+                                "en": "prepared",
+                                "vi": "đã chuẩn bị",
+                                "hintForm": "prepared",
+                                "lemma": "prepare",
+                                "hintVi": "đã chuẩn bị",
+                                "lemmaVi": "chuẩn bị"
+                            },
+                            {
+                                "en": "presentation",
+                                "vi": "bài thuyết trình",
+                                "hintForm": "presentation",
+                                "lemma": "presentation",
+                                "hintVi": "bài thuyết trình",
+                                "lemmaVi": "bài thuyết trình"
+                            },
+                            {
+                                "en": "tomorrow's meeting",
+                                "vi": "cuộc họp ngày mai",
+                                "hintForm": "tomorrow's meeting",
+                                "lemma": "tomorrow's meeting",
+                                "hintVi": "cuộc họp ngày mai",
+                                "lemmaVi": "cuộc họp ngày mai"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We've already finished preparing the presentation for tomorrow's meeting." }
@@ -831,8 +1216,22 @@
                         ipa: "/θæŋks bʌt aɪv ɔːlˈredi hæd lʌntʃ wɪð maɪ ˈkoʊwɜːrkərz/",
                         grammarHint: "Dùng 'I've already had lunch' (không có 'the' trước 'lunch') + 'with my coworkers'.",
                         hints: [
-                            { en: "had lunch", vi: "đã ăn trưa" },
-                            { en: "coworkers", vi: "các đồng nghiệp" }
+                            {
+                                "en": "had lunch",
+                                "vi": "đã ăn trưa",
+                                "hintForm": "had lunch",
+                                "lemma": "had lunch",
+                                "hintVi": "đã ăn trưa",
+                                "lemmaVi": "đã ăn trưa"
+                            },
+                            {
+                                "en": "coworkers",
+                                "vi": "các đồng nghiệp",
+                                "hintForm": "coworkers",
+                                "lemma": "coworkers",
+                                "hintVi": "các đồng nghiệp",
+                                "lemmaVi": "các đồng nghiệp"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Thanks, but I've already eaten lunch with my coworkers." }
@@ -865,9 +1264,30 @@
                         ipa: "/hiːz ɔːlˈredi tʃekt ˈɪntuː ðə hoʊˈtel ənd ʌnˈpækt hɪz bæɡz/",
                         grammarHint: "Dùng cụm 'checked into the hotel' (nhận phòng khách sạn) nối bằng 'and' với V-ed 'unpacked his bags'.",
                         hints: [
-                            { en: "checked into", vi: "đã nhận phòng" },
-                            { en: "hotel", vi: "khách sạn" },
-                            { en: "unpacked", vi: "đã dỡ hành lý" }
+                            {
+                                "en": "checked into",
+                                "vi": "đã nhận phòng",
+                                "hintForm": "checked into",
+                                "lemma": "checked into",
+                                "hintVi": "đã nhận phòng",
+                                "lemmaVi": "đã nhận phòng"
+                            },
+                            {
+                                "en": "hotel",
+                                "vi": "khách sạn",
+                                "hintForm": "hotel",
+                                "lemma": "hotel",
+                                "hintVi": "khách sạn",
+                                "lemmaVi": "khách sạn"
+                            },
+                            {
+                                "en": "unpacked",
+                                "vi": "đã dỡ hành lý",
+                                "hintForm": "unpacked",
+                                "lemma": "unpacked",
+                                "hintVi": "đã dỡ hành lý",
+                                "lemmaVi": "đã dỡ hành lý"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He's already checked in at the hotel and unpacked his bags." }
@@ -900,9 +1320,30 @@
                         ipa: "/aɪ ˈhævnt rɪˈsiːvd ə rɪˈplaɪ tə maɪ ˈiːmeɪl jet/",
                         grammarHint: "Đặt 'yet' ở CUỐI câu phủ định; danh từ 'reply' đi với giới từ 'to' ('a reply to my email').",
                         hints: [
-                            { en: "received", vi: "đã nhận được" },
-                            { en: "reply", vi: "thư phản hồi, câu trả lời" },
-                            { en: "email", vi: "thư điện tử, email" }
+                            {
+                                "en": "received",
+                                "vi": "đã nhận được",
+                                "hintForm": "received",
+                                "lemma": "receive",
+                                "hintVi": "đã nhận được",
+                                "lemmaVi": "nhận được"
+                            },
+                            {
+                                "en": "reply",
+                                "vi": "thư phản hồi, câu trả lời",
+                                "hintForm": "reply",
+                                "lemma": "reply",
+                                "hintVi": "thư phản hồi, câu trả lời",
+                                "lemmaVi": "thư phản hồi, câu trả lời"
+                            },
+                            {
+                                "en": "email",
+                                "vi": "thư điện tử, email",
+                                "hintForm": "email",
+                                "lemma": "email",
+                                "hintVi": "thư điện tử, email",
+                                "lemmaVi": "thư điện tử, email"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I haven't gotten a reply to my email yet." }
@@ -935,8 +1376,22 @@
                         ipa: "/wiː ˈhævnt dɪˈsaɪdɪd wer tə ɡoʊ ðɪs ˈwiːkend jet/",
                         grammarHint: "Dùng cụm gọn 'decided where to go' + 'this weekend' + đặt 'yet' ở cuối câu.",
                         hints: [
-                            { en: "decided", vi: "đã quyết định" },
-                            { en: "this weekend", vi: "cuối tuần này" }
+                            {
+                                "en": "decided",
+                                "vi": "đã quyết định",
+                                "hintForm": "decided",
+                                "lemma": "decide",
+                                "hintVi": "đã quyết định",
+                                "lemmaVi": "quyết định"
+                            },
+                            {
+                                "en": "this weekend",
+                                "vi": "cuối tuần này",
+                                "hintForm": "this weekend",
+                                "lemma": "this weekend",
+                                "hintVi": "cuối tuần này",
+                                "lemmaVi": "cuối tuần này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We haven't decided where we're going this weekend yet." }
@@ -969,8 +1424,22 @@
                         ipa: "/ðeɪ ˈhævnt brɔːt ˈaʊər meɪn ˈdɪʃɪz jet/",
                         grammarHint: "Phân từ 2 (V3) của 'bring' là 'brought' (KHÔNG viết 'bringed') + 'our main dishes yet'.",
                         hints: [
-                            { en: "brought", vi: "đã mang ra" },
-                            { en: "main dishes", vi: "các món chính" }
+                            {
+                                "en": "brought",
+                                "vi": "đã mang ra",
+                                "hintForm": "brought",
+                                "lemma": "bring",
+                                "hintVi": "đã mang ra",
+                                "lemmaVi": "mang lại, đem theo"
+                            },
+                            {
+                                "en": "main dishes",
+                                "vi": "các món chính",
+                                "hintForm": "main dishes",
+                                "lemma": "main dishes",
+                                "hintVi": "các món chính",
+                                "lemmaVi": "các món chính"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They haven't brought our main courses yet." }
@@ -1003,9 +1472,30 @@
                         ipa: "/hæv juː peɪd ði ɪˌlekˈtrɪsəti bɪl ðɪs mʌnθ jet/",
                         grammarHint: "V3 của 'pay' là 'paid' (KHÔNG viết 'payed') + 'the electricity bill this month' + 'yet?' ở cuối câu.",
                         hints: [
-                            { en: "paid", vi: "đã thanh toán, đã trả" },
-                            { en: "electricity bill", vi: "hóa đơn tiền điện" },
-                            { en: "this month", vi: "tháng này" }
+                            {
+                                "en": "paid",
+                                "vi": "đã thanh toán, đã trả",
+                                "hintForm": "paid",
+                                "lemma": "pay",
+                                "hintVi": "đã thanh toán, đã trả",
+                                "lemmaVi": "trả tiền, thanh toán"
+                            },
+                            {
+                                "en": "electricity bill",
+                                "vi": "hóa đơn tiền điện",
+                                "hintForm": "electricity bill",
+                                "lemma": "electricity bill",
+                                "hintVi": "hóa đơn tiền điện",
+                                "lemmaVi": "hóa đơn tiền điện"
+                            },
+                            {
+                                "en": "this month",
+                                "vi": "tháng này",
+                                "hintForm": "this month",
+                                "lemma": "this month",
+                                "hintVi": "tháng này",
+                                "lemmaVi": "tháng này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you paid the electric bill this month yet?" }
@@ -1038,9 +1528,30 @@
                         ipa: "/hæv juː pækt jʊr ˈsuːtkeɪs fər təˈmɒroʊz flaɪt jet/",
                         grammarHint: "Dùng 'Have you packed your suitcase' + 'for tomorrow's flight' + đặt 'yet?' ở cuối câu.",
                         hints: [
-                            { en: "packed", vi: "đã đóng gói, xếp đồ" },
-                            { en: "suitcase", vi: "chiếc vali" },
-                            { en: "tomorrow's flight", vi: "chuyến bay ngày mai" }
+                            {
+                                "en": "packed",
+                                "vi": "đã đóng gói, xếp đồ",
+                                "hintForm": "packed",
+                                "lemma": "packed",
+                                "hintVi": "đã đóng gói, xếp đồ",
+                                "lemmaVi": "đã đóng gói, xếp đồ"
+                            },
+                            {
+                                "en": "suitcase",
+                                "vi": "chiếc vali",
+                                "hintForm": "suitcase",
+                                "lemma": "suitcase",
+                                "hintVi": "chiếc vali",
+                                "lemmaVi": "chiếc vali"
+                            },
+                            {
+                                "en": "tomorrow's flight",
+                                "vi": "chuyến bay ngày mai",
+                                "hintForm": "tomorrow's flight",
+                                "lemma": "tomorrow's flight",
+                                "hintVi": "chuyến bay ngày mai",
+                                "lemmaVi": "chuyến bay ngày mai"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you packed your bags for tomorrow's flight yet?" }
@@ -1073,8 +1584,22 @@
                         ipa: "/hæv ðeɪ sent juː ði əˈfɪʃl dʒɒb ˈɒfər jet/",
                         grammarHint: "Đảo 'Have' lên đầu câu: 'Have they sent you' (V3 'sent') + 'the official job offer yet?'.",
                         hints: [
-                            { en: "sent", vi: "đã gửi" },
-                            { en: "official job offer", vi: "thư mời làm việc chính thức" }
+                            {
+                                "en": "sent",
+                                "vi": "đã gửi",
+                                "hintForm": "sent",
+                                "lemma": "send",
+                                "hintVi": "đã gửi",
+                                "lemmaVi": "gửi"
+                            },
+                            {
+                                "en": "official job offer",
+                                "vi": "thư mời làm việc chính thức",
+                                "hintForm": "official job offer",
+                                "lemma": "official job offer",
+                                "hintVi": "thư mời làm việc chính thức",
+                                "lemmaVi": "thư mời làm việc chính thức"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have they sent you the formal job offer yet?" }
@@ -1131,9 +1656,30 @@
                         ipa: "/aɪv lɪvd ɪn ðɪs ˈkwaɪət ˈneɪbərhʊd fər faɪv jɪrz/",
                         grammarHint: "Dùng Hiện tại hoàn thành 'I've lived in' (không dùng 'I live') + 'for five years' (khoảng thời gian dùng 'for').",
                         hints: [
-                            { en: "lived", vi: "đã sống" },
-                            { en: "quiet neighborhood", vi: "khu dân cư yên tĩnh" },
-                            { en: "five years", vi: "năm năm" }
+                            {
+                                "en": "lived",
+                                "vi": "đã sống",
+                                "hintForm": "lived",
+                                "lemma": "live",
+                                "hintVi": "đã sống",
+                                "lemmaVi": "sống, ở"
+                            },
+                            {
+                                "en": "quiet neighborhood",
+                                "vi": "khu dân cư yên tĩnh",
+                                "hintForm": "quiet neighborhood",
+                                "lemma": "quiet neighborhood",
+                                "hintVi": "khu dân cư yên tĩnh",
+                                "lemmaVi": "khu dân cư yên tĩnh"
+                            },
+                            {
+                                "en": "five years",
+                                "vi": "năm năm",
+                                "hintForm": "five years",
+                                "lemma": "five years",
+                                "hintVi": "năm năm",
+                                "lemmaVi": "năm năm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've lived in this quiet area for five years." }
@@ -1166,9 +1712,30 @@
                         ipa: "/ʃiːz wɜːrkt æz ə ˈɡræfɪk dɪˈzaɪnər fər ˈoʊvər sɪks jɪrz/",
                         grammarHint: "Làm nghề gì dùng 'worked as a + nghề nghiệp' ('worked as a graphic designer') + 'for over six years'.",
                         hints: [
-                            { en: "worked as", vi: "làm việc với vai trò" },
-                            { en: "graphic designer", vi: "nhà thiết kế đồ họa" },
-                            { en: "over six years", vi: "hơn sáu năm" }
+                            {
+                                "en": "worked as",
+                                "vi": "làm việc với vai trò",
+                                "hintForm": "worked as",
+                                "lemma": "worked as",
+                                "hintVi": "làm việc với vai trò",
+                                "lemmaVi": "làm việc với vai trò"
+                            },
+                            {
+                                "en": "graphic designer",
+                                "vi": "nhà thiết kế đồ họa",
+                                "hintForm": "graphic designer",
+                                "lemma": "graphic designer",
+                                "hintVi": "nhà thiết kế đồ họa",
+                                "lemmaVi": "nhà thiết kế đồ họa"
+                            },
+                            {
+                                "en": "over six years",
+                                "vi": "hơn sáu năm",
+                                "hintForm": "over six years",
+                                "lemma": "over six years",
+                                "hintVi": "hơn sáu năm",
+                                "lemmaVi": "hơn sáu năm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She's worked as a graphic designer for more than six years." }
@@ -1201,9 +1768,30 @@
                         ipa: "/wiːv noʊn iːtʃ ˈʌðər fər mɔːr ðæn ten jɪrz/",
                         grammarHint: "V3 của 'know' là 'known' (không dùng 'knowing') + 'each other' (lẫn nhau) + 'for more than ten years'.",
                         hints: [
-                            { en: "known", vi: "đã quen biết" },
-                            { en: "each other", vi: "nhau, lẫn nhau" },
-                            { en: "ten years", vi: "mười năm" }
+                            {
+                                "en": "known",
+                                "vi": "đã quen biết",
+                                "hintForm": "known",
+                                "lemma": "know",
+                                "hintVi": "đã quen biết",
+                                "lemmaVi": "biết, quen biết"
+                            },
+                            {
+                                "en": "each other",
+                                "vi": "nhau, lẫn nhau",
+                                "hintForm": "each other",
+                                "lemma": "each other",
+                                "hintVi": "nhau, lẫn nhau",
+                                "lemmaVi": "nhau, lẫn nhau"
+                            },
+                            {
+                                "en": "ten years",
+                                "vi": "mười năm",
+                                "hintForm": "ten years",
+                                "lemma": "ten years",
+                                "hintVi": "mười năm",
+                                "lemmaVi": "mười năm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We've known each other for over ten years." }
@@ -1236,9 +1824,30 @@
                         ipa: "/ðɪs ˈfæməli ˈrestrɒnt hæz bɪn ˈoʊpən fər ˈnɪrli ˈθɜːrti jɪrz/",
                         grammarHint: "Dùng 'has been open' (trạng thái mở cửa hoạt động liên tục đến nay) + 'for nearly thirty years'.",
                         hints: [
-                            { en: "family restaurant", vi: "nhà hàng gia đình" },
-                            { en: "open", vi: "mở cửa, hoạt động" },
-                            { en: "nearly thirty years", vi: "gần ba mươi năm" }
+                            {
+                                "en": "family restaurant",
+                                "vi": "nhà hàng gia đình",
+                                "hintForm": "family restaurant",
+                                "lemma": "family restaurant",
+                                "hintVi": "nhà hàng gia đình",
+                                "lemmaVi": "nhà hàng gia đình"
+                            },
+                            {
+                                "en": "open",
+                                "vi": "mở cửa, hoạt động",
+                                "hintForm": "open",
+                                "lemma": "open",
+                                "hintVi": "mở cửa, hoạt động",
+                                "lemmaVi": "mở cửa, hoạt động"
+                            },
+                            {
+                                "en": "nearly thirty years",
+                                "vi": "gần ba mươi năm",
+                                "hintForm": "nearly thirty years",
+                                "lemma": "nearly thirty years",
+                                "hintVi": "gần ba mươi năm",
+                                "lemmaVi": "gần ba mươi năm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "This family restaurant has been open for almost thirty years." }
@@ -1271,8 +1880,22 @@
                         ipa: "/aɪv hæd ðɪs rɪˈlaɪəbl ˈlæptɒp sɪns ˈkɒlɪdʒ/",
                         grammarHint: "Dùng 'I've had' (sở hữu từ trước đến nay, không chia 'having') + 'since college' (mốc thời điểm dùng 'since').",
                         hints: [
-                            { en: "reliable laptop", vi: "chiếc laptop bền bỉ, đáng tin cậy" },
-                            { en: "college", vi: "thời đại học" }
+                            {
+                                "en": "reliable laptop",
+                                "vi": "chiếc laptop bền bỉ, đáng tin cậy",
+                                "hintForm": "reliable laptop",
+                                "lemma": "reliable laptop",
+                                "hintVi": "chiếc laptop bền bỉ, đáng tin cậy",
+                                "lemmaVi": "chiếc laptop bền bỉ, đáng tin cậy"
+                            },
+                            {
+                                "en": "college",
+                                "vi": "thời đại học",
+                                "hintForm": "college",
+                                "lemma": "college",
+                                "hintVi": "thời đại học",
+                                "lemmaVi": "thời đại học"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've had this reliable laptop since university." }
@@ -1305,8 +1928,22 @@
                         ipa: "/hiːz bɪn ˈaʊər tiːm ˈliːdər sɪns læst sepˈtembər/",
                         grammarHint: "Dùng 'He's been' ('He has been') + 'our team leader' + 'since last September' (mốc tháng cụ thể dùng 'since').",
                         hints: [
-                            { en: "team leader", vi: "trưởng nhóm" },
-                            { en: "last September", vi: "tháng Chín năm ngoái" }
+                            {
+                                "en": "team leader",
+                                "vi": "trưởng nhóm",
+                                "hintForm": "team leader",
+                                "lemma": "team leader",
+                                "hintVi": "trưởng nhóm",
+                                "lemmaVi": "trưởng nhóm"
+                            },
+                            {
+                                "en": "last September",
+                                "vi": "tháng Chín năm ngoái",
+                                "hintForm": "last September",
+                                "lemma": "last September",
+                                "hintVi": "tháng Chín năm ngoái",
+                                "lemmaVi": "tháng Chín năm ngoái"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He's been our team lead since last September." }
@@ -1339,9 +1976,30 @@
                         ipa: "/ðeɪv oʊnd ə smɔːl ˈhoʊmsteɪ nɪr ðə biːtʃ sɪns ˈtwenti naɪnˈtiːn/",
                         grammarHint: "Động từ 'own' (sở hữu) chia V-ed 'owned' + 'a small homestay near the beach' + 'since 2019' (mốc năm dùng 'since').",
                         hints: [
-                            { en: "owned", vi: "đã sở hữu, làm chủ" },
-                            { en: "small homestay", vi: "căn homestay nhỏ" },
-                            { en: "beach", vi: "bãi biển" }
+                            {
+                                "en": "owned",
+                                "vi": "đã sở hữu, làm chủ",
+                                "hintForm": "owned",
+                                "lemma": "own",
+                                "hintVi": "đã sở hữu, làm chủ",
+                                "lemmaVi": "của chính mình, sở hữu"
+                            },
+                            {
+                                "en": "small homestay",
+                                "vi": "căn homestay nhỏ",
+                                "hintForm": "small homestay",
+                                "lemma": "small homestay",
+                                "hintVi": "căn homestay nhỏ",
+                                "lemmaVi": "căn homestay nhỏ"
+                            },
+                            {
+                                "en": "beach",
+                                "vi": "bãi biển",
+                                "hintForm": "beach",
+                                "lemma": "beach",
+                                "hintVi": "bãi biển",
+                                "lemmaVi": "bãi biển"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They've run a small homestay near the beach since 2019." }
@@ -1374,9 +2032,30 @@
                         ipa: "/aɪv bɪn ˈɪntrəstɪd ɪn ˈdɪdʒɪtl ˈmɑːrkɪtɪŋ sɪns aɪ ˈɡrædʒueɪtɪd/",
                         grammarHint: "Vế đầu dùng Hiện tại hoàn thành 'I've been interested in' + sau 'since' chia QUÁ KHỨ ĐƠN 'I graduated'.",
                         hints: [
-                            { en: "interested in", vi: "hứng thú, quan tâm đến" },
-                            { en: "digital marketing", vi: "tiếp thị số" },
-                            { en: "graduated", vi: "đã tốt nghiệp" }
+                            {
+                                "en": "interested in",
+                                "vi": "hứng thú, quan tâm đến",
+                                "hintForm": "interested in",
+                                "lemma": "interested in",
+                                "hintVi": "hứng thú, quan tâm đến",
+                                "lemmaVi": "hứng thú, quan tâm đến"
+                            },
+                            {
+                                "en": "digital marketing",
+                                "vi": "tiếp thị số",
+                                "hintForm": "digital marketing",
+                                "lemma": "digital marketing",
+                                "hintVi": "tiếp thị số",
+                                "lemmaVi": "tiếp thị số"
+                            },
+                            {
+                                "en": "graduated",
+                                "vi": "đã tốt nghiệp",
+                                "hintForm": "graduated",
+                                "lemma": "graduated",
+                                "hintVi": "đã tốt nghiệp",
+                                "lemmaVi": "đã tốt nghiệp"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've been interested in digital marketing ever since I graduated." }
@@ -1409,9 +2088,30 @@
                         ipa: "/aɪ ˈhævnt siːn maɪ best frend fər ˈɔːlmoʊst tuː mʌnθs/",
                         grammarHint: "Dùng phủ định 'I haven't seen' (V3 'seen') + 'my best friend' + 'for almost two months'.",
                         hints: [
-                            { en: "seen", vi: "đã gặp" },
-                            { en: "best friend", vi: "bạn thân" },
-                            { en: "almost two months", vi: "gần hai tháng" }
+                            {
+                                "en": "seen",
+                                "vi": "đã gặp",
+                                "hintForm": "seen",
+                                "lemma": "see",
+                                "hintVi": "đã gặp",
+                                "lemmaVi": "nhìn thấy, hiểu"
+                            },
+                            {
+                                "en": "best friend",
+                                "vi": "bạn thân",
+                                "hintForm": "best friend",
+                                "lemma": "best friend",
+                                "hintVi": "bạn thân",
+                                "lemmaVi": "bạn thân"
+                            },
+                            {
+                                "en": "almost two months",
+                                "vi": "gần hai tháng",
+                                "hintForm": "almost two months",
+                                "lemma": "almost two months",
+                                "hintVi": "gần hai tháng",
+                                "lemmaVi": "gần hai tháng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I haven't seen my best friend for nearly two months." }
@@ -1444,8 +2144,22 @@
                         ipa: "/wiː ˈhævnt hæd ə ˈprɒpər veɪˈkeɪʃn sɪns læst ˈsʌmər/",
                         grammarHint: "Dùng 'We haven't had' + 'a proper vacation' (một kỳ nghỉ đúng nghĩa) + 'since last summer'.",
                         hints: [
-                            { en: "proper vacation", vi: "kỳ nghỉ đúng nghĩa, trọn vẹn" },
-                            { en: "last summer", vi: "mùa hè năm ngoái" }
+                            {
+                                "en": "proper vacation",
+                                "vi": "kỳ nghỉ đúng nghĩa, trọn vẹn",
+                                "hintForm": "proper vacation",
+                                "lemma": "proper vacation",
+                                "hintVi": "kỳ nghỉ đúng nghĩa, trọn vẹn",
+                                "lemmaVi": "kỳ nghỉ đúng nghĩa, trọn vẹn"
+                            },
+                            {
+                                "en": "last summer",
+                                "vi": "mùa hè năm ngoái",
+                                "hintForm": "last summer",
+                                "lemma": "last summer",
+                                "hintVi": "mùa hè năm ngoái",
+                                "lemmaVi": "mùa hè năm ngoái"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We haven't had a proper holiday since last summer." }
@@ -1478,9 +2192,30 @@
                         ipa: "/ðæt striːt stɔːl ˈhæznt reɪzd ɪts ˈpraɪsɪz fər jɪrz/",
                         grammarHint: "Chủ ngữ số ít 'That street stall' dùng 'hasn't raised' + 'its prices' + cụm 'for years' (nhiều năm liền).",
                         hints: [
-                            { en: "street stall", vi: "quán ăn vỉa hè, gian hàng ngoài phố" },
-                            { en: "raised", vi: "đã tăng (giá)" },
-                            { en: "prices", vi: "giá cả" }
+                            {
+                                "en": "street stall",
+                                "vi": "quán ăn vỉa hè, gian hàng ngoài phố",
+                                "hintForm": "street stall",
+                                "lemma": "street stall",
+                                "hintVi": "quán ăn vỉa hè, gian hàng ngoài phố",
+                                "lemmaVi": "quán ăn vỉa hè, gian hàng ngoài phố"
+                            },
+                            {
+                                "en": "raised",
+                                "vi": "đã tăng (giá)",
+                                "hintForm": "raised",
+                                "lemma": "raise",
+                                "hintVi": "đã tăng (giá)",
+                                "lemmaVi": "nâng lên, nuôi dưỡng"
+                            },
+                            {
+                                "en": "prices",
+                                "vi": "giá cả",
+                                "hintForm": "prices",
+                                "lemma": "price",
+                                "hintVi": "giá cả",
+                                "lemmaVi": "giá cả"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "That street stall hasn't increased its prices for years." }
@@ -1513,8 +2248,22 @@
                         ipa: "/haʊ lɒŋ hæv juː lɪvd ɪn ðɪs əˈpɑːrtmənt/",
                         grammarHint: "Khung hỏi thời gian kéo dài đến nay: 'How long have you lived' (KHÔNG hỏi 'How long do you live') + 'in this apartment?'.",
                         hints: [
-                            { en: "lived", vi: "đã sống" },
-                            { en: "apartment", vi: "căn hộ" }
+                            {
+                                "en": "lived",
+                                "vi": "đã sống",
+                                "hintForm": "lived",
+                                "lemma": "live",
+                                "hintVi": "đã sống",
+                                "lemmaVi": "sống, ở"
+                            },
+                            {
+                                "en": "apartment",
+                                "vi": "căn hộ",
+                                "hintForm": "apartment",
+                                "lemma": "apartment",
+                                "hintVi": "căn hộ",
+                                "lemmaVi": "căn hộ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How long have you lived in this flat?" }
@@ -1547,8 +2296,22 @@
                         ipa: "/haʊ lɒŋ hæz hiː wɜːrkt fər ðɪs ˈkʌmpəni/",
                         grammarHint: "Chủ ngữ 'he' đảo 'has' lên trước: 'How long has he worked for' + 'this company?'.",
                         hints: [
-                            { en: "worked for", vi: "làm việc cho" },
-                            { en: "company", vi: "công ty" }
+                            {
+                                "en": "worked for",
+                                "vi": "làm việc cho",
+                                "hintForm": "worked for",
+                                "lemma": "worked for",
+                                "hintVi": "làm việc cho",
+                                "lemmaVi": "làm việc cho"
+                            },
+                            {
+                                "en": "company",
+                                "vi": "công ty",
+                                "hintForm": "company",
+                                "lemma": "company",
+                                "hintVi": "công ty",
+                                "lemmaVi": "công ty"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How long has he worked at this company?" }
@@ -1581,8 +2344,22 @@
                         ipa: "/haʊ lɒŋ hæv juː tuː noʊn iːtʃ ˈʌðər/",
                         grammarHint: "Dùng chủ ngữ thân mật 'you two' (hai bạn) + V3 'known each other?'.",
                         hints: [
-                            { en: "known", vi: "đã quen biết" },
-                            { en: "each other", vi: "nhau, lẫn nhau" }
+                            {
+                                "en": "known",
+                                "vi": "đã quen biết",
+                                "hintForm": "known",
+                                "lemma": "know",
+                                "hintVi": "đã quen biết",
+                                "lemmaVi": "biết, quen biết"
+                            },
+                            {
+                                "en": "each other",
+                                "vi": "nhau, lẫn nhau",
+                                "hintForm": "each other",
+                                "lemma": "each other",
+                                "hintVi": "nhau, lẫn nhau",
+                                "lemmaVi": "nhau, lẫn nhau"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How long have both of you known each other?" }
@@ -1615,8 +2392,22 @@
                         ipa: "/haʊ lɒŋ hæv juː wɜːrkt ɪn ðɪs ˈɪndəstri/",
                         grammarHint: "Làm việc trong một ngành/lĩnh vực luôn dùng giới từ 'in': 'worked in this industry?'.",
                         hints: [
-                            { en: "worked", vi: "đã làm việc" },
-                            { en: "industry", vi: "ngành, lĩnh vực" }
+                            {
+                                "en": "worked",
+                                "vi": "đã làm việc",
+                                "hintForm": "worked",
+                                "lemma": "work",
+                                "hintVi": "đã làm việc",
+                                "lemmaVi": "làm việc, hoạt động"
+                            },
+                            {
+                                "en": "industry",
+                                "vi": "ngành, lĩnh vực",
+                                "hintForm": "industry",
+                                "lemma": "industry",
+                                "hintVi": "ngành, lĩnh vực",
+                                "lemmaVi": "ngành, lĩnh vực"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How long have you worked in this field?" }
@@ -1673,9 +2464,30 @@
                         ipa: "/aɪv lɒst maɪ haʊs kiːz soʊ aɪ kænt ɡet ɪnˈsaɪd/",
                         grammarHint: "Hành động gây hậu quả ngay lúc nói (vẫn đang bị kẹt ngoài cửa) dùng 'I've lost my house keys' + ', so I can't get inside'.",
                         hints: [
-                            { en: "lost", vi: "làm mất" },
-                            { en: "house keys", vi: "chìa khóa nhà" },
-                            { en: "get inside", vi: "vào bên trong" }
+                            {
+                                "en": "lost",
+                                "vi": "làm mất",
+                                "hintForm": "lost",
+                                "lemma": "lost",
+                                "hintVi": "làm mất",
+                                "lemmaVi": "làm mất"
+                            },
+                            {
+                                "en": "house keys",
+                                "vi": "chìa khóa nhà",
+                                "hintForm": "house keys",
+                                "lemma": "house keys",
+                                "hintVi": "chìa khóa nhà",
+                                "lemmaVi": "chìa khóa nhà"
+                            },
+                            {
+                                "en": "get inside",
+                                "vi": "vào bên trong",
+                                "hintForm": "get inside",
+                                "lemma": "get inside",
+                                "hintVi": "vào bên trong",
+                                "lemmaVi": "vào bên trong"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've lost my house keys, so I can't go inside." }
@@ -1708,9 +2520,30 @@
                         ipa: "/aɪ lɒst maɪ kiːz ˈjestərdeɪ bʌt aɪ faʊnd ðem ˈleɪtər/",
                         grammarHint: "Có mốc 'yesterday' → dùng Quá khứ đơn 'I lost' (KHÔNG viết 'I've lost ... yesterday') và 'I found them later'.",
                         hints: [
-                            { en: "yesterday", vi: "hôm qua" },
-                            { en: "found", vi: "đã tìm thấy" },
-                            { en: "later", vi: "sau đó" }
+                            {
+                                "en": "yesterday",
+                                "vi": "hôm qua",
+                                "hintForm": "yesterday",
+                                "lemma": "yesterday",
+                                "hintVi": "hôm qua",
+                                "lemmaVi": "hôm qua"
+                            },
+                            {
+                                "en": "found",
+                                "vi": "đã tìm thấy",
+                                "hintForm": "found",
+                                "lemma": "find",
+                                "hintVi": "đã tìm thấy",
+                                "lemmaVi": "tìm thấy, tìm"
+                            },
+                            {
+                                "en": "later",
+                                "vi": "sau đó",
+                                "hintForm": "later",
+                                "lemma": "later",
+                                "hintVi": "sau đó",
+                                "lemmaVi": "sau đó"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Yesterday I lost my keys, but I found them later." }
@@ -1743,9 +2576,30 @@
                         ipa: "/ʃiːz ˈvɪzɪtɪd ˈsɪŋəpɔːr twaɪs fər wɜːrk ənd ˈliːʒər/",
                         grammarHint: "Kể số lần trải nghiệm ('twice') không nêu năm cụ thể dùng Hiện tại hoàn thành 'She's visited' + 'for work and leisure'.",
                         hints: [
-                            { en: "visited", vi: "đã đến thăm" },
-                            { en: "twice", vi: "hai lần" },
-                            { en: "leisure", vi: "nghỉ dưỡng, giải trí" }
+                            {
+                                "en": "visited",
+                                "vi": "đã đến thăm",
+                                "hintForm": "visited",
+                                "lemma": "visit",
+                                "hintVi": "đã đến thăm",
+                                "lemmaVi": "ghé thăm, thăm"
+                            },
+                            {
+                                "en": "twice",
+                                "vi": "hai lần",
+                                "hintForm": "twice",
+                                "lemma": "twice",
+                                "hintVi": "hai lần",
+                                "lemmaVi": "hai lần"
+                            },
+                            {
+                                "en": "leisure",
+                                "vi": "nghỉ dưỡng, giải trí",
+                                "hintForm": "leisure",
+                                "lemma": "leisure",
+                                "hintVi": "nghỉ dưỡng, giải trí",
+                                "lemmaVi": "nghỉ dưỡng, giải trí"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She's been to Singapore twice for work and leisure." }
@@ -1778,9 +2632,30 @@
                         ipa: "/ʃiː ˈvɪzɪtɪd ˈsɪŋəpɔːr læst sprɪŋ ənd lʌvd ðə fuːd/",
                         grammarHint: "Có mốc đã qua 'last spring' → dùng Quá khứ đơn 'She visited' và 'loved the food' (không dùng 'has visited').",
                         hints: [
-                            { en: "visited", vi: "đã đến thăm" },
-                            { en: "last spring", vi: "mùa xuân năm ngoái" },
-                            { en: "loved", vi: "rất thích" }
+                            {
+                                "en": "visited",
+                                "vi": "đã đến thăm",
+                                "hintForm": "visited",
+                                "lemma": "visit",
+                                "hintVi": "đã đến thăm",
+                                "lemmaVi": "ghé thăm, thăm"
+                            },
+                            {
+                                "en": "last spring",
+                                "vi": "mùa xuân năm ngoái",
+                                "hintForm": "last spring",
+                                "lemma": "last spring",
+                                "hintVi": "mùa xuân năm ngoái",
+                                "lemmaVi": "mùa xuân năm ngoái"
+                            },
+                            {
+                                "en": "loved",
+                                "vi": "rất thích",
+                                "hintForm": "loved",
+                                "lemma": "love",
+                                "hintVi": "rất thích",
+                                "lemmaVi": "tình yêu, yêu"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Last spring she visited Singapore and loved the food." }
@@ -1813,9 +2688,30 @@
                         ipa: "/wiːv ˈfɪnɪʃt θriː ˈklaɪənt rɪˈpɔːrts soʊ fɑːr ðɪs wiːk/",
                         grammarHint: "Khoảng thời gian CHƯA hết ('so far this week') luôn đi với Hiện tại hoàn thành 'We've finished'.",
                         hints: [
-                            { en: "client reports", vi: "báo cáo cho khách hàng" },
-                            { en: "so far", vi: "tính đến nay, cho đến giờ" },
-                            { en: "this week", vi: "tuần này" }
+                            {
+                                "en": "client reports",
+                                "vi": "báo cáo cho khách hàng",
+                                "hintForm": "client reports",
+                                "lemma": "client reports",
+                                "hintVi": "báo cáo cho khách hàng",
+                                "lemmaVi": "báo cáo cho khách hàng"
+                            },
+                            {
+                                "en": "so far",
+                                "vi": "tính đến nay, cho đến giờ",
+                                "hintForm": "so far",
+                                "lemma": "so far",
+                                "hintVi": "tính đến nay, cho đến giờ",
+                                "lemmaVi": "tính đến nay, cho đến giờ"
+                            },
+                            {
+                                "en": "this week",
+                                "vi": "tuần này",
+                                "hintForm": "this week",
+                                "lemma": "this week",
+                                "hintVi": "tuần này",
+                                "lemmaVi": "tuần này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We've completed three client reports so far this week." }
@@ -1848,9 +2744,30 @@
                         ipa: "/wiː ˈfɪnɪʃt θriː ˈklaɪənt rɪˈpɔːrts bɪˈfɔːr ðə ˈdedlaɪn læst wiːk/",
                         grammarHint: "Mốc 'last week' đã chấm dứt hoàn toàn → bỏ 'have', dùng Quá khứ đơn 'We finished ... before the deadline last week'.",
                         hints: [
-                            { en: "client reports", vi: "báo cáo cho khách hàng" },
-                            { en: "deadline", vi: "hạn chót" },
-                            { en: "last week", vi: "tuần trước" }
+                            {
+                                "en": "client reports",
+                                "vi": "báo cáo cho khách hàng",
+                                "hintForm": "client reports",
+                                "lemma": "client reports",
+                                "hintVi": "báo cáo cho khách hàng",
+                                "lemmaVi": "báo cáo cho khách hàng"
+                            },
+                            {
+                                "en": "deadline",
+                                "vi": "hạn chót",
+                                "hintForm": "deadline",
+                                "lemma": "deadline",
+                                "hintVi": "hạn chót",
+                                "lemmaVi": "hạn chót"
+                            },
+                            {
+                                "en": "last week",
+                                "vi": "tuần trước",
+                                "hintForm": "last week",
+                                "lemma": "last week",
+                                "hintVi": "tuần trước",
+                                "lemmaVi": "tuần trước"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We completed three client reports before the deadline last week." }
@@ -1883,9 +2800,30 @@
                         ipa: "/aɪv ɔːlˈredi drʌŋk θriː kʌps əv ˈkɒfi təˈdeɪ/",
                         grammarHint: "V3 của 'drink' là 'drunk' (KHÔNG dùng 'drank' sau 'have') + 'three cups of coffee today'.",
                         hints: [
-                            { en: "drunk", vi: "đã uống" },
-                            { en: "cups of coffee", vi: "tách cà phê" },
-                            { en: "today", vi: "hôm nay" }
+                            {
+                                "en": "drunk",
+                                "vi": "đã uống",
+                                "hintForm": "drunk",
+                                "lemma": "drunk",
+                                "hintVi": "đã uống",
+                                "lemmaVi": "đã uống"
+                            },
+                            {
+                                "en": "cups of coffee",
+                                "vi": "tách cà phê",
+                                "hintForm": "cups of coffee",
+                                "lemma": "cups of coffee",
+                                "hintVi": "tách cà phê",
+                                "lemmaVi": "tách cà phê"
+                            },
+                            {
+                                "en": "today",
+                                "vi": "hôm nay",
+                                "hintForm": "today",
+                                "lemma": "today",
+                                "hintVi": "hôm nay",
+                                "lemmaVi": "hôm nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've already had three cups of coffee today." }
@@ -1918,9 +2856,30 @@
                         ipa: "/wiː traɪd ə nuː ˈnuːdl ʃɒp nɪr ðə ˈmɑːrkɪt ˈjestərdeɪ ˈiːvnɪŋ/",
                         grammarHint: "Có mốc 'yesterday evening' → chia Quá khứ đơn 'We tried' (không dùng 'We've tried') + 'near the market'.",
                         hints: [
-                            { en: "noodle shop", vi: "quán mì, quán phở" },
-                            { en: "market", vi: "chợ" },
-                            { en: "yesterday evening", vi: "tối hôm qua" }
+                            {
+                                "en": "noodle shop",
+                                "vi": "quán mì, quán phở",
+                                "hintForm": "noodle shop",
+                                "lemma": "noodle shop",
+                                "hintVi": "quán mì, quán phở",
+                                "lemmaVi": "quán mì, quán phở"
+                            },
+                            {
+                                "en": "market",
+                                "vi": "chợ",
+                                "hintForm": "market",
+                                "lemma": "market",
+                                "hintVi": "chợ",
+                                "lemmaVi": "chợ"
+                            },
+                            {
+                                "en": "yesterday evening",
+                                "vi": "tối hôm qua",
+                                "hintForm": "yesterday evening",
+                                "lemma": "yesterday evening",
+                                "hintVi": "tối hôm qua",
+                                "lemmaVi": "tối hôm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We tried out a new noodle shop near the market yesterday evening." }
@@ -1953,9 +2912,30 @@
                         ipa: "/ˈaʊər ˈmænɪdʒər hæz ˌʌpˈdeɪtɪd ðə ˈskedʒuːl soʊ tʃek jʊr ˈɪnbɒks/",
                         grammarHint: "Thông báo tin mới có liên hệ trực tiếp lúc nói dùng 'Our manager has updated the schedule' + ', so check your inbox'.",
                         hints: [
-                            { en: "updated", vi: "đã cập nhật" },
-                            { en: "schedule", vi: "lịch trình" },
-                            { en: "inbox", vi: "hộp thư đến" }
+                            {
+                                "en": "updated",
+                                "vi": "đã cập nhật",
+                                "hintForm": "updated",
+                                "lemma": "updated",
+                                "hintVi": "đã cập nhật",
+                                "lemmaVi": "đã cập nhật"
+                            },
+                            {
+                                "en": "schedule",
+                                "vi": "lịch trình",
+                                "hintForm": "schedule",
+                                "lemma": "schedule",
+                                "hintVi": "lịch trình",
+                                "lemmaVi": "lịch trình"
+                            },
+                            {
+                                "en": "inbox",
+                                "vi": "hộp thư đến",
+                                "hintForm": "inbox",
+                                "lemma": "inbox",
+                                "hintVi": "hộp thư đến",
+                                "lemmaVi": "hộp thư đến"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Our manager has updated the schedule, so check your email." }
@@ -1988,9 +2968,30 @@
                         ipa: "/aɪ ˈɡrædʒueɪtɪd frəm ˌjuːnɪˈvɜːrsəti ɪn ˈtwenti ˈtwenti wʌn ənd dʒɔɪnd ə dɪˈzaɪn ˈstuːdioʊ/",
                         grammarHint: "Có mốc năm cụ thể 'in 2021' → dùng Quá khứ đơn cho cả hai động từ: 'graduated from university' và 'joined a design studio'.",
                         hints: [
-                            { en: "graduated", vi: "đã tốt nghiệp" },
-                            { en: "university", vi: "đại học" },
-                            { en: "design studio", vi: "xưởng thiết kế" }
+                            {
+                                "en": "graduated",
+                                "vi": "đã tốt nghiệp",
+                                "hintForm": "graduated",
+                                "lemma": "graduated",
+                                "hintVi": "đã tốt nghiệp",
+                                "lemmaVi": "đã tốt nghiệp"
+                            },
+                            {
+                                "en": "university",
+                                "vi": "đại học",
+                                "hintForm": "university",
+                                "lemma": "university",
+                                "hintVi": "đại học",
+                                "lemmaVi": "đại học"
+                            },
+                            {
+                                "en": "design studio",
+                                "vi": "xưởng thiết kế",
+                                "hintForm": "design studio",
+                                "lemma": "design studio",
+                                "hintVi": "xưởng thiết kế",
+                                "lemmaVi": "xưởng thiết kế"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I graduated from college in 2021 and joined a design studio." }
@@ -2023,9 +3024,30 @@
                         ipa: "/hiː ˈhæznt ˈiːtn fæst fuːd wʌns ðɪs mʌnθ/",
                         grammarHint: "V3 của 'eat' là 'eaten' (KHÔNG dùng 'ate') + 'once' (dù chỉ một lần) + 'this month' (tháng này chưa hết).",
                         hints: [
-                            { en: "eaten", vi: "đã ăn" },
-                            { en: "fast food", vi: "đồ ăn nhanh" },
-                            { en: "this month", vi: "tháng này" }
+                            {
+                                "en": "eaten",
+                                "vi": "đã ăn",
+                                "hintForm": "eaten",
+                                "lemma": "eat",
+                                "hintVi": "đã ăn",
+                                "lemmaVi": "ăn"
+                            },
+                            {
+                                "en": "fast food",
+                                "vi": "đồ ăn nhanh",
+                                "hintForm": "fast food",
+                                "lemma": "fast food",
+                                "hintVi": "đồ ăn nhanh",
+                                "lemmaVi": "đồ ăn nhanh"
+                            },
+                            {
+                                "en": "this month",
+                                "vi": "tháng này",
+                                "hintForm": "this month",
+                                "lemma": "this month",
+                                "hintVi": "tháng này",
+                                "lemmaVi": "tháng này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He hasn't had fast food once this month." }
@@ -2058,9 +3080,30 @@
                         ipa: "/wiː ˈdɪdnt ˈtrævl əˈbrɔːd læst jɪr bɪˈkɒz wiː seɪvd fər ˈaʊər hoʊm/",
                         grammarHint: "Mốc 'last year' đã khép lại → dùng Quá khứ đơn phủ định 'We didn't travel abroad' (sau 'didn't' động từ nguyên mẫu) + 'saved for our home'.",
                         hints: [
-                            { en: "travel abroad", vi: "đi du lịch nước ngoài" },
-                            { en: "last year", vi: "năm ngoái" },
-                            { en: "saved", vi: "đã tiết kiệm" }
+                            {
+                                "en": "travel abroad",
+                                "vi": "đi du lịch nước ngoài",
+                                "hintForm": "travel abroad",
+                                "lemma": "travel abroad",
+                                "hintVi": "đi du lịch nước ngoài",
+                                "lemmaVi": "đi du lịch nước ngoài"
+                            },
+                            {
+                                "en": "last year",
+                                "vi": "năm ngoái",
+                                "hintForm": "last year",
+                                "lemma": "last year",
+                                "hintVi": "năm ngoái",
+                                "lemmaVi": "năm ngoái"
+                            },
+                            {
+                                "en": "saved",
+                                "vi": "đã tiết kiệm",
+                                "hintForm": "saved",
+                                "lemma": "save",
+                                "hintVi": "đã tiết kiệm",
+                                "lemmaVi": "cứu, tiết kiệm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We didn't travel abroad last year because we were saving for our home." }
@@ -2093,8 +3136,22 @@
                         ipa: "/wen dɪd juː muːv tə ðɪs ˈsɪti/",
                         grammarHint: "Hỏi mốc thời gian cụ thể với 'When' LUÔN dùng 'When did you + V nguyên mẫu?' (KHÔNG hỏi 'When have you moved?').",
                         hints: [
-                            { en: "move", vi: "chuyển đến" },
-                            { en: "city", vi: "thành phố" }
+                            {
+                                "en": "move",
+                                "vi": "chuyển đến",
+                                "hintForm": "move",
+                                "lemma": "move",
+                                "hintVi": "chuyển đến",
+                                "lemmaVi": "chuyển đến"
+                            },
+                            {
+                                "en": "city",
+                                "vi": "thành phố",
+                                "hintForm": "city",
+                                "lemma": "city",
+                                "hintVi": "thành phố",
+                                "lemmaVi": "thành phố"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "When did you move here?" }
@@ -2127,9 +3184,30 @@
                         ipa: "/hæv juː ˈspoʊkən tə ðə səˈplaɪər əˈbaʊt ðə dɪˈleɪ təˈdeɪ/",
                         grammarHint: "V3 của 'speak' là 'spoken' (KHÔNG dùng 'spoke') + 'to the supplier about the delay today?'.",
                         hints: [
-                            { en: "spoken", vi: "đã nói chuyện" },
-                            { en: "supplier", vi: "nhà cung cấp" },
-                            { en: "delay", vi: "sự chậm trễ" }
+                            {
+                                "en": "spoken",
+                                "vi": "đã nói chuyện",
+                                "hintForm": "spoken",
+                                "lemma": "spoken",
+                                "hintVi": "đã nói chuyện",
+                                "lemmaVi": "đã nói chuyện"
+                            },
+                            {
+                                "en": "supplier",
+                                "vi": "nhà cung cấp",
+                                "hintForm": "supplier",
+                                "lemma": "supplier",
+                                "hintVi": "nhà cung cấp",
+                                "lemmaVi": "nhà cung cấp"
+                            },
+                            {
+                                "en": "delay",
+                                "vi": "sự chậm trễ",
+                                "hintForm": "delay",
+                                "lemma": "delay",
+                                "hintVi": "sự chậm trễ",
+                                "lemmaVi": "sự chậm trễ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you talked to the supplier about the delay today?" }
@@ -2162,9 +3240,30 @@
                         ipa: "/aɪv wɜːrkt ɪn ˈriːteɪl fər fɔːr jɪrz ənd aɪ bɪˈkeɪm ə ˈsuːpərvaɪzər læst jɪr/",
                         grammarHint: "Ghép 2 thì chuẩn: vế còn tiếp diễn dùng 'I've worked in retail for four years'; vế có 'last year' dùng Quá khứ đơn 'I became a supervisor last year'.",
                         hints: [
-                            { en: "retail", vi: "ngành bán lẻ" },
-                            { en: "supervisor", vi: "giám sát viên" },
-                            { en: "last year", vi: "năm ngoái" }
+                            {
+                                "en": "retail",
+                                "vi": "ngành bán lẻ",
+                                "hintForm": "retail",
+                                "lemma": "retail",
+                                "hintVi": "ngành bán lẻ",
+                                "lemmaVi": "ngành bán lẻ"
+                            },
+                            {
+                                "en": "supervisor",
+                                "vi": "giám sát viên",
+                                "hintForm": "supervisor",
+                                "lemma": "supervisor",
+                                "hintVi": "giám sát viên",
+                                "lemmaVi": "giám sát viên"
+                            },
+                            {
+                                "en": "last year",
+                                "vi": "năm ngoái",
+                                "hintForm": "last year",
+                                "lemma": "last year",
+                                "hintVi": "năm ngoái",
+                                "lemmaVi": "năm ngoái"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've been in retail for four years, and I became a supervisor last year." }
@@ -2221,9 +3320,30 @@
                         ipa: "/aɪv bɪn ˈlɜːrnɪŋ ˈɪŋɡlɪʃ ˈevri ˈiːvnɪŋ fər eɪt mʌnθs/",
                         grammarHint: "Dùng 'I've been learning English' (nhấn mạnh quá trình học liên tục) + 'every evening for eight months'.",
                         hints: [
-                            { en: "learning English", vi: "học tiếng Anh" },
-                            { en: "every evening", vi: "mỗi tối" },
-                            { en: "eight months", vi: "tám tháng" }
+                            {
+                                "en": "learning English",
+                                "vi": "học tiếng Anh",
+                                "hintForm": "learning English",
+                                "lemma": "learning English",
+                                "hintVi": "học tiếng Anh",
+                                "lemmaVi": "học tiếng Anh"
+                            },
+                            {
+                                "en": "every evening",
+                                "vi": "mỗi tối",
+                                "hintForm": "every evening",
+                                "lemma": "every evening",
+                                "hintVi": "mỗi tối",
+                                "lemmaVi": "mỗi tối"
+                            },
+                            {
+                                "en": "eight months",
+                                "vi": "tám tháng",
+                                "hintForm": "eight months",
+                                "lemma": "eight months",
+                                "hintVi": "tám tháng",
+                                "lemmaVi": "tám tháng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've been studying English every evening for eight months." }
@@ -2256,9 +3376,30 @@
                         ipa: "/ʃiːz bɪn ˈwɜːrkɪŋ ɒn ðɪs ˈmɑːrkɪtɪŋ kæmˈpeɪn sɪns ˈmʌndeɪ ˈmɔːrnɪŋ/",
                         grammarHint: "Dùng 'She's been' ('She has been') + 'working on' (làm dự án/nhiệm vụ nào) + 'since Monday morning'.",
                         hints: [
-                            { en: "working on", vi: "đang làm, thực hiện (dự án)" },
-                            { en: "marketing campaign", vi: "chiến dịch tiếp thị" },
-                            { en: "Monday morning", vi: "sáng thứ Hai" }
+                            {
+                                "en": "working on",
+                                "vi": "đang làm, thực hiện (dự án)",
+                                "hintForm": "working on",
+                                "lemma": "working on",
+                                "hintVi": "đang làm, thực hiện (dự án)",
+                                "lemmaVi": "đang làm, thực hiện (dự án)"
+                            },
+                            {
+                                "en": "marketing campaign",
+                                "vi": "chiến dịch tiếp thị",
+                                "hintForm": "marketing campaign",
+                                "lemma": "marketing campaign",
+                                "hintVi": "chiến dịch tiếp thị",
+                                "lemmaVi": "chiến dịch tiếp thị"
+                            },
+                            {
+                                "en": "Monday morning",
+                                "vi": "sáng thứ Hai",
+                                "hintForm": "Monday morning",
+                                "lemma": "Monday morning",
+                                "hintVi": "sáng thứ Hai",
+                                "lemmaVi": "sáng thứ Hai"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "She has been working on this marketing campaign since Monday morning." }
@@ -2291,9 +3432,30 @@
                         ipa: "/wiːv bɪn ˈweɪtɪŋ æt ðə ˈbɔːrdɪŋ ɡeɪt fər ˈnɪrli ən ˈaʊər/",
                         grammarHint: "Dùng 'We've been waiting at the boarding gate' + 'for nearly an hour' (dùng 'an' trước 'hour' vì chữ 'h' câm).",
                         hints: [
-                            { en: "waiting", vi: "chờ đợi" },
-                            { en: "boarding gate", vi: "cổng lên máy bay" },
-                            { en: "nearly an hour", vi: "gần một tiếng đồng hồ" }
+                            {
+                                "en": "waiting",
+                                "vi": "chờ đợi",
+                                "hintForm": "waiting",
+                                "lemma": "wait",
+                                "hintVi": "chờ đợi",
+                                "lemmaVi": "chờ, đợi"
+                            },
+                            {
+                                "en": "boarding gate",
+                                "vi": "cổng lên máy bay",
+                                "hintForm": "boarding gate",
+                                "lemma": "boarding gate",
+                                "hintVi": "cổng lên máy bay",
+                                "lemmaVi": "cổng lên máy bay"
+                            },
+                            {
+                                "en": "nearly an hour",
+                                "vi": "gần một tiếng đồng hồ",
+                                "hintForm": "nearly an hour",
+                                "lemma": "nearly an hour",
+                                "hintVi": "gần một tiếng đồng hồ",
+                                "lemmaVi": "gần một tiếng đồng hồ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We've been waiting at the boarding gate for almost an hour." }
@@ -2326,9 +3488,30 @@
                         ipa: "/hiːz bɪn ˈkʊkɪŋ ɪn ðə ˈkɪtʃɪn ɔːl ˌæftərˈnuːn fər ˈaʊər ˈfæməli ˈdɪnər/",
                         grammarHint: "Dùng 'He's been cooking in the kitchen' + 'all afternoon' (KHÔNG thêm 'for' trước 'all afternoon') + 'for our family dinner'.",
                         hints: [
-                            { en: "cooking", vi: "nấu nướng" },
-                            { en: "all afternoon", vi: "suốt cả buổi chiều" },
-                            { en: "family dinner", vi: "bữa tối gia đình" }
+                            {
+                                "en": "cooking",
+                                "vi": "nấu nướng",
+                                "hintForm": "cooking",
+                                "lemma": "cooking",
+                                "hintVi": "nấu nướng",
+                                "lemmaVi": "nấu nướng"
+                            },
+                            {
+                                "en": "all afternoon",
+                                "vi": "suốt cả buổi chiều",
+                                "hintForm": "all afternoon",
+                                "lemma": "all afternoon",
+                                "hintVi": "suốt cả buổi chiều",
+                                "lemmaVi": "suốt cả buổi chiều"
+                            },
+                            {
+                                "en": "family dinner",
+                                "vi": "bữa tối gia đình",
+                                "hintForm": "family dinner",
+                                "lemma": "family dinner",
+                                "hintVi": "bữa tối gia đình",
+                                "lemmaVi": "bữa tối gia đình"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He's been cooking all afternoon for our family dinner." }
@@ -2361,9 +3544,30 @@
                         ipa: "/ˈaʊər tiːm hæz bɪn ˈtestɪŋ ðə nuː ˈfiːtʃər sɪns ˈɜːrli ðɪs wiːk/",
                         grammarHint: "Chủ ngữ tập thể 'Our team' chia số ít 'has been testing' + 'the new feature since early this week'.",
                         hints: [
-                            { en: "testing", vi: "kiểm thử, chạy thử" },
-                            { en: "new feature", vi: "tính năng mới" },
-                            { en: "early this week", vi: "đầu tuần này" }
+                            {
+                                "en": "testing",
+                                "vi": "kiểm thử, chạy thử",
+                                "hintForm": "testing",
+                                "lemma": "test",
+                                "hintVi": "kiểm thử, chạy thử",
+                                "lemmaVi": "bài kiểm tra, thử nghiệm"
+                            },
+                            {
+                                "en": "new feature",
+                                "vi": "tính năng mới",
+                                "hintForm": "new feature",
+                                "lemma": "new feature",
+                                "hintVi": "tính năng mới",
+                                "lemmaVi": "tính năng mới"
+                            },
+                            {
+                                "en": "early this week",
+                                "vi": "đầu tuần này",
+                                "hintForm": "early this week",
+                                "lemma": "early this week",
+                                "hintVi": "đầu tuần này",
+                                "lemmaVi": "đầu tuần này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Our team has been testing the new feature since the start of this week." }
@@ -2396,9 +3600,30 @@
                         ipa: "/aɪv bɪn ˈpræktɪsɪŋ ˈspiːkɪŋ aʊt laʊd tuː ɪmˈpruːv maɪ prəˌnʌnsiˈeɪʃn ˈleɪtli/",
                         grammarHint: "Sau 'practice' luôn là V-ing ('practicing speaking out loud') + mục đích 'to improve my pronunciation' + 'lately'.",
                         hints: [
-                            { en: "practicing", vi: "luyện tập" },
-                            { en: "improve", vi: "cải thiện" },
-                            { en: "pronunciation", vi: "phát âm" }
+                            {
+                                "en": "practicing",
+                                "vi": "luyện tập",
+                                "hintForm": "practicing",
+                                "lemma": "practice",
+                                "hintVi": "luyện tập",
+                                "lemmaVi": "thực hành, luyện tập"
+                            },
+                            {
+                                "en": "improve",
+                                "vi": "cải thiện",
+                                "hintForm": "improve",
+                                "lemma": "improve",
+                                "hintVi": "cải thiện",
+                                "lemmaVi": "cải thiện"
+                            },
+                            {
+                                "en": "pronunciation",
+                                "vi": "phát âm",
+                                "hintForm": "pronunciation",
+                                "lemma": "pronunciation",
+                                "hintVi": "phát âm",
+                                "lemmaVi": "phát âm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Lately, I've been practicing speaking out loud to improve my pronunciation." }
@@ -2431,9 +3656,30 @@
                         ipa: "/ɪts bɪn ˈreɪnɪŋ ɔːl ˈmɔːrnɪŋ soʊ ðə striːts ɑːr stɪl wet/",
                         grammarHint: "Ở đây 'It's been' là 'It has been' + 'raining all morning' + kết quả hiện tại ', so the streets are still wet'.",
                         hints: [
-                            { en: "raining", vi: "mưa" },
-                            { en: "all morning", vi: "suốt cả buổi sáng" },
-                            { en: "wet", vi: "ẩm ướt" }
+                            {
+                                "en": "raining",
+                                "vi": "mưa",
+                                "hintForm": "raining",
+                                "lemma": "rain",
+                                "hintVi": "mưa",
+                                "lemmaVi": "mưa"
+                            },
+                            {
+                                "en": "all morning",
+                                "vi": "suốt cả buổi sáng",
+                                "hintForm": "all morning",
+                                "lemma": "all morning",
+                                "hintVi": "suốt cả buổi sáng",
+                                "lemmaVi": "suốt cả buổi sáng"
+                            },
+                            {
+                                "en": "wet",
+                                "vi": "ẩm ướt",
+                                "hintForm": "wet",
+                                "lemma": "wet",
+                                "hintVi": "ẩm ướt",
+                                "lemmaVi": "ẩm ướt"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "It's been raining all morning, so the roads are still wet." }
@@ -2466,9 +3712,30 @@
                         ipa: "/aɪv bɪn ˈhelpɪŋ nuː stæf ˈmembərz əˈdæpt tuː ˈaʊər ˈdeɪli ˈwɜːrkfloʊ/",
                         grammarHint: "Dùng 'helping new staff members adapt to' (thích nghi với dùng 'adapt to') + 'our daily workflow'.",
                         hints: [
-                            { en: "helping", vi: "hỗ trợ, giúp đỡ" },
-                            { en: "staff members", vi: "các nhân viên" },
-                            { en: "daily workflow", vi: "quy trình làm việc hằng ngày" }
+                            {
+                                "en": "helping",
+                                "vi": "hỗ trợ, giúp đỡ",
+                                "hintForm": "helping",
+                                "lemma": "help",
+                                "hintVi": "hỗ trợ, giúp đỡ",
+                                "lemmaVi": "giúp đỡ"
+                            },
+                            {
+                                "en": "staff members",
+                                "vi": "các nhân viên",
+                                "hintForm": "staff members",
+                                "lemma": "staff members",
+                                "hintVi": "các nhân viên",
+                                "lemmaVi": "các nhân viên"
+                            },
+                            {
+                                "en": "daily workflow",
+                                "vi": "quy trình làm việc hằng ngày",
+                                "hintForm": "daily workflow",
+                                "lemma": "daily workflow",
+                                "hintVi": "quy trình làm việc hằng ngày",
+                                "lemmaVi": "quy trình làm việc hằng ngày"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've been helping new team members adapt to our daily workflow." }
@@ -2501,9 +3768,30 @@
                         ipa: "/aɪ ˈhævnt bɪn ˈsliːpɪŋ wel ˈleɪtli bɪˈkɒz əv wɜːrk stres/",
                         grammarHint: "Dùng phủ định 'I haven't been sleeping well lately' (trạng từ 'well' bổ nghĩa cho 'sleeping') + 'because of work stress'.",
                         hints: [
-                            { en: "sleeping well", vi: "ngủ ngon giấc" },
-                            { en: "lately", vi: "dạo gần đây" },
-                            { en: "work stress", vi: "áp lực công việc" }
+                            {
+                                "en": "sleeping well",
+                                "vi": "ngủ ngon giấc",
+                                "hintForm": "sleeping well",
+                                "lemma": "sleeping well",
+                                "hintVi": "ngủ ngon giấc",
+                                "lemmaVi": "ngủ ngon giấc"
+                            },
+                            {
+                                "en": "lately",
+                                "vi": "dạo gần đây",
+                                "hintForm": "lately",
+                                "lemma": "lately",
+                                "hintVi": "dạo gần đây",
+                                "lemmaVi": "dạo gần đây"
+                            },
+                            {
+                                "en": "work stress",
+                                "vi": "áp lực công việc",
+                                "hintForm": "work stress",
+                                "lemma": "work stress",
+                                "hintVi": "áp lực công việc",
+                                "lemmaVi": "áp lực công việc"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I haven't been sleeping well recently because of work stress." }
@@ -2536,9 +3824,30 @@
                         ipa: "/ðeɪ ˈhævnt bɪn ˈiːtɪŋ aʊt mʌtʃ ˈriːsntli tə seɪv ˈmʌni/",
                         grammarHint: "Dùng 'They haven't been eating out much' + 'recently' + mục đích 'to save money'.",
                         hints: [
-                            { en: "eating out", vi: "đi ăn ngoài" },
-                            { en: "recently", vi: "gần đây" },
-                            { en: "save money", vi: "tiết kiệm tiền" }
+                            {
+                                "en": "eating out",
+                                "vi": "đi ăn ngoài",
+                                "hintForm": "eating out",
+                                "lemma": "eating out",
+                                "hintVi": "đi ăn ngoài",
+                                "lemmaVi": "đi ăn ngoài"
+                            },
+                            {
+                                "en": "recently",
+                                "vi": "gần đây",
+                                "hintForm": "recently",
+                                "lemma": "recently",
+                                "hintVi": "gần đây",
+                                "lemmaVi": "gần đây"
+                            },
+                            {
+                                "en": "save money",
+                                "vi": "tiết kiệm tiền",
+                                "hintForm": "save money",
+                                "lemma": "save money",
+                                "hintVi": "tiết kiệm tiền",
+                                "lemmaVi": "tiết kiệm tiền"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "They haven't been dining out much recently to save money." }
@@ -2571,9 +3880,30 @@
                         ipa: "/hiː ˈhæznt bɪn ˈfiːlɪŋ wel soʊ hiːz ˈrestɪŋ æt hoʊm təˈdeɪ/",
                         grammarHint: "Vế 1 dùng 'He hasn't been feeling well' (không khỏe mấy hôm nay); vế 2 dùng Hiện tại tiếp diễn 'so he's resting at home today'.",
                         hints: [
-                            { en: "feeling well", vi: "cảm thấy khỏe" },
-                            { en: "resting", vi: "đang nghỉ ngơi" },
-                            { en: "at home", vi: "ở nhà" }
+                            {
+                                "en": "feeling well",
+                                "vi": "cảm thấy khỏe",
+                                "hintForm": "feeling well",
+                                "lemma": "feeling well",
+                                "hintVi": "cảm thấy khỏe",
+                                "lemmaVi": "cảm thấy khỏe"
+                            },
+                            {
+                                "en": "resting",
+                                "vi": "đang nghỉ ngơi",
+                                "hintForm": "resting",
+                                "lemma": "rest",
+                                "hintVi": "đang nghỉ ngơi",
+                                "lemmaVi": "sự nghỉ ngơi"
+                            },
+                            {
+                                "en": "at home",
+                                "vi": "ở nhà",
+                                "hintForm": "at home",
+                                "lemma": "at home",
+                                "hintVi": "ở nhà",
+                                "lemmaVi": "ở nhà"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "He hasn't been feeling well lately, so he's resting at home today." }
@@ -2606,8 +3936,22 @@
                         ipa: "/haʊ lɒŋ hæv juː bɪn ˈweɪtɪŋ fər ði ˈerpɔːrt bʌs/",
                         grammarHint: "Đảo 'have' trước 'you': 'How long have you been waiting for' (chờ cái gì phải có 'for') + 'the airport bus?'.",
                         hints: [
-                            { en: "waiting", vi: "đang chờ đợi" },
-                            { en: "airport bus", vi: "xe buýt sân bay" }
+                            {
+                                "en": "waiting",
+                                "vi": "đang chờ đợi",
+                                "hintForm": "waiting",
+                                "lemma": "wait",
+                                "hintVi": "đang chờ đợi",
+                                "lemmaVi": "chờ, đợi"
+                            },
+                            {
+                                "en": "airport bus",
+                                "vi": "xe buýt sân bay",
+                                "hintForm": "airport bus",
+                                "lemma": "airport bus",
+                                "hintVi": "xe buýt sân bay",
+                                "lemmaVi": "xe buýt sân bay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How long have you been waiting for the airport shuttle?" }
@@ -2640,9 +3984,30 @@
                         ipa: "/wɒt hæv juː bɪn ˈwɜːrkɪŋ ɒn ɪn jʊr friː taɪm ˈleɪtli/",
                         grammarHint: "Đặt 'What' ở đầu câu và nhớ giữ giới từ 'on' sau 'working': 'What have you been working on in your free time lately?'.",
                         hints: [
-                            { en: "working on", vi: "làm, thực hiện (dự án)" },
-                            { en: "free time", vi: "thời gian rảnh" },
-                            { en: "lately", vi: "dạo gần đây" }
+                            {
+                                "en": "working on",
+                                "vi": "làm, thực hiện (dự án)",
+                                "hintForm": "working on",
+                                "lemma": "working on",
+                                "hintVi": "làm, thực hiện (dự án)",
+                                "lemmaVi": "làm, thực hiện (dự án)"
+                            },
+                            {
+                                "en": "free time",
+                                "vi": "thời gian rảnh",
+                                "hintForm": "free time",
+                                "lemma": "free time",
+                                "hintVi": "thời gian rảnh",
+                                "lemmaVi": "thời gian rảnh"
+                            },
+                            {
+                                "en": "lately",
+                                "vi": "dạo gần đây",
+                                "hintForm": "lately",
+                                "lemma": "lately",
+                                "hintVi": "dạo gần đây",
+                                "lemmaVi": "dạo gần đây"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What have you been working on in your spare time lately?" }
@@ -2675,9 +4040,30 @@
                         ipa: "/hæv juː bɪn ˈwɜːrkɪŋ ˈkloʊsli wɪð ðə dɪˈzaɪn tiːm ðɪs mʌnθ/",
                         grammarHint: "Dùng cụm công sở chuẩn 'working closely with' (phối hợp chặt chẽ với) + 'the design team this month?'.",
                         hints: [
-                            { en: "working closely", vi: "phối hợp chặt chẽ" },
-                            { en: "design team", vi: "nhóm thiết kế" },
-                            { en: "this month", vi: "tháng này" }
+                            {
+                                "en": "working closely",
+                                "vi": "phối hợp chặt chẽ",
+                                "hintForm": "working closely",
+                                "lemma": "working closely",
+                                "hintVi": "phối hợp chặt chẽ",
+                                "lemmaVi": "phối hợp chặt chẽ"
+                            },
+                            {
+                                "en": "design team",
+                                "vi": "nhóm thiết kế",
+                                "hintForm": "design team",
+                                "lemma": "design team",
+                                "hintVi": "nhóm thiết kế",
+                                "lemmaVi": "nhóm thiết kế"
+                            },
+                            {
+                                "en": "this month",
+                                "vi": "tháng này",
+                                "hintForm": "this month",
+                                "lemma": "this month",
+                                "hintVi": "tháng này",
+                                "lemmaVi": "tháng này"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Have you been collaborating closely with the design team this month?" }
@@ -2710,9 +4096,30 @@
                         ipa: "/haʊ lɒŋ hæv juː bɪn ˈmænɪdʒɪŋ ˈklaɪənt əˈkaʊnts ɪn jʊr ˈkɜːrənt roʊl/",
                         grammarHint: "Dùng 'How long have you been managing' + 'client accounts' + 'in your current role?' (vai trò hiện tại).",
                         hints: [
-                            { en: "managing", vi: "quản lý, phụ trách" },
-                            { en: "client accounts", vi: "tài khoản khách hàng" },
-                            { en: "current role", vi: "vị trí hiện tại" }
+                            {
+                                "en": "managing",
+                                "vi": "quản lý, phụ trách",
+                                "hintForm": "managing",
+                                "lemma": "manage",
+                                "hintVi": "quản lý, phụ trách",
+                                "lemmaVi": "quản lý, xoay sở"
+                            },
+                            {
+                                "en": "client accounts",
+                                "vi": "tài khoản khách hàng",
+                                "hintForm": "client accounts",
+                                "lemma": "client accounts",
+                                "hintVi": "tài khoản khách hàng",
+                                "lemmaVi": "tài khoản khách hàng"
+                            },
+                            {
+                                "en": "current role",
+                                "vi": "vị trí hiện tại",
+                                "hintForm": "current role",
+                                "lemma": "current role",
+                                "hintVi": "vị trí hiện tại",
+                                "lemmaVi": "vị trí hiện tại"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How long have you been handling client accounts in your current role?" }
@@ -2769,9 +4176,30 @@
                         ipa: "/ˈoʊvər ðə pæst jɪr aɪv bɪlt ə kənˈsɪstənt ˈmɔːrnɪŋ ruːˈtiːn/",
                         grammarHint: "Mở câu bằng 'Over the past year,' + Hiện tại hoàn thành 'I've built' (V3 của 'build') + 'a consistent morning routine'.",
                         hints: [
-                            { en: "past year", vi: "một năm qua" },
-                            { en: "consistent", vi: "đều đặn, nhất quán" },
-                            { en: "morning routine", vi: "thói quen buổi sáng" }
+                            {
+                                "en": "past year",
+                                "vi": "một năm qua",
+                                "hintForm": "past year",
+                                "lemma": "past year",
+                                "hintVi": "một năm qua",
+                                "lemmaVi": "một năm qua"
+                            },
+                            {
+                                "en": "consistent",
+                                "vi": "đều đặn, nhất quán",
+                                "hintForm": "consistent",
+                                "lemma": "consistent",
+                                "hintVi": "đều đặn, nhất quán",
+                                "lemmaVi": "đều đặn, nhất quán"
+                            },
+                            {
+                                "en": "morning routine",
+                                "vi": "thói quen buổi sáng",
+                                "hintForm": "morning routine",
+                                "lemma": "morning routine",
+                                "hintVi": "thói quen buổi sáng",
+                                "lemmaVi": "thói quen buổi sáng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Over the past year, I've developed a consistent morning routine." }
@@ -2804,9 +4232,30 @@
                         ipa: "/maɪ ˈhoʊmtaʊn hæz tʃeɪndʒd ə lɒt ˈoʊvər ðə læst ten jɪrz/",
                         grammarHint: "Chủ ngữ số ít 'My hometown' chia 'has changed a lot' + cụm 'over the last ten years' (trong suốt 10 năm qua).",
                         hints: [
-                            { en: "hometown", vi: "quê hương" },
-                            { en: "changed a lot", vi: "thay đổi rất nhiều" },
-                            { en: "ten years", vi: "mười năm" }
+                            {
+                                "en": "hometown",
+                                "vi": "quê hương",
+                                "hintForm": "hometown",
+                                "lemma": "hometown",
+                                "hintVi": "quê hương",
+                                "lemmaVi": "quê hương"
+                            },
+                            {
+                                "en": "changed a lot",
+                                "vi": "thay đổi rất nhiều",
+                                "hintForm": "changed a lot",
+                                "lemma": "changed a lot",
+                                "hintVi": "thay đổi rất nhiều",
+                                "lemmaVi": "thay đổi rất nhiều"
+                            },
+                            {
+                                "en": "ten years",
+                                "vi": "mười năm",
+                                "hintForm": "ten years",
+                                "lemma": "ten years",
+                                "hintVi": "mười năm",
+                                "lemmaVi": "mười năm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "My hometown has changed a lot over the past ten years." }
@@ -2839,8 +4288,22 @@
                         ipa: "/ˈpʌblɪk ˈtrænspɔːrt ɪn ðɪs ˈsɪti hæz bɪˈkʌm mʌtʃ mɔːr kənˈviːniənt/",
                         grammarHint: "V3 của 'become' là 'become' (KHÔNG dùng 'became' sau 'has') + nhấn mạnh so sánh hơn bằng 'much more convenient'.",
                         hints: [
-                            { en: "public transport", vi: "giao thông công cộng" },
-                            { en: "more convenient", vi: "thuận tiện hơn" }
+                            {
+                                "en": "public transport",
+                                "vi": "giao thông công cộng",
+                                "hintForm": "public transport",
+                                "lemma": "public transport",
+                                "hintVi": "giao thông công cộng",
+                                "lemmaVi": "giao thông công cộng"
+                            },
+                            {
+                                "en": "more convenient",
+                                "vi": "thuận tiện hơn",
+                                "hintForm": "more convenient",
+                                "lemma": "more convenient",
+                                "hintVi": "thuận tiện hơn",
+                                "lemmaVi": "thuận tiện hơn"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Public transportation in this city has become much more convenient." }
@@ -2873,9 +4336,30 @@
                         ipa: "/ˈɒnlaɪn ˈʃɒpɪŋ hæz kəmˈpliːtli tʃeɪndʒd haʊ ˈpiːpl baɪ ˈɡroʊsəriz/",
                         grammarHint: "Đặt trạng từ 'completely' giữa 'has' và 'changed' + 'how people buy groceries' ('groceries' luôn ở số nhiều).",
                         hints: [
-                            { en: "online shopping", vi: "mua sắm trực tuyến" },
-                            { en: "completely changed", vi: "thay đổi hoàn toàn" },
-                            { en: "groceries", vi: "thực phẩm, đồ tạp hóa" }
+                            {
+                                "en": "online shopping",
+                                "vi": "mua sắm trực tuyến",
+                                "hintForm": "online shopping",
+                                "lemma": "online shopping",
+                                "hintVi": "mua sắm trực tuyến",
+                                "lemmaVi": "mua sắm trực tuyến"
+                            },
+                            {
+                                "en": "completely changed",
+                                "vi": "thay đổi hoàn toàn",
+                                "hintForm": "completely changed",
+                                "lemma": "completely changed",
+                                "hintVi": "thay đổi hoàn toàn",
+                                "lemmaVi": "thay đổi hoàn toàn"
+                            },
+                            {
+                                "en": "groceries",
+                                "vi": "thực phẩm, đồ tạp hóa",
+                                "hintForm": "groceries",
+                                "lemma": "groceries",
+                                "hintVi": "thực phẩm, đồ tạp hóa",
+                                "lemmaVi": "thực phẩm, đồ tạp hóa"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Online shopping has completely changed the way people buy groceries." }
@@ -2908,9 +4392,30 @@
                         ipa: "/ˈaʊər tiːm hæz ɪnˈkriːst ˈkʌstəmər ˌsætɪsˈfækʃn baɪ ˈtwenti pərˈsent ðɪs jɪr/",
                         grammarHint: "Tăng thêm bao nhiêu phần trăm dùng giới từ 'by' ('increased ... by twenty percent') + 'this year'.",
                         hints: [
-                            { en: "increased", vi: "đã tăng lên" },
-                            { en: "customer satisfaction", vi: "sự hài lòng của khách hàng" },
-                            { en: "twenty percent", vi: "hai mươi phần trăm" }
+                            {
+                                "en": "increased",
+                                "vi": "đã tăng lên",
+                                "hintForm": "increased",
+                                "lemma": "increase",
+                                "hintVi": "đã tăng lên",
+                                "lemmaVi": "tăng lên"
+                            },
+                            {
+                                "en": "customer satisfaction",
+                                "vi": "sự hài lòng của khách hàng",
+                                "hintForm": "customer satisfaction",
+                                "lemma": "customer satisfaction",
+                                "hintVi": "sự hài lòng của khách hàng",
+                                "lemmaVi": "sự hài lòng của khách hàng"
+                            },
+                            {
+                                "en": "twenty percent",
+                                "vi": "hai mươi phần trăm",
+                                "hintForm": "twenty percent",
+                                "lemma": "twenty percent",
+                                "hintVi": "hai mươi phần trăm",
+                                "lemmaVi": "hai mươi phần trăm"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Our team has boosted customer satisfaction by twenty percent this year." }
@@ -2943,9 +4448,30 @@
                         ipa: "/wiːv rɪˈduːst ˈprɒsesɪŋ ˈerərz sɪns ˌɪntrəˈduːsɪŋ ðə nuː ˈtʃeklɪst/",
                         grammarHint: "Dùng 'We've reduced processing errors' + sau giới từ 'since' (khi cùng chủ ngữ 'We') có thể dùng gọn V-ing: 'since introducing the new checklist'.",
                         hints: [
-                            { en: "reduced", vi: "đã giảm bớt" },
-                            { en: "processing errors", vi: "các lỗi xử lý" },
-                            { en: "checklist", vi: "bảng kiểm, danh sách kiểm tra" }
+                            {
+                                "en": "reduced",
+                                "vi": "đã giảm bớt",
+                                "hintForm": "reduced",
+                                "lemma": "reduce",
+                                "hintVi": "đã giảm bớt",
+                                "lemmaVi": "giảm, làm giảm"
+                            },
+                            {
+                                "en": "processing errors",
+                                "vi": "các lỗi xử lý",
+                                "hintForm": "processing errors",
+                                "lemma": "processing errors",
+                                "hintVi": "các lỗi xử lý",
+                                "lemmaVi": "các lỗi xử lý"
+                            },
+                            {
+                                "en": "checklist",
+                                "vi": "bảng kiểm, danh sách kiểm tra",
+                                "hintForm": "checklist",
+                                "lemma": "checklist",
+                                "hintVi": "bảng kiểm, danh sách kiểm tra",
+                                "lemmaVi": "bảng kiểm, danh sách kiểm tra"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "We've reduced processing errors since we introduced the new checklist." }
@@ -2978,9 +4504,30 @@
                         ipa: "/aɪv ɡeɪnd strɒŋ ˈprɒbləm ˌsɒlvɪŋ skɪlz frəm maɪ ˈpriːviəs roʊlz/",
                         grammarHint: "Dùng cụm chuẩn phỏng vấn 'gained strong problem-solving skills' + 'from my previous roles'.",
                         hints: [
-                            { en: "gained", vi: "đã tích lũy, thu nhận được" },
-                            { en: "problem-solving skills", vi: "kỹ năng giải quyết vấn đề" },
-                            { en: "previous roles", vi: "các vị trí trước đây" }
+                            {
+                                "en": "gained",
+                                "vi": "đã tích lũy, thu nhận được",
+                                "hintForm": "gained",
+                                "lemma": "gain",
+                                "hintVi": "đã tích lũy, thu nhận được",
+                                "lemmaVi": "đạt được, thu được"
+                            },
+                            {
+                                "en": "problem-solving skills",
+                                "vi": "kỹ năng giải quyết vấn đề",
+                                "hintForm": "problem-solving skills",
+                                "lemma": "problem-solving skills",
+                                "hintVi": "kỹ năng giải quyết vấn đề",
+                                "lemmaVi": "kỹ năng giải quyết vấn đề"
+                            },
+                            {
+                                "en": "previous roles",
+                                "vi": "các vị trí trước đây",
+                                "hintForm": "previous roles",
+                                "lemma": "previous roles",
+                                "hintVi": "các vị trí trước đây",
+                                "lemmaVi": "các vị trí trước đây"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "I've developed strong problem-solving skills from my previous jobs." }
@@ -3013,9 +4560,30 @@
                         ipa: "/maɪ ˈpraʊdɪst əˈtʃiːvmənt hæz bɪn ˈliːdɪŋ ə ˈmeɪdʒər ˈprɒdʒekt ɒn ˈskedʒuːl/",
                         grammarHint: "Dùng so sánh nhất 'My proudest achievement' + 'has been leading' (V-ing đóng vai trò danh động từ) + 'a major project on schedule'.",
                         hints: [
-                            { en: "proudest achievement", vi: "thành tựu đáng tự hào nhất" },
-                            { en: "major project", vi: "dự án lớn, trọng điểm" },
-                            { en: "on schedule", vi: "đúng tiến độ" }
+                            {
+                                "en": "proudest achievement",
+                                "vi": "thành tựu đáng tự hào nhất",
+                                "hintForm": "proudest achievement",
+                                "lemma": "proudest achievement",
+                                "hintVi": "thành tựu đáng tự hào nhất",
+                                "lemmaVi": "thành tựu đáng tự hào nhất"
+                            },
+                            {
+                                "en": "major project",
+                                "vi": "dự án lớn, trọng điểm",
+                                "hintForm": "major project",
+                                "lemma": "major project",
+                                "hintVi": "dự án lớn, trọng điểm",
+                                "lemmaVi": "dự án lớn, trọng điểm"
+                            },
+                            {
+                                "en": "on schedule",
+                                "vi": "đúng tiến độ",
+                                "hintForm": "on schedule",
+                                "lemma": "on schedule",
+                                "hintVi": "đúng tiến độ",
+                                "lemmaVi": "đúng tiến độ"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "My proudest achievement has been leading a major project on time." }
@@ -3048,9 +4616,30 @@
                         ipa: "/ˈriːdɪŋ ˈevri deɪ hæz helpt miː ɪkˈspænd maɪ voʊˈkæbjəleri sɪɡˈnɪfɪkəntli/",
                         grammarHint: "Chủ ngữ V-ing 'Reading every day' chia số ít 'has helped me expand' + 'my vocabulary significantly'.",
                         hints: [
-                            { en: "expand", vi: "mở rộng" },
-                            { en: "vocabulary", vi: "vốn từ vựng" },
-                            { en: "significantly", vi: "một cách đáng kể" }
+                            {
+                                "en": "expand",
+                                "vi": "mở rộng",
+                                "hintForm": "expand",
+                                "lemma": "expand",
+                                "hintVi": "mở rộng",
+                                "lemmaVi": "mở rộng"
+                            },
+                            {
+                                "en": "vocabulary",
+                                "vi": "vốn từ vựng",
+                                "hintForm": "vocabulary",
+                                "lemma": "vocabulary",
+                                "hintVi": "vốn từ vựng",
+                                "lemmaVi": "vốn từ vựng"
+                            },
+                            {
+                                "en": "significantly",
+                                "vi": "một cách đáng kể",
+                                "hintForm": "significantly",
+                                "lemma": "significantly",
+                                "hintVi": "một cách đáng kể",
+                                "lemmaVi": "một cách đáng kể"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Reading every day has helped me grow my vocabulary significantly." }
@@ -3083,9 +4672,30 @@
                         ipa: "/rɪˈmoʊt tuːlz hæv meɪd ˈtiːmwɜːrk mʌtʃ ˈfæstər əˈkrɒs ˈdɪfrənt dɪˈpɑːrtmənts/",
                         grammarHint: "Dùng 'have made teamwork much faster' (làm cho điều gì trở nên thế nào dùng 'make + N + tính từ') + 'across different departments'.",
                         hints: [
-                            { en: "remote tools", vi: "các công cụ làm việc từ xa" },
-                            { en: "teamwork", vi: "sự phối hợp nhóm" },
-                            { en: "departments", vi: "các phòng ban" }
+                            {
+                                "en": "remote tools",
+                                "vi": "các công cụ làm việc từ xa",
+                                "hintForm": "remote tools",
+                                "lemma": "remote tools",
+                                "hintVi": "các công cụ làm việc từ xa",
+                                "lemmaVi": "các công cụ làm việc từ xa"
+                            },
+                            {
+                                "en": "teamwork",
+                                "vi": "sự phối hợp nhóm",
+                                "hintForm": "teamwork",
+                                "lemma": "teamwork",
+                                "hintVi": "sự phối hợp nhóm",
+                                "lemmaVi": "sự phối hợp nhóm"
+                            },
+                            {
+                                "en": "departments",
+                                "vi": "các phòng ban",
+                                "hintForm": "departments",
+                                "lemma": "department",
+                                "hintVi": "các phòng ban",
+                                "lemmaVi": "phòng ban, cục, sở"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Remote tools have made collaboration much faster across different departments." }
@@ -3118,9 +4728,30 @@
                         ipa: "/tekˈnɒlədʒi hæz ɪmˈpruːvd kəˌmjuːnɪˈkeɪʃn ðoʊ ɪt ˈhæznt sɒlvd ˈevri ˈprɒbləm/",
                         grammarHint: "Dùng 'Technology has improved communication' + ', though it hasn't solved every problem' (sau 'every' là danh từ số ít 'problem').",
                         hints: [
-                            { en: "improved", vi: "đã cải thiện" },
-                            { en: "communication", vi: "sự giao tiếp" },
-                            { en: "solved", vi: "đã giải quyết" }
+                            {
+                                "en": "improved",
+                                "vi": "đã cải thiện",
+                                "hintForm": "improved",
+                                "lemma": "improve",
+                                "hintVi": "đã cải thiện",
+                                "lemmaVi": "cải thiện, nâng cao"
+                            },
+                            {
+                                "en": "communication",
+                                "vi": "sự giao tiếp",
+                                "hintForm": "communication",
+                                "lemma": "communication",
+                                "hintVi": "sự giao tiếp",
+                                "lemmaVi": "sự giao tiếp"
+                            },
+                            {
+                                "en": "solved",
+                                "vi": "đã giải quyết",
+                                "hintForm": "solved",
+                                "lemma": "solved",
+                                "hintVi": "đã giải quyết",
+                                "lemmaVi": "đã giải quyết"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Technology has improved communication, although it hasn't solved every problem." }
@@ -3153,9 +4784,30 @@
                         ipa: "/ˈaʊər seɪlz ˈhævnt riːtʃt ði ˈænjuəl ˈtɑːrɡɪt jet bʌt ðer ˈɡroʊɪŋ/",
                         grammarHint: "'sales' (doanh số) chia số nhiều 'haven't reached' + 'the annual target yet' + ', but they're growing'.",
                         hints: [
-                            { en: "reached", vi: "đã đạt tới" },
-                            { en: "annual target", vi: "mục tiêu hằng năm" },
-                            { en: "growing", vi: "đang tăng trưởng" }
+                            {
+                                "en": "reached",
+                                "vi": "đã đạt tới",
+                                "hintForm": "reached",
+                                "lemma": "reach",
+                                "hintVi": "đã đạt tới",
+                                "lemmaVi": "vươn tới, chạm tới, đến nơi"
+                            },
+                            {
+                                "en": "annual target",
+                                "vi": "mục tiêu hằng năm",
+                                "hintForm": "annual target",
+                                "lemma": "annual target",
+                                "hintVi": "mục tiêu hằng năm",
+                                "lemmaVi": "mục tiêu hằng năm"
+                            },
+                            {
+                                "en": "growing",
+                                "vi": "đang tăng trưởng",
+                                "hintForm": "growing",
+                                "lemma": "grow",
+                                "hintVi": "đang tăng trưởng",
+                                "lemmaVi": "lớn lên, phát triển, trồng"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Our sales haven't hit the annual target yet, but they're growing." }
@@ -3188,9 +4840,30 @@
                         ipa: "/haʊ hæz jʊr ˈdeɪli laɪf tʃeɪndʒd ˈoʊvər ðə pæst fjuː jɪrz/",
                         grammarHint: "Chủ ngữ số ít 'your daily life' đảo 'has' lên sau 'How': 'How has your daily life changed' + 'over the past few years?'.",
                         hints: [
-                            { en: "daily life", vi: "cuộc sống hằng ngày" },
-                            { en: "changed", vi: "đã thay đổi" },
-                            { en: "past few years", vi: "vài năm qua" }
+                            {
+                                "en": "daily life",
+                                "vi": "cuộc sống hằng ngày",
+                                "hintForm": "daily life",
+                                "lemma": "daily life",
+                                "hintVi": "cuộc sống hằng ngày",
+                                "lemmaVi": "cuộc sống hằng ngày"
+                            },
+                            {
+                                "en": "changed",
+                                "vi": "đã thay đổi",
+                                "hintForm": "changed",
+                                "lemma": "change",
+                                "hintVi": "đã thay đổi",
+                                "lemmaVi": "thay đổi, đổi"
+                            },
+                            {
+                                "en": "past few years",
+                                "vi": "vài năm qua",
+                                "hintForm": "past few years",
+                                "lemma": "past few years",
+                                "hintVi": "vài năm qua",
+                                "lemmaVi": "vài năm qua"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "How has your daily life changed over the last few years?" }
@@ -3223,9 +4896,30 @@
                         ipa: "/wɒt hæz bɪn jʊr ˈbɪɡɪst əˈtʃiːvmənt ɪn jʊr kəˈrɪr soʊ fɑːr/",
                         grammarHint: "Dùng 'What has been' + 'your biggest achievement' + 'in your career so far?' (tính đến nay).",
                         hints: [
-                            { en: "biggest achievement", vi: "thành tựu lớn nhất" },
-                            { en: "career", vi: "sự nghiệp" },
-                            { en: "so far", vi: "tính đến nay" }
+                            {
+                                "en": "biggest achievement",
+                                "vi": "thành tựu lớn nhất",
+                                "hintForm": "biggest achievement",
+                                "lemma": "biggest achievement",
+                                "hintVi": "thành tựu lớn nhất",
+                                "lemmaVi": "thành tựu lớn nhất"
+                            },
+                            {
+                                "en": "career",
+                                "vi": "sự nghiệp",
+                                "hintForm": "career",
+                                "lemma": "career",
+                                "hintVi": "sự nghiệp",
+                                "lemmaVi": "sự nghiệp"
+                            },
+                            {
+                                "en": "so far",
+                                "vi": "tính đến nay",
+                                "hintForm": "so far",
+                                "lemma": "so far",
+                                "hintVi": "tính đến nay",
+                                "lemmaVi": "tính đến nay"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "What has been your greatest achievement in your career so far?" }
@@ -3258,9 +4952,30 @@
                         ipa: "/wɪtʃ skɪlz hæv juː dɪˈveləpt moʊst ɪn jʊr ˈriːsnt dʒɒbz/",
                         grammarHint: "Đưa cụm 'Which skills' lên đầu câu rồi đảo 'have you developed most' + 'in your recent jobs?'.",
                         hints: [
-                            { en: "skills", vi: "các kỹ năng" },
-                            { en: "developed", vi: "đã phát triển" },
-                            { en: "recent jobs", vi: "các công việc gần đây" }
+                            {
+                                "en": "skills",
+                                "vi": "các kỹ năng",
+                                "hintForm": "skills",
+                                "lemma": "skill",
+                                "hintVi": "các kỹ năng",
+                                "lemmaVi": "kỹ năng, kỹ xảo"
+                            },
+                            {
+                                "en": "developed",
+                                "vi": "đã phát triển",
+                                "hintForm": "developed",
+                                "lemma": "develop",
+                                "hintVi": "đã phát triển",
+                                "lemmaVi": "phát triển, xây dựng"
+                            },
+                            {
+                                "en": "recent jobs",
+                                "vi": "các công việc gần đây",
+                                "hintForm": "recent jobs",
+                                "lemma": "recent jobs",
+                                "hintVi": "các công việc gần đây",
+                                "lemmaVi": "các công việc gần đây"
+                            }
                         ],
                         alternatives: [
                             { label: "Tự nhiên khác", en: "Which skills have you developed the most in your recent roles?" }

@@ -63,7 +63,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "teacher",
-                        "vi": "giáo viên"
+                        "vi": "giáo viên",
+                        "hintForm": "teacher",
+                        "lemma": "teacher",
+                        "hintVi": "giáo viên",
+                        "lemmaVi": "giáo viên"
                     }
                 ],
                 "alternatives": [
@@ -114,11 +118,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Vietnamese",
-                        "vi": "người Việt Nam"
+                        "vi": "người Việt Nam",
+                        "hintForm": "Vietnamese",
+                        "lemma": "Vietnamese",
+                        "hintVi": "người Việt Nam",
+                        "lemmaVi": "người Việt Nam"
                     },
                     {
                         "en": "friend",
-                        "vi": "bạn bè"
+                        "vi": "bạn bè",
+                        "hintForm": "friend",
+                        "lemma": "friend",
+                        "hintVi": "bạn bè",
+                        "lemmaVi": "bạn bè"
                     }
                 ],
                 "alternatives": [
@@ -169,11 +181,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "engineer",
-                        "vi": "kỹ sư"
+                        "vi": "kỹ sư",
+                        "hintForm": "engineer",
+                        "lemma": "engineer",
+                        "hintVi": "kỹ sư",
+                        "lemmaVi": "kỹ sư"
                     },
                     {
                         "en": "office",
-                        "vi": "văn phòng"
+                        "vi": "văn phòng",
+                        "hintForm": "office",
+                        "lemma": "office",
+                        "hintVi": "văn phòng",
+                        "lemmaVi": "văn phòng"
                     }
                 ],
                 "alternatives": [
@@ -224,11 +244,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Japanese",
-                        "vi": "người Nhật"
+                        "vi": "người Nhật",
+                        "hintForm": "Japanese",
+                        "lemma": "Japanese",
+                        "hintVi": "người Nhật",
+                        "lemmaVi": "người Nhật"
                     },
                     {
                         "en": "friendly",
-                        "vi": "thân thiện"
+                        "vi": "thân thiện",
+                        "hintForm": "friendly",
+                        "lemma": "friendly",
+                        "hintVi": "thân thiện",
+                        "lemmaVi": "thân thiện"
                     }
                 ],
                 "alternatives": [
@@ -279,11 +307,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "students",
-                        "vi": "học sinh/sinh viên"
+                        "vi": "học sinh/sinh viên",
+                        "hintForm": "students",
+                        "lemma": "student",
+                        "hintVi": "học sinh/sinh viên",
+                        "lemmaVi": "học sinh, sinh viên"
                     },
                     {
                         "en": "university",
-                        "vi": "trường đại học"
+                        "vi": "trường đại học",
+                        "hintForm": "university",
+                        "lemma": "university",
+                        "hintVi": "trường đại học",
+                        "lemmaVi": "trường đại học"
                     }
                 ],
                 "alternatives": [
@@ -333,11 +369,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "doctor",
-                        "vi": "bác sĩ"
+                        "vi": "bác sĩ",
+                        "hintForm": "doctor",
+                        "lemma": "doctor",
+                        "hintVi": "bác sĩ",
+                        "lemmaVi": "bác sĩ"
                     },
                     {
                         "en": "nurse",
-                        "vi": "y tá"
+                        "vi": "y tá",
+                        "hintForm": "nurse",
+                        "lemma": "nurse",
+                        "hintVi": "y tá",
+                        "lemmaVi": "y tá"
                     }
                 ],
                 "alternatives": [
@@ -387,11 +431,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "tourist",
-                        "vi": "khách du lịch"
+                        "vi": "khách du lịch",
+                        "hintForm": "tourist",
+                        "lemma": "tourist",
+                        "hintVi": "khách du lịch",
+                        "lemmaVi": "khách du lịch"
                     },
                     {
                         "en": "from",
-                        "vi": "đến từ"
+                        "vi": "đến từ",
+                        "hintForm": "from",
+                        "lemma": "from",
+                        "hintVi": "đến từ",
+                        "lemmaVi": "đến từ"
                     }
                 ],
                 "alternatives": [
@@ -441,7 +493,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "managers",
-                        "vi": "những người quản lý"
+                        "vi": "những người quản lý",
+                        "hintForm": "managers",
+                        "lemma": "manager",
+                        "hintVi": "những người quản lý",
+                        "lemmaVi": "quản lý, giám đốc"
                     }
                 ],
                 "alternatives": [
@@ -493,7 +549,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "hot soup",
-                        "vi": "súp nóng"
+                        "vi": "súp nóng",
+                        "hintForm": "hot soup",
+                        "lemma": "hot soup",
+                        "hintVi": "súp nóng",
+                        "lemmaVi": "súp nóng"
                     }
                 ],
                 "alternatives": [
@@ -545,7 +605,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "the chef",
-                        "vi": "đầu bếp"
+                        "vi": "đầu bếp",
+                        "hintForm": "the chef",
+                        "lemma": "the chef",
+                        "hintVi": "đầu bếp",
+                        "lemmaVi": "đầu bếp"
                     }
                 ],
                 "alternatives": [
@@ -603,11 +667,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "British",
-                        "vi": "người Anh (quốc tịch)"
+                        "vi": "người Anh (quốc tịch)",
+                        "hintForm": "British",
+                        "lemma": "British",
+                        "hintVi": "người Anh (quốc tịch)",
+                        "lemmaVi": "người Anh (quốc tịch)"
                     },
                     {
                         "en": "friend",
-                        "vi": "bạn"
+                        "vi": "bạn",
+                        "hintForm": "friend",
+                        "lemma": "friend",
+                        "hintVi": "bạn",
+                        "lemmaVi": "bạn"
                     }
                 ],
                 "alternatives": [
@@ -676,11 +748,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "new staff",
-                        "vi": "nhân viên mới"
+                        "vi": "nhân viên mới",
+                        "hintForm": "new staff",
+                        "lemma": "new staff",
+                        "hintVi": "nhân viên mới",
+                        "lemmaVi": "nhân viên mới"
                     },
                     {
                         "en": "office",
-                        "vi": "văn phòng"
+                        "vi": "văn phòng",
+                        "hintForm": "office",
+                        "lemma": "office",
+                        "hintVi": "văn phòng",
+                        "lemmaVi": "văn phòng"
                     }
                 ],
                 "alternatives": [
@@ -737,7 +817,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "from France",
-                        "vi": "đến từ Pháp"
+                        "vi": "đến từ Pháp",
+                        "hintForm": "from France",
+                        "lemma": "from France",
+                        "hintVi": "đến từ Pháp",
+                        "lemmaVi": "đến từ Pháp"
                     }
                 ],
                 "alternatives": [
@@ -788,11 +872,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "an accountant",
-                        "vi": "một kế toán"
+                        "vi": "một kế toán",
+                        "hintForm": "an accountant",
+                        "lemma": "an accountant",
+                        "hintVi": "một kế toán",
+                        "lemmaVi": "một kế toán"
                     },
                     {
                         "en": "very careful",
-                        "vi": "rất cẩn thận"
+                        "vi": "rất cẩn thận",
+                        "hintForm": "very careful",
+                        "lemma": "very careful",
+                        "hintVi": "rất cẩn thận",
+                        "lemmaVi": "rất cẩn thận"
                     }
                 ],
                 "alternatives": [
@@ -844,7 +936,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "your doctor",
-                        "vi": "bác sĩ của bạn"
+                        "vi": "bác sĩ của bạn",
+                        "hintForm": "your doctor",
+                        "lemma": "your doctor",
+                        "hintVi": "bác sĩ của bạn",
+                        "lemmaVi": "bác sĩ của bạn"
                     }
                 ],
                 "alternatives": [
@@ -931,7 +1027,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "name",
-                        "vi": "tên"
+                        "vi": "tên",
+                        "hintForm": "name",
+                        "lemma": "name",
+                        "hintVi": "tên",
+                        "lemmaVi": "tên"
                     }
                 ],
                 "alternatives": [],
@@ -976,7 +1076,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "job",
-                        "vi": "công việc"
+                        "vi": "công việc",
+                        "hintForm": "job",
+                        "lemma": "job",
+                        "hintVi": "công việc",
+                        "lemmaVi": "công việc"
                     }
                 ],
                 "alternatives": [],
@@ -1021,7 +1125,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "hobby",
-                        "vi": "sở thích"
+                        "vi": "sở thích",
+                        "hintForm": "hobby",
+                        "lemma": "hobby",
+                        "hintVi": "sở thích",
+                        "lemmaVi": "sở thích"
                     }
                 ],
                 "alternatives": [],
@@ -1066,7 +1174,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "family",
-                        "vi": "gia đình"
+                        "vi": "gia đình",
+                        "hintForm": "family",
+                        "lemma": "family",
+                        "hintVi": "gia đình",
+                        "lemmaVi": "gia đình"
                     }
                 ],
                 "alternatives": [],
@@ -1111,7 +1223,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "friend",
-                        "vi": "bạn"
+                        "vi": "bạn",
+                        "hintForm": "friend",
+                        "lemma": "friend",
+                        "hintVi": "bạn",
+                        "lemmaVi": "bạn"
                     }
                 ],
                 "alternatives": [],
@@ -1156,7 +1272,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "What",
-                        "vi": "Cái gì"
+                        "vi": "Cái gì",
+                        "hintForm": "What",
+                        "lemma": "what",
+                        "hintVi": "Cái gì",
+                        "lemmaVi": "Cái gì"
                     }
                 ],
                 "alternatives": [],
@@ -1207,11 +1327,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "job",
-                        "vi": "công việc"
+                        "vi": "công việc",
+                        "hintForm": "job",
+                        "lemma": "job",
+                        "hintVi": "công việc",
+                        "lemmaVi": "công việc"
                     },
                     {
                         "en": "easy",
-                        "vi": "dễ dàng"
+                        "vi": "dễ dàng",
+                        "hintForm": "easy",
+                        "lemma": "easy",
+                        "hintVi": "dễ dàng",
+                        "lemmaVi": "dễ dàng"
                     }
                 ],
                 "alternatives": [
@@ -1272,7 +1400,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "small",
-                        "vi": "nhỏ"
+                        "vi": "nhỏ",
+                        "hintForm": "small",
+                        "lemma": "small",
+                        "hintVi": "nhỏ",
+                        "lemmaVi": "nhỏ"
                     }
                 ],
                 "alternatives": [],
@@ -1319,7 +1451,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "favorite food",
-                        "vi": "món ăn yêu thích"
+                        "vi": "món ăn yêu thích",
+                        "hintForm": "favorite food",
+                        "lemma": "favorite food",
+                        "hintVi": "món ăn yêu thích",
+                        "lemmaVi": "món ăn yêu thích"
                     }
                 ],
                 "alternatives": [
@@ -1372,7 +1508,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "His car",
-                        "vi": "Xe của anh ấy"
+                        "vi": "Xe của anh ấy",
+                        "hintForm": "His car",
+                        "lemma": "his car",
+                        "hintVi": "Xe của anh ấy",
+                        "lemmaVi": "Xe của anh ấy"
                     }
                 ],
                 "alternatives": [
@@ -1425,11 +1565,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "My colleague",
-                        "vi": "Đồng nghiệp của tôi"
+                        "vi": "Đồng nghiệp của tôi",
+                        "hintForm": "My colleague",
+                        "lemma": "my colleague",
+                        "hintVi": "Đồng nghiệp của tôi",
+                        "lemmaVi": "Đồng nghiệp của tôi"
                     },
                     {
                         "en": "nice person",
-                        "vi": "người tốt bụng"
+                        "vi": "người tốt bụng",
+                        "hintForm": "nice person",
+                        "lemma": "nice person",
+                        "hintVi": "người tốt bụng",
+                        "lemmaVi": "người tốt bụng"
                     }
                 ],
                 "alternatives": [
@@ -1483,11 +1631,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "your house",
-                        "vi": "nhà của bạn"
+                        "vi": "nhà của bạn",
+                        "hintForm": "your house",
+                        "lemma": "your house",
+                        "hintVi": "nhà của bạn",
+                        "lemmaVi": "nhà của bạn"
                     },
                     {
                         "en": "near the city center",
-                        "vi": "gần trung tâm thành phố"
+                        "vi": "gần trung tâm thành phố",
+                        "hintForm": "near the city center",
+                        "lemma": "near the city center",
+                        "hintVi": "gần trung tâm thành phố",
+                        "lemmaVi": "gần trung tâm thành phố"
                     }
                 ],
                 "alternatives": [
@@ -1540,11 +1696,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Their bag",
-                        "vi": "Cái túi của họ"
+                        "vi": "Cái túi của họ",
+                        "hintForm": "Their bag",
+                        "lemma": "their bag",
+                        "hintVi": "Cái túi của họ",
+                        "lemmaVi": "Cái túi của họ"
                     },
                     {
                         "en": "too small",
-                        "vi": "quá nhỏ"
+                        "vi": "quá nhỏ",
+                        "hintForm": "too small",
+                        "lemma": "too small",
+                        "hintVi": "quá nhỏ",
+                        "lemmaVi": "quá nhỏ"
                     }
                 ],
                 "alternatives": [
@@ -1597,11 +1761,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "Our trip",
-                        "vi": "Chuyến đi của chúng tôi"
+                        "vi": "Chuyến đi của chúng tôi",
+                        "hintForm": "Our trip",
+                        "lemma": "our trip",
+                        "hintVi": "Chuyến đi của chúng tôi",
+                        "lemmaVi": "Chuyến đi của chúng tôi"
                     },
                     {
                         "en": "fun and interesting",
-                        "vi": "vui và thú vị"
+                        "vi": "vui và thú vị",
+                        "hintForm": "fun and interesting",
+                        "lemma": "fun and interesting",
+                        "hintVi": "vui và thú vị",
+                        "lemmaVi": "vui và thú vị"
                     }
                 ],
                 "alternatives": [
@@ -1654,9 +1826,12 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "her phone number",
-                        "vi": "số điện thoại của cô ấy"
+                        "vi": "số điện thoại của cô ấy",
+                        "hintForm": "her phone number",
+                        "lemma": "her phone number",
+                        "hintVi": "số điện thoại của cô ấy",
+                        "lemmaVi": "số điện thoại của cô ấy"
                     }
-        
                 ],
                 "alternatives": [
                     {
@@ -1734,7 +1909,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "best friend",
-                        "vi": "bạn thân"
+                        "vi": "bạn thân",
+                        "hintForm": "best friend",
+                        "lemma": "best friend",
+                        "hintVi": "bạn thân",
+                        "lemmaVi": "bạn thân"
                     }
                 ],
                 "grammarHint": "Giới thiệu 1 người đứng ngay gần dùng 'This is + ...'.",
@@ -1776,11 +1955,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "new",
-                        "vi": "mới"
+                        "vi": "mới",
+                        "hintForm": "new",
+                        "lemma": "new",
+                        "hintVi": "mới",
+                        "lemmaVi": "mới"
                     },
                     {
                         "en": "phone",
-                        "vi": "điện thoại"
+                        "vi": "điện thoại",
+                        "hintForm": "phone",
+                        "lemma": "phone",
+                        "hintVi": "điện thoại",
+                        "lemmaVi": "điện thoại"
                     }
                 ],
                 "grammarHint": "Đồ vật số ít ở gần dùng 'This is + my + tính từ + danh từ'.",
@@ -1821,7 +2008,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "office",
-                        "vi": "văn phòng"
+                        "vi": "văn phòng",
+                        "hintForm": "office",
+                        "lemma": "office",
+                        "hintVi": "văn phòng",
+                        "lemmaVi": "văn phòng"
                     }
                 ],
                 "grammarHint": "Chỉ 1 địa điểm ở xa dùng 'That is' (hoặc rút gọn 'That's').",
@@ -1863,7 +2054,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "manager",
-                        "vi": "quản lý"
+                        "vi": "quản lý",
+                        "hintForm": "manager",
+                        "lemma": "manager",
+                        "hintVi": "quản lý",
+                        "lemmaVi": "quản lý"
                     }
                 ],
                 "grammarHint": "Chỉ 1 người ở xa dùng 'That is + our + new + manager'.",
@@ -1904,7 +2099,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "keys",
-                        "vi": "những chiếc chìa khóa"
+                        "vi": "những chiếc chìa khóa",
+                        "hintForm": "keys",
+                        "lemma": "key",
+                        "hintVi": "những chiếc chìa khóa",
+                        "lemmaVi": "chìa khóa, quan trọng"
                     }
                 ],
                 "grammarHint": "Số nhiều ở gần dùng 'These are' và nhớ thêm 's' vào danh từ 'keys'.",
@@ -1945,7 +2144,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "colleagues",
-                        "vi": "các đồng nghiệp"
+                        "vi": "các đồng nghiệp",
+                        "hintForm": "colleagues",
+                        "lemma": "colleague",
+                        "hintVi": "các đồng nghiệp",
+                        "lemmaVi": "đồng nghiệp"
                     }
                 ],
                 "grammarHint": "Giới thiệu nhiều người ở gần dùng 'These are + my + danh từ số nhiều'.",
@@ -1987,11 +2190,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "apples",
-                        "vi": "những quả táo"
+                        "vi": "những quả táo",
+                        "hintForm": "apples",
+                        "lemma": "apple",
+                        "hintVi": "những quả táo",
+                        "lemmaVi": "quả táo"
                     },
                     {
                         "en": "fresh",
-                        "vi": "tươi"
+                        "vi": "tươi",
+                        "hintForm": "fresh",
+                        "lemma": "fresh",
+                        "hintVi": "tươi",
+                        "lemmaVi": "tươi"
                     }
                 ],
                 "grammarHint": "Dùng 'Those + danh từ số nhiều + are + tính từ' để mô tả đồ vật ở xa.",
@@ -2033,11 +2244,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "shoes",
-                        "vi": "đôi giày"
+                        "vi": "đôi giày",
+                        "hintForm": "shoes",
+                        "lemma": "shoe",
+                        "hintVi": "đôi giày",
+                        "lemmaVi": "giày"
                     },
                     {
                         "en": "nice",
-                        "vi": "đẹp"
+                        "vi": "đẹp",
+                        "hintForm": "nice",
+                        "lemma": "nice",
+                        "hintVi": "đẹp",
+                        "lemmaVi": "đẹp"
                     }
                 ],
                 "grammarHint": "Trong tiếng Anh, 'shoes' luôn là danh từ số nhiều nên đi với 'Those ... are'.",
@@ -2078,7 +2297,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "bag",
-                        "vi": "túi xách"
+                        "vi": "túi xách",
+                        "hintForm": "bag",
+                        "lemma": "bag",
+                        "hintVi": "túi xách",
+                        "lemmaVi": "túi xách"
                     }
                 ],
                 "grammarHint": "Câu phủ định với 'This': dùng 'This isn't' hoặc 'This is not'.",
@@ -2119,7 +2342,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "bus",
-                        "vi": "xe buýt"
+                        "vi": "xe buýt",
+                        "hintForm": "bus",
+                        "lemma": "bus",
+                        "hintVi": "xe buýt",
+                        "lemmaVi": "xe buýt"
                     }
                 ],
                 "grammarHint": "Câu phủ định với vật ở xa số ít dùng 'That isn't' hoặc 'That is not'.",
@@ -2161,11 +2388,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "shirts",
-                        "vi": "những chiếc áo sơ mi"
+                        "vi": "những chiếc áo sơ mi",
+                        "hintForm": "shirts",
+                        "lemma": "shirt",
+                        "hintVi": "những chiếc áo sơ mi",
+                        "lemmaVi": "áo sơ mi"
                     },
                     {
                         "en": "expensive",
-                        "vi": "đắt"
+                        "vi": "đắt",
+                        "hintForm": "expensive",
+                        "lemma": "expensive",
+                        "hintVi": "đắt",
+                        "lemmaVi": "đắt"
                     }
                 ],
                 "grammarHint": "Số nhiều ở gần dạng phủ định dùng 'These + N (số nhiều) + aren't + tính từ'.",
@@ -2206,7 +2441,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "seats",
-                        "vi": "những chiếc ghế / chỗ ngồi"
+                        "vi": "những chiếc ghế / chỗ ngồi",
+                        "hintForm": "seats",
+                        "lemma": "seat",
+                        "hintVi": "những chiếc ghế / chỗ ngồi",
+                        "lemmaVi": "chỗ ngồi"
                     }
                 ],
                 "grammarHint": "Số nhiều ở xa dạng phủ định dùng 'Those aren't + our + danh từ số nhiều'.",
@@ -2248,7 +2487,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "pen",
-                        "vi": "cây bút"
+                        "vi": "cây bút",
+                        "hintForm": "pen",
+                        "lemma": "pen",
+                        "hintVi": "cây bút",
+                        "lemmaVi": "cây bút"
                     }
                 ],
                 "grammarHint": "Câu hỏi Yes/No với số ít ở gần: đảo 'Is' lên đầu câu -> 'Is this ...?'.",
@@ -2289,7 +2532,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "hotel",
-                        "vi": "khách sạn"
+                        "vi": "khách sạn",
+                        "hintForm": "hotel",
+                        "lemma": "hotel",
+                        "hintVi": "khách sạn",
+                        "lemmaVi": "khách sạn"
                     }
                 ],
                 "grammarHint": "Câu hỏi Yes/No với vật ở xa số ít: đảo 'Is' lên đầu câu -> 'Is that ...?'.",
@@ -2330,7 +2577,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "books",
-                        "vi": "những quyển sách"
+                        "vi": "những quyển sách",
+                        "hintForm": "books",
+                        "lemma": "book",
+                        "hintVi": "những quyển sách",
+                        "lemmaVi": "sách, đặt chỗ"
                     }
                 ],
                 "grammarHint": "Câu hỏi Yes/No với số nhiều ở gần: đảo 'Are' lên đầu câu -> 'Are these ...?'.",
@@ -2404,7 +2655,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "children",
-                        "vi": "những đứa con"
+                        "vi": "những đứa con",
+                        "hintForm": "children",
+                        "lemma": "child",
+                        "hintVi": "những đứa con",
+                        "lemmaVi": "đứa trẻ, con"
                     }
                 ],
                 "grammarHint": "Chủ ngữ 'I' đi với 'have'; số nhiều của 'child' là 'children'.",
@@ -2446,11 +2701,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "small",
-                        "vi": "nhỏ"
+                        "vi": "nhỏ",
+                        "hintForm": "small",
+                        "lemma": "small",
+                        "hintVi": "nhỏ",
+                        "lemmaVi": "nhỏ"
                     },
                     {
                         "en": "dog",
-                        "vi": "con chó"
+                        "vi": "con chó",
+                        "hintForm": "dog",
+                        "lemma": "dog",
+                        "hintVi": "con chó",
+                        "lemmaVi": "con chó"
                     }
                 ],
                 "grammarHint": "Chủ ngữ số nhiều 'We' đi với 'have + a + tính từ + danh từ'.",
@@ -2493,11 +2756,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "long",
-                        "vi": "dài"
+                        "vi": "dài",
+                        "hintForm": "long",
+                        "lemma": "long",
+                        "hintVi": "dài",
+                        "lemmaVi": "dài"
                     },
                     {
                         "en": "hair",
-                        "vi": "tóc"
+                        "vi": "tóc",
+                        "hintForm": "hair",
+                        "lemma": "hair",
+                        "hintVi": "tóc",
+                        "lemmaVi": "tóc"
                     }
                 ],
                 "grammarHint": "Chủ ngữ 'She' đi với 'has'. 'Hair' không đếm được nên không dùng 'a'.",
@@ -2539,11 +2810,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "new",
-                        "vi": "mới"
+                        "vi": "mới",
+                        "hintForm": "new",
+                        "lemma": "new",
+                        "hintVi": "mới",
+                        "lemmaVi": "mới"
                     },
                     {
                         "en": "car",
-                        "vi": "ô tô"
+                        "vi": "ô tô",
+                        "hintForm": "car",
+                        "lemma": "car",
+                        "hintVi": "ô tô",
+                        "lemmaVi": "ô tô"
                     }
                 ],
                 "grammarHint": "Chủ ngữ 'He' đi với 'has + a + new + car'.",
@@ -2586,7 +2865,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "big house",
-                        "vi": "ngôi nhà lớn"
+                        "vi": "ngôi nhà lớn",
+                        "hintForm": "big house",
+                        "lemma": "big house",
+                        "hintVi": "ngôi nhà lớn",
+                        "lemmaVi": "ngôi nhà lớn"
                     }
                 ],
                 "grammarHint": "Chủ ngữ 'They' đi với 'have'; địa điểm thành phố dùng giới từ 'in'.",
@@ -2628,11 +2911,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "meeting",
-                        "vi": "cuộc họp"
+                        "vi": "cuộc họp",
+                        "hintForm": "meeting",
+                        "lemma": "meeting",
+                        "hintVi": "cuộc họp",
+                        "lemmaVi": "cuộc họp"
                     },
                     {
                         "en": "today",
-                        "vi": "hôm nay"
+                        "vi": "hôm nay",
+                        "hintForm": "today",
+                        "lemma": "today",
+                        "hintVi": "hôm nay",
+                        "lemmaVi": "hôm nay"
                     }
                 ],
                 "grammarHint": "Dùng 'I have a meeting today' (không cần giới từ trước 'today').",
@@ -2674,11 +2965,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "passport",
-                        "vi": "hộ chiếu"
+                        "vi": "hộ chiếu",
+                        "hintForm": "passport",
+                        "lemma": "passport",
+                        "hintVi": "hộ chiếu",
+                        "lemmaVi": "hộ chiếu"
                     },
                     {
                         "en": "ticket",
-                        "vi": "vé"
+                        "vi": "vé",
+                        "hintForm": "ticket",
+                        "lemma": "ticket",
+                        "hintVi": "vé",
+                        "lemmaVi": "vé"
                     }
                 ],
                 "grammarHint": "Tên riêng 1 người ('Minh') là ngôi thứ 3 số ít nên đi với 'has'.",
@@ -2719,7 +3018,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "cash",
-                        "vi": "tiền mặt"
+                        "vi": "tiền mặt",
+                        "hintForm": "cash",
+                        "lemma": "cash",
+                        "hintVi": "tiền mặt",
+                        "lemmaVi": "tiền mặt"
                     }
                 ],
                 "grammarHint": "Phủ định với 'I' dùng 'I don't have'; có thể thêm 'any' trước danh từ không đếm được 'cash'.",
@@ -2762,7 +3065,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "time",
-                        "vi": "thời gian"
+                        "vi": "thời gian",
+                        "hintForm": "time",
+                        "lemma": "time",
+                        "hintVi": "thời gian",
+                        "lemmaVi": "thời gian"
                     }
                 ],
                 "grammarHint": "Phủ định với 'We' dùng 'We don't have + time + today'.",
@@ -2804,7 +3111,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "brother",
-                        "vi": "anh/em trai"
+                        "vi": "anh/em trai",
+                        "hintForm": "brother",
+                        "lemma": "brother",
+                        "hintVi": "anh/em trai",
+                        "lemmaVi": "anh/em trai"
                     }
                 ],
                 "grammarHint": "Phủ định với 'He' dùng 'doesn't have' (đưa 'has' về nguyên mẫu 'have').",
@@ -2846,7 +3157,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "laptop",
-                        "vi": "máy tính xách tay"
+                        "vi": "máy tính xách tay",
+                        "hintForm": "laptop",
+                        "lemma": "laptop",
+                        "hintVi": "máy tính xách tay",
+                        "lemmaVi": "máy tính xách tay"
                     }
                 ],
                 "grammarHint": "Chủ ngữ 'She' dạng phủ định: 'She doesn't have + a + laptop'.",
@@ -2888,7 +3203,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "pen",
-                        "vi": "cây bút"
+                        "vi": "cây bút",
+                        "hintForm": "pen",
+                        "lemma": "pen",
+                        "hintVi": "cây bút",
+                        "lemmaVi": "cây bút"
                     }
                 ],
                 "grammarHint": "Câu hỏi Yes/No với 'you': đảo 'Do' lên đầu câu -> 'Do you have + a + pen?'.",
@@ -2930,7 +3249,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "English menu",
-                        "vi": "thực đơn tiếng Anh"
+                        "vi": "thực đơn tiếng Anh",
+                        "hintForm": "English menu",
+                        "lemma": "English menu",
+                        "hintVi": "thực đơn tiếng Anh",
+                        "lemmaVi": "thực đơn tiếng Anh"
                     }
                 ],
                 "grammarHint": "Trước 'English' (bắt đầu bằng nguyên âm 'e') dùng mạo từ 'an'.",
@@ -2972,7 +3295,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "sister",
-                        "vi": "chị/em gái"
+                        "vi": "chị/em gái",
+                        "hintForm": "sister",
+                        "lemma": "sister",
+                        "hintVi": "chị/em gái",
+                        "lemmaVi": "chị/em gái"
                     }
                 ],
                 "grammarHint": "Câu hỏi với 'she': dùng 'Does she have ...?' (không dùng 'has' sau 'Does').",
@@ -3015,7 +3342,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "free wifi",
-                        "vi": "wifi miễn phí"
+                        "vi": "wifi miễn phí",
+                        "hintForm": "free wifi",
+                        "lemma": "free Wi-Fi",
+                        "hintVi": "wifi miễn phí",
+                        "lemmaVi": "wifi miễn phí"
                     }
                 ],
                 "grammarHint": "'This hotel' là danh từ số ít nên đảo 'Does' lên đầu câu và giữ nguyên mẫu 'have'.",
@@ -3091,11 +3422,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "table",
-                        "vi": "cái bàn"
+                        "vi": "cái bàn",
+                        "hintForm": "table",
+                        "lemma": "table",
+                        "hintVi": "cái bàn",
+                        "lemmaVi": "cái bàn"
                     },
                     {
                         "en": "living room",
-                        "vi": "phòng khách"
+                        "vi": "phòng khách",
+                        "hintForm": "living room",
+                        "lemma": "living room",
+                        "hintVi": "phòng khách",
+                        "lemmaVi": "phòng khách"
                     }
                 ],
                 "grammarHint": "'a big table' là danh từ số ít nên dùng 'There is + a + tính từ + danh từ'.",
@@ -3137,7 +3476,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "bedrooms",
-                        "vi": "phòng ngủ"
+                        "vi": "phòng ngủ",
+                        "hintForm": "bedrooms",
+                        "lemma": "bedroom",
+                        "hintVi": "phòng ngủ",
+                        "lemmaVi": "phòng ngủ"
                     }
                 ],
                 "grammarHint": "Số nhiều ('two bedrooms') dùng 'There are' và nhớ thêm 's' vào 'bedrooms'.",
@@ -3179,11 +3522,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "coffee shop",
-                        "vi": "quán cà phê"
+                        "vi": "quán cà phê",
+                        "hintForm": "coffee shop",
+                        "lemma": "coffee shop",
+                        "hintVi": "quán cà phê",
+                        "lemmaVi": "quán cà phê"
                     },
                     {
                         "en": "near",
-                        "vi": "gần"
+                        "vi": "gần",
+                        "hintForm": "near",
+                        "lemma": "near",
+                        "hintVi": "gần",
+                        "lemmaVi": "gần"
                     }
                 ],
                 "grammarHint": "Dùng 'There is a coffee shop' + giới từ chỉ vị trí 'near my house'.",
@@ -3225,11 +3576,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "many people",
-                        "vi": "nhiều người"
+                        "vi": "nhiều người",
+                        "hintForm": "many people",
+                        "lemma": "many people",
+                        "hintVi": "nhiều người",
+                        "lemmaVi": "nhiều người"
                     },
                     {
                         "en": "office",
-                        "vi": "văn phòng"
+                        "vi": "văn phòng",
+                        "hintForm": "office",
+                        "lemma": "office",
+                        "hintVi": "văn phòng",
+                        "lemmaVi": "văn phòng"
                     }
                 ],
                 "grammarHint": "'people' là danh từ số nhiều nên luôn đi với 'There are'.",
@@ -3271,11 +3630,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "some water",
-                        "vi": "một ít nước"
+                        "vi": "một ít nước",
+                        "hintForm": "some water",
+                        "lemma": "some water",
+                        "hintVi": "một ít nước",
+                        "lemmaVi": "một ít nước"
                     },
                     {
                         "en": "on the table",
-                        "vi": "trên bàn"
+                        "vi": "trên bàn",
+                        "hintForm": "on the table",
+                        "lemma": "on the table",
+                        "hintVi": "trên bàn",
+                        "lemmaVi": "trên bàn"
                     }
                 ],
                 "grammarHint": "'water' là danh từ không đếm được nên đi với 'There is' (không dùng 'There are').",
@@ -3317,11 +3684,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "park",
-                        "vi": "công viên"
+                        "vi": "công viên",
+                        "hintForm": "park",
+                        "lemma": "park",
+                        "hintVi": "công viên",
+                        "lemmaVi": "công viên"
                     },
                     {
                         "en": "hotel",
-                        "vi": "khách sạn"
+                        "vi": "khách sạn",
+                        "hintForm": "hotel",
+                        "lemma": "hotel",
+                        "hintVi": "khách sạn",
+                        "lemmaVi": "khách sạn"
                     }
                 ],
                 "grammarHint": "Một địa điểm số ít dùng 'There is + a + nice + park'.",
@@ -3363,11 +3738,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "apples",
-                        "vi": "những quả táo"
+                        "vi": "những quả táo",
+                        "hintForm": "apples",
+                        "lemma": "apple",
+                        "hintVi": "những quả táo",
+                        "lemmaVi": "quả táo"
                     },
                     {
                         "en": "fridge",
-                        "vi": "tủ lạnh"
+                        "vi": "tủ lạnh",
+                        "hintForm": "fridge",
+                        "lemma": "fridge",
+                        "hintVi": "tủ lạnh",
+                        "lemmaVi": "tủ lạnh"
                     }
                 ],
                 "grammarHint": "Dùng 'There are' cho danh từ đếm được số nhiều ('three apples').",
@@ -3408,11 +3791,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "TV",
-                        "vi": "tivi"
+                        "vi": "tivi",
+                        "hintForm": "TV",
+                        "lemma": "TV",
+                        "hintVi": "tivi",
+                        "lemmaVi": "tivi"
                     },
                     {
                         "en": "bedroom",
-                        "vi": "phòng ngủ"
+                        "vi": "phòng ngủ",
+                        "hintForm": "bedroom",
+                        "lemma": "bedroom",
+                        "hintVi": "phòng ngủ",
+                        "lemmaVi": "phòng ngủ"
                     }
                 ],
                 "grammarHint": "Phủ định số ít dùng 'There isn't a + danh từ'.",
@@ -3453,11 +3844,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "milk",
-                        "vi": "sữa"
+                        "vi": "sữa",
+                        "hintForm": "milk",
+                        "lemma": "milk",
+                        "hintVi": "sữa",
+                        "lemmaVi": "sữa"
                     },
                     {
                         "en": "fridge",
-                        "vi": "tủ lạnh"
+                        "vi": "tủ lạnh",
+                        "hintForm": "fridge",
+                        "lemma": "fridge",
+                        "hintVi": "tủ lạnh",
+                        "lemmaVi": "tủ lạnh"
                     }
                 ],
                 "grammarHint": "'milk' không đếm được nên dạng phủ định dùng 'There isn't any milk'.",
@@ -3499,11 +3898,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "empty chairs",
-                        "vi": "ghế trống"
+                        "vi": "ghế trống",
+                        "hintForm": "empty chairs",
+                        "lemma": "empty chairs",
+                        "hintVi": "ghế trống",
+                        "lemmaVi": "ghế trống"
                     },
                     {
                         "en": "meeting room",
-                        "vi": "phòng họp"
+                        "vi": "phòng họp",
+                        "hintForm": "meeting room",
+                        "lemma": "meeting room",
+                        "hintVi": "phòng họp",
+                        "lemmaVi": "phòng họp"
                     }
                 ],
                 "grammarHint": "Phủ định số nhiều dùng 'There aren't any + danh từ số nhiều'.",
@@ -3545,11 +3952,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "shops",
-                        "vi": "các cửa hàng"
+                        "vi": "các cửa hàng",
+                        "hintForm": "shops",
+                        "lemma": "shop",
+                        "hintVi": "các cửa hàng",
+                        "lemmaVi": "cửa hàng"
                     },
                     {
                         "en": "on this street",
-                        "vi": "trên con phố này"
+                        "vi": "trên con phố này",
+                        "hintForm": "on this street",
+                        "lemma": "on this street",
+                        "hintVi": "trên con phố này",
+                        "lemmaVi": "trên con phố này"
                     }
                 ],
                 "grammarHint": "Dùng 'There aren't many + N (số nhiều)' và giới từ 'on' trước 'street'.",
@@ -3590,11 +4005,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "bank",
-                        "vi": "ngân hàng"
+                        "vi": "ngân hàng",
+                        "hintForm": "bank",
+                        "lemma": "bank",
+                        "hintVi": "ngân hàng",
+                        "lemmaVi": "ngân hàng"
                     },
                     {
                         "en": "near here",
-                        "vi": "gần đây"
+                        "vi": "gần đây",
+                        "hintForm": "near here",
+                        "lemma": "near here",
+                        "hintVi": "gần đây",
+                        "lemmaVi": "gần đây"
                     }
                 ],
                 "grammarHint": "Câu hỏi số ít đảo 'Is' lên đầu câu: 'Is there a + danh từ + ...?'.",
@@ -3634,7 +4057,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "restroom",
-                        "vi": "nhà vệ sinh"
+                        "vi": "nhà vệ sinh",
+                        "hintForm": "restroom",
+                        "lemma": "restroom",
+                        "hintVi": "nhà vệ sinh",
+                        "lemmaVi": "nhà vệ sinh"
                     }
                 ],
                 "grammarHint": "Câu hỏi ngắn gọn, lịch sự ở nơi công cộng: 'Is there a restroom here?'.",
@@ -3676,11 +4103,19 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "students",
-                        "vi": "học viên / sinh viên"
+                        "vi": "học viên / sinh viên",
+                        "hintForm": "students",
+                        "lemma": "student",
+                        "hintVi": "học viên / sinh viên",
+                        "lemmaVi": "học sinh, sinh viên"
                     },
                     {
                         "en": "class",
-                        "vi": "lớp học"
+                        "vi": "lớp học",
+                        "hintForm": "class",
+                        "lemma": "class",
+                        "hintVi": "lớp học",
+                        "lemmaVi": "lớp học"
                     }
                 ],
                 "grammarHint": "Câu hỏi số nhiều đảo 'Are' lên đầu câu: 'Are there many + N (số nhiều)?'.",
@@ -3722,7 +4157,11 @@ if (window.VA_DATA_REGISTRY && typeof window.VA_DATA_REGISTRY.registerStage === 
                 "hints": [
                     {
                         "en": "good restaurants",
-                        "vi": "nhà hàng ngon"
+                        "vi": "nhà hàng ngon",
+                        "hintForm": "good restaurants",
+                        "lemma": "good restaurants",
+                        "hintVi": "nhà hàng ngon",
+                        "lemmaVi": "nhà hàng ngon"
                     }
                 ],
                 "grammarHint": "Câu hỏi số nhiều với 'any': 'Are there any + tính từ + N (số nhiều)?'.",

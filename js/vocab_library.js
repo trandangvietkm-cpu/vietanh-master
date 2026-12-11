@@ -91,8 +91,22 @@
 
     function getSavedWordSet() {
         try {
-            const list = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-            return new Set(list.map(item => String(item.en || '').trim().toLowerCase()));
+            const list = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.getAll === 'function')
+                ? window.VA_STORAGE.vocab.getAll()
+                : (JSON.parse(localStorage.getItem('va_vocab_bank')) || []);
+            const set = new Set();
+            list.forEach(item => {
+                if (!item) return;
+                if (item.en) set.add(String(item.en).trim().toLowerCase());
+                if (item.lemma) set.add(String(item.lemma).trim().toLowerCase());
+                if (Array.isArray(item.linkedForms)) {
+                    item.linkedForms.forEach(f => {
+                        const val = String((f && f.form) || f || '').trim().toLowerCase();
+                        if (val) set.add(val);
+                    });
+                }
+            });
+            return set;
         } catch (e) {
             return new Set();
         }
@@ -357,38 +371,26 @@
         const pv = getAllPhrasalVerbs().find(item => item.termLower === term.toLowerCase());
         if (!pv) return;
 
-        let list = [];
-        try {
-            list = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-        } catch (e) { }
+        const res = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.saveNormalized === 'function')
+            ? window.VA_STORAGE.vocab.saveNormalized({
+                en: pv.term,
+                vi: pv.vi,
+                ipa: pv.ipa || '',
+                pos: pv.pos || 'phr.v',
+                level: pv.level || 'A2',
+                emoji: '🔗',
+                topic: 'Phrasal Verbs',
+                exampleEn: pv.example || '',
+                exampleVi: pv.exampleVi || '',
+                note: pv.note || '',
+                source: 'phrasal_verbs'
+            }, { xp: 2, syncUI: true })
+            : { added: false, merged: false };
 
-        if (list.some(v => String(v.en || '').toLowerCase() === pv.termLower)) {
+        if (!res.added && !res.merged) {
             if (typeof showToast === 'function') showToast(`Cụm "${pv.term}" đã có sẵn trong Sổ tay!`, 'info');
             return;
         }
-
-        list.unshift({
-            id: 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            en: pv.term,
-            vi: pv.vi,
-            ipa: pv.ipa || '',
-            pos: pv.pos || 'phr.v',
-            level: pv.level || 'A2',
-            emoji: '🔗',
-            imageUrl: '',
-            topic: 'Phrasal Verbs',
-            exampleEn: pv.example || '',
-            exampleVi: pv.exampleVi || '',
-            mastered: false,
-            foreverMastered: false,
-            reviewStage: 0,
-            nextReviewDue: null,
-            addedAt: new Date().toISOString()
-        });
-
-        localStorage.setItem('va_vocab_bank', JSON.stringify(list));
-        if (typeof addXP === 'function') addXP(2);
-        if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
 
         if (btnEl) {
             btnEl.className = "px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1 shrink-0";
@@ -422,38 +424,25 @@
         const entry = window.VA_DICTIONARY_CORE[word.toLowerCase()];
         if (!entry) return;
 
-        let list = [];
-        try {
-            list = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-        } catch (e) { }
+        const res = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.saveNormalized === 'function')
+            ? window.VA_STORAGE.vocab.saveNormalized({
+                en: word,
+                vi: entry.vi || '',
+                ipa: entry.ipa || '',
+                pos: entry.pos || '',
+                level: (entry.level || 'B1').toUpperCase(),
+                emoji: '📖',
+                topic: 'Oxford 3000',
+                exampleEn: entry.example || '',
+                exampleVi: entry.exampleVi || '',
+                source: 'dictionary_core'
+            }, { xp: 2, syncUI: true })
+            : { added: false, merged: false, card: { en: word } };
 
-        if (list.some(v => String(v.en || '').toLowerCase() === word.toLowerCase())) {
-            if (typeof showToast === 'function') showToast(`Từ "${word}" đã có sẵn trong Sổ tay!`, 'info');
+        if (!res.added && !res.merged) {
+            if (typeof showToast === 'function') showToast(`Từ "${(res.card && res.card.en) || word}" đã có sẵn trong Sổ tay!`, 'info');
             return;
         }
-
-        list.unshift({
-            id: 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            en: word,
-            vi: entry.vi || '',
-            ipa: entry.ipa || '',
-            pos: entry.pos || '',
-            level: (entry.level || 'B1').toUpperCase(),
-            emoji: '📖',
-            imageUrl: '',
-            topic: 'Oxford 3000',
-            exampleEn: entry.example || '',
-            exampleVi: entry.exampleVi || '',
-            mastered: false,
-            foreverMastered: false,
-            reviewStage: 0,
-            nextReviewDue: null,
-            addedAt: new Date().toISOString()
-        });
-
-        localStorage.setItem('va_vocab_bank', JSON.stringify(list));
-        if (typeof addXP === 'function') addXP(2);
-        if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
 
         if (btnEl) {
             btnEl.className = "px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1 shrink-0";
@@ -462,7 +451,7 @@
         }
 
         if (typeof showToast === 'function') {
-            showToast(`✨ Đã lưu "${word}" vào Sổ tay của bạn (+2 XP)!`, 'success');
+            showToast(`✨ Đã lưu "${(res.card && res.card.en) || word}" vào Sổ tay của bạn (+2 XP)!`, 'success');
         }
     };
 

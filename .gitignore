@@ -10,4 +10,6 @@ docs/
 audio/
 .expressions_audio_cache/
 .ministory_audio_cache/
+data/next_json/
+
 

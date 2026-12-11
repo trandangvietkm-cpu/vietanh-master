@@ -149,63 +149,62 @@ function normalizePosToken(raw) {
         }
     }
 
-    function vaWdSaveWord(encodedWord, btnEl) {
+    function resolveWordWithLemma(rawWord) {
+        if (global.VA_LEMMA_RESOLVER && typeof global.VA_LEMMA_RESOLVER.resolve === 'function') {
+            return global.VA_LEMMA_RESOLVER.resolve(rawWord);
+        }
+        const clean = String(rawWord || '').trim();
+        return {
+            raw: clean, cleaned: clean, canonical: clean, lemma: clean,
+            normalizedKey: clean.toLowerCase(), formType: 'base',
+            autoNormalizeOnSave: false, recommendMergeToLemma: false,
+            changedFromRaw: false, inflectionLabelVi: '', inflections: null,
+            formIpa: '', dictEntry: null, lemmaDictEntry: null
+        };
+    }
+
+    function vaWdSaveWord(encodedWord, btnEl, keepForm = false) {
         const word = decodeURIComponent(encodedWord || '').trim();
         if (!word) return;
+
         const entry = WordDetailService.getOfflineEntry(word);
+        const resolved = resolveWordWithLemma(word);
+        const isPv = Boolean(entry && entry.isPhrasalVerb);
 
-        // Từ đơn trong Từ điển 3K: giữ nguyên luồng lưu chuẩn của hệ thống
-        if (entry && !entry.isPhrasalVerb && !entry.isWarmupFallback) {
-            if (typeof global.saveDictSearchWord === 'function') {
-                global.saveDictSearchWord(encodedWord, btnEl);
-                return;
-            }
-            if (typeof saveDictSearchWord === 'function') {
-                saveDictSearchWord(encodedWord, btnEl);
-                return;
-            }
-        }
+        const payload = {
+            en: (entry && entry.term && !entry.isLemmaFallback) ? entry.term : word,
+            vi: (entry && entry.vi) ? entry.vi : '',
+            ipa: (keepForm && resolved.formIpa) ? resolved.formIpa : ((entry && entry.ipa) ? entry.ipa : ''),
+            pos: (entry && entry.pos) ? entry.pos : (isPv ? 'phr.v' : ''),
+            emoji: isPv ? '🔥' : '📘',
+            level: (entry && entry.level) ? entry.level : 'A1',
+            topic: (entry && entry.topic) ? entry.topic : (isPv ? 'Phrasal Verbs' : (entry && entry.isWarmupFallback ? '1000 từ cốt lõi' : 'Từ điển')),
+            exampleEn: (entry && entry.example) ? entry.example : '',
+            exampleVi: (entry && entry.exampleVi) ? entry.exampleVi : '',
+            note: (entry && entry.note) ? entry.note : '',
+            source: isPv ? 'phrasal_verbs' : 'word_detail'
+        };
 
-        // Phrasal Verb hoặc từ dự phòng: lưu trực tiếp đầy đủ nghĩa, IPA, ví dụ & ghi chú vào Sổ tay SRS
-        try {
-            let bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
-            if (!Array.isArray(bank)) bank = [];
-            const target = normalizeWord(word);
-            const already = bank.some(v => normalizeWord(v && v.en) === target);
+        if (global.VA_STORAGE && global.VA_STORAGE.vocab && typeof global.VA_STORAGE.vocab.saveNormalized === 'function') {
+            const res = global.VA_STORAGE.vocab.saveNormalized(payload, {
+                keepForm: Boolean(keepForm),
+                xp: 2,
+                syncUI: true
+            });
 
-            if (!already) {
-                const isPv = Boolean(entry && entry.isPhrasalVerb);
-                bank.unshift({
-                    id: (isPv ? 'pv_v_' : 'wd_v_') + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    en: (entry && entry.term) ? entry.term : word,
-                    vi: (entry && entry.vi) ? entry.vi : '',
-                    ipa: (entry && entry.ipa) ? entry.ipa : '',
-                    pos: (entry && entry.pos) ? entry.pos : (isPv ? 'phr.v' : ''),
-                    emoji: isPv ? '🔥' : '📘',
-                    imageUrl: '',
-                    level: (entry && entry.level) ? entry.level : 'A1',
-                    topic: (entry && entry.topic) ? entry.topic : (isPv ? 'Phrasal Verbs' : (entry && entry.isWarmupFallback ? '1000 từ cốt lõi' : 'Từ điển')),
-                    exampleEn: (entry && entry.example) ? entry.example : '',
-                    exampleVi: (entry && entry.exampleVi) ? entry.exampleVi : '',
-                    note: (entry && entry.note) ? entry.note : '',
-                    source: isPv ? 'phrasal_verbs' : 'word_detail',
-                    starred: false,
-                    mastered: false,
-                    foreverMastered: false,
-                    reviewStage: 0,
-                    nextReviewDue: null,
-                    addedAt: new Date().toISOString()
-                });
-                localStorage.setItem('va_vocab_bank', JSON.stringify(bank));
-
-                if (typeof global.updateNotebookBadge === 'function') global.updateNotebookBadge();
-                if (typeof global.syncSrsVocabTabInReview === 'function') global.syncSrsVocabTabInReview();
-                if (typeof global.updateSrsVocabBadges === 'function') global.updateSrsVocabBadges();
-                if (typeof global.showToast === 'function') {
-                    global.showToast(`✨ Đã lưu "${(entry && entry.term) || word}" vào Sổ tay!`, 'success');
+            if (typeof global.showToast === 'function') {
+                if (res.added) {
+                    const savedTerm = res.card ? res.card.en : word;
+                    const msg = res.switchedToLemma
+                        ? `✨ Đã lưu nguyên mẫu "${savedTerm}" (từ "${resolved.cleaned}") vào Sổ tay (+2 XP)!`
+                        : `✨ Đã lưu "${savedTerm}" vào Sổ tay (+2 XP)!`;
+                    global.showToast(msg, 'success');
+                } else if (res.merged) {
+                    global.showToast(`🔗 Đã gộp biến thể "${resolved.cleaned}" vào thẻ gốc "${res.card.en}" trong Sổ tay!`, 'success');
+                } else {
+                    const existingEn = res.card ? res.card.en : word;
+                    global.showToast(`"${existingEn}" đã có sẵn trong Sổ tay rồi nhé!`, 'info');
                 }
-            } else if (typeof global.showToast === 'function') {
-                global.showToast(`"${word}" đã có sẵn trong Sổ tay rồi nhé!`, 'info');
             }
 
             if (btnEl) {
@@ -214,10 +213,12 @@ function normalizePosToken(raw) {
                 badge.innerHTML = '<i class="fa-solid fa-check text-[10px]"></i>Đã lưu';
                 btnEl.replaceWith(badge);
             }
-        } catch (e) {
-            if (typeof global.saveWordToVocabBank === 'function') {
-                global.saveWordToVocabBank(word, entry ? entry.vi : '', btnEl);
-            }
+            return;
+        }
+
+        // Dự phòng nếu storage_manager chưa cập nhật
+        if (typeof global.saveDictSearchWord === 'function') {
+            global.saveDictSearchWord(encodedWord, btnEl);
         }
     }
 
@@ -368,6 +369,22 @@ function normalizePosToken(raw) {
                     }
                 }
             } catch (e) {}
+
+            // 5. Nếu từ tra cứu là dạng biến thể (VD: meant -> mean, managers -> manager), lấy nghĩa nền từ nguyên mẫu và gắn đúng IPA của biến thể
+            const resolved = resolveWordWithLemma(key);
+            if (resolved && resolved.lemma && resolved.lemma.toLowerCase() !== key) {
+                const lemmaEntry = dict[resolved.lemma.toLowerCase()];
+                if (lemmaEntry) {
+                    return {
+                        ...lemmaEntry,
+                        term: resolved.cleaned,
+                        ipa: resolved.formIpa || lemmaEntry.ipa || '',
+                        lemma: resolved.lemma,
+                        lemmaIpa: lemmaEntry.ipa || '',
+                        isLemmaFallback: true
+                    };
+                }
+            }
             return null;
         },
 
@@ -461,12 +478,24 @@ function normalizePosToken(raw) {
                 'gemini-2.5-flash'
             ].filter(Boolean)));
 
+            const resolvedWord = resolveWordWithLemma(word);
+            const isInflectedForm = Boolean(resolvedWord && resolvedWord.lemma && resolvedWord.lemma.toLowerCase() !== resolvedWord.cleaned.toLowerCase());
             const baseMeaning = offlineEntry ? `${offlineEntry.pos || ''} - ${offlineEntry.vi || ''}` : '';
+            const inflectionRule = isInflectedForm
+                ? `
+6. ĐẶC BIỆT (TỪ BIẾN THỂ): "${resolvedWord.cleaned}" là ${resolvedWord.inflectionLabelVi || 'dạng biến thể của'} từ nguyên mẫu "${resolvedWord.lemma}".
+   - MỌI câu ví dụ "enEx" trong "senses" BẮT BUỘC phải chứa đúng từ "${resolvedWord.cleaned}" (KHÔNG viết ví dụ chỉ dùng nguyên mẫu "${resolvedWord.lemma}").
+   - Tách rõ nghĩa là dạng chia của "${resolvedWord.lemma}" với các nghĩa/cụm cố định độc lập của riêng "${resolvedWord.cleaned}" (nếu có, ví dụ "be meant for", "meant to be").
+   - "collocations" CHỈ liệt kê cụm thực sự dùng tự nhiên với "${resolvedWord.cleaned}".`
+                : '';
+
             const prompt = `Bạn là từ điển Anh-Việt chuẩn sư phạm cho người Việt học trình độ A1-B1.
-Hãy phân tích từ/cụm tiếng Anh: "${word}" ${baseMeaning ? `(nghĩa cơ bản: ${baseMeaning})` : ''}.
+Hãy phân tích từ/cụm tiếng Anh: "${resolvedWord.cleaned || word}" ${baseMeaning ? `(nghĩa cơ bản: ${baseMeaning})` : ''}.
 Trả về DUY NHẤT một JSON hợp lệ (không thêm markdown) theo đúng cấu trúc:
 {
-  "word": "${word}",
+  "word": "${resolvedWord.cleaned || word}",
+  "lemma": "${resolvedWord.lemma || resolvedWord.cleaned || word}",
+  "is_inflected": ${isInflectedForm ? 'true' : 'false'},
   "senses": [
     { "pos": "n/v/adj/adv/phr.v...", "ipa": "", "vi": "nghĩa tiếng Việt ngắn gọn", "enEx": "câu ví dụ tiếng Anh ngắn tự nhiên", "viEx": "dịch tiếng Việt" }
   ],
@@ -482,7 +511,7 @@ QUY TẮC BẮT BUỘC:
 2. "collocations": tối đa 4 cụm từ thực tế hay đi kèm trong đời sống.
 3. "synonyms": CHỈ liệt kê từ đồng nghĩa thật sự có thể thay thế tương đương về sắc thái/ngữ nghĩa (tối đa 3 từ). TUYỆT ĐỐI KHÔNG lấy từ bao hàm hoặc tên nhóm chung cho danh từ chỉ vật cụ thể (ví dụ KHÔNG trả về "fruit" cho "apple", KHÔNG trả về "furniture" cho "table", KHÔNG trả về "animal" cho "dog"). Nếu từ đó không có từ đồng nghĩa tương đương tự nhiên, BẮT BUỘC trả về mảng rỗng [].
 4. "antonyms": CHỈ liệt kê từ trái nghĩa rõ ràng (tối đa 3 từ). Nếu không có (như danh từ chỉ đồ vật), trả về [].
-5. "usage_note": Viết chính xác, dễ hiểu cho người mới; nếu có trích dẫn phiên âm IPA trong ghi chú thì BẮT BUỘC dùng cùng chuẩn IPA giọng Mỹ (US) với mục "senses"; TRÁNH khẳng định quy tắc ngữ pháp tuyệt đối hóa kiểu "luôn luôn phải..." hoặc "không bao giờ..." khi tiếng Anh vẫn có ngoại lệ (hãy dùng cách diễn đạt chính xác như "thường đi với...", "trong hầu hết trường hợp...").`;
+5. "usage_note": Viết chính xác, dễ hiểu cho người mới; nếu có trích dẫn phiên âm IPA trong ghi chú thì BẮT BUỘC dùng cùng chuẩn IPA giọng Mỹ (US) với mục "senses"; TRÁNH khẳng định quy tắc ngữ pháp tuyệt đối hóa kiểu "luôn luôn phải..." hoặc "không bao giờ..." khi tiếng Anh vẫn có ngoại lệ (hãy dùng cách diễn đạt chính xác như "thường đi với...", "trong hầu hết trường hợp...").${inflectionRule}`;
 
             let res = null;
             let lastStatus = 0;
@@ -513,7 +542,9 @@ QUY TẮC BẮT BUỘC:
             const parsed = JSON.parse(cleanJson);
 
             const normalized = {
-                word: parsed.word || word,
+                word: parsed.word || resolvedWord.cleaned || word,
+                lemma: parsed.lemma || resolvedWord.lemma || word,
+                is_inflected: Boolean(typeof parsed.is_inflected === 'boolean' ? parsed.is_inflected : isInflectedForm),
                 senses: Array.isArray(parsed.senses)
                     ? parsed.senses.slice(0, 4).map(s => ({
                         ...s,
@@ -532,14 +563,22 @@ QUY TẮC BẮT BUỘC:
     };
 
     // ==================== LỚP 2: GIAO DIỆN POPUP DÙNG CHUNG (DESKTOP + MOBILE) ====================
-    function isWordSavedInBank(word) {
+    function getWordBankMatch(word) {
+        if (global.VA_STORAGE && global.VA_STORAGE.vocab && typeof global.VA_STORAGE.vocab.findMatch === 'function') {
+            return global.VA_STORAGE.vocab.findMatch(word);
+        }
         try {
             const bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
             const target = normalizeWord(word);
-            return bank.some(v => normalizeWord(v && v.en) === target);
+            const idx = bank.findIndex(v => normalizeWord(v && v.en) === target);
+            return { matchType: idx !== -1 ? 'exact' : 'none', index: idx, card: idx !== -1 ? bank[idx] : null, resolved: resolveWordWithLemma(word) };
         } catch (e) {
-            return false;
+            return { matchType: 'none', index: -1, card: null, resolved: resolveWordWithLemma(word) };
         }
+    }
+
+    function isWordSavedInBank(word) {
+        return getWordBankMatch(word).matchType !== 'none';
     }
 
    function renderDeepAnalysisHTML(detail, word, mainIpa = '') {
@@ -803,8 +842,11 @@ QUY TẮC BẮT BUỘC:
     }
 
     async function openWordDetailModal(rawWord) {
-        const word = decodeURIComponent(String(rawWord || '')).trim();
-        if (!word) return;
+        const decodedRaw = decodeURIComponent(String(rawWord || '')).trim();
+        if (!decodedRaw) return;
+
+        const resolved = resolveWordWithLemma(decodedRaw);
+        const word = resolved.cleaned || decodedRaw;
 
         closeWordDetailModal();
 
@@ -813,15 +855,71 @@ QUY TẮC BẮT BUỘC:
         const entry = WordDetailService.getOfflineEntry(word);
         const lessonMatches = WordDetailService.findLessonExamples(word, 12);
         const cachedAI = await WordDetailService.getCached(word);
-        const isSaved = isWordSavedInBank(word);
+        const bankMatch = getWordBankMatch(word);
         const headerPosPillsHtml = renderHeaderPosPillsHTML(entry, cachedAI);
 
-        const saveBtnHtml = isSaved
-            ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`
-            : `<button type="button" onclick="vaWdSaveWord('${encoded}', this)"
+        const hasDistinctLemma = Boolean(resolved && resolved.lemma && resolved.lemma.toLowerCase() !== word.toLowerCase());
+        const encodedLemma = hasDistinctLemma ? encodeURIComponent(resolved.lemma) : '';
+        const lemmaIpa = (resolved && resolved.lemmaDictEntry && resolved.lemmaDictEntry.ipa)
+            || (entry && entry.lemmaIpa)
+            || '';
+        const displayIpa = (resolved && resolved.formIpa && hasDistinctLemma)
+            ? resolved.formIpa
+            : ((entry && entry.ipa) || '');
+
+        let saveBtnHtml = '';
+        if (bankMatch.matchType === 'exact' || bankMatch.matchType === 'linked_form') {
+            saveBtnHtml = `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`;
+        } else if (bankMatch.matchType === 'lemma' && bankMatch.card) {
+            saveBtnHtml = `<button type="button" onclick="vaWdSaveWord('${encoded}', this, false)"
+                class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 font-bold text-xs inline-flex items-center gap-1 transition-all cursor-pointer"
+                title="Từ gốc đã có trong Sổ tay — bấm để gộp ghi chú biến thể này vào thẻ gốc">
+                <i class="fa-solid fa-link text-[10px]"></i>Gộp vào "${escHtml(bankMatch.card.en)}"
+               </button>`;
+        } else if (hasDistinctLemma && (resolved.autoNormalizeOnSave || resolved.recommendMergeToLemma)) {
+            saveBtnHtml = `<button type="button" onclick="vaWdSaveWord('${encoded}', this, false)"
+                class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 font-bold text-xs inline-flex items-center gap-1 transition-all cursor-pointer"
+                title="Lưu từ nguyên mẫu (khuyên dùng để tránh trùng SRS)">
+                <i class="fa-solid fa-plus text-[10px]"></i>Lưu "${escHtml(resolved.lemma)}"
+               </button>`;
+        } else {
+            saveBtnHtml = `<button type="button" onclick="vaWdSaveWord('${encoded}', this, false)"
                 class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 font-bold text-xs inline-flex items-center gap-1 transition-all cursor-pointer">
                 <i class="fa-solid fa-plus text-[10px]"></i>Lưu từ
                </button>`;
+        }
+
+        const lemmaBannerHtml = hasDistinctLemma ? `
+            <div class="p-3 rounded-2xl bg-amber-50/85 border border-amber-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="space-y-0.5 text-amber-950">
+                    <p class="leading-relaxed">
+                        <strong class="text-slate-900">${escHtml(word)}</strong>
+                        ${resolved.formIpa ? `<span class="font-mono text-[11px] text-indigo-700 ml-1">${escHtml(resolved.formIpa)}</span>` : ''}
+                        là ${escHtml(resolved.inflectionLabelVi || 'dạng biến thể của')}
+                        <strong class="text-indigo-700">${escHtml(resolved.lemma)}</strong>
+                        ${lemmaIpa ? `<span class="font-mono text-[11px] text-slate-500 ml-0.5">${escHtml(lemmaIpa)}</span>` : ''}.
+                    </p>
+                    ${resolved.inflections && resolved.inflections.v1 ? `
+                        <p class="text-[11px] text-amber-800/90 font-mono">
+                            ${escHtml(resolved.inflections.v1)} → ${escHtml(resolved.inflections.v2)} → ${escHtml(resolved.inflections.v3)}
+                        </p>
+                    ` : ''}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                    <button type="button" onclick="openWordDetailModal('${encodedLemma}')"
+                        class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-[11px] font-extrabold transition-all cursor-pointer">
+                        Xem từ gốc "${escHtml(resolved.lemma)}" →
+                    </button>
+                    ${resolved.recommendMergeToLemma && bankMatch.matchType === 'none' ? `
+                        <button type="button" onclick="vaWdSaveWord('${encoded}', this, true)"
+                            class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-bold transition-all cursor-pointer"
+                            title="Lưu riêng dạng biến thể này thành 1 thẻ độc lập">
+                            Lưu riêng "${escHtml(word)}"
+                        </button>
+                    ` : ''}
+                </div>
+            </div>
+        ` : '';
 
         const separableBadgeHtml = (entry && typeof entry.separable === 'boolean')
             ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">${entry.separable ? 'Tách được' : 'Không tách'}</span>`
@@ -910,7 +1008,7 @@ QUY TẮC BẮT BUỘC:
                             ${entry && entry.level ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-50 text-indigo-700">${escHtml(entry.level)}</span>` : ''}
                             ${separableBadgeHtml}
                         </div>
-                        ${entry && entry.ipa ? `<p class="font-mono text-xs text-indigo-600">${escHtml(entry.ipa)}</p>` : ''}
+                        ${displayIpa ? `<p class="font-mono text-xs text-indigo-600">${escHtml(displayIpa)}</p>` : ''}
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" onclick="vaWdSpeak('${encoded}', this, 0.9)"
@@ -927,6 +1025,8 @@ QUY TẮC BẮT BUỘC:
 
                 <!-- NỘI DUNG CUỘN -->
                 <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+                    <!-- Dải dẫn hướng từ nguyên mẫu (khi tra biến thể như meant / managers) -->
+                    ${lemmaBannerHtml}
                     <!-- Nghĩa cốt lõi Offline -->
                     ${offlineCardHtml}
                     ${renderRelatedPhrasalVerbsHTML(word, entry)}

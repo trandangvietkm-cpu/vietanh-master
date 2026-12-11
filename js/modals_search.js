@@ -537,16 +537,7 @@ function saveStationVocabItem(vocabId, btnEl) {
     const item = cache.byItemId.get(vocabId);
     if (!item || !item.term) return;
 
-    let list = [];
-    try {
-        list = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-    } catch (e) {}
-
     const termLower = String(item.term).trim().toLowerCase();
-    if (list.some(v => String(v.en || '').trim().toLowerCase() === termLower)) {
-        if (typeof showToast === 'function') showToast(`Từ "${item.term}" đã có sẵn trong Sổ tay!`, 'info');
-        return;
-    }
 
     // Tìm thông tin Trạm chứa từ vựng này
     const allStructs = (typeof SENTENCE_STRUCTURES !== 'undefined' && Array.isArray(SENTENCE_STRUCTURES))
@@ -570,28 +561,27 @@ function saveStationVocabItem(vocabId, btnEl) {
         }
     }
 
-    list.unshift({
-        id: 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        en: item.term,
-        vi: item.vi || '',
-        ipa: item.ipa || '',
-        pos: item.pos || '',
-        level: item.level || (parentStruct ? parentStruct.level : 'A1'),
-        emoji: '📘',
-        imageUrl: '',
-        topic: parentStruct ? (parentStruct.shortName || parentStruct.title) : 'Từ vựng trọng tâm',
-        exampleEn: exEn,
-        exampleVi: exVi,
-        mastered: false,
-        foreverMastered: false,
-        reviewStage: 0,
-        nextReviewDue: null,
-        addedAt: new Date().toISOString()
-    });
+    const res = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.saveNormalized === 'function')
+        ? window.VA_STORAGE.vocab.saveNormalized({
+            en: item.term,
+            vi: item.vi || '',
+            ipa: item.ipa || '',
+            pos: item.pos || '',
+            level: item.level || (parentStruct ? parentStruct.level : 'A1'),
+            emoji: '📘',
+            topic: parentStruct ? (parentStruct.shortName || parentStruct.title) : 'Từ vựng trọng tâm',
+            exampleEn: exEn,
+            exampleVi: exVi,
+            source: 'station_vocab'
+        }, { xp: 2, syncUI: true })
+        : { added: false, merged: false, card: { en: item.term } };
 
-    localStorage.setItem('va_vocab_bank', JSON.stringify(list));
-    if (typeof addXP === 'function') addXP(2);
-    if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
+    if (!res.added && !res.merged) {
+        if (typeof showToast === 'function') {
+            showToast(`Từ "${(res.card && res.card.en) || item.term}" đã có sẵn trong Sổ tay!`, 'info');
+        }
+        return;
+    }
 
     if (btnEl) {
         const savedBadge = document.createElement('span');
@@ -601,7 +591,11 @@ function saveStationVocabItem(vocabId, btnEl) {
     }
 
     if (typeof showToast === 'function') {
-        showToast(`✨ Đã lưu "${item.term}" vào Sổ tay từ vựng (+2 XP)!`, 'success');
+        const savedName = (res.card && res.card.en) || item.term;
+        const msg = res.switchedToLemma
+            ? `✨ Đã lưu nguyên mẫu "${savedName}" (từ "${item.term}") vào Sổ tay (+2 XP)!`
+            : `✨ Đã lưu "${savedName}" vào Sổ tay từ vựng (+2 XP)!`;
+        showToast(msg, 'success');
     }
 }
 
@@ -631,7 +625,9 @@ function renderStationVocabInTheory(struct) {
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     listEl.innerHTML = items.map(item => {
-        const isSaved = savedSet.has(String(item.term || '').trim().toLowerCase());
+        const isSaved = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.has === 'function')
+            ? window.VA_STORAGE.vocab.has(item.term)
+            : savedSet.has(String(item.term || '').trim().toLowerCase());
         const saveBtn = isSaved
             ? `<span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px] inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`
             : `<button type="button" onclick="saveStationVocabItem('${item.id}', this)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200/90 hover:border-indigo-600 font-bold text-[11px] inline-flex items-center gap-1 shrink-0 transition-all" title="Lưu vào Sổ tay từ vựng"><i class="fa-solid fa-plus text-[9px]"></i>Lưu</button>`;
@@ -779,6 +775,19 @@ function searchCoreDictionary(rawQuery) {
         }
     }
 
+    // 3. Nếu người dùng gõ dạng biến thể (VD: managers, meant, worked), tự động gợi ý thêm nguyên mẫu chuẩn từ Từ điển lõi
+    if (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolve === 'function' && typeof window.VA_DICTIONARY_CORE === 'object' && window.VA_DICTIONARY_CORE) {
+        const resolvedQ = window.VA_LEMMA_RESOLVER.resolve(q);
+        const lemmaKey = resolvedQ && resolvedQ.lemma ? resolvedQ.lemma.toLowerCase() : '';
+        if (lemmaKey && lemmaKey !== qLower && window.VA_DICTIONARY_CORE[lemmaKey] && !byKey.has(lemmaKey)) {
+            byKey.set(lemmaKey, {
+                word: resolvedQ.lemma,
+                entry: { ...window.VA_DICTIONARY_CORE[lemmaKey], isPhrasalVerb: false },
+                score: 95
+            });
+        }
+    }
+
     const results = Array.from(byKey.values());
     results.sort((a, b) => b.score - a.score || a.word.length - b.word.length);
     return results.slice(0, 8);
@@ -795,45 +804,30 @@ function saveDictSearchWord(encodedWord, btnEl) {
     const word = decodeURIComponent(encodedWord || '').trim();
     if (!word) return;
     const entry = resolveQuickSearchEntry(word);
-    if (!entry) return;
+    const isPv = Boolean(entry && entry.isPhrasalVerb);
 
-    let list = [];
-    try {
-        list = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-    } catch (e) {}
+    const res = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.saveNormalized === 'function')
+        ? window.VA_STORAGE.vocab.saveNormalized({
+            en: (entry && entry.word) || word,
+            vi: (entry && entry.vi) || '',
+            ipa: (entry && entry.ipa) || '',
+            pos: (entry && entry.pos) || (isPv ? 'phr.v' : ''),
+            level: (entry && entry.level) || (isPv ? 'A1' : 'B1'),
+            emoji: isPv ? '🔥' : '📖',
+            topic: (entry && entry.topic) || (isPv ? 'Phrasal Verbs' : 'Từ điển Oxford'),
+            exampleEn: (entry && entry.example) || '',
+            exampleVi: (entry && entry.exampleVi) || '',
+            note: (entry && entry.note) || '',
+            source: isPv ? 'phrasal_verbs' : 'dictionary_core'
+        }, { xp: 2, syncUI: true })
+        : { added: false, merged: false, card: { en: word } };
 
-    if (list.some(v => String(v.en || '').trim().toLowerCase() === word.toLowerCase())) {
-        if (typeof showToast === 'function') showToast(`Từ "${word}" đã có sẵn trong Sổ tay!`, 'info');
+    if (!res.added && !res.merged) {
+        if (typeof showToast === 'function') {
+            showToast(`Từ "${(res.card && res.card.en) || word}" đã có sẵn trong Sổ tay!`, 'info');
+        }
         return;
     }
-
-    const isPv = Boolean(entry.isPhrasalVerb);
-    list.unshift({
-        id: (isPv ? 'pv_v_' : 'voc_') + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        en: entry.word || word,
-        vi: entry.vi || '',
-        ipa: entry.ipa || '',
-        pos: entry.pos || (isPv ? 'phr.v' : ''),
-        level: entry.level || (isPv ? 'A1' : 'B1'),
-        emoji: isPv ? '🔥' : '📖',
-        imageUrl: '',
-        topic: entry.topic || (isPv ? 'Phrasal Verbs' : 'Từ điển Oxford'),
-        exampleEn: entry.example || '',
-        exampleVi: entry.exampleVi || '',
-        note: entry.note || '',
-        source: isPv ? 'phrasal_verbs' : 'dictionary_core',
-        mastered: false,
-        foreverMastered: false,
-        reviewStage: 0,
-        nextReviewDue: null,
-        addedAt: new Date().toISOString()
-    });
-
-    localStorage.setItem('va_vocab_bank', JSON.stringify(list));
-    if (typeof addXP === 'function') addXP(2);
-    if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
-    if (typeof window.syncSrsVocabTabInReview === 'function') window.syncSrsVocabTabInReview();
-    if (typeof window.updateSrsVocabBadges === 'function') window.updateSrsVocabBadges();
 
     if (btnEl) {
         btnEl.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1 shrink-0';
@@ -841,7 +835,11 @@ function saveDictSearchWord(encodedWord, btnEl) {
         btnEl.onclick = null;
     }
     if (typeof showToast === 'function') {
-        showToast(`✨ Đã lưu "${entry.word || word}" vào Sổ tay từ vựng (+2 XP)!`, 'success');
+        const savedName = (res.card && res.card.en) || word;
+        const msg = res.switchedToLemma
+            ? `✨ Đã lưu nguyên mẫu "${savedName}" (từ "${word}") vào Sổ tay (+2 XP)!`
+            : `✨ Đã lưu "${savedName}" vào Sổ tay từ vựng (+2 XP)!`;
+        showToast(msg, 'success');
     }
 }
 
@@ -1023,7 +1021,9 @@ function handleGlobalSearchInput(rawQuery) {
         html += `<p class="text-xs font-extrabold uppercase tracking-wider text-indigo-500 flex items-center gap-1.5"><i class="fa-solid fa-book-open"></i> Từ điển &amp; Cụm động từ (${matchedDict.length})</p>`;
         html += matchedDict.map(({ word, entry }) => {
             const encoded = encodeURIComponent(word);
-            const isSaved = savedSet.has(word.toLowerCase());
+            const isSaved = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.has === 'function')
+                ? window.VA_STORAGE.vocab.has(word)
+                : savedSet.has(word.toLowerCase());
             const isPv = Boolean(entry.isPhrasalVerb);
             const posCls = isPv
                 ? 'bg-violet-50 text-violet-700 border border-violet-200/80'
@@ -1101,300 +1101,3 @@ function handleGlobalSearchInput(rawQuery) {
 
     resBox.innerHTML = html;
 }
-
-function speakDictSearchWord(encodedWord, btnEl) {
-    const word = decodeURIComponent(encodedWord || '').trim();
-    if (word && typeof speakText === 'function') {
-        speakText(word, btnEl, 0.9);
-    }
-}
-
-function saveDictSearchWord(encodedWord, btnEl) {
-    const word = decodeURIComponent(encodedWord || '').trim();
-    if (!word) return;
-    const entry = (window.VA_DICTIONARY_CORE && window.VA_DICTIONARY_CORE[word.toLowerCase()]) || null;
-    if (!entry) return;
-
-    let list = [];
-    try {
-        list = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-    } catch (e) {}
-
-    if (list.some(v => String(v.en || '').toLowerCase() === word.toLowerCase())) {
-        if (typeof showToast === 'function') showToast(`Từ "${word}" đã có sẵn trong Sổ tay!`, 'info');
-        return;
-    }
-
-    list.unshift({
-        id: 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        en: word,
-        vi: entry.vi || '',
-        ipa: entry.ipa || '',
-        pos: entry.pos || '',
-        level: entry.level || 'B1',
-        emoji: '📖',
-        imageUrl: '',
-        topic: 'Từ điển Oxford',
-        exampleEn: entry.example || '',
-        exampleVi: '',
-        mastered: false,
-        foreverMastered: false,
-        reviewStage: 0,
-        nextReviewDue: null,
-        addedAt: new Date().toISOString()
-    });
-
-    localStorage.setItem('va_vocab_bank', JSON.stringify(list));
-    if (typeof addXP === 'function') addXP(2);
-    if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
-
-    if (btnEl) {
-        btnEl.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1 shrink-0';
-        btnEl.innerHTML = '<i class="fa-solid fa-check text-[10px]"></i><span>Đã lưu</span>';
-        btnEl.onclick = null;
-    }
-    if (typeof showToast === 'function') {
-        showToast(`✨ Đã lưu "${word}" vào Sổ tay từ vựng (+2 XP)!`, 'success');
-    }
-}
-
-function openGlobalSearchModal() {
-    closeGlobalSearchModal();
-
-    const modal = document.createElement('div');
-    modal.id = 'va-global-search-modal';
-    modal.className = 'fixed inset-0 z-50 bg-slate-50 flex flex-col animate-fade-in';
-    modal.innerHTML = `
-        <!-- Thanh trên cùng -->
-        <div class="bg-white border-b border-slate-200/80 px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 shrink-0">
-            <button type="button" onclick="closeGlobalSearchModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-all" title="Quay lại">
-                <i class="fa-solid fa-arrow-left text-sm"></i>
-            </button>
-            <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm sm:text-base">
-                <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center text-xs">
-                    <i class="fa-solid fa-language"></i>
-                </span>
-                <span>Tìm bài & Tra từ điển</span>
-            </div>
-            <button type="button" onclick="closeGlobalSearchModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-indigo-600 hover:bg-indigo-50 transition-all">
-                Đóng
-            </button>
-        </div>
-
-        <!-- Nội dung cuộn -->
-        <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-5">
-            <div class="max-w-xl mx-auto space-y-5">
-                <div class="space-y-1.5">
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Tìm bài học & Tra từ điển</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                        Tra nghĩa nhanh <strong>Anh–Việt / Việt–Anh</strong> (kho 3.299 từ offline) hoặc tìm bài học, ngữ pháp bất kỳ.
-                    </p>
-                </div>
-
-                <!-- Ô nhập 16px chuẩn chống tự zoom trên iPhone -->
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass text-indigo-500 absolute left-4 top-1/2 -translate-y-1/2 text-base pointer-events-none"></i>
-                    <input id="va-global-search-input" type="search" autocomplete="off" oninput="handleGlobalSearchInput(this.value)" placeholder="Tra từ (opportunity, cơ hội...) hoặc tìm bài (To be, gia đình)..." class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-white border-2 border-indigo-400/80 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/15 text-base font-medium text-slate-900 placeholder:text-slate-400 shadow-xs outline-none transition-all">
-                    <button id="va-global-search-clear" type="button" onclick="clearGlobalSearchInput()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-all">
-                        <i class="fa-solid fa-xmark text-xs"></i>
-                    </button>
-                </div>
-
-                <!-- Thẻ Gợi ý 1 chạm -->
-                <div id="va-global-search-suggestions" class="space-y-2.5">
-                    <p class="text-xs font-bold text-slate-500">Gợi ý nhanh</p>
-                    <div class="flex flex-wrap gap-2">
-                        ${GLOBAL_SEARCH_SUGGESTIONS.map(tag => `
-                            <button type="button" onclick="pickGlobalSearchSuggestion('${tag.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-full bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 text-xs sm:text-sm font-semibold shadow-2xs transition-all">
-                                ${tag}
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <!-- Kết quả tìm kiếm tức thì -->
-                <div id="va-global-search-results" class="space-y-3"></div>
-            </div>
-        </div>
-    `;
-
-    document.body.appendChild(modal);
-    document.body.style.overflow = 'hidden';
-
-    setTimeout(() => {
-        const inp = document.getElementById('va-global-search-input');
-        if (inp) inp.focus();
-    }, 60);
-}
-
-function closeGlobalSearchModal() {
-    const modal = document.getElementById('va-global-search-modal');
-    if (modal) modal.remove();
-    document.body.style.overflow = '';
-}
-
-function clearGlobalSearchInput() {
-    const inp = document.getElementById('va-global-search-input');
-    if (inp) {
-        inp.value = '';
-        inp.focus();
-    }
-    handleGlobalSearchInput('');
-}
-
-function pickGlobalSearchSuggestion(keyword) {
-    const inp = document.getElementById('va-global-search-input');
-    if (inp) inp.value = keyword;
-    handleGlobalSearchInput(keyword);
-}
-
-function jumpToGlobalSearchStructure(structId) {
-    closeGlobalSearchModal();
-    switchTab('practice');
-    switchPracticeMode('structure');
-    openStructureWorkspace(structId);
-}
-
-function jumpToGlobalSearchSituation(structId, sitIdx) {
-    closeGlobalSearchModal();
-    jumpToSituation(structId, sitIdx);
-}
-
-function handleGlobalSearchInput(rawQuery) {
-    const q = String(rawQuery || '').trim();
-    const clearBtn = document.getElementById('va-global-search-clear');
-    const sugBox = document.getElementById('va-global-search-suggestions');
-    const resBox = document.getElementById('va-global-search-results');
-
-    if (clearBtn) {
-        if (q) clearBtn.classList.remove('hidden');
-        else clearBtn.classList.add('hidden');
-    }
-
-    if (!q) {
-        if (sugBox) sugBox.classList.remove('hidden');
-        if (resBox) resBox.innerHTML = '';
-        return;
-    }
-
-    if (sugBox) sugBox.classList.add('hidden');
-    if (!resBox) return;
-
-    const qNorm = typeof removeVietnameseTones === 'function' ? removeVietnameseTones(q) : q.toLowerCase();
-    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-    // 1. Tra cứu Từ điển 2 chiều
-    const matchedDict = searchCoreDictionary(q);
-
-    // 2. Tìm Trạm ngữ pháp & Câu tình huống
-    const matchedStructs = [];
-    const matchedSits = [];
-
-    (SENTENCE_STRUCTURES || []).forEach(st => {
-        const stText = `${st.title || ''} ${st.shortName || ''} ${st.formula || ''} ${st.description || ''}`;
-        const stNorm = typeof removeVietnameseTones === 'function' ? removeVietnameseTones(stText) : stText.toLowerCase();
-        if (stNorm.includes(qNorm)) {
-            matchedStructs.push(st);
-        }
-
-        (st.situations || []).forEach((sit, idx) => {
-            if (typeof doesQuestionMatchSearchQuery === 'function' && doesQuestionMatchSearchQuery(sit, q, st)) {
-                matchedSits.push({ struct: st, sit, idx });
-            }
-        });
-    });
-
-    if (matchedDict.length === 0 && matchedStructs.length === 0 && matchedSits.length === 0) {
-        resBox.innerHTML = `
-            <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center space-y-2">
-                <i class="fa-solid fa-magnifying-glass text-slate-300 text-2xl"></i>
-                <p class="text-sm font-bold text-slate-700">Không tìm thấy từ vựng hay bài học nào cho "${esc(q)}"</p>
-                <p class="text-xs text-slate-500">Thử gõ từ khóa khác như "opportunity", "cơ hội", "To be", "gia đình"...</p>
-            </div>
-        `;
-        return;
-    }
-
-    let html = '';
-
-    // KHỐI 1: KẾT QUẢ TỪ ĐIỂN 2 CHIỀU
-    if (matchedDict.length > 0) {
-        let savedSet = new Set();
-        try {
-            const savedBank = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-            savedSet = new Set(savedBank.map(v => String(v.en || '').trim().toLowerCase()));
-        } catch (e) {}
-
-        html += `<p class="text-xs font-extrabold uppercase tracking-wider text-indigo-500 flex items-center gap-1.5"><i class="fa-solid fa-book-open"></i> Từ điển nhanh (${matchedDict.length})</p>`;
-        html += matchedDict.map(({ word, entry }) => {
-            const encoded = encodeURIComponent(word);
-            const isSaved = savedSet.has(word.toLowerCase());
-            const saveBtn = isSaved
-                ? `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs inline-flex items-center gap-1 shrink-0"><i class="fa-solid fa-check text-[10px]"></i>Đã lưu</span>`
-                : `<button type="button" onclick="saveDictSearchWord('${encoded}', this)" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 hover:border-indigo-600 font-bold text-xs inline-flex items-center gap-1 shrink-0 transition-all"><i class="fa-solid fa-plus text-[10px]"></i>Lưu từ</button>`;
-
-            return `
-                <div class="bg-white rounded-2xl border border-indigo-100 hover:border-indigo-300 p-4 shadow-2xs transition-all space-y-2">
-                    <div class="flex items-start justify-between gap-2.5">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-base sm:text-lg font-extrabold text-indigo-950">${esc(word)}</span>
-                                ${entry.pos ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">${esc(entry.pos)}</span>` : ''}
-                                ${entry.level ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 text-indigo-700">${esc(entry.level)}</span>` : ''}
-                            </div>
-                            ${entry.ipa ? `<p class="font-mono text-xs text-indigo-500 mt-0.5">${esc(entry.ipa)}</p>` : ''}
-                            <p class="text-sm font-bold text-emerald-700 mt-1">${esc(entry.vi)}</p>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="speakDictSearchWord('${encoded}', this)" class="w-8 h-8 rounded-full bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center transition-all" title="Nghe phát âm">
-                                <i class="fa-solid fa-volume-high text-xs"></i>
-                            </button>
-                            <button type="button" onclick="openWordDetailModal('${encoded}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white font-bold text-xs inline-flex items-center gap-1 shrink-0 transition-all" title="Xem nhiều nghĩa & cụm từ">
-                                <i class="fa-solid fa-circle-info text-[11px]"></i><span>Chi tiết</span>
-                            </button>
-                            ${saveBtn}
-                        </div>
-                    </div>
-                    ${entry.example ? `<p class="text-xs text-slate-500 italic bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">"${esc(entry.example)}"</p>` : ''}
-                </div>
-            `;
-        }).join('');
-    }
-
-    // KHỐI 2: TRẠM NGỮ PHÁP
-    if (matchedStructs.length > 0) {
-        html += `<p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 pt-2">Trạm ngữ pháp (${matchedStructs.length})</p>`;
-        html += matchedStructs.map(st => `
-            <div onclick="jumpToGlobalSearchStructure('${st.id}')" class="cursor-pointer bg-white hover:bg-indigo-50/40 rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-4 shadow-2xs transition-all flex items-center justify-between gap-3">
-                <div class="min-w-0 flex-1 space-y-1">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-100">${normalizeCEFRLevel(st.level)}</span>
-                        <span class="text-xs font-bold text-slate-400">${(st.situations || []).length} câu</span>
-                    </div>
-                    <h4 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${esc(st.title)}</h4>
-                    <p class="text-xs text-slate-500 truncate">${esc(st.description || '')}</p>
-                </div>
-                <i class="fa-solid fa-chevron-right text-slate-400 text-xs shrink-0"></i>
-            </div>
-        `).join('');
-    }
-
-    // KHỐI 3: CÂU TÌNH HUỐNG
-    if (matchedSits.length > 0) {
-        const shownSits = matchedSits.slice(0, 15);
-        html += `<p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 pt-2">Câu tình huống khớp (${matchedSits.length})</p>`;
-        html += shownSits.map(({ struct, sit, idx }) => `
-            <div onclick="jumpToGlobalSearchSituation('${struct.id}', ${idx})" class="cursor-pointer bg-white hover:bg-indigo-50/40 rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-4 shadow-2xs transition-all space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-bold text-indigo-600">${esc(struct.shortName || struct.title)} • Câu ${idx + 1}</span>
-                    <span class="px-1.5 py-0.2 rounded text-[10px] font-extrabold bg-slate-100 text-slate-600">${normalizeCEFRLevel(sit.level)}</span>
-                </div>
-                <p class="text-sm font-extrabold text-slate-900 leading-snug">${esc(sit.vi)}</p>
-                <p class="text-xs font-medium text-slate-500">${esc(sit.sampleCasual)}</p>
-            </div>
-        `).join('');
-    }
-
-    resBox.innerHTML = html;
-}
-

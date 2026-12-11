@@ -258,8 +258,19 @@
         return { finished: true, pct, session, progress };
     }
 
-    // --- LIÊN THÔNG SỔ TAY TỪ VỰNG (va_vocab_bank / SRS) ---
+    // --- LIÊN THÔNG SỔ TAY TỪ VỰNG (va_vocab_bank / SRS — 1 CỬA CHUẨN HÓA) ---
+    function isUsingBrowserStorage(storage) {
+        try {
+            return Boolean(global && global.localStorage && storage === global.localStorage);
+        } catch (_) {
+            return false;
+        }
+    }
+
     function isInVocabBank(phrase, storage = getDefaultStorage()) {
+        if (isUsingBrowserStorage(storage) && global.VA_STORAGE && global.VA_STORAGE.vocab && typeof global.VA_STORAGE.vocab.has === 'function') {
+            return global.VA_STORAGE.vocab.has(phrase);
+        }
         const key = String(phrase || '').trim().toLowerCase();
         if (!key) return false;
         try {
@@ -273,6 +284,48 @@
 
     function saveItemToVocabBank(item, storage = getDefaultStorage()) {
         if (!item || !item.phrase) return { added: false, reason: 'invalid' };
+
+        const noteParts = [];
+        if (item.kind === 'collocation') {
+            noteParts.push('Collocation');
+            if (item.wrongWay) noteParts.push(`Tránh nhầm: ${item.wrongWay}`);
+            if (item.tipVi) noteParts.push(item.tipVi);
+        } else {
+            noteParts.push('Cụm phản xạ');
+            if (item.register) noteParts.push(item.register);
+            if (item.situation) noteParts.push(item.situation);
+        }
+
+        const entry = {
+            id: 'expr_v_' + item.id + '_' + Date.now(),
+            en: item.phrase,
+            vi: item.vi || '',
+            ipa: item.ipa || '',
+            pos: item.kind === 'collocation' ? 'col' : 'phr',
+            emoji: item.kind === 'collocation' ? '⚖️' : '💬',
+            level: item.level || 'A2',
+            topic: item.kind === 'collocation' ? '300 Collocations' : '100 Cụm phản xạ',
+            exampleEn: item.exampleEn || '',
+            exampleVi: item.exampleVi || '',
+            note: noteParts.join(' • '),
+            source: 'expressions_hub',
+            reviewStage: 0,
+            nextReviewDue: new Date().toISOString(),
+            addedAt: new Date().toISOString()
+        };
+
+        // Ưu tiên đi qua cổng lưu 1 cửa VA_STORAGE.vocab.saveNormalized khi chạy trên trình duyệt
+        if (isUsingBrowserStorage(storage) && global.VA_STORAGE && global.VA_STORAGE.vocab && typeof global.VA_STORAGE.vocab.saveNormalized === 'function') {
+            const res = global.VA_STORAGE.vocab.saveNormalized(entry, { xp: 2, syncUI: true });
+            return {
+                added: Boolean(res.added),
+                merged: Boolean(res.merged),
+                reason: res.reason,
+                entry: res.card || entry
+            };
+        }
+
+        // Dự phòng thuần storage cho môi trường kiểm thử / Node.js
         try {
             let bank = JSON.parse(storage.getItem(VOCAB_BANK_KEY) || '[]');
             if (!Array.isArray(bank)) bank = [];
@@ -280,34 +333,6 @@
             if (bank.some((v) => String(v && v.en || '').trim().toLowerCase() === key)) {
                 return { added: false, reason: 'exists' };
             }
-
-            const noteParts = [];
-            if (item.kind === 'collocation') {
-                noteParts.push('Collocation');
-                if (item.wrongWay) noteParts.push(`Tránh nhầm: ${item.wrongWay}`);
-                if (item.tipVi) noteParts.push(item.tipVi);
-            } else {
-                noteParts.push('Cụm phản xạ');
-                if (item.register) noteParts.push(item.register);
-                if (item.situation) noteParts.push(item.situation);
-            }
-
-            const entry = {
-                id: 'expr_v_' + item.id + '_' + Date.now(),
-                en: item.phrase,
-                vi: item.vi || '',
-                ipa: item.ipa || '',
-                pos: item.kind === 'collocation' ? 'col' : 'phr',
-                level: item.level || 'A2',
-                exampleEn: item.exampleEn || '',
-                exampleVi: item.exampleVi || '',
-                note: noteParts.join(' • '),
-                source: 'expressions_hub',
-                reviewStage: 0,
-                nextReviewDue: new Date().toISOString(),
-                addedAt: new Date().toISOString()
-            };
-
             bank.unshift(entry);
             storage.setItem(VOCAB_BANK_KEY, JSON.stringify(bank));
             return { added: true, entry };

@@ -323,32 +323,30 @@
         const item = quizState.wrongList.find(w => w.word.toLowerCase() === word.toLowerCase());
         if (!item) return;
 
-        let list = [];
-        try {
-            list = JSON.parse(localStorage.getItem('va_vocab_bank')) || [];
-        } catch (e) {}
-
-        if (!list.some(v => String(v.en || '').toLowerCase() === word.toLowerCase())) {
-            list.unshift({
-                id: 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        const res = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.saveNormalized === 'function')
+            ? window.VA_STORAGE.vocab.saveNormalized({
                 en: item.word,
                 vi: item.vi,
                 ipa: item.ipa || '',
                 pos: item.pos || '',
                 level: item.level || 'B1',
                 emoji: '⚡',
-                imageUrl: '',
                 topic: 'Phản xạ 60s',
                 exampleEn: item.example || '',
                 exampleVi: item.exampleVi || '',
-                mastered: false,
-                foreverMastered: false,
-                reviewStage: 0,
-                nextReviewDue: null,
-                addedAt: new Date().toISOString()
-            });
-            localStorage.setItem('va_vocab_bank', JSON.stringify(list));
-            if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
+                source: 'vocab_quiz'
+            }, { xp: 2, syncUI: true })
+            : { added: false, merged: false, card: { en: item.word } };
+
+        if (typeof showToast === 'function') {
+            const savedEn = (res.card && res.card.en) || item.word;
+            if (res.added) {
+                showToast(`✨ Đã lưu "${savedEn}" vào Sổ tay SRS (+2 XP)!`, 'success');
+            } else if (res.merged) {
+                showToast(`🔗 Đã gộp biến thể vào thẻ gốc "${savedEn}" trong Sổ tay!`, 'success');
+            } else {
+                showToast(`"${savedEn}" đã có sẵn trong Sổ tay rồi nhé!`, 'info');
+            }
         }
 
         if (btnEl) {
@@ -607,10 +605,12 @@
                                     <span class="text-slate-400">•</span>
                                     <span class="font-semibold text-emerald-700">${escHtml(w.vi)}</span>
                                 </div>
-                                <button type="button" onclick="saveQuizWrongWord('${encodeURIComponent(w.word)}', this)"
-                                    class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 font-bold text-xs shrink-0 transition-all cursor-pointer">
-                                    + Lưu
-                                </button>
+                                ${(window.VA_STORAGE && window.VA_STORAGE.vocab && window.VA_STORAGE.vocab.has(w.word))
+                                    ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs shrink-0"><i class="fa-solid fa-check mr-1"></i>Đã lưu</span>`
+                                    : `<button type="button" onclick="saveQuizWrongWord('${encodeURIComponent(w.word)}', this)"
+                                        class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-indigo-600 text-amber-800 hover:text-white border border-amber-200 font-bold text-xs shrink-0 transition-all cursor-pointer">
+                                        + Lưu
+                                    </button>`}
                             </div>
                         `;
                         }).join('')}

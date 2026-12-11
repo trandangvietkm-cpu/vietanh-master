@@ -383,11 +383,12 @@
 
     function saveItemDirectlyToSrs(q) {
         const cleanTerm = getCleanTerm(q);
-        if (!cleanTerm) return false;
+        if (!cleanTerm) return { added: false, merged: false, card: null };
 
         const entry = {
             id: 'clz_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             en: cleanTerm,
+            lemma: q.baseHint || '',
             vi: q.vi || '',
             ipa: q.ipa || '',
             pos: q.pos || '',
@@ -400,19 +401,14 @@
             source: 'cloze'
         };
 
+        if (global.VA_STORAGE?.vocab?.saveNormalized) {
+            return global.VA_STORAGE.vocab.saveNormalized(entry, { xp: 0, syncUI: false });
+        }
         if (global.VA_STORAGE?.vocab) {
-            return global.VA_STORAGE.vocab.add(entry);
+            const added = global.VA_STORAGE.vocab.add(entry);
+            return { added, merged: false, card: { en: cleanTerm } };
         }
-        try {
-            let bank = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
-            if (!Array.isArray(bank)) bank = [];
-            if (bank.some(v => String(v?.en || '').trim().toLowerCase() === cleanTerm.toLowerCase())) return false;
-            bank.unshift({ ...entry, imageUrl: '', starred: false, mastered: false, foreverMastered: false, reviewStage: 0, nextReviewDue: null, addedAt: new Date().toISOString() });
-            localStorage.setItem('va_vocab_bank', JSON.stringify(bank));
-            return true;
-        } catch (e) {
-            return false;
-        }
+        return { added: false, merged: false, card: null };
     }
 
     function syncSrsBadges() {
@@ -426,16 +422,21 @@
         const cleanTerm = getCleanTerm(q);
         if (!cleanTerm) return;
 
-        const added = saveItemDirectlyToSrs(q);
+        const res = saveItemDirectlyToSrs(q);
         syncSrsBadges();
-        if (added && typeof global.addXP === 'function') global.addXP(2);
+        if (res.added && typeof global.addXP === 'function') global.addXP(2);
         if (typeof global.showToast === 'function') {
-            global.showToast(
-                added
-                    ? `✨ Đã lưu "${cleanTerm}" vào Sổ tay SRS (+2 XP)!`
-                    : `"${cleanTerm}" đã có sẵn trong Sổ tay SRS rồi nhé!`,
-                added ? 'success' : 'info'
-            );
+            const savedEn = (res.card && res.card.en) || cleanTerm;
+            if (res.added) {
+                const msg = res.switchedToLemma
+                    ? `✨ Đã lưu nguyên mẫu "${savedEn}" (từ "${cleanTerm}") vào Sổ tay SRS (+2 XP)!`
+                    : `✨ Đã lưu "${savedEn}" vào Sổ tay SRS (+2 XP)!`;
+                global.showToast(msg, 'success');
+            } else if (res.merged) {
+                global.showToast(`🔗 Đã gộp biến thể "${cleanTerm}" vào thẻ gốc "${savedEn}" trong Sổ tay!`, 'success');
+            } else {
+                global.showToast(`"${savedEn}" đã có sẵn trong Sổ tay SRS rồi nhé!`, 'info');
+            }
         }
         renderClozeView();
     }
@@ -455,18 +456,22 @@
     function saveAllWrongToSrs() {
         if (!clozeState.wrongList.length) return;
         let addedCount = 0;
+        let mergedCount = 0;
         clozeState.wrongList.forEach(q => {
-            if (saveItemDirectlyToSrs(q)) addedCount++;
+            const res = saveItemDirectlyToSrs(q);
+            if (res.added) addedCount++;
+            else if (res.merged) mergedCount++;
         });
         syncSrsBadges();
         if (addedCount > 0 && typeof global.addXP === 'function') global.addXP(addedCount * 2);
         if (typeof global.showToast === 'function') {
-            global.showToast(
-                addedCount > 0
-                    ? `✨ Đã lưu ${addedCount} từ sai vào Sổ tay SRS (+${addedCount * 2} XP) để Hộp Ôn Tập nhắc lại!`
-                    : 'Tất cả các từ sai này đều đã có sẵn trong Sổ tay SRS rồi nhé!',
-                addedCount > 0 ? 'success' : 'info'
-            );
+            if (addedCount > 0) {
+                global.showToast(`✨ Đã lưu ${addedCount} từ sai vào Sổ tay SRS (+${addedCount * 2} XP) để Hộp Ôn Tập nhắc lại!`, 'success');
+            } else if (mergedCount > 0) {
+                global.showToast(`🔗 Đã gộp ${mergedCount} biến thể vào các thẻ gốc sẵn có trong Sổ tay!`, 'success');
+            } else {
+                global.showToast('Tất cả các từ sai này đều đã có sẵn trong Sổ tay SRS rồi nhé!', 'info');
+            }
         }
         renderClozeView();
     }

@@ -116,7 +116,52 @@
             }
         }
 
-        // Nghiệp vụ dùng chung cho Sổ tay SRS (tránh mỗi module tự đọc/ghi & tự dựng cấu trúc thẻ)
+        // Nghiệp vụ dùng chung cho Sổ tay SRS — MỘT CỬA VÀO DUY NHẤT (Single Entry Point + Lemma Resolver)
+        function resolveTermSafe(rawWord, opts = {}) {
+            if (global.VA_LEMMA_RESOLVER && typeof global.VA_LEMMA_RESOLVER.resolve === 'function') {
+                return global.VA_LEMMA_RESOLVER.resolve(rawWord, opts);
+            }
+            const clean = String(rawWord || '').trim();
+            return {
+                raw: clean,
+                cleaned: clean,
+                canonical: clean,
+                lemma: clean,
+                normalizedKey: clean.toLowerCase(),
+                formType: 'base',
+                autoNormalizeOnSave: false,
+                recommendMergeToLemma: false,
+                changedFromRaw: false,
+                inflectionLabelVi: '',
+                inflections: null,
+                formIpa: '',
+                dictEntry: null,
+                lemmaDictEntry: null
+            };
+        }
+
+        function syncVocabBadgesAndXP(opts = {}) {
+            if (opts.xp && Number(opts.xp) > 0 && typeof global.addXP === 'function') {
+                global.addXP(Number(opts.xp));
+            }
+            if (opts.syncUI !== false) {
+                if (typeof global.updateNotebookBadge === 'function') global.updateNotebookBadge();
+                if (typeof global.syncSrsVocabTabInReview === 'function') global.syncSrsVocabTabInReview();
+                if (typeof global.updateSrsVocabBadges === 'function') global.updateSrsVocabBadges();
+            }
+        }
+
+        function mergeLinkedForms(existingForms, newFormObj) {
+            const list = Array.isArray(existingForms) ? existingForms.slice() : [];
+            if (!newFormObj || !newFormObj.form) return list;
+            const target = String(newFormObj.form).trim().toLowerCase();
+            if (!target) return list;
+            if (!list.some(f => String(f && (f.form || f) || '').trim().toLowerCase() === target)) {
+                list.push(newFormObj);
+            }
+            return list;
+        }
+
         const vocab = {
             getAll() {
                 const list = getJSON(KEYS.VOCAB_BANK, []);
@@ -125,31 +170,206 @@
             saveAll(list) {
                 return setJSON(KEYS.VOCAB_BANK, Array.isArray(list) ? list : []);
             },
-            has(term) {
-                const low = String(term || '').trim().toLowerCase();
-                if (!low) return false;
-                return this.getAll().some(v => String(v?.en || '').trim().toLowerCase() === low);
-            },
-            add(entry) {
-                const cleanEn = String(entry?.en || '').trim();
-                if (!cleanEn) return false;
-                const bank = this.getAll();
-                const low = cleanEn.toLowerCase();
-                if (bank.some(v => String(v?.en || '').trim().toLowerCase() === low)) return false;
+            findMatch(termOrEntry, opts = {}) {
+                const rawTerm = typeof termOrEntry === 'string'
+                    ? termOrEntry
+                    : String((termOrEntry && (termOrEntry.lemma || termOrEntry.en || termOrEntry.term)) || '');
+                const resolved = resolveTermSafe(rawTerm, opts);
+                if (!resolved.normalizedKey) {
+                    return { matchType: 'none', index: -1, card: null, resolved };
+                }
 
-                bank.unshift({
-                    id: entry.id || (`voc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`),
-                    en: cleanEn,
-                    vi: entry.vi || '',
-                    ipa: entry.ipa || '',
+                const bank = this.getAll();
+                const cleanedLow = resolved.cleaned.toLowerCase();
+                const lemmaLow = resolved.lemma.toLowerCase();
+                const canonLow = resolved.canonical.toLowerCase();
+
+                // 1. Khớp chính xác mặt chữ hoặc normalizedKey
+                const exactIdx = bank.findIndex(v => {
+                    if (!v) return false;
+                    const vEn = String(v.en || '').trim().toLowerCase();
+                    const vKey = String(v.normalizedKey || '').trim().toLowerCase();
+                    return vEn === cleanedLow || vEn === canonLow || (vKey && (vKey === cleanedLow || vKey === canonLow));
+                });
+                if (exactIdx !== -1) {
+                    return { matchType: 'exact', index: exactIdx, card: bank[exactIdx], resolved };
+                }
+
+                // 2. Khớp theo từ gốc (lemma) — ví dụ Sổ tay đã có "manager" khi đang tra "managers" hoặc đã có "mean" khi tra "meant"
+                const lemmaIdx = bank.findIndex(v => {
+                    if (!v) return false;
+                    const vEn = String(v.en || '').trim().toLowerCase();
+                    const vLemma = String(v.lemma || '').trim().toLowerCase();
+                    return vEn === lemmaLow || (vLemma && vLemma === lemmaLow);
+                });
+                if (lemmaIdx !== -1) {
+                    return { matchType: 'lemma', index: lemmaIdx, card: bank[lemmaIdx], resolved };
+                }
+
+                // 3. Khớp qua linkedForms đã gộp trước đó
+                const linkedIdx = bank.findIndex(v => {
+                    if (!v || !Array.isArray(v.linkedForms)) return false;
+                    return v.linkedForms.some(f => String((f && f.form) || f || '').trim().toLowerCase() === cleanedLow);
+                });
+                if (linkedIdx !== -1) {
+                    return { matchType: 'linked_form', index: linkedIdx, card: bank[linkedIdx], resolved };
+                }
+
+                return { matchType: 'none', index: -1, card: null, resolved };
+            },
+            has(term, opts = {}) {
+                return this.findMatch(term, opts).matchType !== 'none';
+            },
+            /**
+             * Cửa vào duy nhất cho mọi thao tác lưu từ vào Sổ tay SRS trên toàn hệ thống.
+             * Tự chạy Lemma Resolver -> kéo IPA/nghĩa chuẩn từ Từ điển lõi -> chống trùng theo lemma.
+             */
+            saveNormalized(rawEntry, opts = {}) {
+                const entry = (rawEntry && typeof rawEntry === 'object') ? rawEntry : { en: String(rawEntry || '') };
+                const rawEn = String(entry.hintForm || entry.en || entry.term || '').trim();
+                if (!rawEn) {
+                    return { added: false, merged: false, reason: 'empty', card: null, resolved: null };
+                }
+
+                const keepForm = Boolean(opts.keepForm || entry.keepForm);
+                const resolved = resolveTermSafe(rawEn, {
+                    keepForm,
                     pos: entry.pos || '',
+                    explicitLemma: entry.lemma || opts.explicitLemma || ''
+                });
+
+                const finalEn = keepForm ? resolved.cleaned : resolved.canonical;
+                const finalLemma = resolved.lemma || finalEn;
+                const switchedToLemma = finalEn.toLowerCase() !== resolved.cleaned.toLowerCase();
+
+                const dictTarget = keepForm
+                    ? (resolved.dictEntry || null)
+                    : (resolved.lemmaDictEntry || resolved.dictEntry || null);
+
+                // Khi quy về nguyên mẫu (VD: managers -> manager), ưu tiên lấy nghĩa & IPA chuẩn của nguyên mẫu để không bị lệch IPA!
+                const finalVi = switchedToLemma
+                    ? String(entry.lemmaVi || (dictTarget && dictTarget.vi) || entry.vi || '').trim()
+                    : String(entry.vi || (dictTarget && dictTarget.vi) || '').trim();
+
+                const finalIpa = switchedToLemma
+                    ? String((dictTarget && dictTarget.ipa) || entry.lemmaIpa || entry.ipa || '').trim()
+                    : String(
+                        (keepForm && resolved.formIpa) ||
+                        entry.ipa ||
+                        (dictTarget && dictTarget.ipa) ||
+                        ''
+                    ).trim();
+
+                const finalPos = String(
+                    (switchedToLemma && dictTarget && dictTarget.pos) ||
+                    entry.pos ||
+                    (dictTarget && dictTarget.pos) ||
+                    ''
+                ).trim();
+
+                const finalLevel = String(
+                    (switchedToLemma && dictTarget && dictTarget.level) ||
+                    entry.level ||
+                    (dictTarget && dictTarget.level) ||
+                    'A1'
+                ).toUpperCase();
+
+                const finalExampleEn = String(entry.exampleEn || entry.contextEn || (dictTarget && dictTarget.example) || '').trim();
+                const finalExampleVi = String(entry.exampleVi || entry.contextVi || (dictTarget && dictTarget.exampleVi) || '').trim();
+
+                const newLinkedForm = switchedToLemma
+                    ? {
+                        form: resolved.cleaned,
+                        type: resolved.formType || 'inflected',
+                        ipa: resolved.formIpa || ''
+                    }
+                    : null;
+
+                const bank = this.getAll();
+                const match = this.findMatch(finalEn, { keepForm, pos: finalPos, explicitLemma: entry.lemma || '' });
+
+                if (match.matchType !== 'none' && match.index !== -1) {
+                    const existing = bank[match.index];
+                    let changed = false;
+
+                    if (newLinkedForm) {
+                        const beforeLen = Array.isArray(existing.linkedForms) ? existing.linkedForms.length : 0;
+                        existing.linkedForms = mergeLinkedForms(existing.linkedForms, newLinkedForm);
+                        if (existing.linkedForms.length > beforeLen) changed = true;
+                    }
+                    if (!existing.lemma && finalLemma) {
+                        existing.lemma = finalLemma;
+                        changed = true;
+                    }
+                    if (!existing.normalizedKey) {
+                        existing.normalizedKey = String(existing.en || finalEn).trim().toLowerCase();
+                        changed = true;
+                    }
+                    if (!existing.ipa && finalIpa) {
+                        existing.ipa = finalIpa;
+                        changed = true;
+                    }
+                    if (!existing.exampleEn && finalExampleEn) {
+                        existing.exampleEn = finalExampleEn;
+                        if (finalExampleVi) existing.exampleVi = finalExampleVi;
+                        changed = true;
+                    }
+                    if (entry.note && (!existing.note || !String(existing.note).includes(entry.note))) {
+                        existing.note = existing.note ? `${existing.note} | ${entry.note}` : entry.note;
+                        changed = true;
+                    }
+                    if (resolved.inflections && !existing.inflections) {
+                        existing.inflections = resolved.inflections;
+                        changed = true;
+                    }
+
+                    if (changed && opts.mergeIfExists !== false) {
+                        existing.schemaVersion = 2;
+                        bank[match.index] = existing;
+                        this.saveAll(bank);
+                        syncVocabBadgesAndXP({ syncUI: opts.syncUI, xp: 0 });
+                        return {
+                            added: false,
+                            merged: true,
+                            reason: 'merged_into_existing',
+                            switchedToLemma,
+                            card: existing,
+                            resolved
+                        };
+                    }
+
+                    return {
+                        added: false,
+                        merged: false,
+                        reason: 'exists',
+                        switchedToLemma,
+                        card: existing,
+                        resolved
+                    };
+                }
+
+                // Tạo thẻ mới theo schema v2 (tương thích 100% với bản cũ & sẵn sàng bảng user_vocab_cards của Next.js)
+                const newCard = {
+                    id: entry.id || (`voc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`),
+                    schemaVersion: 2,
+                    en: finalEn,
+                    lemma: finalLemma,
+                    normalizedKey: finalEn.toLowerCase(),
+                    formType: keepForm ? (resolved.formType || 'base') : (switchedToLemma ? 'base' : (resolved.formType || 'base')),
+                    vi: finalVi,
+                    ipa: finalIpa,
+                    pos: finalPos,
                     emoji: entry.emoji || '📘',
                     imageUrl: entry.imageUrl || '',
-                    level: entry.level || 'A1',
+                    level: finalLevel,
                     topic: entry.topic || 'Từ vựng cá nhân',
-                    exampleEn: entry.exampleEn || '',
-                    exampleVi: entry.exampleVi || '',
-                    note: entry.note || '',
+                    exampleEn: finalExampleEn,
+                    exampleVi: finalExampleVi,
+                    note: entry.note || (switchedToLemma && resolved.inflections
+                        ? `Biến thể: ${resolved.inflections.v1} / ${resolved.inflections.v2} / ${resolved.inflections.v3}`
+                        : ''),
+                    linkedForms: newLinkedForm ? [newLinkedForm] : [],
+                    inflections: resolved.inflections || null,
                     source: entry.source || 'manual',
                     starred: Boolean(entry.starred),
                     mastered: Boolean(entry.mastered),
@@ -157,8 +377,115 @@
                     reviewStage: Number(entry.reviewStage) || 0,
                     nextReviewDue: entry.nextReviewDue || null,
                     addedAt: entry.addedAt || new Date().toISOString()
-                });
-                return this.saveAll(bank);
+                };
+
+                bank.unshift(newCard);
+                this.saveAll(bank);
+                syncVocabBadgesAndXP({ syncUI: opts.syncUI, xp: opts.xp || 0 });
+
+                return {
+                    added: true,
+                    merged: false,
+                    reason: 'added',
+                    switchedToLemma,
+                    card: newCard,
+                    resolved
+                };
+            },
+            /**
+             * Quét và dọn dẹp dữ liệu Sổ tay cũ (chuẩn hóa Meant -> mean/meant, managers -> manager, gộp trùng bảo toàn SRS cao nhất).
+             * @param {boolean} dryRun true = chỉ báo cáo trước, false = áp dụng ghi đè
+             */
+            auditAndCleanupBank(dryRun = true) {
+                const bank = this.getAll();
+                const byKey = new Map();
+                const changes = [];
+                const cleanedList = [];
+
+                for (const card of bank) {
+                    if (!card || !card.en) continue;
+                    const rawEn = String(card.en).trim();
+                    const resolved = resolveTermSafe(rawEn, { pos: card.pos || '' });
+                    const shouldNormalize = resolved.autoNormalizeOnSave || resolved.recommendMergeToLemma;
+                    const targetEn = shouldNormalize ? resolved.canonical : resolved.cleaned;
+                    const targetKey = targetEn.toLowerCase();
+                    const dictTarget = resolved.lemmaDictEntry || resolved.dictEntry || null;
+                    const renamed = targetEn !== rawEn;
+
+                    if (byKey.has(targetKey)) {
+                        const primary = byKey.get(targetKey);
+                        // Bảo toàn chỉ số SRS tốt nhất
+                        primary.reviewStage = Math.max(Number(primary.reviewStage) || 0, Number(card.reviewStage) || 0);
+                        primary.mastered = Boolean(primary.mastered || card.mastered);
+                        primary.foreverMastered = Boolean(primary.foreverMastered || card.foreverMastered);
+                        primary.starred = Boolean(primary.starred || card.starred);
+                        if (!primary.userExampleEn && card.userExampleEn) {
+                            primary.userExampleEn = card.userExampleEn;
+                            primary.userExampleVi = card.userExampleVi || primary.userExampleVi || '';
+                        }
+                        if (!primary.exampleEn && card.exampleEn) {
+                            primary.exampleEn = card.exampleEn;
+                            primary.exampleVi = card.exampleVi || primary.exampleVi || '';
+                        }
+                        if (rawEn.toLowerCase() !== targetKey) {
+                            primary.linkedForms = mergeLinkedForms(primary.linkedForms, {
+                                form: resolved.cleaned,
+                                type: resolved.formType || 'inflected',
+                                ipa: resolved.formIpa || ''
+                            });
+                        }
+                        changes.push({ type: 'merged_duplicate', from: rawEn, into: targetEn });
+                        continue;
+                    }
+
+                    const updated = {
+                        ...card,
+                        schemaVersion: 2,
+                        en: targetEn,
+                        lemma: resolved.lemma || targetEn,
+                        normalizedKey: targetKey,
+                        linkedForms: Array.isArray(card.linkedForms) ? card.linkedForms.slice() : []
+                    };
+
+                    if (renamed) {
+                        if (targetEn.toLowerCase() !== resolved.cleaned.toLowerCase()) {
+                            updated.linkedForms = mergeLinkedForms(updated.linkedForms, {
+                                form: resolved.cleaned,
+                                type: resolved.formType || 'inflected',
+                                ipa: resolved.formIpa || ''
+                            });
+                            if (dictTarget) {
+                                if (dictTarget.ipa) updated.ipa = dictTarget.ipa;
+                                if (dictTarget.vi) updated.vi = dictTarget.vi;
+                                if (dictTarget.pos) updated.pos = dictTarget.pos;
+                            }
+                            if (resolved.inflections && !updated.inflections) {
+                                updated.inflections = resolved.inflections;
+                            }
+                        }
+                        changes.push({ type: 'normalized', from: rawEn, to: targetEn });
+                    }
+
+                    byKey.set(targetKey, updated);
+                    cleanedList.push(updated);
+                }
+
+                if (!dryRun && changes.length > 0) {
+                    this.saveAll(cleanedList);
+                    syncVocabBadgesAndXP({ syncUI: true, xp: 0 });
+                }
+
+                return {
+                    totalBefore: bank.length,
+                    totalAfter: cleanedList.length,
+                    normalizedCount: changes.filter(c => c.type === 'normalized').length,
+                    mergedCount: changes.filter(c => c.type === 'merged_duplicate').length,
+                    changes
+                };
+            },
+            add(entry, opts = {}) {
+                const res = this.saveNormalized(entry, opts);
+                return Boolean(res && (res.added || res.merged));
             }
         };
 
@@ -173,6 +500,10 @@
             vocab,
             getDirtyKeys: () => Array.from(dirtyKeys),
             clearDirtyKeys: () => dirtyKeys.clear()
+        };
+
+        global.saveVocabNormalized = function (entry, opts) {
+            return global.VA_STORAGE.vocab.saveNormalized(entry, opts);
         };
     })(window);
 

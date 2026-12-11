@@ -734,8 +734,22 @@
 
     function getSavedWordSet() {
         try {
-            const list = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
-            return new Set(list.map(v => String(v.en || '').trim().toLowerCase()));
+            const list = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.getAll === 'function')
+                ? window.VA_STORAGE.vocab.getAll()
+                : JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
+            const set = new Set();
+            (Array.isArray(list) ? list : []).forEach(v => {
+                if (!v) return;
+                if (v.en) set.add(String(v.en).trim().toLowerCase());
+                if (v.lemma) set.add(String(v.lemma).trim().toLowerCase());
+                if (Array.isArray(v.linkedForms)) {
+                    v.linkedForms.forEach(f => {
+                        const val = String((f && f.form) || f || '').trim().toLowerCase();
+                        if (val) set.add(val);
+                    });
+                }
+            });
+            return set;
         } catch (e) {
             return new Set();
         }
@@ -878,40 +892,27 @@
         const fallbackIpa = decodeURIComponent(encodedIpa || '').trim();
         if (!word) return;
 
-        let list = [];
-        try {
-            list = JSON.parse(localStorage.getItem('va_vocab_bank') || '[]');
-        } catch (e) {}
+        const dictEntry = (window.VA_DICTIONARY_CORE && window.VA_DICTIONARY_CORE[word.toLowerCase()]) || null;
+        const res = (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.saveNormalized === 'function')
+            ? window.VA_STORAGE.vocab.saveNormalized({
+                en: word,
+                vi: (dictEntry && dictEntry.vi) || fallbackVi || '',
+                ipa: (dictEntry && dictEntry.ipa) || fallbackIpa || '',
+                pos: (dictEntry && dictEntry.pos) || '',
+                level: (dictEntry && dictEntry.level ? String(dictEntry.level).toUpperCase() : 'A1'),
+                emoji: '🗣️',
+                topic: 'Phát âm IPA',
+                exampleEn: (dictEntry && dictEntry.example) || '',
+                exampleVi: (dictEntry && dictEntry.exampleVi) || '',
+                source: 'ipa_studio'
+            }, { xp: 2, syncUI: true })
+            : { added: false, merged: false, card: { en: word } };
 
-        if (list.some(v => String(v.en || '').trim().toLowerCase() === word.toLowerCase())) {
-            if (typeof showToast === 'function') showToast(`Từ "${word}" đã có sẵn trong Sổ tay!`, 'info');
+        const savedEn = (res.card && res.card.en) || word;
+        if (!res.added && !res.merged) {
+            if (typeof showToast === 'function') showToast(`Từ "${savedEn}" đã có sẵn trong Sổ tay!`, 'info');
             return;
         }
-
-        const dictEntry = (window.VA_DICTIONARY_CORE && window.VA_DICTIONARY_CORE[word.toLowerCase()]) || null;
-        list.unshift({
-            id: 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            en: word,
-            vi: (dictEntry && dictEntry.vi) || fallbackVi || '',
-            ipa: (dictEntry && dictEntry.ipa) || fallbackIpa || '',
-            pos: (dictEntry && dictEntry.pos) || '',
-            level: (dictEntry && dictEntry.level ? String(dictEntry.level).toUpperCase() : 'A1'),
-            emoji: '🗣️',
-            imageUrl: '',
-            topic: 'Phát âm IPA',
-            exampleEn: (dictEntry && dictEntry.example) || '',
-            exampleVi: (dictEntry && dictEntry.exampleVi) || '',
-            mastered: false,
-            foreverMastered: false,
-            srsBox: 1,
-            reviewStage: 0,
-            nextReviewDue: null,
-            addedAt: new Date().toISOString()
-        });
-
-        localStorage.setItem('va_vocab_bank', JSON.stringify(list));
-        if (typeof addXP === 'function') addXP(2);
-        if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
 
         if (btnEl) {
             btnEl.className = "px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px] inline-flex items-center gap-1 shrink-0";
@@ -919,7 +920,10 @@
             btnEl.onclick = null;
         }
         if (typeof showToast === 'function') {
-            showToast(`✨ Đã lưu "${word}" vào Sổ tay luyện tập (+2 XP)!`, 'success');
+            const msg = res.switchedToLemma
+                ? `✨ Đã lưu nguyên mẫu "${savedEn}" (từ "${word}") vào Sổ tay (+2 XP)!`
+                : `✨ Đã lưu "${savedEn}" vào Sổ tay luyện tập (+2 XP)!`;
+            showToast(msg, 'success');
         }
     };
 

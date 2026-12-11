@@ -33,29 +33,39 @@
         const clean = normalizeWord(rawWord);
         if (!clean) return null;
 
+        // Ưu tiên dùng bộ máy chuẩn hóa VA_LEMMA_RESOLVER (xử lý chuẩn bất quy tắc, ngoại lệ số nhiều, tách nghĩa)
+        if (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolve === 'function') {
+            const resolved = window.VA_LEMMA_RESOLVER.resolve(rawWord);
+            if (resolved && resolved.cleaned) {
+                const cleanedLow = resolved.cleaned.toLowerCase();
+                const lemmaLow = (resolved.lemma || '').toLowerCase();
+                const pvList = Array.isArray(window.VA_PHRASAL_VERBS) ? window.VA_PHRASAL_VERBS : [];
+                const pvMatch = pvList.find(pv => pv && pv.term && pv.term.toLowerCase() === cleanedLow);
+                if (pvMatch) return { word: pvMatch.term, isPhrasalVerb: true, ...pvMatch };
+
+                if (dict[cleanedLow] && !resolved.autoNormalizeOnSave && !resolved.recommendMergeToLemma) {
+                    return { word: resolved.cleaned, ...dict[cleanedLow] };
+                }
+                if (lemmaLow && dict[lemmaLow]) {
+                    const base = dict[lemmaLow];
+                    const showLemma = resolved.autoNormalizeOnSave;
+                    return {
+                        ...base,
+                        word: showLemma ? resolved.lemma : resolved.cleaned,
+                        lemma: resolved.lemma,
+                        ipa: (!showLemma && resolved.formIpa) ? resolved.formIpa : (base.ipa || ''),
+                        inflectionLabelVi: resolved.inflectionLabelVi || '',
+                        isInflected: lemmaLow !== cleanedLow
+                    };
+                }
+                if (dict[cleanedLow]) return { word: resolved.cleaned, ...dict[cleanedLow] };
+            }
+        }
+
         if (dict[clean]) return { word: clean, ...dict[clean] };
-
-        // Thử bỏ hậu tố đơn giản (s, es, ed, ing) để bắt từ gốc
-        const candidates = [];
-        if (clean.endsWith('ies') && clean.length > 4) candidates.push(clean.slice(0, -3) + 'y');
-        if (clean.endsWith('es') && clean.length > 3) candidates.push(clean.slice(0, -2));
-        if (clean.endsWith('s') && clean.length > 2) candidates.push(clean.slice(0, -1));
-        if (clean.endsWith('ied') && clean.length > 4) candidates.push(clean.slice(0, -3) + 'y');
-        if (clean.endsWith('ed') && clean.length > 3) {
-            candidates.push(clean.slice(0, -2));
-            candidates.push(clean.slice(0, -1));
-        }
-        if (clean.endsWith('ing') && clean.length > 4) {
-            candidates.push(clean.slice(0, -3));
-            candidates.push(clean.slice(0, -3) + 'e');
-        }
-
-        for (const c of candidates) {
-            if (dict[c]) return { word: c, ...dict[c] };
-        }
         const pvList = Array.isArray(window.VA_PHRASAL_VERBS) ? window.VA_PHRASAL_VERBS : [];
         const pvMatch = pvList.find(pv => pv && pv.term && pv.term.toLowerCase() === clean);
-        if (pvMatch) return { word: pvMatch.term, ...pvMatch };
+        if (pvMatch) return { word: pvMatch.term, isPhrasalVerb: true, ...pvMatch };
         return null;
     }
 
@@ -107,6 +117,16 @@
             }
         }
 
+        // 3. Nếu người dùng gõ dạng biến thể (VD: managers, meant, worked), tự đẩy nguyên mẫu chuẩn lên đầu
+        if (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolve === 'function') {
+            const resolvedQ = window.VA_LEMMA_RESOLVER.resolve(q);
+            const lemmaLow = resolvedQ && resolvedQ.lemma ? resolvedQ.lemma.toLowerCase() : '';
+            if (lemmaLow && lemmaLow !== q && dict[lemmaLow] && !seen.has(lemmaLow)) {
+                exact.unshift({ word: resolvedQ.lemma, ...dict[lemmaLow] });
+                seen.add(lemmaLow);
+            }
+        }
+
         return [...exact, ...starts, ...includes].slice(0, limit);
     }
 
@@ -126,6 +146,9 @@
     }
 
     function isWordSaved(word) {
+        if (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.has === 'function') {
+            return window.VA_STORAGE.vocab.has(word);
+        }
         const clean = normalizeWord(word);
         if (!clean) return false;
         try {
@@ -137,41 +160,50 @@
     }
 
     function quickSaveWord(word, btnEl) {
-        if (typeof window.saveVocabLibWord === 'function') {
-            window.saveVocabLibWord(encodeURIComponent(word), btnEl);
-            return;
-        }
         const entry = lookupExactWord(word);
-        if (!entry) return;
-        try {
-            const key = 'va_vocab_bank';
-            const list = JSON.parse(localStorage.getItem(key) || '[]');
-            if (!list.some(i => normalizeWord(i.en || i.word) === normalizeWord(entry.word))) {
-                list.unshift({
-                    id: 'voc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    en: entry.word,
-                    vi: entry.vi || '',
-                    ipa: entry.ipa || '',
-                    pos: entry.pos || '',
-                    level: entry.level || 'A1',
-                    emoji: '📖',
-                    imageUrl: '',
-                    topic: 'Tra nhanh',
-                    exampleEn: entry.example || '',
-                    exampleVi: entry.exampleVi || '',
-                    mastered: false,
-                    foreverMastered: false,
-                    reviewStage: 0,
-                    nextReviewDue: null,
-                    addedAt: new Date().toISOString()
-                });
-                localStorage.setItem(key, JSON.stringify(list));
-                if (typeof window.updateNotebookBadge === 'function') window.updateNotebookBadge();
+        const termToSave = (entry && entry.word) ? entry.word : String(word || '').trim();
+        if (!termToSave) return;
+
+        if (window.VA_STORAGE && window.VA_STORAGE.vocab && typeof window.VA_STORAGE.vocab.saveNormalized === 'function') {
+            const isPv = Boolean(entry && entry.isPhrasalVerb);
+            const res = window.VA_STORAGE.vocab.saveNormalized({
+                en: termToSave,
+                lemma: (entry && entry.lemma) || '',
+                vi: (entry && entry.vi) || '',
+                ipa: (entry && entry.ipa) || '',
+                pos: (entry && entry.pos) || (isPv ? 'phr.v' : ''),
+                level: (entry && entry.level) || 'A1',
+                emoji: isPv ? '🔥' : '📖',
+                topic: isPv ? 'Phrasal Verbs' : 'Tra nhanh',
+                exampleEn: (entry && entry.example) || '',
+                exampleVi: (entry && entry.exampleVi) || '',
+                note: (entry && entry.note) || '',
+                source: isPv ? 'phrasal_verbs' : 'quick_lookup'
+            }, { xp: 2, syncUI: true });
+
+            if (typeof window.showToast === 'function') {
+                const savedEn = (res.card && res.card.en) || termToSave;
+                if (res.added) {
+                    const msg = res.switchedToLemma
+                        ? `✨ Đã lưu nguyên mẫu "${savedEn}" (từ "${word}") vào Sổ tay (+2 XP)!`
+                        : `✨ Đã lưu "${savedEn}" vào Sổ tay từ vựng (+2 XP)!`;
+                    window.showToast(msg, 'success');
+                } else if (res.merged) {
+                    window.showToast(`🔗 Đã gộp biến thể vào thẻ gốc "${savedEn}" trong Sổ tay!`, 'success');
+                } else {
+                    window.showToast(`"${savedEn}" đã có sẵn trong Sổ tay rồi nhé!`, 'info');
+                }
             }
+
             if (btnEl) {
                 btnEl.outerHTML = `<span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px] inline-flex items-center gap-1"><i class="fa-solid fa-check text-[9px]"></i>Đã lưu</span>`;
             }
-        } catch (e) {}
+            return;
+        }
+
+        if (typeof window.saveVocabLibWord === 'function') {
+            window.saveVocabLibWord(encodeURIComponent(termToSave), btnEl);
+        }
     }
     // ==================== MỤC 2: NÚT "TRA NHANH" CẠNH Ô NHẬP DỊCH ====================
     function getTranslationInput() {

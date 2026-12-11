@@ -579,20 +579,41 @@ function syncTopicSubTabButtonsUI(target) {
             });
             updateHintButtonsUI();
 
-            // Render Mức 1: Chỉ hiển thị từ vựng/cụm thực từ (lọc mảnh ngữ pháp tránh rác Sổ tay)
+            // Render Mức 1: Chỉ hiển thị từ vựng/cụm thực từ (tách hintForm/hintVi vs lemma/lemmaVi chuẩn Next.js)
             const hintsList = document.getElementById('hints-list');
             const cleanVocabHints = filterCleanVocabHints(question);
             if (cleanVocabHints.length > 0) {
-                hintsList.innerHTML = cleanVocabHints.map(h => `
-                    <div class="inline-flex items-center gap-1.5 bg-white border border-amber-200 px-3 py-1.5 rounded-xl text-xs shadow-xs">
-                        <span class="font-bold text-indigo-700">${h.en}</span>
+                const escHintAttr = (v) => String(v || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+                hintsList.innerHTML = cleanVocabHints.map(h => {
+                    const resolvedHint = (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolveHintItem === 'function')
+                        ? window.VA_LEMMA_RESOLVER.resolveHintItem(h)
+                        : {
+                            hintForm: h.hintForm || h.en || '',
+                            hintVi: h.hintVi || h.vi || '',
+                            lemma: h.lemma || h.en || '',
+                            lemmaVi: h.lemmaVi || h.vi || ''
+                        };
+                    const displayEn = resolvedHint.hintForm || h.en || '';
+                    const displayVi = resolvedHint.hintVi || h.vi || '';
+                    return `
+                    <div class="inline-flex items-center gap-1.5 bg-white border border-amber-200 px-3 py-1.5 rounded-xl text-xs shadow-xs"
+                         data-hint-form="${escHintAttr(displayEn)}"
+                         data-hint-lemma="${escHintAttr(resolvedHint.lemma)}"
+                         data-hint-vi="${escHintAttr(displayVi)}"
+                         data-lemma-vi="${escHintAttr(resolvedHint.lemmaVi)}">
+                        <span class="font-bold text-indigo-700">${displayEn}</span>
                         <span class="text-slate-400">•</span>
-                        <span class="text-slate-600">${h.vi}</span>
-                        <button onclick="speakText('${String(h.en || '').replace(/'/g, "\\'")}', this)" class="ml-1 text-slate-400 hover:text-indigo-600" title="Nghe từ này">
+                        <span class="text-slate-600">${displayVi}</span>
+                        <button onclick="speakText('${String(displayEn).replace(/'/g, "\\'")}', this)" class="ml-1 text-slate-400 hover:text-indigo-600" title="Nghe từ này">
                             <i class="fa-solid fa-volume-low"></i>
                         </button>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             } else {
                 hintsList.innerHTML = `
                     <div class="text-xs text-amber-800/90 bg-white/80 border border-amber-200/70 px-3 py-2 rounded-xl leading-relaxed">
@@ -702,8 +723,9 @@ function syncTopicSubTabButtonsUI(target) {
             const reWhOrModalChunk = /^(what|where|when|who|why|how|which)\s+(am|is|are|was|were|do|does|did)$|^(can|could|may)\s+i\s+have$/i;
 
             return rawHints.filter(h => {
-                if (!h || !h.en) return false;
-                const cleanFull = String(h.en)
+                const rawTerm = h && (h.hintForm || h.en);
+                if (!rawTerm) return false;
+                const cleanFull = String(rawTerm)
                     .toLowerCase()
                     .replace(/[’`]/g, "'")
                     .replace(/[.?!,…]+$/g, '')
