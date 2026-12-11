@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vietanh-master-v37';
+const CACHE_NAME = 'vietanh-master-v38';
 
 // Cài đặt Service Worker và kích hoạt ngay lập tức
 self.addEventListener('install', (event) => {
