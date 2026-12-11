@@ -3465,9 +3465,9 @@ const masterPillHTML = !isAlreadyMastered ? `
         list.unshift({
             id: newId,
             schemaVersion: 2,
-            en: resolvedNew.cleaned || en,
+            en: (resolvedNew.autoNormalizeOnSave ? resolvedNew.canonical : resolvedNew.cleaned) || en,
             lemma: resolvedNew.lemma || en,
-            normalizedKey: (resolvedNew.cleaned || en).toLowerCase(),
+            normalizedKey: ((resolvedNew.autoNormalizeOnSave ? resolvedNew.canonical : resolvedNew.cleaned) || en).toLowerCase(),
             vi,
             ipa: formattedIpa,
             emoji,
@@ -3625,6 +3625,10 @@ const masterPillHTML = !isAlreadyMastered ? `
         const rawWord = decodeURIComponent(encodedWord || '').trim();
         const cleanWord = rawWord.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
         if (!cleanWord) return;
+        const resolvedClick = (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.resolve === 'function')
+            ? window.VA_LEMMA_RESOLVER.resolve(cleanWord)
+            : null;
+        const targetWord = (resolvedClick && resolvedClick.autoNormalizeOnSave) ? resolvedClick.canonical : cleanWord;
 
         const list = getVocabBank();
         const existing = list.find(item => (item.en || '').toLowerCase() === cleanWord.toLowerCase());
@@ -3659,7 +3663,7 @@ const masterPillHTML = !isAlreadyMastered ? `
             formEl.dataset.exampleVi = exampleVi;
         }
 
-        if (enInput) enInput.value = cleanWord;
+        if (enInput) enInput.value = targetWord;
         if (ipaInput) ipaInput.value = getPhraseIPA(cleanWord);
         if (viInput) {
             viInput.value = exactVi || 'Đang tra nghĩa chuẩn...';
@@ -3687,7 +3691,7 @@ const masterPillHTML = !isAlreadyMastered ? `
             });
         }
 
-        window.autoPreviewModalIPA(cleanWord, true);
+        window.autoPreviewModalIPA(targetWord, true);
     };
 
     // 1. Gắn sự kiện lưu từ trực tiếp vào các Ô TỪ + IPA trong khung "Câu trả lời chuẩn & Luyện phát âm"

@@ -20,8 +20,7 @@
             PLURAL_ALWAYS: [],
             MEANING_SHIFT_PLURALS: [],
             LEXICALIZED_STANDALONE: [],
-            PROPER_NOUNS: {},
-            CASE_SENSITIVE_PROPER: {}
+            PROPER_NOUNS: {}
         };
     }
 
@@ -59,14 +58,7 @@
             .trim();
         if (!stripped) return '';
 
-        const data = getData();
-        const properMap = data.PROPER_NOUNS || {};
-        const caseSensitiveMap = data.CASE_SENSITIVE_PROPER || {};
-
-        if (Object.prototype.hasOwnProperty.call(caseSensitiveMap, stripped)) {
-            return caseSensitiveMap[stripped];
-        }
-
+        const properMap = getData().PROPER_NOUNS || {};
         const lowerFull = stripped.toLowerCase();
         if (Object.prototype.hasOwnProperty.call(properMap, lowerFull)) {
             return properMap[lowerFull];
@@ -74,9 +66,6 @@
 
         const tokens = stripped.split(' ');
         const normalizedTokens = tokens.map((tok, idx) => {
-            if (Object.prototype.hasOwnProperty.call(caseSensitiveMap, tok)) {
-                return caseSensitiveMap[tok];
-            }
             const low = tok.toLowerCase();
             if (Object.prototype.hasOwnProperty.call(properMap, low)) {
                 return properMap[low];
@@ -125,11 +114,120 @@
         return false;
     }
 
+    // Danh sách từ tận cùng bằng -s KHÔNG phải số nhiều (phòng trường hợp không có trong Từ điển 3K)
+    const NON_PLURAL_S_GUARD = new Set([
+        'always', 'besides', 'towards', 'afterwards', 'backwards', 'forwards', 'upwards', 'downwards',
+        'nowadays', 'sometimes', 'others', 'ours', 'yours', 'theirs', 'hers', 'whereas', 'perhaps',
+        'alias', 'atlas', 'bias', 'canvas', 'chaos', 'christmas', 'cosmos', 'ethos', 'pathos', 'logos',
+        'focus', 'campus', 'status', 'bonus', 'virus', 'minus', 'plus', 'census', 'consensus', 'genius',
+        'radius', 'syllabus', 'stimulus', 'citrus', 'cactus', 'octopus', 'fungus', 'apparatus', 'walrus',
+        'lens', 'iris', 'oasis', 'pelvis', 'tennis', 'cannabis', 'metropolis', 'acropolis',
+        'diagnosis', 'prognosis', 'hypothesis', 'parenthesis', 'synthesis', 'analysis', 'paralysis',
+        'ellipsis', 'synopsis', 'celsius', 'business', 'address', 'princess', 'actress', 'waitress'
+    ]);
+
+    const COMMON_PREFIXES = [
+        'super', 'under', 'inter', 'trans', 'micro', 'macro', 'multi', 'cyber',
+        'over', 'down', 'anti', 'auto', 'semi', 'mini', 'mega', 'tele', 'post', 'self',
+        'pre', 'sub', 'out', 'non', 'dis', 'mis', 'mid', 'tri',
+        'co', 're', 'un', 'in', 'up', 'ex', 'de', 'bi', 'e'
+    ];
+
+    const COMPOUND_HEADS = new Set([
+        'mate', 'worker', 'maker', 'holder', 'keeper', 'owner', 'user', 'player', 'driver',
+        'writer', 'reader', 'speaker', 'learner', 'manager', 'leader', 'member', 'builder',
+        'shop', 'store', 'room', 'house', 'book', 'board', 'card', 'list', 'note', 'box',
+        'bag', 'line', 'time', 'day', 'way', 'work', 'app', 'site', 'cast', 'shot', 'sheet',
+        'mail', 'load', 'print', 'screen', 'phone', 'ware', 'bot', 'blog', 'vlog', 'chat',
+        'code', 'link', 'tag', 'bar', 'tab', 'pad', 'top', 'set', 'kit', 'pack',
+        'up', 'out', 'in', 'off', 'on', 'back', 'down', 'over'
+    ]);
+
+    let _extraVocabCache = { sig: '', set: new Set() };
+    function getExtraKnownWords() {
+        const repoLen = Array.isArray(global.VOCAB_REPOSITORY_DATA) ? global.VOCAB_REPOSITORY_DATA.length : 0;
+        const packsLen = Array.isArray(global.VA_WARMUP_PACKS) ? global.VA_WARMUP_PACKS.length : 0;
+        const sig = `${repoLen}_${packsLen}`;
+        if (_extraVocabCache.sig === sig) return _extraVocabCache.set;
+
+        const set = new Set();
+        if (repoLen > 0) {
+            for (const item of global.VOCAB_REPOSITORY_DATA) {
+                const t = String((item && (item.term || item.word)) || '').trim().toLowerCase();
+                if (t && !t.includes(' ')) set.add(t);
+            }
+        }
+        if (packsLen > 0) {
+            for (const pack of global.VA_WARMUP_PACKS) {
+                const words = Array.isArray(pack && pack.words) ? pack.words : [];
+                for (const w of words) {
+                    const t = String((w && (w.term || w.word)) || '').trim().toLowerCase();
+                    if (t && !t.includes(' ')) set.add(t);
+                }
+            }
+        }
+        _extraVocabCache = { sig, set };
+        return set;
+    }
+
+    function isKnownSingleBase(cand, dict) {
+        if (!cand || cand.length < 2) return false;
+        if (dict[cand]) return true;
+        if (getExtraKnownWords().has(cand)) return true;
+        return false;
+    }
+
+    /**
+     * Nhận diện từ gốc hợp lệ kể cả khi nằm ngoài kho 3.299 từ (VD: coworker, teammate, freelancer, webinar, spreadsheet...)
+     */
+    function isValidExtendedBase(cand, dict) {
+        if (!cand || cand.length < 3) return false;
+        if (isKnownSingleBase(cand, dict)) return true;
+
+        // Lớp 1: Tiền tố ghép hoặc dạng có gạch nối (co + worker -> coworker / co-worker, sub + title -> subtitle, down + load -> download)
+        for (const pref of COMMON_PREFIXES) {
+            if (cand.startsWith(pref) && cand.length >= pref.length + 3) {
+                const rest = cand.slice(pref.length);
+                const hyphened = `${pref}-${rest}`;
+                if (dict[hyphened] || isKnownSingleBase(rest, dict)) {
+                    return true;
+                }
+            }
+        }
+
+        // Lớp 2: Từ ghép 2 thành phần (team + mate, spread + sheet, screen + shot, dead + line, flash + card, start + up...)
+        if (cand.length >= 6) {
+            for (let i = 3; i <= cand.length - 2; i++) {
+                const left = cand.slice(0, i);
+                const right = cand.slice(i);
+                if (isKnownSingleBase(left, dict) && (isKnownSingleBase(right, dict) || COMPOUND_HEADS.has(right))) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    function isProductiveRegularNounPlural(lower) {
+        if (!lower || lower.length < 6 || NON_PLURAL_S_GUARD.has(lower)) return null;
+        if (lower.endsWith('ities') && lower.length >= 7) {
+            return lower.slice(0, -3) + 'y';
+        }
+        if (lower.endsWith('ologies') && lower.length >= 9) {
+            return lower.slice(0, -3) + 'y';
+        }
+        if (/(?:ers|ors|ists|tions|sions|ments|ships|hoods|isms|ables|ibles|grams|phones|casts|shots|sheets|boards|cards|lists|notes|books|mates|rooms|shops|stores|works|apps|sites)$/.test(lower)) {
+            return lower.slice(0, -1);
+        }
+        return null;
+    }
+
     function tryRegularRules(lower, dict) {
         const has = (cand) => Boolean(cand && cand.length >= 2 && dict[cand]);
 
         // 1. Số nhiều / chia ngôi 3 (-ies, -es, -s)
-        if (lower.length > 3 && lower.endsWith('s') && !lower.endsWith('ss') && !lower.endsWith('us') && !lower.endsWith('is')) {
+        if (lower.length > 3 && lower.endsWith('s') && !lower.endsWith('ss') && !lower.endsWith('us') && !lower.endsWith('is') && !NON_PLURAL_S_GUARD.has(lower)) {
             const candidates = [];
             if (lower.endsWith('ies') && lower.length > 4) {
                 candidates.push(lower.slice(0, -3) + 'y');
@@ -139,6 +237,7 @@
             }
             candidates.push(lower.slice(0, -1));
 
+            // Ưu tiên 1: Khớp trực tiếp trong Từ điển lõi 3K
             for (const cand of candidates) {
                 if (has(cand)) {
                     const entry = dict[cand];
@@ -150,6 +249,27 @@
                         inflectionLabelVi: isVerb ? 'dạng chia ngôi 3 của' : 'dạng số nhiều của'
                     };
                 }
+            }
+
+            // Ưu tiên 2: Từ mở rộng (có trong 8 chặng/1000 từ, tiền tố ghép như co+worker, từ ghép như team+mate)
+            for (const cand of candidates) {
+                if (isValidExtendedBase(cand, dict)) {
+                    return {
+                        lemma: cand,
+                        formType: 'regular_plural',
+                        inflectionLabelVi: 'dạng số nhiều của'
+                    };
+                }
+            }
+
+            // Ưu tiên 3: Hậu tố danh từ năng suất ngoài 3K (freelancers -> freelancer, notifications -> notification, priorities -> priority...)
+            const prodBase = isProductiveRegularNounPlural(lower);
+            if (prodBase) {
+                return {
+                    lemma: prodBase,
+                    formType: 'regular_plural',
+                    inflectionLabelVi: 'dạng số nhiều của'
+                };
             }
         }
 
@@ -168,7 +288,7 @@
             }
 
             for (const cand of candidates) {
-                if (has(cand)) {
+                if (has(cand) || isValidExtendedBase(cand, dict)) {
                     return {
                         lemma: cand,
                         formType: 'regular_past',
@@ -192,7 +312,7 @@
             }
 
             for (const cand of candidates) {
-                if (has(cand)) {
+                if (has(cand) || isValidExtendedBase(cand, dict)) {
                     return {
                         lemma: cand,
                         formType: 'regular_ing',
@@ -369,7 +489,7 @@
             const exactEntry = dict[lower] || null;
             // Nếu từ vừa là V2/V3 vừa là mục từ tách nghĩa đã có sẵn trong Từ điển lõi (VD: left [adj], lost [adj], thought [n])
             // và không ép pos='v' -> giữ độc lập mặc định, vẫn đính kèm thông tin liên kết động từ gốc
-           const isStandaloneLex = sets.lexicalized.has(lower) && Boolean(exactEntry) && (Boolean(irrVerb.keepStandaloneEvenAsVerb) || posHint !== 'v');
+            const isStandaloneLex = sets.lexicalized.has(lower) && Boolean(exactEntry) && posHint !== 'v';
             if (isStandaloneLex) {
                 return {
                     raw,
