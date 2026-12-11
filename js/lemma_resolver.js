@@ -20,7 +20,8 @@
             PLURAL_ALWAYS: [],
             MEANING_SHIFT_PLURALS: [],
             LEXICALIZED_STANDALONE: [],
-            PROPER_NOUNS: {}
+            PROPER_NOUNS: {},
+            CASE_SENSITIVE_PROPER: {}
         };
     }
 
@@ -58,7 +59,14 @@
             .trim();
         if (!stripped) return '';
 
-        const properMap = getData().PROPER_NOUNS || {};
+        const data = getData();
+        const properMap = data.PROPER_NOUNS || {};
+        const caseSensitiveMap = data.CASE_SENSITIVE_PROPER || {};
+
+        if (Object.prototype.hasOwnProperty.call(caseSensitiveMap, stripped)) {
+            return caseSensitiveMap[stripped];
+        }
+
         const lowerFull = stripped.toLowerCase();
         if (Object.prototype.hasOwnProperty.call(properMap, lowerFull)) {
             return properMap[lowerFull];
@@ -66,6 +74,9 @@
 
         const tokens = stripped.split(' ');
         const normalizedTokens = tokens.map((tok, idx) => {
+            if (Object.prototype.hasOwnProperty.call(caseSensitiveMap, tok)) {
+                return caseSensitiveMap[tok];
+            }
             const low = tok.toLowerCase();
             if (Object.prototype.hasOwnProperty.call(properMap, low)) {
                 return properMap[low];
@@ -358,7 +369,7 @@
             const exactEntry = dict[lower] || null;
             // Nếu từ vừa là V2/V3 vừa là mục từ tách nghĩa đã có sẵn trong Từ điển lõi (VD: left [adj], lost [adj], thought [n])
             // và không ép pos='v' -> giữ độc lập mặc định, vẫn đính kèm thông tin liên kết động từ gốc
-            const isStandaloneLex = sets.lexicalized.has(lower) && Boolean(exactEntry) && posHint !== 'v';
+           const isStandaloneLex = sets.lexicalized.has(lower) && Boolean(exactEntry) && (Boolean(irrVerb.keepStandaloneEvenAsVerb) || posHint !== 'v');
             if (isStandaloneLex) {
                 return {
                     raw,

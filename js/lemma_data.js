@@ -481,8 +481,9 @@
         "v3": "lain",
         "formType": "irregular_v2",
         "ipa": "/leɪ/",
-        "hasLexicalizedSense": false
-    },
+        "hasLexicalizedSense": true,
+        "keepStandaloneEvenAsVerb": true
+    }, 
     "lain": {
         "lemma": "lie",
         "v1": "lie",
@@ -1624,7 +1625,8 @@
         "v3": "born",
         "formType": "irregular_v2",
         "ipa": "/bɔːr/",
-        "hasLexicalizedSense": false
+        "hasLexicalizedSense": true,
+        "keepStandaloneEvenAsVerb": true
     },
     "born": {
         "lemma": "bear",
@@ -1633,7 +1635,8 @@
         "v3": "born",
         "formType": "irregular_v3",
         "ipa": "/bɔːrn/",
-        "hasLexicalizedSense": true
+        "hasLexicalizedSense": true,
+        "keepStandaloneEvenAsVerb": true
     },
     "borne": {
         "lemma": "bear",
@@ -1955,7 +1958,9 @@
     "balanced",
     "beginning",
     "bent",
+    "bit",
     "boiled",
+    "bore",
     "bored",
     "boring",
     "born",
@@ -2017,6 +2022,7 @@
     "interested",
     "interesting",
     "known",
+    "lay",
     "leading",
     "left",
     "lighting",
@@ -2056,6 +2062,7 @@
     "shocked",
     "shocking",
     "shopping",
+    "shot",
     "sibling",
     "spoilt",
     "spoken",
@@ -2100,9 +2107,9 @@
     "sunday": "Sunday",
     "january": "January",
     "february": "February",
-    "march": "March",
+    
     "april": "April",
-    "may": "May",
+    
     "june": "June",
     "july": "July",
     "august": "August",
@@ -2164,9 +2171,14 @@
     "pdf": "PDF",
     "vip": "VIP",
     "ok": "OK",
-    "us": "US",
     "usa": "USA",
     "uk": "UK"
-}
+},
+        CASE_SENSITIVE_PROPER: {
+            "March": "March",
+            "May": "May",
+            "US": "US"
+        }
     };
 })(window);
+   
