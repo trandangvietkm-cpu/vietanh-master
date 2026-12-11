@@ -2027,7 +2027,85 @@
         renderVocabSection();
     };
 
-    window.runVocabBankCleanupFromUI = function () {
+    
+    function showVaConfirmModal(opts = {}) {
+        return new Promise((resolve) => {
+            document.getElementById('va-custom-confirm-modal')?.remove();
+            const tone = opts.tone === 'amber' ? 'amber' : 'indigo';
+            const title = opts.title || 'X?c nh?n';
+            const message = opts.message || '';
+            const note = opts.note || '';
+            const items = Array.isArray(opts.items) ? opts.items : [];
+            const confirmText = opts.confirmText || '??ng ?';
+            const cancelText = opts.cancelText || 'H?y';
+            const iconClass = opts.icon || (tone === 'amber' ? 'fa-wand-magic-sparkles' : 'fa-circle-question');
+
+            const headerBg = tone === 'amber'
+                ? 'bg-gradient-to-r from-amber-500 to-orange-500'
+                : 'bg-gradient-to-r from-indigo-600 to-violet-600';
+            const btnPrimary = tone === 'amber'
+                ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
+                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm';
+
+            const itemsHtml = items.length ? `
+                <div class="mt-3 max-h-48 overflow-y-auto space-y-1.5 rounded-2xl bg-slate-50 border border-slate-200/80 p-2.5">
+                    ${items.map(it => `
+                        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/70 text-xs">
+                            <span class="font-bold text-slate-700 truncate">${escHtml(it.from || '')}</span>
+                            <span class="text-slate-400 shrink-0"><i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                            <span class="font-extrabold ${tone === 'amber' ? 'text-amber-700 bg-amber-50 border-amber-200/80' : 'text-indigo-700 bg-indigo-50 border-indigo-200/80'} px-2 py-0.5 rounded-lg border truncate">${escHtml(it.to || '')}</span>
+                        </div>
+                    `).join('')}
+                    ${opts.extraCount > 0 ? `<p class="text-[11px] text-slate-500 text-center pt-1 font-medium">...v? ${opts.extraCount} th? kh?c</p>` : ''}
+                </div>
+            ` : '';
+
+            const overlay = document.createElement('div');
+            overlay.id = 'va-custom-confirm-modal';
+            overlay.className = 'fixed inset-0 z-[10050] bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in';
+            overlay.innerHTML = `
+                <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden" role="dialog" aria-modal="true">
+                    <div class="${headerBg} px-5 py-4 text-white flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${iconClass} text-base"></i>
+                        </span>
+                        <h3 class="font-extrabold text-[15px] leading-snug">${escHtml(title)}</h3>
+                    </div>
+                    <div class="p-5">
+                        ${message ? `<p class="text-[13.5px] text-slate-700 leading-relaxed whitespace-pre-line">${escHtml(message)}</p>` : ''}
+                        ${itemsHtml}
+                        ${note ? `<p class="mt-3 text-[12px] text-slate-500 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 leading-relaxed">${escHtml(note)}</p>` : ''}
+                        <div class="mt-5 flex items-center justify-end gap-2.5">
+                            <button type="button" data-va-confirm="cancel"
+                                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all cursor-pointer">
+                                ${escHtml(cancelText)}
+                            </button>
+                            <button type="button" data-va-confirm="ok"
+                                class="px-4 py-2.5 rounded-xl ${btnPrimary} font-extrabold text-xs transition-all cursor-pointer">
+                                ${escHtml(confirmText)}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const close = (val) => {
+                document.removeEventListener('keydown', onKey);
+                overlay.remove();
+                resolve(val);
+            };
+            const onKey = (e) => { if (e.key === 'Escape') close(false); };
+
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) close(false); });
+            overlay.querySelector('[data-va-confirm="cancel"]')?.addEventListener('click', () => close(false));
+            overlay.querySelector('[data-va-confirm="ok"]')?.addEventListener('click', () => close(true));
+            document.addEventListener('keydown', onKey);
+            document.body.appendChild(overlay);
+        });
+    }
+    window.vaConfirmModal = showVaConfirmModal;
+
+    window.runVocabBankCleanupFromUI = async function () {
         if (!window.VA_STORAGE || !window.VA_STORAGE.vocab || typeof window.VA_STORAGE.vocab.auditAndCleanupBank !== 'function') {
             return;
         }
@@ -2036,19 +2114,21 @@
             if (typeof showToast === 'function') showToast('Sổ tay từ vựng của bạn đã sạch chuẩn rồi!', 'info');
             return;
         }
-        const lines = preview.changes.slice(0, 10).map(c =>
-            c.type === 'merged_duplicate'
-                ? `• ${c.from}  →  gộp vào "${c.into}"`
-                : `• ${c.from}  →  "${c.to}"`
-        );
-        if (preview.changes.length > 10) {
-            lines.push(`• ...và ${preview.changes.length - 10} thẻ khác`);
-        }
-        const ok = confirm(
-            `Chuẩn hóa ${preview.changes.length} thẻ biến thể/trùng họ trong Sổ tay?\n\n` +
-            lines.join('\n') +
-            `\n\n(Hệ thống tự giữ Hộp SRS cao nhất, đồng bộ IPA chuẩn và giữ nguyên câu tự đặt của bạn.)`
-        );
+        const modalItems = preview.changes.slice(0, 10).map(c => ({
+            from: c.from,
+            to: c.type === 'merged_duplicate' ? `g?p v?o "${c.into}"` : c.to
+        }));
+        const ok = await showVaConfirmModal({
+            tone: 'amber',
+            icon: 'fa-broom',
+            title: `Chu?n h?a ${preview.changes.length} th? trong S? tay?`,
+            message: 'C?c th? bi?n th? ho?c vi?t hoa ??u c?u d??i ??y s? ???c ??a v? d?ng chu?n:',
+            items: modalItems,
+            extraCount: Math.max(0, preview.changes.length - 10),
+            note: 'H? th?ng t? gi? H?p SRS cao nh?t, ??ng b? IPA chu?n v? gi? nguy?n c?u t? ??t c?a b?n.',
+            confirmText: 'D?n & G?p ngay',
+            cancelText: '?? sau'
+        });
         if (!ok) return;
 
         const applied = window.VA_STORAGE.vocab.auditAndCleanupBank(false);
@@ -3160,7 +3240,7 @@ const masterPillHTML = !isAlreadyMastered ? `
         }
     };
 
-    window.handleQuickAddVocabSubmit = function (e) {
+    window.handleQuickAddVocabSubmit = async function (e) {
         e.preventDefault();
         const editId = document.getElementById('custom-vocab-edit-id')?.value || '';
         const list = getVocabBank();
@@ -3188,7 +3268,10 @@ const masterPillHTML = !isAlreadyMastered ? `
                         note
                     };
                 } else {
-                    const en = document.getElementById('custom-vocab-en').value.trim();
+                    const rawEnInput = document.getElementById('custom-vocab-en').value.trim();
+        const en = (window.VA_LEMMA_RESOLVER && typeof window.VA_LEMMA_RESOLVER.cleanDisplayTerm === 'function')
+            ? (window.VA_LEMMA_RESOLVER.cleanDisplayTerm(rawEnInput) || rawEnInput)
+            : rawEnInput;
                     const rawIpa = document.getElementById('custom-vocab-ipa')?.value.trim() || '';
                     const vi = document.getElementById('custom-vocab-vi').value.trim();
                     const level = document.getElementById('custom-vocab-level')?.value || 'A2';
