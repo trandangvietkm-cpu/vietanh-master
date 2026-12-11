@@ -2032,12 +2032,12 @@
         return new Promise((resolve) => {
             document.getElementById('va-custom-confirm-modal')?.remove();
             const tone = opts.tone === 'amber' ? 'amber' : 'indigo';
-            const title = opts.title || 'X?c nh?n';
+            const title = opts.title || 'Xác nhận';
             const message = opts.message || '';
             const note = opts.note || '';
             const items = Array.isArray(opts.items) ? opts.items : [];
-            const confirmText = opts.confirmText || '??ng ?';
-            const cancelText = opts.cancelText || 'H?y';
+            const confirmText = opts.confirmText || 'Đồng ý';
+            const cancelText = opts.cancelText || 'Hủy';
             const iconClass = opts.icon || (tone === 'amber' ? 'fa-wand-magic-sparkles' : 'fa-circle-question');
 
             const headerBg = tone === 'amber'
@@ -2056,7 +2056,7 @@
                             <span class="font-extrabold ${tone === 'amber' ? 'text-amber-700 bg-amber-50 border-amber-200/80' : 'text-indigo-700 bg-indigo-50 border-indigo-200/80'} px-2 py-0.5 rounded-lg border truncate">${escHtml(it.to || '')}</span>
                         </div>
                     `).join('')}
-                    ${opts.extraCount > 0 ? `<p class="text-[11px] text-slate-500 text-center pt-1 font-medium">...v? ${opts.extraCount} th? kh?c</p>` : ''}
+                    ${opts.extraCount > 0 ? `<p class="text-[11px] text-slate-500 text-center pt-1 font-medium">...v? ${opts.extraCount} thẻ khác</p>` : ''}
                 </div>
             ` : '';
 
@@ -2105,7 +2105,7 @@
     }
     window.vaConfirmModal = showVaConfirmModal;
 
-    window.runVocabBankCleanupFromUI = async function () {
+   window.runVocabBankCleanupFromUI = function () {
         if (!window.VA_STORAGE || !window.VA_STORAGE.vocab || typeof window.VA_STORAGE.vocab.auditAndCleanupBank !== 'function') {
             return;
         }
@@ -2114,29 +2114,85 @@
             if (typeof showToast === 'function') showToast('Sổ tay từ vựng của bạn đã sạch chuẩn rồi!', 'info');
             return;
         }
-        const modalItems = preview.changes.slice(0, 10).map(c => ({
-            from: c.from,
-            to: c.type === 'merged_duplicate' ? `g?p v?o "${c.into}"` : c.to
-        }));
-        const ok = await showVaConfirmModal({
-            tone: 'amber',
-            icon: 'fa-broom',
-            title: `Chu?n h?a ${preview.changes.length} th? trong S? tay?`,
-            message: 'C?c th? bi?n th? ho?c vi?t hoa ??u c?u d??i ??y s? ???c ??a v? d?ng chu?n:',
-            items: modalItems,
-            extraCount: Math.max(0, preview.changes.length - 10),
-            note: 'H? th?ng t? gi? H?p SRS cao nh?t, ??ng b? IPA chu?n v? gi? nguy?n c?u t? ??t c?a b?n.',
-            confirmText: 'D?n & G?p ngay',
-            cancelText: '?? sau'
-        });
-        if (!ok) return;
 
-        const applied = window.VA_STORAGE.vocab.auditAndCleanupBank(false);
-        updateCombinedNotebookBadge();
-        renderVocabSection();
-        if (typeof showToast === 'function') {
-            showToast(`✅ Đã chuẩn hóa ${applied.normalizedCount} thẻ & gộp ${applied.mergedCount} thẻ trùng!`, 'success');
-        }
+        const existingModal = document.getElementById('va-vocab-cleanup-modal');
+        if (existingModal) existingModal.remove();
+
+        const count = preview.changes.length;
+        const rowsHTML = preview.changes.slice(0, 12).map(c => {
+            const targetText = c.type === 'merged_duplicate' ? c.into : c.to;
+            const badgeText = c.type === 'merged_duplicate' ? `Gộp → ${targetText}` : targetText;
+            return `
+                <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/80 text-sm">
+                    <span class="font-extrabold text-slate-800 truncate">${escHtml(c.from)}</span>
+                    <i class="fa-solid fa-arrow-right text-slate-400 text-xs shrink-0"></i>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-extrabold text-xs shrink-0">${escHtml(badgeText)}</span>
+                </div>
+            `;
+        }).join('');
+
+        const moreHTML = count > 12
+            ? `<p class="text-[11px] font-semibold text-slate-400 text-center pt-1">...và ${count - 12} thẻ khác</p>`
+            : '';
+
+        const modal = document.createElement('div');
+        modal.id = 'va-vocab-cleanup-modal';
+        modal.className = 'fixed inset-0 z-[9995] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4';
+        modal.addEventListener('click', (ev) => {
+            if (ev.target === modal) modal.remove();
+        });
+
+        modal.innerHTML = `
+            <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-fade-in">
+                <div class="px-5 py-4 text-white flex items-center gap-3"
+                     style="background: linear-gradient(120deg, #f59e0b 0%, #ea580c 100%);">
+                    <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-broom text-sm"></i>
+                    </span>
+                    <h3 class="font-extrabold text-base sm:text-lg leading-snug">
+                        Chuẩn hóa ${count} thẻ trong Sổ tay?
+                    </h3>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <p class="text-sm font-semibold text-slate-700 leading-relaxed">
+                        Các thẻ biến thể hoặc viết hoa đầu câu dưới đây sẽ được đưa về dạng chuẩn:
+                    </p>
+
+                    <div class="max-h-56 overflow-y-auto space-y-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        ${rowsHTML}
+                        ${moreHTML}
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+                        Hệ thống tự giữ Hộp SRS cao nhất, đồng bộ IPA chuẩn và giữ nguyên câu tự đặt của bạn.
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2.5 pt-1">
+                        <button type="button" onclick="document.getElementById('va-vocab-cleanup-modal')?.remove()"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer">
+                            Để sau
+                        </button>
+                        <button id="va-vocab-cleanup-confirm-btn" type="button"
+                            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-amber-600 hover:bg-amber-700 shadow-sm transition-all cursor-pointer">
+                            Dọn &amp; Gộp ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        document.getElementById('va-vocab-cleanup-confirm-btn')?.addEventListener('click', () => {
+            modal.remove();
+            const applied = window.VA_STORAGE.vocab.auditAndCleanupBank(false);
+            updateCombinedNotebookBadge();
+            renderVocabSection();
+            if (typeof showToast === 'function') {
+                showToast(`✅ Đã chuẩn hóa ${applied.normalizedCount} thẻ & gộp ${applied.mergedCount} thẻ trùng!`, 'success');
+            }
+        });
     };
 
     function renderVocabSection(keepFocus = false) {
@@ -3198,7 +3254,7 @@ const masterPillHTML = !isAlreadyMastered ? `
 
                         <div class="pt-1 border-t border-slate-100">
                             <label class="block text-xs font-bold text-indigo-700 mb-1"><i class="fa-solid fa-microphone-lines mr-1"></i>Câu tiếng Anh của tôi (Phát trong Podcast)</label>
-                            <input id="custom-vocab-user-ex" type="text" value="${userExVal}" placeholder="VD: I work out at the gym three times a week." class="w-full px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50/30 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <input id="custom-vocab-user-ex" type="text" value="${userExVal}" placeholder="VD: I work out three times a week." class="w-full px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50/30 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
 
                         <div>
