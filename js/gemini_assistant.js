@@ -463,6 +463,17 @@
 
     // ==================== 2. TRANG CÀI ĐẶT GEMINI AI RIÊNG BIỆT (#view-ai-settings) ====================
     window.openGeminiSettingsPage = function () {
+        // Đóng gọn các modal / overlay đang che màn hình (nếu gọi từ Modal tra từ, Mini-story, Popup gợi ý...)
+        try {
+            if (typeof window.closeWordDetailModal === 'function') window.closeWordDetailModal();
+            if (window.VA_MINISTORY && typeof window.VA_MINISTORY.close === 'function') {
+                const msModal = document.getElementById('va-ministory-modal');
+                if (msModal && !msModal.classList.contains('hidden')) window.VA_MINISTORY.close();
+            }
+            if (typeof window.closeHintsModal === 'function') window.closeHintsModal();
+            document.getElementById('quick-add-vocab-modal')?.remove();
+        } catch (e) {}
+
         let view = document.getElementById('view-ai-settings');
         const mainEl = document.querySelector('main');
         if (!view && mainEl) {
@@ -473,8 +484,16 @@
         }
         if (!view) return;
 
-        // Ẩn toàn bộ các trang/tab khác trong <main>
+        // Ghi nhận đúng trang đang hiển thị trước khi chuyển sang Cài đặt AI để nút "Quay lại" về đúng chỗ
         if (mainEl) {
+            const visibleChild = Array.from(mainEl.children).find(child =>
+                child.id && child.id.startsWith('view-') && child.id !== 'view-ai-settings' && !child.classList.contains('hidden')
+            );
+            if (visibleChild) {
+                previousTabBeforeAI = visibleChild.id.replace(/^view-/, '');
+            }
+
+            // Ẩn toàn bộ các trang/tab khác trong <main>
             Array.from(mainEl.children).forEach(child => {
                 if (child.id && child.id !== 'view-ai-settings') {
                     child.classList.add('hidden');
@@ -490,14 +509,23 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Giữ tên hàm cũ làm bí danh để tương thích ngược tuyệt đối nếu nơi khác có gọi
+    // Đăng ký đầy đủ bí danh (1 cửa duy nhất) để mọi module cũ/mới đều mở đúng trang Cài đặt Gemini AI
     window.openGeminiSettingsModal = window.openGeminiSettingsPage;
+    window.openAiSettingsPage = window.openGeminiSettingsPage;
+    window.openAiSettingsModal = window.openGeminiSettingsPage;
+    window.openGeminiSettings = window.openGeminiSettingsPage;
+    window.openGeminiModal = window.openGeminiSettingsPage;
 
     window.closeGeminiSettingsPage = function () {
         const view = document.getElementById('view-ai-settings');
         if (view) view.classList.add('hidden');
+        const targetTab = previousTabBeforeAI || 'home';
+        if (targetTab === 'natural-expr' && window.VA_NATURAL_EXPR && typeof window.VA_NATURAL_EXPR.openPage === 'function') {
+            window.VA_NATURAL_EXPR.openPage();
+            return;
+        }
         if (typeof window.switchTab === 'function') {
-            window.switchTab(previousTabBeforeAI || 'home');
+            window.switchTab(targetTab);
         }
     };
 

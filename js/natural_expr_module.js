@@ -226,26 +226,22 @@
     }
 
     function openGeminiSettingsPage() {
-        const triggers = Array.from(document.querySelectorAll('button, a, [role="button"]'));
-        const geminiBtn =
-            document.querySelector(
-                '[onclick*="ai-settings"], [onclick*="AiSettings"], [onclick*="aiSettings"], [onclick*="openGemini"], [data-tab="ai-settings"], [data-view="ai-settings"], #nav-ai-btn'
-            ) ||
-            triggers.find(el => {
-                const txt = (el.textContent || '').trim();
-                return (/^gemini ai$/i.test(txt) || /cài đặt gemini ai/i.test(txt)) && !/hồ sơ|tài khoản/i.test(txt);
-            });
-
-        if (geminiBtn) {
-            geminiBtn.click();
+        // Ưu tiên gọi thẳng cổng trung tâm VA_GEMINI / window.openGeminiSettingsPage (tránh tự click lại chính nút trong view-natural-expr)
+        if (global.VA_GEMINI && typeof global.VA_GEMINI.openSettings === 'function') {
+            global.VA_GEMINI.openSettings();
             return;
         }
-        if (typeof global.openAiSettingsPage === 'function') {
-            global.openAiSettingsPage();
+        if (typeof global.openGeminiSettingsPage === 'function') {
+            global.openGeminiSettingsPage();
             return;
         }
-        if (typeof global.openAiSettingsModal === 'function') {
-            global.openAiSettingsModal();
+        if (typeof global.openGeminiFromShell === 'function') {
+            global.openGeminiFromShell();
+            return;
+        }
+        const headerBtn = document.getElementById('nav-gemini-key-btn');
+        if (headerBtn) {
+            headerBtn.click();
             return;
         }
         const aiView = document.getElementById('view-ai-settings');

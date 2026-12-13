@@ -633,13 +633,18 @@
             return;
         }
 
+        const gateway = global.VA_GEMINI;
         const { apiKey, model } = getGeminiConfig();
-        if (!apiKey) {
+        const isReady = gateway ? gateway.isReady() : Boolean(apiKey);
+        if (!isReady) {
             if (typeof global.showToast === 'function') {
-                global.showToast('Vui lòng nhập Gemini API Key (góc trên bên phải) để chấm bài bằng AI!', 'warning');
+                const msg = (gateway && !gateway.isUserEnabled())
+                    ? 'Trợ lý Gemini AI đang tạm tắt. Hãy bật lại trong trang Cài đặt Gemini AI nhé!'
+                    : 'Bạn chưa gắn Gemini API Key cá nhân. Hãy mở Cài đặt Gemini AI để gắn khóa miễn phí nhé!';
+                global.showToast(msg, 'warning');
             }
-            if (typeof global.openGeminiModal === 'function') global.openGeminiModal();
-            else if (typeof global.toggleApiModal === 'function') global.toggleApiModal(true);
+            if (gateway && typeof gateway.openSettings === 'function') gateway.openSettings();
+            else if (typeof global.openGeminiSettingsPage === 'function') global.openGeminiSettingsPage();
             return;
         }
 
@@ -667,27 +672,33 @@
                 JSON.stringify(answeredPayload)
             ].join('\n');
 
-            const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const response = await fetch(endpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: {
-                        temperature: 0.2,
-                        responseMimeType: 'application/json'
-                    }
-                })
-            });
+            let parsed = null;
+            if (gateway && typeof gateway.generateJSON === 'function') {
+                const res = await gateway.generateJSON(prompt, null, { temperature: 0.2 });
+                parsed = res && res.parsed ? res.parsed : null;
+            } else {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: {
+                            temperature: 0.2,
+                            responseMimeType: 'application/json'
+                        }
+                    })
+                });
 
-            if (!response.ok) {
-                const errText = await response.text().catch(() => '');
-                throw new Error(`HTTP ${response.status}: ${errText.slice(0, 160)}`);
+                if (!response.ok) {
+                    const errText = await response.text().catch(() => '');
+                    throw new Error(`HTTP ${response.status}: ${errText.slice(0, 160)}`);
+                }
+
+                const data = await response.json();
+                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                parsed = parseJsonFromGeminiText(rawText);
             }
-
-            const data = await response.json();
-            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            const parsed = parseJsonFromGeminiText(rawText);
 
             if (!parsed || !Array.isArray(parsed.items)) {
                 throw new Error('Phản hồi AI không đúng định dạng danh sách câu.');

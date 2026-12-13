@@ -978,6 +978,21 @@
         required: ['overallScore', 'contentScore', 'tenseScore', 'naturalScore', 'summary', 'corrections', 'naturalTip']
     };
 
+    function openGeminiSettingsFromRetell() {
+        stopVoiceCapture(false);
+        stopReplayAudio(true);
+        clearTimerInterval();
+        state.timerRunning = false;
+        if (global.VA_MINISTORY && typeof global.VA_MINISTORY.close === 'function') {
+            global.VA_MINISTORY.close();
+        }
+        if (global.VA_GEMINI && typeof global.VA_GEMINI.openSettings === 'function') {
+            global.VA_GEMINI.openSettings();
+        } else if (typeof global.openGeminiSettingsPage === 'function') {
+            global.openGeminiSettingsPage();
+        }
+    }
+
     async function runAiEvaluation() {
         const povKey = getEffectivePovKey();
         if (state.recPhase === 'recording') {
@@ -1006,9 +1021,10 @@
         const gateway = global.VA_GEMINI;
         if (!gateway || !gateway.isReady()) {
             const msg = (gateway && !gateway.isUserEnabled())
-                ? 'Trợ lý Gemini AI đang tạm tắt. Hãy đóng trình phát và bật lại trong mục "Gemini AI" ở góc trên nhé!'
-                : 'Chưa có Gemini API Key. Hãy bấm nút "Gemini AI" ở góc trên bên phải màn hình chính để gắn khóa miễn phí nhé!';
+                ? 'Trợ lý Gemini AI đang tạm tắt. Đang mở trang Cài đặt Gemini AI để bạn bật lại nhé!'
+                : 'Bạn chưa gắn Gemini API Key. Đang mở trang Cài đặt Gemini AI để gắn khóa miễn phí nhé!';
             if (typeof global.showToast === 'function') global.showToast(msg, 'warning');
+            openGeminiSettingsFromRetell();
             return;
         }
 
@@ -1619,11 +1635,18 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
                     </button>
                 </div>
                 ${!aiReady ? `
-                    <p class="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-3 py-1.5 rounded-xl">
-                        <i class="fa-solid ${aiDisabled ? 'fa-circle-pause' : 'fa-key'} mr-1"></i>${aiDisabled
-                            ? 'Trợ lý Gemini AI đang tạm tắt — hãy bật lại trong mục <strong>Gemini AI</strong> ở góc trên màn hình chính để dùng Mức 2 nhé.'
-                            : 'Bạn chưa nhập Gemini API Key — bấm nút <strong>Gemini AI</strong> ở góc trên màn hình chính để kích hoạt Mức 2 nhé (Mức 1 chấm Micro vẫn dùng miễn phí bình thường).'}
-                    </p>
+                    <div class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200/80 px-3 py-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-2">
+                        <span class="flex-1 min-w-[200px] leading-relaxed">
+                            <i class="fa-solid ${aiDisabled ? 'fa-circle-pause' : 'fa-key'} mr-1 text-amber-600"></i>${aiDisabled
+                                ? 'Trợ lý Gemini AI đang tạm tắt — bật lại để dùng Mức 2 nhé.'
+                                : 'Bạn chưa nhập Gemini API Key — gắn khóa miễn phí để kích hoạt Mức 2 (Mức 1 chấm Micro vẫn dùng miễn phí bình thường).'}
+                        </span>
+                        <button type="button" onclick="window.VA_MS_RETELL.openGeminiSettings()"
+                            class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders text-[10px]"></i>
+                            <span>Mở cài đặt Gemini AI</span>
+                        </button>
+                    </div>
                 ` : ''}
 
                 ${resultHtml}
@@ -2017,7 +2040,8 @@ Lưu ý: mảng corrections tối đa 4 mục quan trọng nhất (nếu không 
         toggleAiDraftExpand,     
         syncAiTextareaHeight,     
         pullScenesToAiDraft,
-        runAiEvaluation
+        runAiEvaluation,
+        openGeminiSettings: openGeminiSettingsFromRetell
     };
 
     if (global.VA_MINISTORY && typeof global.VA_MINISTORY.registerTab === 'function') {

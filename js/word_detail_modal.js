@@ -247,21 +247,21 @@ function normalizePosToken(raw) {
 
     function openGeminiSettingsFromModal() {
         closeWordDetailModal();
-        const candidates = Array.from(document.querySelectorAll('header button, nav button, aside button, button'));
-        const geminiBtn = candidates.find(b => {
-            if (b.closest('#va-word-detail-modal')) return false;
-            const title = String(b.getAttribute('title') || '');
-            const text = String(b.textContent || '').trim();
-            return title.includes('Gemini AI') || text === 'Gemini AI';
-        });
-        if (geminiBtn) {
-            geminiBtn.click();
+        if (global.VA_GEMINI && typeof global.VA_GEMINI.openSettings === 'function') {
+            global.VA_GEMINI.openSettings();
             return;
         }
-        if (typeof global.openGeminiSettings === 'function') {
-            global.openGeminiSettings();
-        } else if (typeof global.switchTab === 'function') {
-            global.switchTab('gemini');
+        if (typeof global.openGeminiSettingsPage === 'function') {
+            global.openGeminiSettingsPage();
+            return;
+        }
+        if (typeof global.openGeminiFromShell === 'function') {
+            global.openGeminiFromShell();
+            return;
+        }
+        const headerBtn = document.getElementById('nav-gemini-key-btn');
+        if (headerBtn) {
+            headerBtn.click();
         }
     }
 
