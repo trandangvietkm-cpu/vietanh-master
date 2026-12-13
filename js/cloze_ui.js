@@ -826,15 +826,24 @@ Trả lời bằng tiếng Việt gọn trong đúng 3 gạch đầu dòng ngắ
         const isWordFormMode = clozeState.mode === 'wordform';
         const isTypingLayout = clozeState.mode === 'typing' || isWordFormMode;
 
+       const rawParts = String(q.sentence || '').split('_____');
+        const beforeBlank = rawParts[0] || '';
+        const afterBlank = rawParts.length > 1 ? rawParts.slice(1).join('_____') : '';
+        const nextStartsWithPunc = /^[.,!?;:)\]]/.test(afterBlank);
+        const prevEndsWithOpen = /[(["']$/.test(beforeBlank);
+        const blankMarginCls = `${(beforeBlank.length === 0 || prevEndsWithOpen || /\s$/.test(beforeBlank)) ? 'ml-0' : 'ml-1'} ${(nextStartsWithPunc || /^\s/.test(afterBlank)) ? 'mr-0' : 'mr-1'}`;
+
         const blankCore = clozeState.answered
-            ? `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg font-extrabold ${clozeState.lastCorrect ? 'bg-emerald-100 text-emerald-700 border border-emerald-300' : 'bg-rose-100 text-rose-700 border border-rose-300'}">${escapeHtml(q.answer)}</span>`
-            : `<span class="inline-block min-w-[84px] px-3 py-0.5 mx-1 rounded-lg border-2 border-dashed border-violet-400 bg-violet-50/70 text-violet-700 font-mono text-center">_____</span>`;
+            ? `<span class="inline-block px-2.5 py-0.5 ${blankMarginCls} rounded-lg font-extrabold ${clozeState.lastCorrect ? 'bg-emerald-100 text-emerald-700 border border-emerald-300' : 'bg-rose-100 text-rose-700 border border-rose-300'}">${escapeHtml(q.answer)}</span>`
+            : `<span class="inline-block min-w-[84px] px-3 py-0.5 ${blankMarginCls} rounded-lg border-2 border-dashed border-violet-400 bg-violet-50/70 text-violet-700 font-mono text-center">_____</span>`;
 
         const wordFormCue = isWordFormMode && !clozeState.answered
-            ? ` <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-sm font-extrabold align-baseline">(${escapeHtml(q.baseHint || q.word)})</span>`
+            ? `<span class="inline-block ml-1 ${nextStartsWithPunc ? 'mr-0' : 'mr-0.5'} px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-sm font-extrabold align-baseline">(${escapeHtml(q.baseHint || q.word)})</span>`
             : '';
 
-        const sentenceHTML = escapeHtml(q.sentence).replace('_____', blankCore + wordFormCue);
+        const sentenceHTML = rawParts.length > 1
+            ? `${escapeHtml(beforeBlank)}${blankCore}${wordFormCue}${escapeHtml(afterBlank)}`
+            : escapeHtml(q.sentence);
 
         // Dịch tiếng Việt: luôn hiện khi đã trả lời; nếu chưa trả lời thì trượt ẩn/hiện theo nút hideVi bên trên
         const showViNow = clozeState.answered || !clozeState.hideVi;
@@ -1012,16 +1021,39 @@ Trả lời bằng tiếng Việt gọn trong đúng 3 gạch đầu dòng ngắ
                             </button>
                         </div>
 
-                        <div class="text-xs text-slate-700 flex flex-wrap items-center gap-2">
-                            <span class="font-extrabold text-sm text-slate-900">${escapeHtml(q.word)}</span>
-                            ${q.ipa ? `<span class="text-slate-500 font-mono">${escapeHtml(q.ipa)}</span>` : ''}
-                            <button type="button" onclick="event.stopPropagation(); window.vaClozeSpeakCurrentWord(this)"
-                                class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 transition-all cursor-pointer shrink-0"
-                                title="Nghe phát âm từ">
-                                <i class="fa-solid fa-volume-high text-xs"></i>
-                            </button>
-                            ${q.vi ? `<span>•</span><span>${escapeHtml(q.vi)}</span>` : ''}
-                        </div>
+                      ${(() => {
+                            const cleanAns = String(q.answer || '').trim();
+                            const isPvParticle = q.source === 'pv' && q.pvMode === 'particle';
+                            const isInflected = !isPvParticle
+                                && Boolean(cleanTermForSave)
+                                && Boolean(cleanAns)
+                                && cleanTermForSave.toLowerCase() !== cleanAns.toLowerCase();
+                            const inflectedBtnCls = clozeState.lastCorrect
+                                ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-emerald-300'
+                                : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-200';
+                            return `
+                                <div class="text-xs text-slate-700 flex flex-wrap items-center gap-2">
+                                    ${isInflected ? '<span class="px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold uppercase tracking-wide">Từ gốc</span>' : ''}
+                                    <span class="font-extrabold text-sm text-slate-900">${escapeHtml(q.word)}</span>
+                                    ${q.ipa ? `<span class="text-slate-500 font-mono">${escapeHtml(q.ipa)}</span>` : ''}
+                                    <button type="button" onclick="event.stopPropagation(); window.vaClozeSpeakCurrentWord(this)"
+                                        class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 transition-all cursor-pointer shrink-0"
+                                        title="${isInflected ? `Nghe từ gốc &quot;${escapeHtml(cleanTermForSave)}&quot;` : 'Nghe phát âm từ'}">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                    ${isInflected ? `
+                                        <span class="font-bold text-slate-400" aria-hidden="true">→</span>
+                                        <button type="button" onclick="event.stopPropagation(); window.vaClozeSpeakText('${safeJs(cleanAns)}', this)"
+                                            class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border text-sm font-extrabold transition-all cursor-pointer ${inflectedBtnCls}"
+                                            title="Nghe dạng chia trong câu &quot;${escapeHtml(cleanAns)}&quot;">
+                                            <span>${escapeHtml(cleanAns)}</span>
+                                            <i class="fa-solid fa-volume-high text-[10px] opacity-75"></i>
+                                        </button>
+                                    ` : ''}
+                                    ${q.vi ? `<span>•</span><span>${escapeHtml(q.vi)}</span>` : ''}
+                                </div>
+                            `;
+                        })()}
 
                         ${q.note || q.grammarHint || q.proTip ? `
                             <div class="px-3 py-2 rounded-xl bg-white/85 border border-slate-200/80 text-xs text-slate-700 leading-relaxed space-y-1">
